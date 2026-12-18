@@ -14,6 +14,9 @@ use sha2::{Digest, Sha256};
 use sysml_query::resolved_slice::{PublicationModelDigest, PublishedModel};
 
 pub(crate) const DIAGRAM_PRESENTATION_METHOD: &str = "spec42/diagramPresentation";
+/// The fork view renderer's frame input: the specification document of one catalog view.
+pub(crate) use views::wire::{ViewSpecificationParams, ViewSpecificationResult};
+pub(crate) use views::VIEW_SPECIFICATION_METHOD;
 
 const MAX_PLUGIN_BYTES: usize = 16 * 1024 * 1024;
 const MAX_PREPARED_MODULES: usize = 8;
@@ -462,6 +465,37 @@ impl GeneratorService {
             ),
             product_json: String::from_utf8(product).expect("serde_json writes UTF-8"),
             duration_us: started.elapsed().as_micros(),
+        })
+    }
+
+    pub(crate) fn view_specification(
+        &self,
+        publication: Arc<PublishedModel>,
+        handle: &str,
+        expected_model_digest: &str,
+    ) -> Result<ViewSpecificationResult, String> {
+        let model = self.model_for(Arc::clone(&publication))?;
+        let model_digest = model.model_digest();
+        if expected_model_digest != model_digest {
+            return Err(
+                "the semantic publication changed while selecting a view; choose the view again"
+                    .to_owned(),
+            );
+        }
+        let view = model
+            .diagram_view_identity(handle)
+            .map_err(|error| error.to_string())?;
+        let (specification, error) = match view {
+            None => (None, None),
+            Some(view) => match views::view_specification(&publication, view) {
+                Ok(document) => (Some(document), None),
+                Err(error) => (None, Some(error.to_string())),
+            },
+        };
+        Ok(ViewSpecificationResult {
+            model_digest,
+            specification,
+            error,
         })
     }
 
@@ -933,6 +967,35 @@ mod tests {
         assert_ne!(changed.generator_digest, warm.generator_digest);
         assert_eq!(changed.model_digest, warm.model_digest);
         assert_eq!(changed.artifacts.len(), warm.artifacts.len());
+    }
+
+    #[test]
+    fn catalog_handle_yields_the_view_specification_of_the_same_publication() {
+        let service = GeneratorService::new();
+        let publication = state_transition_publication();
+        let catalog = service
+            .diagram_views(Arc::clone(&publication))
+            .expect("diagram catalog");
+        let view = &catalog.views[0];
+        let result = service
+            .view_specification(
+                Arc::clone(&publication),
+                &view.handle,
+                &catalog.model_digest,
+            )
+            .expect("a catalog handle names a view usage");
+        assert_eq!(result.model_digest, catalog.model_digest);
+        assert_eq!(result.error, None);
+        let specification = result.specification.expect("an authored view has one");
+        assert_eq!(specification.view.name.as_deref(), Some("lifecycle"));
+        assert_eq!(specification.exposures.len(), 1);
+        assert_eq!(specification.selection.exposed, 1);
+
+        let stale = service.view_specification(publication, &view.handle, "stale-digest");
+        assert!(
+            stale.is_err(),
+            "a specification never pairs with another publication"
+        );
     }
 
     #[test]

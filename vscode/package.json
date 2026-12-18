@@ -165,6 +165,7 @@
       }
     ],
     "commands": [
+      { "command": "spec42.forkView.open", "title": "Open View (Fork Renderer)", "category": "Spec42" },
       { "command": "spec42.doc42.install", "title": "Install Doc42", "category": "Spec42" },
       { "command": "spec42.doc42.installationGuide", "title": "Open Doc42 Installation Guide", "category": "Spec42" },
       { "command": "spec42.elan8Tools.enterApiToken", "title": "Enter Elan8 API Token", "category": "Spec42" },
@@ -878,8 +879,9 @@
     "stage:package-content": "node scripts/stage-package-content.js",
     "build:extension": "node scripts/build-extension.js",
     "build:diagram-webview": "node scripts/build-diagram-webview.js",
+    "build:fork-view-webview": "node scripts/build-fork-view-webview.js",
     "build:pdf-preview": "node scripts/stage-pdf-preview.js",
-    "compile": "npm run typecheck && tsc -p ./ && npm run build:extension && npm run build:diagram-webview && npm run build:pdf-preview",
+    "compile": "npm run typecheck && tsc -p ./ && npm run build:extension && npm run build:diagram-webview && npm run build:fork-view-webview && npm run build:pdf-preview",
     "test:lm-cli-unit": "tsc -p ./ && node --test out/test/suite/spec42Cli.test.js",
     "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/diagramViewerCore.test.js",
     "test:doc42-unit": "tsc -p ./ && node --test out/test/suite/doc42Cli.test.js out/test/suite/elan8Token.test.js",

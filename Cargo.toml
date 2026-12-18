@@ -9,6 +9,7 @@ members = [
   "crates/diagram_draw",
   "crates/diagram_product",
   "crates/diagram_layout",
+  "crates/views",
   "crates/language_service",
   "crates/library_catalog",
   "crates/lsp_server",

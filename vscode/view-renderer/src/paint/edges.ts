@@ -1,0 +1,128 @@
+// The core port and edge painters. A port is a small square on its owner's border with a
+// direction arrow; an edge is an orthogonal route with rounded corners, an end glyph by style
+// and its labels in pills. Modules register more styles (membership, allocation...).
+import type { PlacedEdge, PlacedLabel } from "../geometry.ts";
+import type { EdgePainter, PaintContext, PortPainter } from "../registry.ts";
+import type { Palette } from "../tokens.ts";
+import { arrowHead, attrs, baselineOf, midpoint, n, roundedPath, shorten, textLine, type ArrowKind } from "./svg.ts";
+
+export const corePort: PortPainter = {
+  id: "port",
+  size: (_port, context) => ({ width: context.tokens.space.portSize, height: context.tokens.space.portSize }),
+  paint(placed, _owner, context) {
+    const { box, port, side } = placed;
+    const theme = context.theme;
+    const parts = [
+      `<rect ${attrs({ x: box.x, y: box.y, width: box.width, height: box.height, rx: context.tokens.radius.port, fill: theme.port.fill, stroke: theme.port.stroke, "stroke-width": context.tokens.stroke.port })}/>`,
+    ];
+    // The arrow points along the port's direction: into the owner for `in`, out of it for `out`.
+    const inward = side === "west" ? { x: 1, y: 0 } : side === "east" ? { x: -1, y: 0 } : side === "north" ? { x: 0, y: 1 } : { x: 0, y: -1 };
+    const sign = port.direction === "in" ? 1 : port.direction === "out" ? -1 : 0;
+    const cx = box.x + box.width / 2;
+    const cy = box.y + box.height / 2;
+    const half = context.tokens.portArrow.length / 2;
+    const wing = context.tokens.portArrow.width / 2;
+    const glyph = { fill: "none", stroke: theme.port.glyph, "stroke-width": context.tokens.portArrow.stroke, "stroke-linecap": "round", "stroke-linejoin": "round" };
+    if (sign === 0) {
+      const d = inward.x !== 0 ? `M${n(cx - half)},${n(cy)} H${n(cx + half)}` : `M${n(cx)},${n(cy - half)} V${n(cy + half)}`;
+      parts.push(`<path ${attrs({ d, ...glyph })}/>`);
+    } else {
+      const dx = inward.x * sign;
+      const dy = inward.y * sign;
+      const tip = { x: cx + dx * half, y: cy + dy * half };
+      const tail = { x: cx - dx * half, y: cy - dy * half };
+      const back = { x: tip.x - dx * wing, y: tip.y - dy * wing };
+      const d = `M${n(tail.x)},${n(tail.y)} L${n(tip.x)},${n(tip.y)} M${n(back.x - dy * wing)},${n(back.y + dx * wing)} L${n(tip.x)},${n(tip.y)} L${n(back.x + dy * wing)},${n(back.y - dx * wing)}`;
+      parts.push(`<path ${attrs({ d, ...glyph })}/>`);
+    }
+    if (port.label && placed.labelBox) {
+      const palette = { port: theme.port.label, portType: theme.port.labelType } as Palette;
+      const label = placed.labelBox;
+      parts.push(textLine(port.label, label.x, baselineOf(port.label, label.y, context), context, palette));
+    }
+    return `<g ${attrs({ class: "vr-port", "data-id": port.id, "data-node": port.ref?.node })}>${parts.join("")}</g>`;
+  },
+};
+
+/** Edge labels in pills at the places the layout gave them. */
+export function paintLabels(labels: readonly PlacedLabel[], context: PaintContext, palette: Palette, pillFill: string): string {
+  return labels
+    .map(({ label, box }) => {
+      const line = label.line;
+      return (
+        `<rect ${attrs({ x: box.x, y: box.y, width: box.width, height: box.height, rx: context.tokens.radius.pill, fill: pillFill })}/>` +
+        textLine(line, box.x + box.width / 2, baselineOf(line, box.y + context.tokens.space.edgeLabelPadY, context), context, palette, "middle")
+      );
+    })
+    .join("");
+}
+
+export function edgeGroup(placed: PlacedEdge, body: string): string {
+  return `<g ${attrs({ class: `vr-edge vr-edge-${placed.edge.style}`, "data-id": placed.edge.id, "data-node": placed.edge.ref?.node })}>${body}</g>`;
+}
+
+interface LineStyle {
+  id: string;
+  dash?: (context: PaintContext) => string;
+  /** The glyph at the target end. */
+  head?: ArrowKind;
+  /** The glyph at the source end. */
+  tail?: ArrowKind;
+}
+
+/** An edge painter for a plain line with optional end glyphs. */
+export function lineStyle(style: LineStyle): EdgePainter {
+  return {
+    id: style.id,
+    paint(placed, context) {
+      if (placed.points.length < 2) return "";
+      const theme = context.theme;
+      const stroke = theme.edge.stroke;
+      let route = placed.points;
+      const glyphs: string[] = [];
+      if (style.head) {
+        const head = arrowHead(route, true, style.head, context, stroke, theme.canvas);
+        glyphs.push(head.svg);
+        route = shorten(route, true, head.inset);
+      }
+      if (style.tail) {
+        const tail = arrowHead(route, false, style.tail, context, stroke, theme.canvas);
+        glyphs.push(tail.svg);
+        route = shorten(route, false, tail.inset);
+      }
+      const line = `<path ${attrs({ d: roundedPath(route, context.tokens.radius.edgeCorner), fill: "none", stroke, "stroke-width": context.tokens.stroke.edge, "stroke-dasharray": style.dash?.(context), "stroke-linejoin": "round" })}/>`;
+      const palette = { edgeLabel: theme.edge.label, edgeKeyword: theme.edge.keyword } as Palette;
+      return edgeGroup(placed, line + glyphs.join("") + paintLabels(placed.labels, context, palette, theme.edge.labelFill));
+    },
+  };
+}
+
+/** A connection that carries a flow: one line, a filled triangle at its middle along the flow. */
+export const flowStyle: EdgePainter = {
+  id: "flow",
+  paint(placed, context) {
+    if (placed.points.length < 2) return "";
+    const theme = context.theme;
+    const line = `<path ${attrs({ d: roundedPath(placed.points, context.tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-linejoin": "round" })}/>`;
+    const { point, direction } = midpoint(placed.points);
+    const size = context.tokens.arrow.filled;
+    const tip = { x: point.x + (direction.x * size.length) / 2, y: point.y + (direction.y * size.length) / 2 };
+    const base = { x: point.x - (direction.x * size.length) / 2, y: point.y - (direction.y * size.length) / 2 };
+    const nx = -direction.y * (size.width / 2);
+    const ny = direction.x * (size.width / 2);
+    const arrow = `<path ${attrs({ d: `M${n(tip.x)},${n(tip.y)} L${n(base.x + nx)},${n(base.y + ny)} L${n(base.x - nx)},${n(base.y - ny)} Z`, fill: theme.flow.arrow })}/>`;
+    const palette = { edgeLabel: theme.flow.label, edgeKeyword: theme.flow.label } as Palette;
+    return edgeGroup(placed, line + arrow + paintLabels(placed.labels, context, palette, theme.flow.pillFill));
+  },
+};
+
+export const CORE_EDGE_STYLES: EdgePainter[] = [
+  lineStyle({ id: "relationship", head: "open" }),
+  lineStyle({ id: "connection" }),
+  lineStyle({ id: "binding" }),
+  lineStyle({ id: "succession", head: "open" }),
+  lineStyle({ id: "transition", head: "open" }),
+  lineStyle({ id: "dependency", head: "open", dash: (c) => c.tokens.dash.dependency }),
+  lineStyle({ id: "specialization", head: "hollow" }),
+  flowStyle,
+];

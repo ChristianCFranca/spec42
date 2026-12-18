@@ -23,6 +23,7 @@ const DESIGNATED_CONSUMERS: &[&str] = &[
     "spec42-snapshot",
     "sysml_diagnostics",
     "sysml_tokens",
+    "views",
     "workspace",
 ];
 
@@ -1172,11 +1173,13 @@ fn host_crates_keep_their_declared_dependency_sets() {
             "tracing",
             "tracing-subscriber",
             "ts-rs",
+            "views",
         ]),
         "lsp_server is the editor host and owns no batch path: it must not depend on \
          `workspace`; `diagram_layout` is the native layout boundary behind `spec42/layout` \
          (#119), `diagram_draw` is the native SVG path behind `spec42/draw` (#176) and \
-         `diagram_product` builds the diagram product behind `spec42/diagram` (#212). \
+         `diagram_product` builds the diagram product behind `spec42/diagram` (#212) and \
+         `views` the fork's view specification behind `spec42/viewSpecification`. \
          `SPEC42_LAYOUT_ENGINE=legacy` declines those requests; there is no client drawing \
          fallback. `lsp_server` cannot depend on `server` (the launch-only edge runs the other \
          way)"
@@ -1206,12 +1209,14 @@ fn host_crates_keep_their_declared_dependency_sets() {
             "tokio",
             "toml",
             "tower-lsp",
+            "views",
             "workspace",
             "zip",
         ]),
         "server reaches validation through `workspace`; `lsp_server` is the launch-only edge; \
          `diagram_draw` is the native prepare+layout+SVG path for headless export (#176) and \
-         `diagram_product` builds the diagram product for `spec42 diagram` (#212); \
+         `diagram_product` builds the diagram product for `spec42 diagram` (#212) and `views` \
+         the view specification of `--format view-input`; \
          `diagram_layout`/`elkrs` reach the binary through `diagram_draw` and `lsp_server`"
     );
 }

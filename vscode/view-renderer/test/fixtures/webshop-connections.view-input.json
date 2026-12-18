@@ -1,0 +1,4953 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///spec42/examples/webshop/WebShopArchitecture.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///spec42/examples/webshop/webshop.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     11,
+     9,
+     11,
+     20
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     29,
+     13,
+     29,
+     27
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     30,
+     13,
+     30,
+     26
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     35,
+     13,
+     35,
+     29
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     36,
+     13,
+     36,
+     28
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     37,
+     13,
+     37,
+     27
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     38,
+     13,
+     38,
+     26
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     43,
+     13,
+     43,
+     18
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     44,
+     13,
+     44,
+     25
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     49,
+     13,
+     49,
+     18
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     50,
+     13,
+     50,
+     24
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     51,
+     13,
+     51,
+     27
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     52,
+     13,
+     52,
+     28
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     53,
+     13,
+     53,
+     27
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     58,
+     13,
+     58,
+     18
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     59,
+     13,
+     59,
+     26
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     60,
+     13,
+     60,
+     24
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     65,
+     13,
+     65,
+     18
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     66,
+     13,
+     66,
+     27
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     67,
+     13,
+     67,
+     26
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     68,
+     13,
+     68,
+     33
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     73,
+     13,
+     73,
+     26
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     74,
+     13,
+     74,
+     21
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     81,
+     13,
+     81,
+     25
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     82,
+     13,
+     82,
+     24
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     88,
+     13,
+     88,
+     22
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     94,
+     13,
+     94,
+     22
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     100,
+     13,
+     100,
+     22
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     106,
+     13,
+     106,
+     22
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     111,
+     13,
+     111,
+     28
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     116,
+     13,
+     116,
+     25
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     124,
+     13,
+     124,
+     23
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     124,
+     26,
+     124,
+     36
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     125,
+     13,
+     125,
+     23
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     125,
+     26,
+     125,
+     36
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     126,
+     13,
+     126,
+     27
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     126,
+     30,
+     126,
+     44
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     127,
+     13,
+     127,
+     28
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     127,
+     31,
+     127,
+     46
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     128,
+     13,
+     128,
+     28
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     128,
+     31,
+     128,
+     46
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     129,
+     13,
+     129,
+     29
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     129,
+     32,
+     129,
+     48
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     130,
+     13,
+     130,
+     32
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     130,
+     35,
+     130,
+     54
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     132,
+     13,
+     132,
+     30
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     132,
+     33,
+     132,
+     50
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     133,
+     13,
+     133,
+     21
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     133,
+     24,
+     133,
+     38
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     134,
+     13,
+     134,
+     22
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     134,
+     25,
+     134,
+     40
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     135,
+     13,
+     135,
+     23
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     135,
+     26,
+     135,
+     42
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     136,
+     13,
+     136,
+     24
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     136,
+     27,
+     136,
+     44
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     137,
+     13,
+     137,
+     28
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     137,
+     31,
+     137,
+     46
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     138,
+     13,
+     138,
+     26
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     138,
+     29,
+     138,
+     42
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     140,
+     8,
+     140,
+     73
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     140,
+     16,
+     140,
+     41
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     140,
+     45,
+     140,
+     72
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     141,
+     8,
+     141,
+     71
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     141,
+     16,
+     141,
+     40
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     141,
+     44,
+     141,
+     70
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     143,
+     8,
+     143,
+     67
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     143,
+     16,
+     143,
+     41
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     143,
+     45,
+     143,
+     66
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     144,
+     8,
+     144,
+     65
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     144,
+     16,
+     144,
+     40
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     144,
+     44,
+     144,
+     64
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     146,
+     8,
+     146,
+     67
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     146,
+     16,
+     146,
+     43
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     146,
+     47,
+     146,
+     66
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     148,
+     8,
+     148,
+     66
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     148,
+     16,
+     148,
+     43
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     148,
+     47,
+     148,
+     65
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     149,
+     8,
+     149,
+     72
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     149,
+     16,
+     149,
+     46
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     149,
+     50,
+     149,
+     71
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     150,
+     8,
+     150,
+     74
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     150,
+     16,
+     150,
+     47
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     150,
+     51,
+     150,
+     73
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     151,
+     8,
+     151,
+     81
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     151,
+     16,
+     151,
+     46
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     151,
+     50,
+     151,
+     80
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     153,
+     8,
+     153,
+     70
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     153,
+     16,
+     153,
+     45
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     153,
+     49,
+     153,
+     69
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     154,
+     8,
+     154,
+     79
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     154,
+     16,
+     154,
+     43
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     154,
+     47,
+     154,
+     78
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     156,
+     8,
+     156,
+     73
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     156,
+     16,
+     156,
+     47
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     156,
+     51,
+     156,
+     72
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     157,
+     8,
+     157,
+     80
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     157,
+     16,
+     157,
+     45
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     157,
+     49,
+     157,
+     79
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     158,
+     8,
+     158,
+     83
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     158,
+     16,
+     158,
+     45
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     158,
+     49,
+     158,
+     82
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     159,
+     8,
+     159,
+     88
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     159,
+     16,
+     159,
+     53
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     159,
+     57,
+     159,
+     87
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     161,
+     8,
+     161,
+     75
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     161,
+     16,
+     161,
+     44
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     161,
+     48,
+     161,
+     74
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     18,
+     9,
+     18,
+     22
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     18,
+     25,
+     18,
+     38
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WebShopViews::connections"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::ApiGateway"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::ApiGateway::catalogApiOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::ApiGateway::checkoutApiOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::ApiGateway::publicCatalogIn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::ApiGateway::publicCheckoutIn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::CatalogDatabase"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::CatalogDatabase::dbIngress"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::CatalogService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::CatalogService::apiIn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::CatalogService::catalogDbOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::CheckoutService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::CheckoutService::apiIn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::CheckoutService::inventoryApiOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::CheckoutService::orderEventsOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::CheckoutService::ordersDbOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::CheckoutService::paymentsApiOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::EmailProvider"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::EmailProvider::emailIngress"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::InventoryDatabase"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::InventoryDatabase::dbIngress"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::InventoryService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::InventoryService::apiIn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::InventoryService::inventoryDbOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::InventoryService::orderEventsIn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::InventoryService::reservationEventsOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::NotificationService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::NotificationService::emailOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::NotificationService::orderEventsIn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::OrdersDatabase"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::OrdersDatabase::dbIngress"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::OrdersEventsTopic"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::OrdersEventsTopic::topicEgress"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::OrdersEventsTopic::topicIngress"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::PaymentProvider"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::PaymentProvider::providerIngress"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::PaymentsDatabase"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::PaymentsDatabase::dbIngress"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::PaymentsService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::PaymentsService::apiIn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::PaymentsService::paymentsDbOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::PaymentsService::providerOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::Storefront"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::Storefront::catalogApiOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::Storefront::checkoutApiOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::apiGateway"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::catalogDb"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::catalogService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::checkoutService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::emailProvider"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::inventoryDb"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::inventoryService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::notificationService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::ordersDb"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::ordersEventsTopic"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::paymentProvider"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::paymentsDb"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::paymentsService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::WebShopSystem::storefront"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopExample::webshopSystem"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 59,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 62,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 65,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 68,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 71,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 74,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 77,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 80,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 83,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 86,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 89,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 92,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 95,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 98,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 101,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 104,
+    "ownerQualifiedName": "WebShopArchitecture::WebShopSystem",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "connection",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "connection",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "connection",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "connection",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "connection",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "connection",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "connection",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 23,
+    "relationshipKind": "connection",
+    "ordinal": 23
+   },
+   {
+    "kind": "relationship",
+    "source": 25,
+    "relationshipKind": "connection",
+    "ordinal": 29
+   },
+   {
+    "kind": "relationship",
+    "source": 27,
+    "relationshipKind": "connection",
+    "ordinal": 31
+   },
+   {
+    "kind": "relationship",
+    "source": 32,
+    "relationshipKind": "connection",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 32,
+    "relationshipKind": "connection",
+    "ordinal": 27
+   },
+   {
+    "kind": "relationship",
+    "source": 40,
+    "relationshipKind": "connection",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 41,
+    "relationshipKind": "connection",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 43,
+    "relationshipKind": "connection",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 44,
+    "relationshipKind": "connection",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 26
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 27
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 32
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 33
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 38
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 39
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 44
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 45
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 50
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 51
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 56
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 57
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 62
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 63
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 68
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 69
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 74
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 75
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 80
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 81
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 86
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 87
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 92
+   },
+   {
+    "kind": "relationship",
+    "source": 46,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 93
+   },
+   {
+    "kind": "relationship",
+    "source": 47,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 37
+   },
+   {
+    "kind": "relationship",
+    "source": 47,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 38
+   },
+   {
+    "kind": "relationship",
+    "source": 47,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 39
+   },
+   {
+    "kind": "relationship",
+    "source": 47,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 40
+   },
+   {
+    "kind": "relationship",
+    "source": 47,
+    "relationshipKind": "typing",
+    "ordinal": 112
+   },
+   {
+    "kind": "relationship",
+    "source": 48,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 35
+   },
+   {
+    "kind": "relationship",
+    "source": 48,
+    "relationshipKind": "typing",
+    "ordinal": 105
+   },
+   {
+    "kind": "relationship",
+    "source": 49,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 51
+   },
+   {
+    "kind": "relationship",
+    "source": 49,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 52
+   },
+   {
+    "kind": "relationship",
+    "source": 49,
+    "relationshipKind": "typing",
+    "ordinal": 159
+   },
+   {
+    "kind": "relationship",
+    "source": 50,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 54
+   },
+   {
+    "kind": "relationship",
+    "source": 50,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 55
+   },
+   {
+    "kind": "relationship",
+    "source": 50,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 56
+   },
+   {
+    "kind": "relationship",
+    "source": 50,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 57
+   },
+   {
+    "kind": "relationship",
+    "source": 50,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 58
+   },
+   {
+    "kind": "relationship",
+    "source": 50,
+    "relationshipKind": "typing",
+    "ordinal": 169
+   },
+   {
+    "kind": "relationship",
+    "source": 51,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 49
+   },
+   {
+    "kind": "relationship",
+    "source": 51,
+    "relationshipKind": "typing",
+    "ordinal": 152
+   },
+   {
+    "kind": "relationship",
+    "source": 52,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 47
+   },
+   {
+    "kind": "relationship",
+    "source": 52,
+    "relationshipKind": "typing",
+    "ordinal": 145
+   },
+   {
+    "kind": "relationship",
+    "source": 53,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 66
+   },
+   {
+    "kind": "relationship",
+    "source": 53,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 67
+   },
+   {
+    "kind": "relationship",
+    "source": 53,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 68
+   },
+   {
+    "kind": "relationship",
+    "source": 53,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 69
+   },
+   {
+    "kind": "relationship",
+    "source": 53,
+    "relationshipKind": "typing",
+    "ordinal": 208
+   },
+   {
+    "kind": "relationship",
+    "source": 54,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 74
+   },
+   {
+    "kind": "relationship",
+    "source": 54,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 75
+   },
+   {
+    "kind": "relationship",
+    "source": 54,
+    "relationshipKind": "typing",
+    "ordinal": 234
+   },
+   {
+    "kind": "relationship",
+    "source": 55,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 33
+   },
+   {
+    "kind": "relationship",
+    "source": 55,
+    "relationshipKind": "typing",
+    "ordinal": 98
+   },
+   {
+    "kind": "relationship",
+    "source": 56,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 71
+   },
+   {
+    "kind": "relationship",
+    "source": 56,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 72
+   },
+   {
+    "kind": "relationship",
+    "source": 56,
+    "relationshipKind": "typing",
+    "ordinal": 224
+   },
+   {
+    "kind": "relationship",
+    "source": 57,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 60
+   },
+   {
+    "kind": "relationship",
+    "source": 57,
+    "relationshipKind": "typing",
+    "ordinal": 188
+   },
+   {
+    "kind": "relationship",
+    "source": 58,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 42
+   },
+   {
+    "kind": "relationship",
+    "source": 58,
+    "relationshipKind": "typing",
+    "ordinal": 128
+   },
+   {
+    "kind": "relationship",
+    "source": 59,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 62
+   },
+   {
+    "kind": "relationship",
+    "source": 59,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 63
+   },
+   {
+    "kind": "relationship",
+    "source": 59,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 64
+   },
+   {
+    "kind": "relationship",
+    "source": 59,
+    "relationshipKind": "typing",
+    "ordinal": 195
+   },
+   {
+    "kind": "relationship",
+    "source": 60,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 44
+   },
+   {
+    "kind": "relationship",
+    "source": 60,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 45
+   },
+   {
+    "kind": "relationship",
+    "source": 60,
+    "relationshipKind": "typing",
+    "ordinal": 135
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 24
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 26
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 28
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 30
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 32
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 34
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 36
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 41
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 43
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 46
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 48
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 50
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 53
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 59
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 61
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 65
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 70
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "containment",
+    "ordinal": 73
+   },
+   {
+    "kind": "relationship",
+    "source": 61,
+    "relationshipKind": "typing",
+    "ordinal": 0
+   }
+  ],
+  "selectedView": {
+   "reference": 0,
+   "kind": "interconnection-view",
+   "name": "connections",
+   "source": 0
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "interconnection-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 61,
+     "presentationKey": "p:4a1667a152167c03b17e4ec675a20592f89da593b1185dffa9fdc73b81fecd21",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "webshopSystem",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 45,
+        "label": "WebShopSystem"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 107,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "inherited",
+       "members": [
+        17,
+        22,
+        24,
+        27,
+        29,
+        31,
+        34,
+        40,
+        42,
+        46,
+        51,
+        54,
+        57,
+        59
+       ]
+      },
+      {
+       "kind": "connections",
+       "provenance": "inherited",
+       "members": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 62,
+     "presentationKey": "p:8649d9f7d35449f072758f5f5129013e5bd1371ac2aa8216adfaa7f2aafe9c6f",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 59,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 63,
+     "presentationKey": "p:ba2d5f99267e5c0c0fda26c9c75702941d5885324b8afd56ce34b80813e6dfbc",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 62,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 64,
+     "presentationKey": "p:9819f6bf1f7b43007c99ac5b1af9ba79120a44c2f352640492ecea39628bb394",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 65,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 65,
+     "presentationKey": "p:e445cea1712b4cd7e24b498408f2eaf9cb28109ed87b9bfc59f2564b9f3e906e",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 68,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 66,
+     "presentationKey": "p:e222b6900234801239dcc78e4d5b71e9ad509e868a31279c03cf7b2207d098dd",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 71,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 67,
+     "presentationKey": "p:76cf8ad35478e6cb81a9de7df70fc1c7976a7966c4324dd7021e9389cb7f4f34",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 74,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 68,
+     "presentationKey": "p:1474f1ee41144dcf014b7f9777912db72a6615bb5c393719b373eb9d908eace9",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 77,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 69,
+     "presentationKey": "p:edee6b09d23e55bc774de3a3cfa3581b06ca71b915c9fb64ed78eab93be7d2c6",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 80,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 70,
+     "presentationKey": "p:1038e3fd681051af9fee6c74ee924bf2ad8e2f696c95a097b8e9ceb6310c0107",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 83,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 71,
+     "presentationKey": "p:78edfdec4e6d2f482aaff2fb1998a31fe602726df2e3d7f66e182f40610fa8fa",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 86,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 72,
+     "presentationKey": "p:aa468e845b8efc2234b57a3206d642d459f8fe4dd8239f7774ab6ac804d5c6ff",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 89,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 73,
+     "presentationKey": "p:f8fafb42ca24c296b933fbe1d509185d06da8a91b6e3dcf657944c2c60aa6fe6",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 92,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 74,
+     "presentationKey": "p:aedee3118c00130eda602597339f0ce15e0733c6da9a69d010ce404afce90983",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 95,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 75,
+     "presentationKey": "p:adc1e5373dd634064dd223cb9c9d01476d2fd6e2c9d38d094eb50a933c80ab55",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 98,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 76,
+     "presentationKey": "p:aab2c4d32d46103aed47a86730d17177e10089ad66cbd757a0fc6bf7fe7bd8ab",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 101,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 77,
+     "presentationKey": "p:18ecad5472990706164c71efecae8bdcf82cea02bd7e41ae6cfafc41867e801c",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 104,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 47,
+     "presentationKey": "p:4074cd774a9d3bd9a97cec0609e1ec28462dfe4aec447a7198e388778f7e7e0a",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "apiGateway",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "ApiGateway"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 33,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        18,
+        19,
+        20,
+        21
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:e4b2ed3b0eb2c80e61f889b6e1c6e76c392625455bee848e8ca1a1f8804766ea",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "catalogApiOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:6e559c6a535c87d187b4a8aed7675f6146bab18fbfa25eb9257403fe57b773cd",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "checkoutApiOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:33fd548a635d4b826d3c7fcf11c21548c9dd8ff31230ff93349a537d1895815f",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "publicCatalogIn",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:5eb71f8d90044516b3b3a9e1ad28ac222a022319ae518ba79eb3aaf7ab485f8b",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "publicCheckoutIn",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 58,
+     "presentationKey": "p:a2d639484b6f60c08ee0e048b5e5f62ee6472f40728a35d5c7428e8d4783a8c8",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "paymentsDb",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 36,
+        "label": "PaymentsDatabase"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 51,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        23
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 37,
+     "presentationKey": "p:0ecdeec4e62a908e3197a75bc74a3003369f50a8aa0e0a603e2505fcefbc9509",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "dbIngress",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 22,
+     "source": 27,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 60,
+     "presentationKey": "p:0ef421882abe81a419dc27da8c25b06aa62a4fa0c4a957ed913da573065ae9e6",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "storefront",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 42,
+        "label": "Storefront"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 31,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        25,
+        26
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 43,
+     "presentationKey": "p:bbc03b9d161dc9086e94c4f13e044156c3be6852d17bd2124e307651408c35d2",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "catalogApiOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 24,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 44,
+     "presentationKey": "p:27430f8001fcf16bea0f569e75b3d6851e2edae94fee6493b97f1906e178fde0",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "checkoutApiOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 24,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 52,
+     "presentationKey": "p:b20515aa396aa9460bb8a06a79c0d8588131da9d716828d96ca2468e011d09e8",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "inventoryDb",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 19,
+        "label": "InventoryDatabase"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 53,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        28
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 20,
+     "presentationKey": "p:481fc9a1165bd7ff53074e799fc054c303b265d841ee5532a4e3a132dc663f96",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "dbIngress",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 27,
+     "source": 28,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 51,
+     "presentationKey": "p:f6e24fde9830b9da37f1bb96becce2af6841295283b8b69a8d6f9245cd9054f9",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "emailProvider",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 17,
+        "label": "EmailProvider"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 57,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        30
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:c9bb5946345eead765215e757b12e467285291aaa921e873c6f6bd2ee0f5bd8f",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "emailIngress",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 29,
+     "source": 30,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 49,
+     "presentationKey": "p:92ea2b4eb35f9173324950d92138f0f11ca64d4294fde690c3729c1570a6d09e",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "catalogService",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 8,
+        "label": "CatalogService"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 35,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        32,
+        33
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:5a201397f536dc14dfe69987241b60eb50b7abda94464c3571242269d2a8c220",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "catalogDbOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 31,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:270d86a922859dc700699db0a83ee4fb170fe16eab57a342c1cd1f684b1e54a5",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "apiIn",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 31,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 50,
+     "presentationKey": "p:ede64eba4c539943c384651e57d3ff9d617e6f1b8ee3b3f995af3b79ca62f077",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "checkoutService",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 11,
+        "label": "CheckoutService"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 37,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        35,
+        36,
+        37,
+        38,
+        39
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 15,
+     "presentationKey": "p:3cb189a34dadff775f641a5aea6b1f74aa228117c6c37e4130f8701b47e0e066",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "ordersDbOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 34,
+     "source": 10,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:02a4e78f1128f48aa9bb4f84c2336581d484d70d631d9590350f1766eab3ec7e",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "orderEventsOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 34,
+     "source": 13,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:1d3d039278da07b1b9080ed4cbddcc84ad0be422340ea9261c69a11fc7ac387b",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "paymentsApiOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 34,
+     "source": 11,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:ea76616c3efefdc65cf6e90c39e37fc30a53a1c2d8d7c95fcad153bb07482a96",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "inventoryApiOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 34,
+     "source": 12,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:a3d8e56afc4e5eb896df63a3535cddfde78a6d13a4569533fce275a806a2b427",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "apiIn",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 34,
+     "source": 9,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 57,
+     "presentationKey": "p:19c96f7905527046bd95c0938a4a7a47e87018b80bc860e3ba9ef798df52557e",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "paymentProvider",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 34,
+        "label": "PaymentProvider"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 55,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        41
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 35,
+     "presentationKey": "p:09e628ebbb05033dd631818553e25d5abd5a4036cbce9fb1d9dd541fd0a34bf4",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "providerIngress",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 40,
+     "source": 29,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 59,
+     "presentationKey": "p:ebe560cf96ca3d0eff58a5870ad1ee34211e34c1a9b22cd75b30ee67ceb2525d",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "paymentsService",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 38,
+        "label": "PaymentsService"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 39,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        43,
+        44,
+        45
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 41,
+     "presentationKey": "p:945948aaab32d9e8f61f32a2465d5d16fcfa62b4d5266f8a674e2060fecae54b",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "providerOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 42,
+     "source": 16,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 40,
+     "presentationKey": "p:3fc4f4b3f02507cd2659b221d9ec4864f70bfa55d83d50014f736c4e40d33f63",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "paymentsDbOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 42,
+     "source": 15,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 39,
+     "presentationKey": "p:35d640d57b064c357b6feacd6c8df0476ac2eaab942bc67f9d7ea9ed1003ee05",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "apiIn",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 42,
+     "source": 14,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 53,
+     "presentationKey": "p:8976c74852598962239abb74720df24e32370d5c7e9a55aa7f627f71da6b0152",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "inventoryService",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 21,
+        "label": "InventoryService"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 41,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        47,
+        48,
+        49,
+        50
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 24,
+     "presentationKey": "p:400d6918773fcb3067dc286248f43d9a4471302eee2871ca21fc97cb2fef7865",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "orderEventsIn",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 46,
+     "source": 19,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 23,
+     "presentationKey": "p:c8315ce7c95844c48abaabf4e08d572c82e928c25e131b9211b8cfbcc95c35bd",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "inventoryDbOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 46,
+     "source": 18,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 25,
+     "presentationKey": "p:1ce0fc71789de60f95c31b489ee4306c624ce6dbaf7c3f5109b73231eec5d113",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "reservationEventsOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 46,
+     "source": 20,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 22,
+     "presentationKey": "p:d475bb2b56cbc9f001b276715d89c86d0d8cfa1388f9ad10dc6a6b98e5148684",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "apiIn",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 46,
+     "source": 17,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 56,
+     "presentationKey": "p:2d24761675d5ec3b927453d198a0f85ccb89e8209c342bc5f9e2bb4d4be02c5e",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "ordersEventsTopic",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 31,
+        "label": "OrdersEventsTopic"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 45,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        52,
+        53
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 32,
+     "presentationKey": "p:8dd37867237c15a3cdad97fa178fd8afe0d590e41b1adf09353a55b187982668",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "topicEgress",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 51,
+     "source": 24,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 33,
+     "presentationKey": "p:828d689cd60c51d32531e60b79d555e99f2a9f5734ec4110311816a39eb724ca",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "topicIngress",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 51,
+     "source": 23,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 54,
+     "presentationKey": "p:6c5572950a01f44e8594606a45e227b5c0d6cb2046090d70db185110ae57d6bf",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "notificationService",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 26,
+        "label": "NotificationService"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 43,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        55,
+        56
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 28,
+     "presentationKey": "p:da5976d4da08257753ecbb9000e78ae5c8fa16c267e2720114357a59bfb07ff8",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "orderEventsIn",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 54,
+     "source": 21,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 27,
+     "presentationKey": "p:7ddef5d8d2293246ecbff488859e2d440349b1715eeda55cd1cf04ddccaa1400",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "emailOut",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 54,
+     "source": 22,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 55,
+     "presentationKey": "p:9ca30337ce2201fa1695c04d18de2fb7ca32a143ef538d73e5bf5b23414c46d8",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "ordersDb",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 29,
+        "label": "OrdersDatabase"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 47,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        58
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 30,
+     "presentationKey": "p:d6e6368028b08332efa76ab8468c0b33465aa99de941d537117d7e1c3c83a90e",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "dbIngress",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 57,
+     "source": 25,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 48,
+     "presentationKey": "p:8af66735c9e3ee4065f95bed413622fc98d773b42b37427dc226b38b7ca04a16",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "catalogDb",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 6,
+        "label": "CatalogDatabase"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 49,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        60
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:a2e8445a4d4d4001a25c8eef9e1116951eac9fe605fa55845ca999e00c0d14c8",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "dbIngress",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 59,
+     "source": 26,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 200,
+     "source": 0,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 45
+     },
+     "provenance": "authored",
+     "navigation": 108
+    },
+    {
+     "reference": 94,
+     "source": 1,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 26
+     },
+     "provenance": "authored",
+     "navigation": 60
+    },
+    {
+     "reference": 95,
+     "source": 1,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 21
+     },
+     "provenance": "authored",
+     "navigation": 61
+    },
+    {
+     "reference": 96,
+     "source": 2,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 25
+     },
+     "provenance": "authored",
+     "navigation": 63
+    },
+    {
+     "reference": 97,
+     "source": 2,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 20
+     },
+     "provenance": "authored",
+     "navigation": 64
+    },
+    {
+     "reference": 98,
+     "source": 3,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 19
+     },
+     "provenance": "authored",
+     "navigation": 66
+    },
+    {
+     "reference": 99,
+     "source": 3,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 39
+     },
+     "provenance": "authored",
+     "navigation": 67
+    },
+    {
+     "reference": 100,
+     "source": 4,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 18
+     },
+     "provenance": "authored",
+     "navigation": 69
+    },
+    {
+     "reference": 101,
+     "source": 4,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 33
+     },
+     "provenance": "authored",
+     "navigation": 70
+    },
+    {
+     "reference": 102,
+     "source": 5,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 32
+     },
+     "provenance": "authored",
+     "navigation": 72
+    },
+    {
+     "reference": 103,
+     "source": 5,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 60
+     },
+     "provenance": "authored",
+     "navigation": 73
+    },
+    {
+     "reference": 104,
+     "source": 6,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 35
+     },
+     "provenance": "authored",
+     "navigation": 75
+    },
+    {
+     "reference": 105,
+     "source": 6,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 58
+     },
+     "provenance": "authored",
+     "navigation": 76
+    },
+    {
+     "reference": 106,
+     "source": 7,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 37
+     },
+     "provenance": "authored",
+     "navigation": 78
+    },
+    {
+     "reference": 107,
+     "source": 7,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 45
+     },
+     "provenance": "authored",
+     "navigation": 79
+    },
+    {
+     "reference": 108,
+     "source": 8,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 38
+     },
+     "provenance": "authored",
+     "navigation": 81
+    },
+    {
+     "reference": 109,
+     "source": 8,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 50
+     },
+     "provenance": "authored",
+     "navigation": 82
+    },
+    {
+     "reference": 110,
+     "source": 9,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 36
+     },
+     "provenance": "authored",
+     "navigation": 84
+    },
+    {
+     "reference": 111,
+     "source": 9,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 53
+     },
+     "provenance": "authored",
+     "navigation": 85
+    },
+    {
+     "reference": 112,
+     "source": 10,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 44
+     },
+     "provenance": "authored",
+     "navigation": 87
+    },
+    {
+     "reference": 113,
+     "source": 10,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 23
+     },
+     "provenance": "authored",
+     "navigation": 88
+    },
+    {
+     "reference": 114,
+     "source": 11,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 43
+     },
+     "provenance": "authored",
+     "navigation": 90
+    },
+    {
+     "reference": 115,
+     "source": 11,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 41
+     },
+     "provenance": "authored",
+     "navigation": 91
+    },
+    {
+     "reference": 116,
+     "source": 12,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 48
+     },
+     "provenance": "authored",
+     "navigation": 93
+    },
+    {
+     "reference": 117,
+     "source": 12,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 28
+     },
+     "provenance": "authored",
+     "navigation": 94
+    },
+    {
+     "reference": 118,
+     "source": 13,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 52
+     },
+     "provenance": "authored",
+     "navigation": 96
+    },
+    {
+     "reference": 119,
+     "source": 13,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 47
+     },
+     "provenance": "authored",
+     "navigation": 97
+    },
+    {
+     "reference": 120,
+     "source": 14,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 52
+     },
+     "provenance": "authored",
+     "navigation": 99
+    },
+    {
+     "reference": 121,
+     "source": 14,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 55
+     },
+     "provenance": "authored",
+     "navigation": 100
+    },
+    {
+     "reference": 122,
+     "source": 15,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 49
+     },
+     "provenance": "authored",
+     "navigation": 102
+    },
+    {
+     "reference": 123,
+     "source": 15,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 53
+     },
+     "provenance": "authored",
+     "navigation": 103
+    },
+    {
+     "reference": 124,
+     "source": 16,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 56
+     },
+     "provenance": "authored",
+     "navigation": 105
+    },
+    {
+     "reference": 125,
+     "source": 16,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 30
+     },
+     "provenance": "authored",
+     "navigation": 106
+    },
+    {
+     "reference": 155,
+     "source": 57,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 29
+     },
+     "provenance": "authored",
+     "navigation": 48
+    },
+    {
+     "reference": 132,
+     "source": 59,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 6
+     },
+     "provenance": "authored",
+     "navigation": 50
+    },
+    {
+     "reference": 130,
+     "source": 17,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 34
+    },
+    {
+     "reference": 162,
+     "source": 22,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 36
+     },
+     "provenance": "authored",
+     "navigation": 52
+    },
+    {
+     "reference": 169,
+     "source": 24,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 42
+     },
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 145,
+     "source": 27,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 19
+     },
+     "provenance": "authored",
+     "navigation": 54
+    },
+    {
+     "reference": 143,
+     "source": 29,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 17
+     },
+     "provenance": "authored",
+     "navigation": 58
+    },
+    {
+     "reference": 135,
+     "source": 31,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 8
+     },
+     "provenance": "authored",
+     "navigation": 36
+    },
+    {
+     "reference": 141,
+     "source": 34,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 11
+     },
+     "provenance": "authored",
+     "navigation": 38
+    },
+    {
+     "reference": 160,
+     "source": 40,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 34
+     },
+     "provenance": "authored",
+     "navigation": 56
+    },
+    {
+     "reference": 166,
+     "source": 42,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 38
+     },
+     "provenance": "authored",
+     "navigation": 40
+    },
+    {
+     "reference": 150,
+     "source": 46,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 21
+     },
+     "provenance": "authored",
+     "navigation": 42
+    },
+    {
+     "reference": 158,
+     "source": 51,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 46
+    },
+    {
+     "reference": 153,
+     "source": 54,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 26
+     },
+     "provenance": "authored",
+     "navigation": 44
+    }
+   ],
+   "edges": [
+    {
+     "reference": 170,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 59
+    },
+    {
+     "reference": 93,
+     "source": 26,
+     "target": 21,
+     "origin": 1,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 60
+    },
+    {
+     "reference": 171,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 62
+    },
+    {
+     "reference": 92,
+     "source": 25,
+     "target": 20,
+     "origin": 2,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 63
+    },
+    {
+     "reference": 172,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 65
+    },
+    {
+     "reference": 79,
+     "source": 19,
+     "target": 39,
+     "origin": 3,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 66
+    },
+    {
+     "reference": 173,
+     "source": 0,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 68
+    },
+    {
+     "reference": 78,
+     "source": 18,
+     "target": 33,
+     "origin": 4,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 69
+    },
+    {
+     "reference": 174,
+     "source": 0,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 71
+    },
+    {
+     "reference": 80,
+     "source": 32,
+     "target": 60,
+     "origin": 5,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 72
+    },
+    {
+     "reference": 175,
+     "source": 0,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 74
+    },
+    {
+     "reference": 83,
+     "source": 35,
+     "target": 58,
+     "origin": 6,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 75
+    },
+    {
+     "reference": 176,
+     "source": 0,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 77
+    },
+    {
+     "reference": 84,
+     "source": 37,
+     "target": 45,
+     "origin": 7,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 78
+    },
+    {
+     "reference": 177,
+     "source": 0,
+     "target": 8,
+     "origin": 8,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 80
+    },
+    {
+     "reference": 81,
+     "source": 38,
+     "target": 50,
+     "origin": 8,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 81
+    },
+    {
+     "reference": 178,
+     "source": 0,
+     "target": 9,
+     "origin": 9,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 83
+    },
+    {
+     "reference": 82,
+     "source": 36,
+     "target": 53,
+     "origin": 9,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 84
+    },
+    {
+     "reference": 179,
+     "source": 0,
+     "target": 10,
+     "origin": 10,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 86
+    },
+    {
+     "reference": 90,
+     "source": 44,
+     "target": 23,
+     "origin": 10,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 87
+    },
+    {
+     "reference": 180,
+     "source": 0,
+     "target": 11,
+     "origin": 11,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 89
+    },
+    {
+     "reference": 91,
+     "source": 43,
+     "target": 41,
+     "origin": 11,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 90
+    },
+    {
+     "reference": 181,
+     "source": 0,
+     "target": 12,
+     "origin": 12,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 92
+    },
+    {
+     "reference": 85,
+     "source": 48,
+     "target": 28,
+     "origin": 12,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 93
+    },
+    {
+     "reference": 182,
+     "source": 0,
+     "target": 13,
+     "origin": 13,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 95
+    },
+    {
+     "reference": 88,
+     "source": 52,
+     "target": 47,
+     "origin": 13,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 96
+    },
+    {
+     "reference": 183,
+     "source": 0,
+     "target": 14,
+     "origin": 14,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 98
+    },
+    {
+     "reference": 89,
+     "source": 52,
+     "target": 55,
+     "origin": 14,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 99
+    },
+    {
+     "reference": 184,
+     "source": 0,
+     "target": 15,
+     "origin": 15,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 101
+    },
+    {
+     "reference": 86,
+     "source": 49,
+     "target": 53,
+     "origin": 15,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 102
+    },
+    {
+     "reference": 185,
+     "source": 0,
+     "target": 16,
+     "origin": 16,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 104
+    },
+    {
+     "reference": 87,
+     "source": 56,
+     "target": 30,
+     "origin": 16,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 105
+    },
+    {
+     "reference": 186,
+     "source": 0,
+     "target": 57,
+     "origin": 57,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 47
+    },
+    {
+     "reference": 154,
+     "source": 57,
+     "target": 58,
+     "origin": 58,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 25
+    },
+    {
+     "reference": 187,
+     "source": 0,
+     "target": 59,
+     "origin": 59,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 49
+    },
+    {
+     "reference": 131,
+     "source": 59,
+     "target": 60,
+     "origin": 60,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 26
+    },
+    {
+     "reference": 188,
+     "source": 0,
+     "target": 17,
+     "origin": 17,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 33
+    },
+    {
+     "reference": 126,
+     "source": 17,
+     "target": 18,
+     "origin": 18,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 6
+    },
+    {
+     "reference": 127,
+     "source": 17,
+     "target": 19,
+     "origin": 19,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 5
+    },
+    {
+     "reference": 128,
+     "source": 17,
+     "target": 20,
+     "origin": 20,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 4
+    },
+    {
+     "reference": 129,
+     "source": 17,
+     "target": 21,
+     "origin": 21,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 3
+    },
+    {
+     "reference": 189,
+     "source": 0,
+     "target": 22,
+     "origin": 22,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 51
+    },
+    {
+     "reference": 161,
+     "source": 22,
+     "target": 23,
+     "origin": 23,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 27
+    },
+    {
+     "reference": 190,
+     "source": 0,
+     "target": 24,
+     "origin": 24,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 31
+    },
+    {
+     "reference": 167,
+     "source": 24,
+     "target": 25,
+     "origin": 25,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 168,
+     "source": 24,
+     "target": 26,
+     "origin": 26,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 1
+    },
+    {
+     "reference": 191,
+     "source": 0,
+     "target": 27,
+     "origin": 27,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 53
+    },
+    {
+     "reference": 144,
+     "source": 27,
+     "target": 28,
+     "origin": 28,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 28
+    },
+    {
+     "reference": 192,
+     "source": 0,
+     "target": 29,
+     "origin": 29,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 57
+    },
+    {
+     "reference": 142,
+     "source": 29,
+     "target": 30,
+     "origin": 30,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 30
+    },
+    {
+     "reference": 193,
+     "source": 0,
+     "target": 31,
+     "origin": 31,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 35
+    },
+    {
+     "reference": 133,
+     "source": 31,
+     "target": 33,
+     "origin": 33,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 7
+    },
+    {
+     "reference": 134,
+     "source": 31,
+     "target": 32,
+     "origin": 32,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 8
+    },
+    {
+     "reference": 194,
+     "source": 0,
+     "target": 34,
+     "origin": 34,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 37
+    },
+    {
+     "reference": 136,
+     "source": 34,
+     "target": 39,
+     "origin": 39,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 9
+    },
+    {
+     "reference": 137,
+     "source": 34,
+     "target": 35,
+     "origin": 35,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 10
+    },
+    {
+     "reference": 138,
+     "source": 34,
+     "target": 36,
+     "origin": 36,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 13
+    },
+    {
+     "reference": 139,
+     "source": 34,
+     "target": 37,
+     "origin": 37,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 11
+    },
+    {
+     "reference": 140,
+     "source": 34,
+     "target": 38,
+     "origin": 38,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 12
+    },
+    {
+     "reference": 195,
+     "source": 0,
+     "target": 40,
+     "origin": 40,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 55
+    },
+    {
+     "reference": 159,
+     "source": 40,
+     "target": 41,
+     "origin": 41,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 29
+    },
+    {
+     "reference": 196,
+     "source": 0,
+     "target": 42,
+     "origin": 42,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 39
+    },
+    {
+     "reference": 163,
+     "source": 42,
+     "target": 45,
+     "origin": 45,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 14
+    },
+    {
+     "reference": 164,
+     "source": 42,
+     "target": 43,
+     "origin": 43,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 16
+    },
+    {
+     "reference": 165,
+     "source": 42,
+     "target": 44,
+     "origin": 44,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 15
+    },
+    {
+     "reference": 197,
+     "source": 0,
+     "target": 46,
+     "origin": 46,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 41
+    },
+    {
+     "reference": 146,
+     "source": 46,
+     "target": 50,
+     "origin": 50,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 17
+    },
+    {
+     "reference": 147,
+     "source": 46,
+     "target": 47,
+     "origin": 47,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 19
+    },
+    {
+     "reference": 148,
+     "source": 46,
+     "target": 48,
+     "origin": 48,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 18
+    },
+    {
+     "reference": 149,
+     "source": 46,
+     "target": 49,
+     "origin": 49,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 20
+    },
+    {
+     "reference": 198,
+     "source": 0,
+     "target": 51,
+     "origin": 51,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 45
+    },
+    {
+     "reference": 156,
+     "source": 51,
+     "target": 52,
+     "origin": 52,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 24
+    },
+    {
+     "reference": 157,
+     "source": 51,
+     "target": 53,
+     "origin": 53,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 23
+    },
+    {
+     "reference": 199,
+     "source": 0,
+     "target": 54,
+     "origin": 54,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 43
+    },
+    {
+     "reference": 151,
+     "source": 54,
+     "target": 56,
+     "origin": 56,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 22
+    },
+    {
+     "reference": 152,
+     "source": 54,
+     "target": 55,
+     "origin": 55,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 21
+    }
+   ],
+   "metadata": {
+    "parts": [
+     0,
+     17,
+     22,
+     24,
+     27,
+     29,
+     31,
+     34,
+     40,
+     42,
+     46,
+     51,
+     54,
+     57,
+     59
+    ],
+    "ports": [
+     18,
+     19,
+     20,
+     21,
+     23,
+     25,
+     26,
+     28,
+     30,
+     32,
+     33,
+     35,
+     36,
+     37,
+     38,
+     39,
+     41,
+     43,
+     44,
+     45,
+     47,
+     48,
+     49,
+     50,
+     52,
+     53,
+     55,
+     56,
+     58,
+     60
+    ],
+    "connectors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "portFamilies": []
+   },
+   "scene": {
+    "kind": "interconnection"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "connections",
+   "shortName": null,
+   "qualifiedName": "WebShopViews::connections",
+   "source": {
+    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "range": [
+     11,
+     9,
+     11,
+     20
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "InterconnectionView",
+    "shortName": "iv",
+    "qualifiedName": "StandardViewDefinitions::InterconnectionView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      23,
+      18,
+      23,
+      37
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "webshopSystem",
+      "shortName": null,
+      "qualifiedName": "WebShopExample::webshopSystem",
+      "source": {
+       "uri": "file:///spec42/examples/webshop/webshop.sysml",
+       "range": [
+        18,
+        9,
+        18,
+        22
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

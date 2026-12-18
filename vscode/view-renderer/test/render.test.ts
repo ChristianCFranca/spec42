@@ -1,0 +1,93 @@
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { createDefaultRegistry, renderView, THEMES, TOKENS, type PlacedNode } from "../src/index.ts";
+import { fixture, fixtureNames, GOLDEN_DIR, measurer } from "./support.ts";
+
+const registry = createDefaultRegistry();
+const render = (name: string, theme: "light" | "dark") => renderView(fixture(name), { registry, measure: measurer, theme });
+
+const inside = (inner: { x: number; y: number; width: number; height: number }, outer: typeof inner, slack = 0.5) =>
+  inner.x >= outer.x - slack && inner.y >= outer.y - slack && inner.x + inner.width <= outer.x + outer.width + slack && inner.y + inner.height <= outer.y + outer.height + slack;
+
+describe("rendering", () => {
+  it("is deterministic and writes only finite numbers", async () => {
+    for (const name of fixtureNames()) {
+      const first = await render(name, "light");
+      const second = await render(name, "light");
+      expect(second.svg, name).toBe(first.svg);
+      expect(first.svg, name).not.toMatch(/NaN|Infinity|undefined/);
+    }
+  });
+
+  it("keeps every node inside the frame and every child inside its owner", async () => {
+    for (const name of fixtureNames()) {
+      const { layout } = await render(name, "light");
+      const check = (node: PlacedNode, owner: PlacedNode | undefined) => {
+        expect(inside(node.box, owner?.box ?? layout.frame), `${name} ${node.node.id}`).toBe(true);
+        if (owner) expect(node.box.y, `${name} ${node.node.id} below its owner's header`).toBeGreaterThanOrEqual(owner.box.y + owner.contentHeight - 0.5);
+        node.children.forEach((child) => check(child, node));
+      };
+      layout.nodes.forEach((node) => check(node, undefined));
+      expect(layout.nodes.every((node) => node.box.y >= layout.frame.y + layout.frameHeaderHeight), name).toBe(true);
+    }
+  });
+
+  it("sits every port on its owner's border", async () => {
+    const { layout } = await render("webshop-connections", "light");
+    const ports: [PlacedNode, PlacedNode["ports"][number]][] = [];
+    const walk = (node: PlacedNode) => {
+      node.ports.forEach((port) => ports.push([node, port]));
+      node.children.forEach(walk);
+    };
+    layout.nodes.forEach(walk);
+    expect(ports).toHaveLength(30);
+    for (const [owner, port] of ports) {
+      const cx = port.box.x + port.box.width / 2;
+      const cy = port.box.y + port.box.height / 2;
+      const onVertical = Math.min(Math.abs(cx - owner.box.x), Math.abs(cx - owner.box.x - owner.box.width)) <= port.box.width;
+      const onHorizontal = Math.min(Math.abs(cy - owner.box.y), Math.abs(cy - owner.box.y - owner.box.height)) <= port.box.height;
+      expect(onVertical || onHorizontal, port.port.id).toBe(true);
+      expect(port.labelBox, port.port.id).toBeDefined();
+    }
+  });
+
+  it("routes every drawn edge", async () => {
+    for (const name of fixtureNames()) {
+      const { layout, scene } = await render(name, "light");
+      expect(layout.edges).toHaveLength(scene.edges.length);
+      for (const edge of layout.edges) expect(edge.points.length, `${name} ${edge.edge.id}`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("changes only colours between themes", async () => {
+    const light = await render("webshop-connections", "light");
+    const dark = await render("webshop-connections", "dark");
+    const strip = (svg: string) => svg.replace(/#[0-9A-Fa-f]{6}|rgba\([^)]*\)|data-theme="\w+"/g, "");
+    expect(strip(dark.svg)).toBe(strip(light.svg));
+    expect(dark.svg).toContain(TOKENS.themes.dark.canvas);
+  });
+
+  it("matches the reviewed goldens", async () => {
+    for (const name of fixtureNames()) {
+      for (const theme of THEMES) {
+        if (theme === "dark" && name !== "webshop-connections") continue;
+        const { svg } = await render(name, theme);
+        const golden = path.join(GOLDEN_DIR, `${name}.${theme}.svg`);
+        if (process.env.UPDATE_GOLDENS === "1" || !existsSync(golden)) {
+          if (process.env.CI === "true") throw new Error(`missing golden ${golden}`);
+          writeFileSync(golden, svg);
+        }
+        expect(svg, golden).toBe(readFileSync(golden, "utf8"));
+      }
+    }
+  });
+});
+
+describe("tokens", () => {
+  it("give both themes the same keys", () => {
+    const keys = (value: unknown, prefix = ""): string[] =>
+      typeof value === "object" && value !== null ? Object.entries(value).flatMap(([key, inner]) => keys(inner, `${prefix}${key}.`)) : [prefix];
+    expect(keys(TOKENS.themes.dark)).toEqual(keys(TOKENS.themes.light));
+  });
+});

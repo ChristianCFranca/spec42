@@ -22,18 +22,32 @@ Um aviso que o Spec42 dá de propósito e o pilot não procura (dimensão de uni
 modelagem) não é divergência: entra em `conformance/own_rules.json` com a base, um caso no corpus
 de snapshots e a evidência conferida (`conformance/README.md`). Erro nunca entra nessa lista.
 
-## B. Vistas (em série até a etapa 3, depois em paralelo)
+## B. Vistas
 
 O pilot ignora filtros no `%view`, então aqui o gabarito é o texto da spec (9.2.20, 8.2.3.x) e
-casos esperados escritos à mão, em suíte própria a criar na etapa 2.
+casos esperados escritos à mão (`crates/views/tests`, fixtures e goldens do renderizador).
 
-| Etapa | Entrega |
-|---|---|
-| 1. Costura no núcleo | Tentar PR no upstream da costura que já está em `main` (`InspectionQueries::view_specification`, `view_selection`, `view_rendering`, `view_exposure_groups`, e `(as M).f` resolvido no núcleo) |
-| 2. Crate `views` | Consome `view_specification` (exposes, membros antes do filtro, condições classificadas com origem) e `exposed_elements`/`view_selection` para o conjunto final, sem avaliar filtro por conta própria; `viewpoint`/`frame`, escolha de render; suíte de casos esperados |
-| 3. Ligar no produto | `diagram_query` usa o conjunto exposto do crate novo; desenho e webview do upstream intactos |
-| R1–R6 (paralelo) | General/tree com notação de use case e requisitos; interconnection; action flow; state transition; tabela/grid (matrizes); textual e browser |
-| 4. VS Code | Estilo aprovado do protótipo (tokens claro/escuro), seletor por `view`, atualização ao digitar, exportar SVG/PNG |
+A base está pronta: o crate `views` publica a especificação da vista (`spec42/viewSpecification`,
+`spec42 diagram --format view-input`) a partir da fachada, e `vscode/view-renderer` desenha
+produto + especificação com ELK, SVG e tokens próprios, no comando **Open View (Fork Renderer)**.
+Contrato de extensão e regras em [`vscode/view-renderer/README.md`](../vscode/view-renderer/README.md).
+
+| Frente | Arquivo dono | Entrega |
+|---|---|---|
+| B1. Costura no upstream | — | Tentar PR no `elan8/spec42` da costura de `main` (`InspectionQueries::view_specification`, `view_selection`, `view_rendering`, `view_exposure_groups`, `(as M).f` no núcleo) |
+| R1. General View | `src/kinds/general.ts` | Notação de definições, usos, pacotes e relações (8.2.3.1–8.2.3.10); compartimentos; especialização e composição |
+| R2. Interconnection (IBD) | `src/kinds/interconnection.ts` | Detalhes do protótipo aprovado: flow sobre connection numa linha com pílula, `~`, famílias de porta, interfaces, binding, portas proxy em fronteiras aninhadas |
+| R3. Action Flow | `src/kinds/action-flow.ts` | Pinos, nós de controle (fork, join, decision, merge), successions, flows, `perform` |
+| R4. State Transition | `src/kinds/state-transition.ts` | Pseudoestados, transição com rótulo (trigger, guard, effect) numa aresta só, estados paralelos; hoje sai transição e succession duplicadas e um nó "succession" no inicial |
+| R5. Use case | `src/notations/use-case.ts` | Use case, actor, subject, include (8.2.3.25) em qualquer vista |
+| R6. Requisitos | `src/notations/requirement.ts` | Requirement, concern, stakeholder, satisfy/verify/derive/refine (8.2.3.23–8.2.3.24) |
+
+Pendências comuns, fora das seis frentes:
+
+- `viewpoint` e `frame` da vista: a fachada ainda não publica esses fatos; estender
+  `InspectionQueries` antes de desenhar no quadro.
+- Grid (matrizes), textual e browser ainda saem pelo desenho genérico com aviso.
+- VS Code: exportar PNG; manter zoom e posição ao atualizar a vista.
 
 ## Decisões pendentes do Christian
 

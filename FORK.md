@@ -52,6 +52,9 @@ Base: `upstream/main` 94f1738 (v0.65.1, 2026-12-14).
    No sync com o upstream, manter as duas mudanças.
 6. `vendor/sysml-v2-parser`: o parser vendorizado, com as correções do fork (seção
    "Parser vendorizado" abaixo).
+7. Camada de vistas própria: crate `views` (especificação da vista, `spec42/viewSpecification`,
+   `spec42 diagram --format view-input`), `vscode/view-renderer` (ELK + SVG + tokens) e o painel
+   `vscode/src/forkView`. Plano das frentes de diagrama em `planning/FORK_PHASE_1.md`.
 
 Arquivos do upstream tocados pelos patches (onde o sync pode conflitar): `diagram_draw`
 (action_flow, behavior_common, catalog, ibd_edges, layout, ortho_route, prepare, sysml_node),
@@ -59,7 +62,10 @@ Arquivos do upstream tocados pelos patches (onde o sync pode conflitar): `diagra
 `sysml_query/resolved_slice.rs` e, no núcleo, `sysml_resolution` (`diagram_query.rs`,
 `evaluate/classify.rs`, `lower/{constraints,facts,mod}.rs`, `check/expression.rs`,
 `index/elements.rs`, `model/{query/mod,render}.rs`, `model/resolver/details.rs`, `lib.rs`), mais
-`config/libraries/renderings.json` e `libraries/diagram-renderings/`.
+`config/libraries/renderings.json` e `libraries/diagram-renderings/`. A camada de vistas toca
+`server/src/{cli,diagram}.rs`, `lsp_server/src/lsp_runtime/{generation,mod}.rs`,
+`sysml_query/tests/architecture.rs`, `vscode/package.json`, `vscode/src/extension.ts` e os
+workflows `ci.yml`/`release.yml`.
 
 Arquivos do upstream tocados pela vendorização do parser: `Cargo.toml` (dependência por `path` e
 `exclude`), `Cargo.lock`, `fuzz/Cargo.lock`, `.cargo/config.toml`, `deny.toml`,

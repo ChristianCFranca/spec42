@@ -1,0 +1,226 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     25,
+     9,
+     25,
+     16
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Filters::unknown"
+   }
+  ],
+  "selectedView": {
+   "reference": 0,
+   "kind": "general-view",
+   "name": "unknown",
+   "source": 0
+  },
+  "completeness": {
+   "status": "incomplete",
+   "reasons": [
+    {
+     "code": "view-filter-unresolved"
+    }
+   ]
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [],
+   "nodes": [],
+   "relationships": [],
+   "edges": [],
+   "metadata": {
+    "roots": []
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "unknown",
+   "shortName": null,
+   "qualifiedName": "Filters::unknown",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+    "range": [
+     25,
+     9,
+     25,
+     16
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Parts",
+      "shortName": null,
+      "qualifiedName": "Filters::Parts",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+       "range": [
+        9,
+        12,
+        9,
+        17
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": true,
+    "candidates": 4,
+    "selected": 2,
+    "exposed": 0,
+    "filters": [
+     {
+      "owner": {
+       "name": null,
+       "shortName": null,
+       "qualifiedName": "Filters::unknown::",
+       "source": {
+        "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+        "range": [
+         26,
+         8,
+         26,
+         34
+        ]
+       }
+      },
+      "origin": "expose",
+      "predicate": {
+       "kind": "metadata",
+       "target": {
+        "status": "resolved",
+        "element": {
+         "name": "Safety",
+         "shortName": null,
+         "qualifiedName": "Filters::Safety",
+         "source": {
+          "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+          "range": [
+           4,
+           17,
+           4,
+           23
+          ]
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "filters": [
+   {
+    "owner": {
+     "name": "unknown",
+     "shortName": null,
+     "qualifiedName": "Filters::unknown",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+      "range": [
+       25,
+       9,
+       25,
+       16
+      ]
+     }
+    },
+    "origin": "view",
+    "predicate": {
+     "kind": "metadata",
+     "target": {
+      "status": "unresolved"
+     }
+    }
+   }
+  ],
+  "selection": {
+   "candidates": 4,
+   "excluded": 0,
+   "undecided": 4,
+   "exposed": 0
+  },
+  "obstacles": [
+   {
+    "kind": "filter-unresolved",
+    "candidate": {
+     "name": "airBag",
+     "shortName": null,
+     "qualifiedName": "Filters::Parts::airBag",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+      "range": [
+       11,
+       13,
+       11,
+       19
+      ]
+     }
+    }
+   },
+   {
+    "kind": "filter-unresolved",
+    "candidate": {
+     "name": "seatBelt",
+     "shortName": null,
+     "qualifiedName": "Filters::Parts::seatBelt",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+      "range": [
+       10,
+       13,
+       10,
+       21
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "specificationError": null
+}
