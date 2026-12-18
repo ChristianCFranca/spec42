@@ -23,8 +23,8 @@ probe ambiguous_import_candidates.md 5 18
   (document "memory://snapshot/ambiguous_import_candidates.md"
     (diagnostics
       (diagnostic
-        (severity error)
-        (code "ambiguous_reference")
+        (severity warning)
+        (code "ambiguous_imported_name")
         (source "semantic")
         (range (start 5 17) (end 5 22))
         (related-information

@@ -1,0 +1,41 @@
+{
+ "about": "Spec42 warnings the OMG pilot does not report, kept on purpose. A FP_WARNING with one of these codes is reported as OWN, not as a divergence. Errors are never exempt. Each entry needs the spec clause or the reason it is guidance, a snapshot fixture with an authored EXPECTED DIAGNOSTICS, and the corpus evidence that was checked by hand.",
+ "rules": [
+  {
+   "code": "ambiguous_imported_name",
+   "basis": "KerML 8.2.3.5.3: a simple name resolves through the imports of a scope only when no owned or inherited member has it. Two wildcard imports that both supply it give two memberships with no rule to choose; the pilot takes the first import silently.",
+   "fixture": "tests/snapshots/resolution/ambiguous_imported_name.md",
+   "evidence": "omg-corpus validation/13-Model Containment/13a-Model Containment.sysml:21 ('vehicle1_c1' comes from both '2a-Parts Interconnection' and '8-Requirements')."
+  },
+  {
+   "code": "package_shadows_library",
+   "basis": "Modeling guidance (KerML 8.2.3.5.3 shadowing): a workspace package named like a standard library root package that the workspace reaches by that name hides the library package.",
+   "fixture": "tests/snapshots/conformance/package_shadows_library.md",
+   "evidence": "xpect linking/GlobalQualification.sysml.xt:40 (the pilot itself then fails 'Parts::parts' at line 46); omg-corpus validation/11-View and Viewpoint/11b-Safety and Security Feature Views.sysml:47, whose line 1 comment warns about the same confusion; Annex A packages 'Requirements' and 'Views'."
+  },
+  {
+   "code": "flow_item_type_incompatible",
+   "basis": "Modeling guidance: no SysML validation constraint, because the payload only subsets Transfers::sourceOutput and item definitions are not disjoint by default, but the flow then carries something the item end does not declare.",
+   "fixture": "tests/snapshots/conformance/flow_item_type.md",
+   "evidence": "No instance in omg-corpus or xpect."
+  },
+  {
+   "code": "duplicate_root_package",
+   "basis": "Modeling guidance: KerML permits two root packages with one name, but a reference that reaches both is ambiguous (KerML 8.2.3.5.4).",
+   "fixture": "tests/snapshots/multi/duplicate_qualified_names.md",
+   "evidence": "omg-corpus runs as one workspace, where three training files reuse the root package name of a sibling ('Action Definition Example', 'Messaging Example', 'State Decomposition-1')."
+  },
+  {
+   "code": "incompatible_unit_dimension",
+   "basis": "Quantity dimensions (ISO 80000 through the Quantities and Units library, SysML 9.8): the pilot does not check them.",
+   "fixture": "tests/snapshots/resolution/voltage_unit_dimensions.md",
+   "evidence": "All three omg-corpus cases are real: 'velocity = 0 [m]' in Annex A (twice) and 'fuelEconomy = 35[mph]' in AnalysisIndividualExample."
+  },
+  {
+   "code": "incompatible_quantity_dimensions",
+   "basis": "Quantity dimensions (ISO 80000 through the Quantities and Units library, SysML 9.8): the pilot does not check them.",
+   "fixture": "tests/snapshots/resolution/quantity_expression_dimensions.md",
+   "evidence": "omg-corpus examples/Analysis Examples/Dynamics.sysml:9 subtracts a speed term from a power."
+  }
+ ]
+}

@@ -27,23 +27,46 @@ Mesma linha ±1 conta como "pegou" (`line_tolerance` em `sources.json`).
 | `SEV` | o pilot dá erro e o Spec42 só dá warning/info ali (pegou com severidade menor) |
 | `FP_ERROR` | o Spec42 dá erro onde o pilot não diz nada (falso positivo) |
 | `FP_WARNING` | o Spec42 dá warning/info onde o pilot não diz nada |
+| `OWN` | um `FP_WARNING` cujo código é uma regra própria documentada (abaixo); não conta como divergência |
 
 Identidade de uma divergência: `(tipo, arquivo, linha, código)`. A mensagem é só informativa.
 Os relatórios trazem também contagens por categoria (código do pilot para FN/SEV, código do
-Spec42 para FP).
+Spec42 para FP e OWN).
 
-## Linha de base (branch de integração, 2026-12-18)
+## Regras próprias (`own_rules.json`)
 
-| Suíte | Erros do pilot | Pegos (como erro) | FN | SEV | FP erro | FP warning | Arquivos calados | Exercícios |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| omg-corpus | 0 | 0 | 0 | 0 | 8 | 222 | 0 | |
-| xpect | 254 | 191 (79) | 63 | 112 | 5 | 24 | 7 | |
-| guide | 32 | 27 (13) | 5 | 14 | 0 | 3 | 2 | 7/9 |
-| awos | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
+Avisos que o Spec42 dá de propósito e o pilot não procura: orientação de modelagem ou checagens
+que o pilot não faz (dimensão de unidade). Cada entrada traz a base (cláusula ou motivo), um caso
+no corpus de snapshots com `EXPECTED DIAGNOSTICS` e a evidência conferida à mão nas suítes. O
+`compare` recusa entrada sem esses campos ou com caso inexistente.
+
+Só avisos entram: um erro com o mesmo código continua `FP_ERROR`. Os achados `OWN` ficam no
+relatório e na linha de base (`own_findings`), e `check` e `guard` mostram quantos entraram ou
+saíram, mas não falham por eles. Pôr um código novo na lista é decisão de revisão do PR: confira
+cada ocorrência no corpus antes.
+
+| Código | Base |
+|---|---|
+| `ambiguous_imported_name` | dois `import X::*` trazem o mesmo nome; KerML 8.2.3.5.3 não escolhe, o pilot pega o primeiro calado |
+| `package_shadows_library` | package do usuário com nome de package raiz da biblioteca padrão, usado como primeiro segmento de alguma referência |
+| `flow_item_type_incompatible` | `flow of T` com `T` sem relação com o tipo do item na ponta; a spec não tem regra porque item defs não são disjuntos |
+| `duplicate_root_package` | dois packages raiz com o mesmo nome no workspace (KerML 8.2.3.5.4) |
+| `incompatible_unit_dimension`, `incompatible_quantity_dimensions` | dimensão de unidade e de grandeza (ISO 80000 pela biblioteca de Quantities and Units) |
+
+## Linha de base
+
+| Suíte | Erros do pilot | Pegos (como erro) | FN | SEV | FP erro | FP warning | Próprias (OWN) | Arquivos calados | Exercícios |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| omg-corpus | 0 | 0 | 0 | 0 | 3 | 199 | 12 | 0 | |
+| xpect | 254 | 191 (79) | 63 | 112 | 5 | 22 | 1 | 7 | |
+| guide | 32 | 27 (13) | 5 | 14 | 0 | 2 | 1 | 2 | 7/9 |
+| awos | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
 
 O `main` do upstream (94f1738) sem os patches dá 259 FP warning no corpus. A diferença para
 menos vem de `(as M).f` em condições de `filter` e de `expose X::**[...]`, que o núcleo do fork
-passou a resolver (o membro é procurado em `M`) em vez de cair em `unsupported_package_member`.
+passou a resolver (o membro é procurado em `M`) em vez de cair em `unsupported_package_member`,
+e das regras da frente V6 alinhadas com o pilot (redefinição de ator, subject e stakeholder,
+direção em porta conjugada, `perform` de case, state e calc).
 
 ## Uso
 

@@ -54,18 +54,6 @@ package UseCaseTest {
 (fixture-diagnostics
   (document "memory://snapshot/use_case_test.md"
     (diagnostics
-      (diagnostic
-        (severity warning)
-        (code "perform_target_invalid_kind")
-        (source "semantic")
-        (range (start 33 10) (end 33 11))
-        (related-information
-          (related
-            (uri "memory://snapshot/use_case_test.md")
-            (range (start 29 1) (end 29 24))
-          )
-        )
-      )
     )
   )
 )

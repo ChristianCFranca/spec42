@@ -283,6 +283,7 @@ pub(crate) fn code_action(
             DiagnosticCode::UnresolvedTypeReference,
             DiagnosticCode::UnresolvedSpecializesReference,
             DiagnosticCode::AmbiguousReference,
+            DiagnosticCode::AmbiguousImportedName,
         ]
         .iter()
         .any(|reference| reference.as_str() == code)

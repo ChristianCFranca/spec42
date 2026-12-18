@@ -33,8 +33,10 @@ const EXPECTED_DOCUMENT_COUNT: usize = 94;
 // These are warnings for unproven refinements, never errors on normative library content.
 // Seven defaults narrow generic numeric results; ShapeItems::Pyramid::wallNumber additionally
 // needs positivity from geometric constraints. Canonical refinement proofs are tracked in #437.
+// SI::MagneticDipoleMomentUnit names a unit that two `*` imports supply; the pilot accepts it,
+// so the ambiguity is guidance (ambiguous_imported_name), not an error.
 const EXPECTED_DIAGNOSTICS: &[(&str, usize)] = &[
-    ("ambiguous_reference", 2),
+    ("ambiguous_imported_name", 2),
     ("attribute_value_type_mismatch", 8),
 ];
 
@@ -201,13 +203,13 @@ fn bundled_standard_library_diagnostic_inventory_is_ratcheted() {
 
         assert_eq!(
             report.summary.error_count,
-            2,
+            0,
             "bundled standard-library errors changed:\n  {}",
             offenders.join("\n  ")
         );
         assert_eq!(
             report.summary.warning_count,
-            8,
+            10,
             "bundled standard-library warnings changed:\n  {}",
             offenders.join("\n  ")
         );
