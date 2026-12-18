@@ -1147,10 +1147,6 @@ macro_rules! ast_traversal {
                 walk_subject_decl(self, node)
             }
 
-            /// Visits [`RequirementActorDecl`]; the default implementation walks its children.
-            fn visit_requirement_actor_decl(&mut self, node: &$($mutability)? Node<RequirementActorDecl>) {
-                walk_requirement_actor_decl(self, node)
-            }
 
             /// Visits [`RequireConstraint`]; the default implementation walks its children.
             fn visit_require_constraint(&mut self, node: &$($mutability)? Node<RequireConstraint>) {
@@ -6550,8 +6546,8 @@ macro_rules! ast_traversal {
                 RequirementDefBodyElement::SubjectRef(field_0) => {
                     visitor.visit_subject_ref(field_0);
                 }
-                RequirementDefBodyElement::RequirementActorDecl(field_0) => {
-                    visitor.visit_requirement_actor_decl(field_0);
+                RequirementDefBodyElement::ActorUsage(field_0) => {
+                    visitor.visit_actor_usage(field_0);
                 }
                 RequirementDefBodyElement::RequirementUsage(field_0) => {
                     visitor.visit_requirement_usage(&$($mutability)? **field_0);
@@ -6704,27 +6700,10 @@ macro_rules! ast_traversal {
             visitor.leave_node(&$($mutability)? node.span);
         }
 
-        pub fn walk_requirement_actor_decl<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<RequirementActorDecl>) {
-            visitor.enter_node(&$($mutability)? node.span);
-            visitor.visit_span(&$($mutability)? node.span);
-            let RequirementActorDecl { name, short_name, type_name, multiplicity } = &$($mutability)? node.value;
-            if let Some(inner) = name {
-                visitor.visit_declaration_name(inner);
-            }
-            if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
-            }
-            visitor.visit_qualified_reference(type_name);
-            if let Some(inner) = multiplicity {
-                visitor.visit_multiplicity(inner);
-            }
-            visitor.leave_node(&$($mutability)? node.span);
-        }
-
         pub fn walk_require_constraint<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<RequireConstraint>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let RequireConstraint { is_assume, has_constraint_keyword, name, target, specializations, extension_keywords, value, body } = &$($mutability)? node.value;
+            let RequireConstraint { is_assume, has_constraint_keyword, name, target, specializations, multiplicity, extension_keywords, value, body } = &$($mutability)? node.value;
             let _ = is_assume;
             let _ = has_constraint_keyword;
             if let Some(inner) = name {
@@ -6735,6 +6714,9 @@ macro_rules! ast_traversal {
             }
             for inner in specializations {
                 visitor.visit_feature_specialization(inner);
+            }
+            if let Some(inner) = multiplicity {
+                visitor.visit_multiplicity(inner);
             }
             for inner in extension_keywords {
                 visitor.visit_usage_extension_keyword(inner);
@@ -7538,12 +7520,15 @@ macro_rules! ast_traversal {
         pub fn walk_actor_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<ActorUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let ActorUsage { name, short_name, type_name, redefines, multiplicity, value, membership } = &$($mutability)? node.value;
+            let ActorUsage { name, short_name, extension_keywords, type_name, redefines, multiplicity, value, membership } = &$($mutability)? node.value;
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
+            }
+            for inner in extension_keywords {
+                visitor.visit_usage_extension_keyword(inner);
             }
             if let Some(inner) = type_name {
                 visitor.visit_qualified_reference(inner);

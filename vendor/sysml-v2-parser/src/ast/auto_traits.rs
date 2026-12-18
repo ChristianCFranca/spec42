@@ -217,7 +217,6 @@ payloads!(
     RenderingUsage,
     RenderingUsageBodyElement,
     RequireConstraint,
-    RequirementActorDecl,
     RequirementDef,
     RequirementDefBodyElement,
     RequirementUsage,

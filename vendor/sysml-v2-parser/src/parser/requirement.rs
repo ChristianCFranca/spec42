@@ -1,9 +1,8 @@
 use crate::ast::{
     CommentAnnotation, ConcernUsage, DeclarationName, DocComment, FrameMember, Node, PurposeMember,
-    RequireConstraint, RequirementActorDecl, RequirementDef, RequirementDefBody,
-    RequirementDefBodyElement, RequirementUsage, SatisfactionSubject, SatisfiedRequirement,
-    SatisfyRequirementUsage, StakeholderMember, SubjectDecl, SubjectRef, TextualRepresentation,
-    VerifyRequirementMember,
+    RequireConstraint, RequirementDef, RequirementDefBody, RequirementDefBodyElement,
+    RequirementUsage, SatisfactionSubject, SatisfiedRequirement, SatisfyRequirementUsage,
+    StakeholderMember, SubjectDecl, SubjectRef, TextualRepresentation, VerifyRequirementMember,
 };
 use crate::parser::attribute::{attribute_def, attribute_usage, redefinition_feature_binding};
 use crate::parser::body::{
@@ -250,7 +249,10 @@ fn requirement_def_body_element(
             // `subject;` before typed `subject name : Type;` so the shorthand wins.
             map(subject_ref, RequirementDefBodyElement::SubjectRef),
             map(subject_decl, RequirementDefBodyElement::SubjectDecl),
-            map(actor_decl, RequirementDefBodyElement::RequirementActorDecl),
+            map(
+                crate::parser::usecase::actor_usage,
+                RequirementDefBodyElement::ActorUsage,
+            ),
             map(requirement_usage, |usage| {
                 RequirementDefBodyElement::RequirementUsage(Box::new(usage))
             }),
@@ -776,29 +778,10 @@ fn subject_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<SubjectDecl>>
     ))
 }
 
-pub(crate) fn actor_decl(input: Input<'_>) -> IResult<Input<'_>, Node<RequirementActorDecl>> {
-    let start = input;
-    let (input, decl) = requirement_parameter_decl(input, b"actor")?;
-    Ok((
-        input,
-        node_from_to(
-            start,
-            input,
-            RequirementActorDecl {
-                name: decl.name,
-                short_name: decl.short_name,
-                type_name: decl.type_name,
-                multiplicity: decl.multiplicity,
-            },
-        ),
-    ))
-}
-
 struct RequirementParameterDecl {
     name: Option<DeclarationName>,
     short_name: Option<DeclarationName>,
     type_name: crate::ast::QualifiedReferenceId,
-    multiplicity: Option<Node<crate::ast::Multiplicity>>,
 }
 
 fn requirement_parameter_decl<'a>(
@@ -819,7 +802,9 @@ fn requirement_parameter_decl<'a>(
     };
     let (input, _) = preceded(ws_and_notes, tag(&b":"[..])).parse(input)?;
     let (input, type_name) = preceded(ws_and_notes, qualified_reference).parse(input)?;
-    let (input, multiplicity) = opt(preceded(
+    // Known gap, unchanged here: `StakeholderMember`, this helper's only caller since the
+    // requirement-body actor moved to `ActorUsage`, has no multiplicity field yet.
+    let (input, _multiplicity) = opt(preceded(
         ws_and_notes,
         crate::parser::usage::multiplicity_node,
     ))
@@ -831,7 +816,6 @@ fn requirement_parameter_decl<'a>(
             name: n,
             short_name,
             type_name,
-            multiplicity,
         },
     ))
 }
@@ -890,18 +874,31 @@ pub(crate) fn require_constraint(input: Input<'_>) -> IResult<Input<'_>, Node<Re
         let (input, reference) = crate::parser::lex::reference_path(input)?;
         (input, None, Some(reference))
     };
-    // `ConstraintUsageDeclaration` is an ordinary `UsageDeclaration`, so the declared form may
-    // carry a typing and specialization clauses: `require constraint c : C;`, `require
-    // constraint c1 :>> c;`. Only reachable for the declared form -- the shorthand's qualified
-    // reference has already consumed the name position.
-    let (input, specializations, value) = if declares {
-        let (input, specializations) =
-            crate::parser::usage::feature_specializations_before_value(input)?;
+    // Both forms take a `FeatureSpecializationPart`: the declared form through its ordinary
+    // `UsageDeclaration` (`require constraint c : C;`, `require constraint c1 :>> c;`), the
+    // reference form directly after its `OwnedReferenceSubsetting` (`assume c1 [0..*];`,
+    // RequirementTest.sysml). The part is `FeatureSpecialization* MultiplicityPart?
+    // FeatureSpecialization*`; only the declared form has a `ValuePart`.
+    let (input, mut specializations) =
+        crate::parser::usage::feature_specializations_before_value(input)?;
+    let (input, multiplicity) = opt(preceded(
+        ws_and_notes,
+        crate::parser::usage::multiplicity_node,
+    ))
+    .parse(input)?;
+    let input = if multiplicity.is_some() {
+        let (input, trailing) = crate::parser::usage::feature_specializations_before_value(input)?;
+        specializations.extend(trailing);
+        input
+    } else {
+        input
+    };
+    let (input, value) = if declares {
         let (input, value) =
             opt(preceded(ws_and_notes, crate::parser::feature_value_part)).parse(input)?;
-        (input, specializations, value.map(Box::new))
+        (input, value.map(Box::new))
     } else {
-        (input, Vec::new(), None)
+        (input, None)
     };
     let (input, body) = constraint_def_body(input)?;
     Ok((
@@ -915,6 +912,7 @@ pub(crate) fn require_constraint(input: Input<'_>) -> IResult<Input<'_>, Node<Re
                 name,
                 target,
                 specializations,
+                multiplicity,
                 extension_keywords,
                 value,
                 body,

@@ -975,17 +975,9 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         RequirementDefBodyElement::SubjectRef(_subject) => {
                             self.write_marker(&mut first, "subject-ref")?;
                         }
-                        RequirementDefBodyElement::RequirementActorDecl(actor) => {
+                        RequirementDefBodyElement::ActorUsage(actor) => {
                             self.write_item_prefix(&mut first)?;
-                            self.writer.write_str("(actor (name ")?;
-                            self.write_optional_name(actor.value.name)?;
-                            self.writer.write_str(") (short-name ")?;
-                            self.write_optional_name(actor.value.short_name)?;
-                            self.writer.write_str(") (type ")?;
-                            self.write_reference(actor.value.type_name)?;
-                            self.writer.write_str(") (multiplicity ")?;
-                            self.write_multiplicity_clause(actor.value.multiplicity.as_ref())?;
-                            self.writer.write_str("))")?;
+                            self.write_actor_usage(&actor.value)?;
                         }
                         RequirementDefBodyElement::RequirementUsage(usage) => {
                             self.write_item_prefix(&mut first)?;
@@ -1277,31 +1269,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         }
                         UseCaseDefBodyElement::ActorUsage(actor) => {
                             self.write_item_prefix(&mut first)?;
-                            self.writer.write_str("(actor (name ")?;
-                            self.write_optional_name(actor.value.name)?;
-                            self.writer.write_str(") (short-name ")?;
-                            self.write_optional_name(actor.value.short_name)?;
-                            self.writer.write_str(") (type ")?;
-                            match actor.value.type_name {
-                                Some(reference) => self.write_reference(reference)?,
-                                None => self.writer.write_str("none")?,
-                            }
-                            self.writer.write_str(") ")?;
-                            self.write_optional_subsetting(
-                                "redefines",
-                                actor.value.redefines.as_ref(),
-                            )?;
-                            self.writer.write_str(" (multiplicity ")?;
-                            self.write_multiplicity_clause(actor.value.multiplicity.as_ref())?;
-                            self.writer.write_char(')')?;
-                            // Written only when present, so actors without a value keep
-                            // their projection.
-                            if let Some(value) = &actor.value.value {
-                                self.writer.write_str(" (value ")?;
-                                self.write_feature_value(&value.value)?;
-                                self.writer.write_char(')')?;
-                            }
-                            self.writer.write_char(')')?;
+                            self.write_actor_usage(&actor.value)?;
                         }
                         UseCaseDefBodyElement::Objective(objective) => {
                             self.write_item_prefix(&mut first)?;
@@ -3210,6 +3178,11 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_str(") ")?;
         self.write_feature_specializations(&constraint.specializations)?;
         // Written only when present, so existing members keep their projection.
+        if let Some(multiplicity) = &constraint.multiplicity {
+            self.writer.write_str(" (multiplicity ")?;
+            self.write_multiplicity_clause(Some(multiplicity))?;
+            self.writer.write_char(')')?;
+        }
         if !constraint.extension_keywords.is_empty() {
             self.write_extension_keywords(&constraint.extension_keywords)?;
         }
@@ -7547,6 +7520,37 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
     /// Every scope that owns a `PortUsage` routes through here, so the same syntax projects the
     /// same way wherever it is written; three of the nine used to write a bare marker instead.
     /// A `'#' QualifiedName` run owned by a definition or end declaration, as ` (extensions …)`.
+    /// `ActorUsage = 'actor' UsageExtensionKeyword* Usage`, in requirement and case bodies.
+    fn write_actor_usage(&mut self, actor: &super::ActorUsage) -> io::Result<()> {
+        self.writer.write_str("(actor (name ")?;
+        self.write_optional_name(actor.name)?;
+        self.writer.write_str(") (short-name ")?;
+        self.write_optional_name(actor.short_name)?;
+        self.writer.write_str(") (type ")?;
+        match actor.type_name {
+            Some(reference) => self.write_reference(reference)?,
+            None => self.writer.write_str("none")?,
+        }
+        self.writer.write_str(") ")?;
+        self.write_optional_subsetting("redefines", actor.redefines.as_ref())?;
+        self.writer.write_str(" (multiplicity ")?;
+        self.write_multiplicity_clause(actor.multiplicity.as_ref())?;
+        self.writer.write_char(')')?;
+        // Written only when present, so actors without a value keep
+        // their projection.
+        if let Some(value) = &actor.value {
+            self.writer.write_str(" (value ")?;
+            self.write_feature_value(&value.value)?;
+            self.writer.write_char(')')?;
+        }
+        // Written only when present, so actors without extension keywords keep their projection.
+        if !actor.extension_keywords.is_empty() {
+            self.write_extension_keywords(&actor.extension_keywords)?;
+        }
+        self.writer.write_char(')')?;
+        Ok(())
+    }
+
     fn write_extension_keywords(
         &mut self,
         keywords: &[super::Node<super::UsageExtensionKeyword>],

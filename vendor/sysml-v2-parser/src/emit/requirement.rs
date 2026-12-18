@@ -195,20 +195,7 @@ fn emit_requirement_body_element(
             w.push_str("subject;");
             Ok(())
         }
-        RequirementDefBodyElement::RequirementActorDecl(a) => {
-            w.push_str("actor ");
-            w.push_short_name_prefix(&format!("{path}/actor/short_name"), a.value.short_name)?;
-            if let Some(name) = a.value.name {
-                w.push_declaration_name(&format!("{path}/actor/name"), name)?;
-            }
-            w.push_str(" : ");
-            w.push_qualified_reference(&format!("{path}/actor/type"), a.value.type_name)?;
-            if let Some(multiplicity) = &a.value.multiplicity {
-                emit_multiplicity(w, &multiplicity.value)?;
-            }
-            w.push_char(';');
-            Ok(())
-        }
+        RequirementDefBodyElement::ActorUsage(a) => emit_actor_usage(w, path, &a.value),
         RequirementDefBodyElement::RequireConstraint(r) => {
             emit_require_constraint(w, path, &r.value)
         }
@@ -428,6 +415,9 @@ pub(crate) fn emit_require_constraint(
     }
     // `ConstraintUsageDeclaration`'s specialization part, authored between the name and the body.
     super::view::emit_feature_specializations(w, &req.specializations)?;
+    if let Some(multiplicity) = &req.multiplicity {
+        emit_multiplicity(w, &multiplicity.value)?;
+    }
     if let Some(value) = &req.value {
         super::expr::emit_feature_value(w, value)?;
     }
@@ -842,34 +832,7 @@ fn emit_use_case_body_element(
             w.push_str("subject;");
             Ok(())
         }
-        UseCaseDefBodyElement::ActorUsage(a) => {
-            emit_visibility(w, a.value.membership.visibility);
-            w.push_str("actor");
-            if a.value.short_name.is_some() {
-                w.push_char(' ');
-                w.push_short_name_prefix(&format!("{path}/actor/short_name"), a.value.short_name)?;
-                w.trim_trailing_space();
-            }
-            if let Some(name) = a.value.name {
-                w.push_char(' ');
-                w.push_declaration_name(&format!("{path}/actor/name"), name)?;
-            }
-            if let Some(type_name) = a.value.type_name {
-                w.push_str(" : ");
-                w.push_qualified_reference(&format!("{path}/actor/type"), type_name)?;
-            }
-            if let Some(mult) = &a.value.multiplicity {
-                emit_multiplicity(w, &mult.value)?;
-            }
-            if let Some(redefines) = &a.value.redefines {
-                emit_subsetting_clause(w, &redefines.value)?;
-            }
-            if let Some(value) = &a.value.value {
-                super::expr::emit_feature_value(w, value)?;
-            }
-            w.push_char(';');
-            Ok(())
-        }
+        UseCaseDefBodyElement::ActorUsage(a) => emit_actor_usage(w, path, &a.value),
         UseCaseDefBodyElement::FirstStmt(f) => super::behavior::emit_first_stmt(w, path, &f.value),
         UseCaseDefBodyElement::IncludeUseCase(i) => emit_include_use_case(w, path, &i.value),
         UseCaseDefBodyElement::ThenIncludeUseCase(t) => {
@@ -1151,4 +1114,43 @@ pub(crate) fn emit_satisfy(
         w.push_qualified_reference(&format!("{path}/satisfy/subject"), subject.value.reference)?;
     }
     emit_requirement_body(w, path, &satisfy.body)
+}
+
+/// `ActorUsage = 'actor' UsageExtensionKeyword* Usage`, shared by requirement and case bodies.
+fn emit_actor_usage(
+    w: &mut EmitWriter<'_>,
+    path: &str,
+    a: &crate::ast::ActorUsage,
+) -> Result<(), EmitError> {
+    emit_visibility(w, a.membership.visibility);
+    w.push_str("actor");
+    if !a.extension_keywords.is_empty() {
+        w.push_char(' ');
+        super::structure::emit_extension_keywords(w, path, &a.extension_keywords)?;
+        w.trim_trailing_space();
+    }
+    if a.short_name.is_some() {
+        w.push_char(' ');
+        w.push_short_name_prefix(&format!("{path}/actor/short_name"), a.short_name)?;
+        w.trim_trailing_space();
+    }
+    if let Some(name) = a.name {
+        w.push_char(' ');
+        w.push_declaration_name(&format!("{path}/actor/name"), name)?;
+    }
+    if let Some(type_name) = a.type_name {
+        w.push_str(" : ");
+        w.push_qualified_reference(&format!("{path}/actor/type"), type_name)?;
+    }
+    if let Some(mult) = &a.multiplicity {
+        emit_multiplicity(w, &mult.value)?;
+    }
+    if let Some(redefines) = &a.redefines {
+        emit_subsetting_clause(w, &redefines.value)?;
+    }
+    if let Some(value) = &a.value {
+        super::expr::emit_feature_value(w, value)?;
+    }
+    w.push_char(';');
+    Ok(())
 }

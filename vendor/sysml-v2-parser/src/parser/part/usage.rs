@@ -645,9 +645,8 @@ fn interface_usage_body_element(
         map(
             |input| {
                 if crate::parser::occurrence_prefix::starts_contended_prefix(input)
-                    || ws_and_notes(input).is_ok_and(|(input, _)| {
-                        starts_with_keyword(input.fragment(), b"port")
-                    })
+                    || ws_and_notes(input)
+                        .is_ok_and(|(input, _)| starts_with_keyword(input.fragment(), b"port"))
                 {
                     crate::parser::port::port_usage(input)
                 } else {

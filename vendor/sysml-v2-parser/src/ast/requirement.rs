@@ -73,7 +73,8 @@ pub enum RequirementDefBodyElement {
     SubjectDecl(Node<SubjectDecl>),
     /// `subject;` shorthand (concern / viewpoint bodies; validation `11a`).
     SubjectRef(Node<SubjectRef>),
-    RequirementActorDecl(Node<RequirementActorDecl>),
+    /// `ActorMember`, the same `ActorUsage` production case-family bodies own.
+    ActorUsage(Node<ActorUsage>),
     /// Composite requirement usage nested in a requirement definition or usage.
     ///
     /// Boxed because a `RequirementUsage` owns a `RequirementDefBody`, which may contain
@@ -219,17 +220,6 @@ pub struct SubjectDecl {
     pub body: DefinitionBody,
 }
 
-/// Actor parameter in a requirement body: `actor` name? `:` type `;`.
-#[derive(Debug, Clone, PartialEq, Eq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-pub struct RequirementActorDecl {
-    pub name: Option<DeclarationName>,
-    /// `Identification`'s `( '<' declaredShortName '>' )?`. See [`SubjectDecl::short_name`].
-    pub short_name: Option<DeclarationName>,
-    pub type_name: QualifiedReferenceId,
-    pub multiplicity: Option<Node<Multiplicity>>,
-}
-
 /// Require/assume constraint: `(require|assume) constraint` name? body.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
@@ -251,6 +241,9 @@ pub struct RequireConstraint {
     /// typings, subsettings, references, crosses and redefinitions. These replace the separate
     /// typing/subsets/redefines fields so accepted relationships cannot be silently discarded.
     pub specializations: Vec<crate::ast::FeatureSpecialization>,
+    /// `FeatureSpecializationPart`'s `MultiplicityPart`, in either form: `assume c1 [0..*];`
+    /// (RequirementTest.sysml) or `require constraint c : C [1];`.
+    pub multiplicity: Option<Node<Multiplicity>>,
     /// `UsageExtensionKeyword`s after `require`/`assume`: `assume #goal constraint c;`. Without
     /// the `constraint` keyword they still select the declared form (`UsageExtensionKeyword+
     /// ConstraintUsageDeclaration`), so `require #goal massLimit;` declares `massLimit`.
@@ -1034,6 +1027,10 @@ pub struct ActorUsage {
     /// 'actor' Usage` (SysML BNF 1512) reaches it through `UsageDeclaration`, so
     /// `actor <a> operator : Person;` is legal; it previously reached recovery.
     pub short_name: Option<DeclarationName>,
+    /// `UsageExtensionKeyword*` between `actor` and the `Usage` (SysML BNF `ActorUsage :
+    /// PartUsage = 'actor' UsageExtensionKeyword* Usage`), e.g. `actor #B a;`
+    /// (SemanticMetadata_valid.sysml).
+    pub extension_keywords: Vec<Node<crate::ast::UsageExtensionKeyword>>,
     /// `None` for the bare untyped form `actor environment;` / `actor passenger [0..4];`
     /// (OMG spec Annex A; spec42 Gap 46).
     pub type_name: Option<QualifiedReferenceId>,

@@ -923,6 +923,11 @@ fn actor_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ActorUsage>> {
     let (input, (visibility_span, visibility)) =
         preceded(ws_and_notes, visibility_prefix).parse(input)?;
     let (input, _) = preceded(ws_and_notes, tag(&b"actor"[..])).parse(input)?;
+    // `'actor' UsageExtensionKeyword* Usage`: `#Tag` runs sit between the keyword and the
+    // declaration (`actor #B a;`, SemanticMetadata_valid.sysml).
+    let (input, _) = ws_and_notes(input)?;
+    let (input, extension_keywords) =
+        crate::parser::occurrence_prefix::usage_extension_keywords(input);
     // `Identification = ( '<' declaredShortName '>' )? ( declaredName )?` (SysML BNF 42), reached
     // through `ActorUsage : PartUsage = 'actor' Usage`, so both halves are optional and either
     // may be written alone.
@@ -960,6 +965,7 @@ fn actor_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ActorUsage>> {
             ActorUsage {
                 name: n,
                 short_name,
+                extension_keywords,
                 type_name,
                 redefines,
                 multiplicity,
