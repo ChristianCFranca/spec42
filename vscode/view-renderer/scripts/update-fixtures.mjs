@@ -21,6 +21,8 @@ const FIXTURES = [
   ["use-case-service", "vscode/view-renderer/test/models/use-cases", "BikeRental::service"],
   ["filters-mandatory", "vscode/view-renderer/test/models/filters", "Filters::mandatory"],
   ["filters-unknown", "vscode/view-renderer/test/models/filters", "Filters::unknown"],
+  ["general-structure", "vscode/view-renderer/test/models/general", "General::structure"],
+  ["general-packages", "vscode/view-renderer/test/models/general", "General::fleet"],
 ];
 
 const repositoryUri = pathToFileURL(root).href;
