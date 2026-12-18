@@ -46,8 +46,6 @@ Pendências comuns, fora das seis frentes:
 
 - `viewpoint` e `frame` da vista: a fachada ainda não publica esses fatos; estender
   `InspectionQueries` antes de desenhar no quadro.
-- Parser descarta `expose X::*[...]` (colchete em wildcard não recursivo, válido na gramática):
-  `recovered_view_body_element`. É da frente V3.
 - Grid (matrizes), textual e browser ainda saem pelo desenho genérico com aviso.
 - VS Code: exportar PNG; manter zoom e posição ao atualizar a vista.
 
