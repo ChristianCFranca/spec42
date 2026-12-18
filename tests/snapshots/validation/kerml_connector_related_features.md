@@ -32,7 +32,7 @@ package Connectors {
   (document "memory://snapshot/kerml_connector_related_features.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "connector_related_features_insufficient")
         (source "semantic")
         (range (start 10 8) (end 10 50))
@@ -47,7 +47,7 @@ package Connectors {
   (document "memory://snapshot/kerml_connector_related_features.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "connector_related_features_insufficient")
         (source "semantic")
         (range (start 10 8) (end 10 50))

@@ -1,8 +1,10 @@
 # Upstream sysml-v2-parser gaps
 
 The parser baseline is `elan8/sysml-v2-parser@eb6cf5bcadd68073ffe89e3e93fda7bb5d312ed8`
-(v0.62.0, AST 305). This file records remaining parser and lowering gaps. The immutable dependency
-pin is owned by `Cargo.toml`; consumed parser changes are covered by the semantic snapshot corpus.
+(v0.62.0, AST 305). This file records remaining parser and lowering gaps. In this fork the parser
+is vendored in `vendor/sysml-v2-parser` with the fork's own commits on top; `vendor/upstream.toml`
+owns the upstream revision (FORK.md, "Parser vendorizado"). Consumed parser changes are covered by
+the semantic snapshot corpus.
 
 ## Ownership and evidence rules
 

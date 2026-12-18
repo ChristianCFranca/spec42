@@ -135,7 +135,7 @@ pub(crate) fn usage_is_reference(
 /// through a FeatureMembership, or, for a variant (VariantMembership) owned by a variation
 /// usage, that usage's own expected featuring type. A variant of a variation definition and a
 /// package-owned usage have none.
-fn expected_featuring_type(
+pub(crate) fn expected_featuring_type(
     storage: &SemanticModelStorage,
     variant_members: &[bool],
     usage: DeclarationId,

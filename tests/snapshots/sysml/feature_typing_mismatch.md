@@ -14,10 +14,10 @@ part p : Foo;
   (document "memory://snapshot/feature_typing_mismatch.md"
     (diagnostics
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (range (start 1 9) (end 1 12))
+        (range (start 1 0) (end 1 13))
         (related-information
           (related
             (uri "memory://snapshot/feature_typing_mismatch.md")

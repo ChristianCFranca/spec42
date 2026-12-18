@@ -405,12 +405,21 @@ semantic_diagnostic_codes! {
         "This import target names several elements, so it identifies none of them.";
     AmbiguousReference => "ambiguous_reference",
         "This reference names several elements, so it identifies none of them.";
+    /// A simple name reaches members of several namespaces through imports of one scope, and no
+    /// owned or inherited member of that name shadows them.
+    AmbiguousImportedName => "ambiguous_imported_name",
+        "This name is imported from several namespaces, so it identifies none of them.";
     }
 
     Validation {
     /// A usage is typed by a definition of an incompatible metaclass family, or by a usage.
     IncompatibleTypeKind => "incompatible_type_kind",
         "This usage is typed by a definition of an incompatible kind.";
+    /// A usage's types are not of the metaclass its own metaclass's definition property admits
+    /// (`AttributeUsage::attributeDefinition : DataType`, `PortUsage::portDefinition :
+    /// PortDefinition`, ...), or it has more types than a `[0..1]` definition property admits.
+    InvalidUsageType => "invalid_usage_type",
+        "This usage's types are not of the kind or number its metaclass requires.";
     /// A definition specializes a definition of an incompatible metaclass family, or a classifier
     /// violates KerML `validate{DataType,Class,Structure,Behavior}Specialization`.
     IncompatibleSpecializationKind => "incompatible_specializes_kind",
@@ -590,6 +599,30 @@ semantic_diagnostic_codes! {
     /// KerML 8.3.3.3.10 `validateSubsettingFeaturingTypes`.
     SubsettingTargetNotAccessible => "subsetting_target_not_accessible",
         "A subsetted feature must be accessible from the featuring types of the subsetting feature.";
+    /// KerML 8.3.3.3.10 `validateSubsettingFeaturingTypes` over a connector end's
+    /// ReferenceSubsetting: the connected feature is not accessible from the connector.
+    ConnectorEndNotAccessible => "connector_end_not_accessible",
+        "A connector end must be an accessible feature; use dot notation to reach a nested feature.";
+    /// KerML 8.3.4.5.3 `validateConnectorTypeFeaturing`: a connected feature is accessible but
+    /// not featured within every featuring type of the connector.
+    ConnectorEndOutsideContext => "connector_end_outside_context",
+        "A connected feature must be featured within the connector's context; use dot notation from that context.";
+    /// The Pilot's `validateFlowEndSubsetting` / `validateFlowEndImplicitSubsetting`: a flow end
+    /// names its feature with dot notation (`part.port`), whose prefix the FlowEnd subsets.
+    FlowEndNotIdentified => "flow_end_not_identified",
+        "Flow ends should use dot notation to name the feature that flows, such as `part.port`.";
+    /// SysML `validateConnectionDefinitionEndsAreUsages_`.
+    ConnectionDefinitionEndNotUsage => "connection_definition_end_not_usage",
+        "A connection definition end must be a usage; redefine inherited KerML ends with usages.";
+    /// SysML `validateFlowDefinitionEndsAreUsages_`.
+    FlowDefinitionEndNotUsage => "flow_definition_end_not_usage",
+        "A flow definition end must be a usage; redefine inherited KerML ends with usages.";
+    /// SysML `validateInterfaceDefinitionEnd_`.
+    InterfaceDefinitionEndNotPort => "interface_definition_end_not_port",
+        "An interface definition end must be a port.";
+    /// SysML `validateInterfaceUsageEnd_`.
+    InterfaceUsageEndNotPort => "interface_usage_end_not_port",
+        "An interface end must be a port.";
     /// KerML 8.3.3.1.10 `validateType{Unioning,Intersecting,Differencing}TypesNotSelf`.
     TypeRelationshipOperandIsSelf => "type_relationship_operand_is_self",
         "A type cannot be an operand of its own union, intersection or difference.";
@@ -687,6 +720,10 @@ semantic_diagnostic_codes! {
     /// both is ambiguous.
     DuplicateRootPackage => "duplicate_root_package",
         "Another root package in the workspace has this name, so a reference to it is ambiguous.";
+    /// A workspace package has the name of a root package of an admitted standard library, so
+    /// the library package is hidden wherever the workspace one is visible.
+    PackageShadowsLibrary => "package_shadows_library",
+        "This package has the name of a standard library package and hides it.";
 
     // --- Connection conformance ---------------------------------------------------------------
     /// A connector end resolves to something that is not a port.
@@ -698,6 +735,9 @@ semantic_diagnostic_codes! {
     /// Two connected ports mirror the same direction, so nothing can flow between them.
     FlowDirectionIncompatible => "flow_direction_incompatible",
         "These connected ports mirror the same direction, so nothing can flow between them.";
+    /// A flow's payload type is unrelated to the type of the item feature at one of its ends.
+    FlowItemTypeIncompatible => "flow_item_type_incompatible",
+        "The flow's payload type is unrelated to the type of the item at this end.";
     }
     Validation {
     /// Connected elements are neither ports nor a pair of structural parts.

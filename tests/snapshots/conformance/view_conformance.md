@@ -46,6 +46,18 @@ package Views {
         )
       )
       (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 16 4) (end 16 62))
+        (related-information
+          (related
+            (uri "memory://snapshot/view_conformance.md")
+            (range (start 1 4) (end 1 23))
+          )
+        )
+      )
+      (diagnostic
         (severity warning)
         (code "view_rendering_invalid_target")
         (source "semantic")

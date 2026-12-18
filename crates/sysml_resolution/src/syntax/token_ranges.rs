@@ -2046,7 +2046,7 @@ fn collect_semantic_ranges_requirement_def_body_element(
         RDBE::MetadataKeywordUsage(mk_node) => {
             collect_semantic_ranges_metadata_keyword_usage(ctx, mk_node, out);
         }
-        RDBE::RequirementActorDecl(actor) => {
+        RDBE::ActorUsage(actor) => {
             out.push((span_to_source_range(&actor.span), SyntaxRole::Property));
         }
         RDBE::RequirementUsage(requirement) => {

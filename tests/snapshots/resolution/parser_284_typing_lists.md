@@ -1,9 +1,8 @@
 # META
 ~~~ini
-description=Issue 297: every typing target reaches the canonical query for all migrated usage families
+description=Issue 297: every typing target reaches the canonical query for all migrated usage families. The second definition of each [0..1]-typed family specializes the first, so the two-target typing lists stay valid. Enumeration definitions cannot specialize each other, so `valueEnum` keeps its two types and is the one expected invalid_usage_type
 libraries=none
 require_complete_publication=true
-require_no_diagnostics=true
 ~~~
 # SOURCE
 ~~~sysml
@@ -15,31 +14,31 @@ package Typing284 {
     enum def EnumB;
     enum valueEnum : EnumA, EnumB;
     requirement def RequirementA;
-    requirement def RequirementB;
+    requirement def RequirementB :> RequirementA;
     requirement valueRequirement : RequirementA, RequirementB;
     concern def ConcernA;
-    concern def ConcernB;
+    concern def ConcernB :> ConcernA;
     concern valueConcern : ConcernA, ConcernB;
     case def CaseA;
-    case def CaseB;
+    case def CaseB :> CaseA;
     case valueCase : CaseA, CaseB;
     analysis def AnalysisA;
-    analysis def AnalysisB;
+    analysis def AnalysisB :> AnalysisA;
     analysis valueAnalysis : AnalysisA, AnalysisB;
     verification def VerificationA;
-    verification def VerificationB;
+    verification def VerificationB :> VerificationA;
     verification valueVerification : VerificationA, VerificationB;
     use case def UseCaseA;
-    use case def UseCaseB;
+    use case def UseCaseB :> UseCaseA;
     use case valueUseCase : UseCaseA, UseCaseB;
     viewpoint def ViewpointA;
-    viewpoint def ViewpointB;
+    viewpoint def ViewpointB :> ViewpointA;
     viewpoint valueViewpoint : ViewpointA, ViewpointB;
     allocation def AllocationA;
     allocation def AllocationB;
     allocation valueAllocation : AllocationA, AllocationB;
     rendering def RendererA;
-    rendering def RendererB;
+    rendering def RendererB :> RendererA;
     view report { expose valueItem; render rendering renderer : RendererA, RendererB; }
     requirement def R { frame concern related : ConcernA, ConcernB; }
 }
@@ -49,6 +48,22 @@ package Typing284 {
 (fixture-diagnostics
   (document "memory://snapshot/parser_284_typing_lists.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 6 4) (end 6 34))
+        (related-information
+          (related
+            (uri "memory://snapshot/parser_284_typing_lists.md")
+            (range (start 4 4) (end 4 19))
+          )
+          (related
+            (uri "memory://snapshot/parser_284_typing_lists.md")
+            (range (start 5 4) (end 5 19))
+          )
+        )
+      )
     )
   )
 )
@@ -86,6 +101,22 @@ package Typing284 {
 (fixture-diagnostics
   (document "memory://snapshot/parser_284_typing_lists.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 6 4) (end 6 34))
+        (related-information
+          (related
+            (uri "memory://snapshot/parser_284_typing_lists.md")
+            (range (start 4 4) (end 4 19))
+          )
+          (related
+            (uri "memory://snapshot/parser_284_typing_lists.md")
+            (range (start 5 4) (end 5 19))
+          )
+        )
+      )
     )
   )
 )
@@ -93,17 +124,17 @@ package Typing284 {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b041b23e3353ec828d70001bbc6beee9355f3da13c7afe87cbe09fe03b629129"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0532c122dae06b10282f633889664b6fcf9f0d8e7b36f639b8c1acc1c197b811"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AllocationA"))) (kind allocation-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AllocationB"))) (kind allocation-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisA"))) (kind analysis-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisB"))) (kind analysis-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisB"))) (kind analysis-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "AnalysisA")))))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseA"))) (kind case-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseB"))) (kind case-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseB"))) (kind case-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "CaseA")))))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernA"))) (kind concern-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernB"))) (kind concern-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernB"))) (kind concern-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (subsetting (reference "ConcernA")))))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::EnumA"))) (kind enum-def) (membership (kind owning) (visibility default)) (facts (implied-modifiers abstract variation)))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::EnumB"))) (kind enum-def) (membership (kind owning) (visibility default)) (facts (implied-modifiers abstract variation)))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ItemA"))) (kind item-def) (membership (kind owning) (visibility default)))
@@ -111,15 +142,15 @@ package Typing284 {
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::R"))) (kind requirement-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::R::related"))) (kind frame) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "ConcernA")) (featureTyping (reference "ConcernB")))))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererA"))) (kind rendering-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererB"))) (kind rendering-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererB"))) (kind rendering-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "RendererA")))))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementA"))) (kind requirement-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementB"))) (kind requirement-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementB"))) (kind requirement-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "RequirementA")))))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseA"))) (kind use-case-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseB"))) (kind use-case-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseB"))) (kind use-case-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "UseCaseA")))))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationA"))) (kind verification-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationB"))) (kind verification-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationB"))) (kind verification-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "VerificationA")))))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointA"))) (kind viewpoint-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointB"))) (kind viewpoint-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointB"))) (kind viewpoint-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "ViewpointA")))))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::report"))) (kind view) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (path (named (kind package) (name "Typing284")) (named (kind view) (name "report")) (anonymous (kind expose) (ordinal 0))))) (kind expose) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (viewExpose (reference "valueItem")))))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::report::renderer"))) (kind rendering) (membership (kind feature) (visibility default) (role view-rendering)) (authored (membership (kind feature) (visibility default) (role view-rendering)) (relationships (featureTyping (reference "RendererA")) (featureTyping (reference "RendererB")))))
@@ -135,12 +166,36 @@ package Typing284 {
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueViewpoint"))) (kind viewpoint) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "ViewpointA")) (featureTyping (reference "ViewpointB")))))
   )
   (references
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisB"))) (kind specialization) (ordinal 0))
+      (authored-target "AnalysisA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisA")))))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseB"))) (kind specialization) (ordinal 0))
+      (authored-target "CaseA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseA")))))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernB"))) (kind subsetting) (ordinal 0))
+      (authored-target "ConcernA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernA")))))
     (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::R::related"))) (kind featureTyping) (ordinal 0))
       (authored-target "ConcernA")
       (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernA")))))
     (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::R::related"))) (kind featureTyping) (ordinal 1))
       (authored-target "ConcernB")
       (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernB")))))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererB"))) (kind specialization) (ordinal 0))
+      (authored-target "RendererA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererA")))))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementB"))) (kind specialization) (ordinal 0))
+      (authored-target "RequirementA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementA")))))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseB"))) (kind specialization) (ordinal 0))
+      (authored-target "UseCaseA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseA")))))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationB"))) (kind specialization) (ordinal 0))
+      (authored-target "VerificationA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationA")))))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointB"))) (kind specialization) (ordinal 0))
+      (authored-target "ViewpointA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointA")))))
     (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (path (named (kind package) (name "Typing284")) (named (kind view) (name "report")) (anonymous (kind expose) (ordinal 0))))) (kind viewExpose) (ordinal 0))
       (authored-target "valueItem")
       (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueItem")))))
@@ -212,8 +267,16 @@ package Typing284 {
       (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointB")))))
   )
   (relationships
+    (relationship (kind specialization) (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisB"))) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisA"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisB"))) (kind specialization) (ordinal 0)))
+    (relationship (kind specialization) (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseB"))) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseA"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseB"))) (kind specialization) (ordinal 0)))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernB"))) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernA"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernB"))) (kind subsetting) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::R::related"))) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernA"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::R::related"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::R::related"))) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernB"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::R::related"))) (kind featureTyping) (ordinal 1)))
+    (relationship (kind specialization) (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererB"))) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererA"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererB"))) (kind specialization) (ordinal 0)))
+    (relationship (kind specialization) (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementB"))) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementA"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementB"))) (kind specialization) (ordinal 0)))
+    (relationship (kind specialization) (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseB"))) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseA"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseB"))) (kind specialization) (ordinal 0)))
+    (relationship (kind specialization) (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationB"))) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationA"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationB"))) (kind specialization) (ordinal 0)))
+    (relationship (kind specialization) (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointB"))) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointA"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointB"))) (kind specialization) (ordinal 0)))
     (relationship (kind viewExpose) (source (node (document "memory://snapshot/parser_284_typing_lists.md") (path (named (kind package) (name "Typing284")) (named (kind view) (name "report")) (anonymous (kind expose) (ordinal 0))))) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueItem"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/parser_284_typing_lists.md") (path (named (kind package) (name "Typing284")) (named (kind view) (name "report")) (anonymous (kind expose) (ordinal 0))))) (kind viewExpose) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::report::renderer"))) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererA"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::report::renderer"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::report::renderer"))) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererB"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::report::renderer"))) (kind featureTyping) (ordinal 1)))
@@ -255,22 +318,28 @@ package Typing284 {
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueAllocation")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisA")))
+      (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisB")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueAnalysis")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisB")))
+      (supertype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisA")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueAnalysis")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseA")))
+      (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseB")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueCase")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseB")))
+      (supertype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseA")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueCase")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernA")))
+      (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernB")) (scopes any feature))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::R::related")) (scopes any))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueConcern")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernB")))
+      (supertype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernA")) (scopes any feature))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::R::related")) (scopes any))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueConcern")) (scopes any))
     )
@@ -296,33 +365,43 @@ package Typing284 {
       (supertype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernB")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererA")))
+      (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererB")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::report::renderer")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererB")))
+      (supertype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererA")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::report::renderer")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementA")))
+      (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementB")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueRequirement")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementB")))
+      (supertype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementA")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueRequirement")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseA")))
+      (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseB")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueUseCase")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseB")))
+      (supertype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseA")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueUseCase")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationA")))
+      (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationB")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueVerification")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationB")))
+      (supertype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationA")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueVerification")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointA")))
+      (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointB")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueViewpoint")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointB")))
+      (supertype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointA")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::valueViewpoint")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (path (named (kind package) (name "Typing284")) (named (kind view) (name "report")) (anonymous (kind expose) (ordinal 0)))))
@@ -422,6 +501,21 @@ package Typing284 {
 # NAVIGATION
 ~~~sexpr
 (navigation
+  (query (document "memory://snapshot/parser_284_typing_lists.md") (range (start 17 30) (end 17 39)) (probe (position 17 30))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisB"))) (kind specialization) (ordinal 0) (authored-target "AnalysisA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AnalysisA")))))
+    )
+  )
+  (query (document "memory://snapshot/parser_284_typing_lists.md") (range (start 14 22) (end 14 27)) (probe (position 14 22))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseB"))) (kind specialization) (ordinal 0) (authored-target "CaseA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::CaseA")))))
+    )
+  )
+  (query (document "memory://snapshot/parser_284_typing_lists.md") (range (start 11 28) (end 11 36)) (probe (position 11 28))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernB"))) (kind subsetting) (ordinal 0) (authored-target "ConcernA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernA")))))
+    )
+  )
   (query (document "memory://snapshot/parser_284_typing_lists.md") (range (start 34 48) (end 34 56)) (probe (position 34 48))
     (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::R::related"))) (kind featureTyping) (ordinal 0) (authored-target "ConcernA")
       (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernA")))))
@@ -430,6 +524,31 @@ package Typing284 {
   (query (document "memory://snapshot/parser_284_typing_lists.md") (range (start 34 58) (end 34 66)) (probe (position 34 58))
     (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::R::related"))) (kind featureTyping) (ordinal 1) (authored-target "ConcernB")
       (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ConcernB")))))
+    )
+  )
+  (query (document "memory://snapshot/parser_284_typing_lists.md") (range (start 32 31) (end 32 40)) (probe (position 32 31))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererB"))) (kind specialization) (ordinal 0) (authored-target "RendererA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RendererA")))))
+    )
+  )
+  (query (document "memory://snapshot/parser_284_typing_lists.md") (range (start 8 36) (end 8 48)) (probe (position 8 36))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementB"))) (kind specialization) (ordinal 0) (authored-target "RequirementA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::RequirementA")))))
+    )
+  )
+  (query (document "memory://snapshot/parser_284_typing_lists.md") (range (start 23 29) (end 23 37)) (probe (position 23 29))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseB"))) (kind specialization) (ordinal 0) (authored-target "UseCaseA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::UseCaseA")))))
+    )
+  )
+  (query (document "memory://snapshot/parser_284_typing_lists.md") (range (start 20 38) (end 20 51)) (probe (position 20 38))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationB"))) (kind specialization) (ordinal 0) (authored-target "VerificationA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::VerificationA")))))
+    )
+  )
+  (query (document "memory://snapshot/parser_284_typing_lists.md") (range (start 26 32) (end 26 42)) (probe (position 26 32))
+    (reference (id (source (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointB"))) (kind specialization) (ordinal 0) (authored-target "ViewpointA")
+      (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::ViewpointA")))))
     )
   )
   (query (document "memory://snapshot/parser_284_typing_lists.md") (range (start 33 25) (end 33 34)) (probe (position 33 25))

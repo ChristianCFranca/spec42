@@ -752,7 +752,20 @@ pub(crate) fn push_import_target(
             recursive_suffix: None,
             ..
         } => "::*",
-        ImportShape::Filter { .. } => "",
+        ImportShape::Filter {
+            wildcard_suffix: Some(_),
+            recursive_suffix: Some(_),
+            ..
+        } => "::*::**",
+        ImportShape::Filter {
+            wildcard_suffix: Some(_),
+            recursive_suffix: None,
+            ..
+        } => "::*",
+        ImportShape::Filter {
+            wildcard_suffix: None,
+            ..
+        } => "",
     };
     out.push(format!("{target}{suffix}"));
 }

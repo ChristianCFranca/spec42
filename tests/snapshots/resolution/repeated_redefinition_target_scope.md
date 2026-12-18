@@ -54,6 +54,18 @@ package P {
   (document "memory://snapshot/repeated_redefinition_target_scope.md"
     (diagnostics
       (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 5 4) (end 7 5))
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 8 4) (end 11 5))
+      )
+      (diagnostic
         (severity warning)
         (code "duplicate_namespace_member")
         (source "semantic")
@@ -66,6 +78,12 @@ package P {
         )
       )
       (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 12 4) (end 16 5))
+      )
+      (diagnostic
         (severity warning)
         (code "duplicate_namespace_member")
         (source "semantic")
@@ -76,6 +94,12 @@ package P {
             (range (start 13 8) (end 13 24))
           )
         )
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 17 4) (end 21 5))
       )
       (diagnostic
         (severity warning)
@@ -100,6 +124,12 @@ package P {
             (range (start 23 8) (end 23 20))
           )
         )
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 26 4) (end 28 5))
       )
       (diagnostic
         (severity warning)
@@ -128,6 +158,12 @@ package P {
             (range (start 24 8) (end 24 20))
           )
         )
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 29 4) (end 32 5))
       )
       (diagnostic
         (severity warning)
@@ -152,6 +188,18 @@ package P {
   (document "memory://snapshot/repeated_redefinition_target_scope.md"
     (diagnostics
       (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 5 4) (end 7 5))
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 8 4) (end 11 5))
+      )
+      (diagnostic
         (severity warning)
         (code "duplicate_namespace_member")
         (source "semantic")
@@ -164,6 +212,12 @@ package P {
         )
       )
       (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 12 4) (end 16 5))
+      )
+      (diagnostic
         (severity warning)
         (code "duplicate_namespace_member")
         (source "semantic")
@@ -174,6 +228,12 @@ package P {
             (range (start 13 8) (end 13 24))
           )
         )
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 17 4) (end 21 5))
       )
       (diagnostic
         (severity warning)
@@ -198,6 +258,12 @@ package P {
             (range (start 23 8) (end 23 20))
           )
         )
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 26 4) (end 28 5))
       )
       (diagnostic
         (severity warning)
@@ -226,6 +292,12 @@ package P {
             (range (start 24 8) (end 24 20))
           )
         )
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 29 4) (end 32 5))
       )
       (diagnostic
         (severity warning)

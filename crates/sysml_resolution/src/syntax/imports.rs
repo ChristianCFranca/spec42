@@ -143,11 +143,24 @@ fn scope_of(shape: &ImportShape) -> ImportScope {
     match shape {
         ImportShape::Membership {
             recursive_suffix: Some(_),
+        }
+        | ImportShape::Filter {
+            wildcard_suffix: Some(_),
+            recursive_suffix: Some(_),
+            ..
         } => ImportScope::Recursive,
         ImportShape::Membership {
             recursive_suffix: None,
         }
-        | ImportShape::Filter { .. } => ImportScope::Element,
+        | ImportShape::Filter {
+            wildcard_suffix: None,
+            ..
+        } => ImportScope::Element,
+        ImportShape::Filter {
+            wildcard_suffix: Some(_),
+            recursive_suffix: None,
+            ..
+        } => ImportScope::Members,
         ImportShape::Namespace {
             recursive_suffix: Some(_),
             ..

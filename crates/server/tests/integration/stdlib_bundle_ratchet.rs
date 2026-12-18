@@ -33,9 +33,18 @@ const EXPECTED_DOCUMENT_COUNT: usize = 94;
 // These are warnings for unproven refinements, never errors on normative library content.
 // Seven defaults narrow generic numeric results; ShapeItems::Pyramid::wallNumber additionally
 // needs positivity from geometric constraints. Canonical refinement proofs are tracked in #437.
+//
+// One error is a real defect of the pinned `2026-04` library: `Flows::Message` inherits the
+// KerML ends of `Transfers::Transfer` without redefining them as usages, which the Pilot's
+// `validateFlowDefinitionEndsAreUsages` rejects. Later library releases (the one the Pilot
+// 0.64.0 ships) add `end occurrence source/target` to `Message`; drop this entry on that bump.
+//
+// SI::MagneticDipoleMomentUnit names a unit that two `*` imports supply; the pilot accepts it,
+// so the ambiguity is guidance (ambiguous_imported_name), not an error.
 const EXPECTED_DIAGNOSTICS: &[(&str, usize)] = &[
-    ("ambiguous_reference", 2),
+    ("ambiguous_imported_name", 2),
     ("attribute_value_type_mismatch", 8),
+    ("flow_definition_end_not_usage", 1),
 ];
 
 fn base_cli() -> Cli {
@@ -201,13 +210,13 @@ fn bundled_standard_library_diagnostic_inventory_is_ratcheted() {
 
         assert_eq!(
             report.summary.error_count,
-            2,
+            1,
             "bundled standard-library errors changed:\n  {}",
             offenders.join("\n  ")
         );
         assert_eq!(
             report.summary.warning_count,
-            8,
+            10,
             "bundled standard-library warnings changed:\n  {}",
             offenders.join("\n  ")
         );

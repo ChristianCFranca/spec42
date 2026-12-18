@@ -30,6 +30,9 @@ members = [
   "tools/resolution_benchmark",
   "tools/semantic_benchmark",
 ]
+# The vendored parser keeps its own Cargo.lock, tests and snapshot driver (`cargo test` and
+# `cargo snapshot check` inside its directory).
+exclude = ["vendor/sysml-v2-parser"]
 
 [workspace.package]
 version = "0.65.1"
@@ -51,7 +54,9 @@ clap = { version = "4", features = ["derive"] }
 petgraph = { version = "0.8", features = ["serde-1"] }
 sha2 = "0.11"
 blake3 = "1"
-sysml-v2-parser = { git = "https://github.com/elan8/sysml-v2-parser.git", rev = "eb6cf5bcadd68073ffe89e3e93fda7bb5d312ed8", features = ["serde"] }
+# Fork: vendored copy of elan8/sysml-v2-parser (upstream rev eb6cf5b) with the fork's parser fixes.
+# See FORK.md, "Parser vendorizado".
+sysml-v2-parser = { path = "vendor/sysml-v2-parser", features = ["serde"] }
 ts-rs = { version = "12", features = ["serde-compat", "serde-json-impl"] }
 toml = "0.9"
 walkdir = "2"

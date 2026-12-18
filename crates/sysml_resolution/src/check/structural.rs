@@ -556,6 +556,8 @@ impl<D> SemanticModel<D> {
         self.collect_implied_structural_rules(document, diagnostics)?;
         self.collect_control_node_succession_rules(document, diagnostics)?;
         self.collect_end_feature_rules(declared, diagnostics)?;
+        self.collect_connector_end_access_rules(document, diagnostics)?;
+        self.collect_connection_end_rules(declared, diagnostics)?;
         self.collect_feature_rules(document, declared, diagnostics)?;
         Ok(())
     }
@@ -687,11 +689,31 @@ impl<D> SemanticModel<D> {
                 )?);
             }
             if requires_exactly_two_ends(declaration.kind) && ends > 2 {
-                diagnostics.push(self.declaration_diagnostic(
-                    id,
-                    DiagnosticCode::InvalidBinaryConnectionLikeEndCount,
-                    DiagnosticSeverity::Warning,
-                )?);
+                // SysML 8.3.?? `validateFlowDefinitionConnectionEnds`: a flow definition has at
+                // most two ends. As the Pilot does, the error is placed on each owned end past
+                // the second, or on the definition when the excess ends are inherited. An
+                // allocation definition's limit is this tool's own rule and stays a warning.
+                let owned = self.storage.owned_end_features(id);
+                if declaration.kind == DeclarationKind::FlowDefinition && owned.len() > 2 {
+                    for record in &owned[2..] {
+                        let mut diagnostic = self.end_diagnostic(
+                            record.end,
+                            DiagnosticCode::InvalidBinaryConnectionLikeEndCount,
+                        )?;
+                        diagnostic.severity = DiagnosticSeverity::Error;
+                        diagnostics.push(diagnostic);
+                    }
+                } else {
+                    diagnostics.push(self.declaration_diagnostic(
+                        id,
+                        DiagnosticCode::InvalidBinaryConnectionLikeEndCount,
+                        if declaration.kind == DeclarationKind::FlowDefinition {
+                            DiagnosticSeverity::Error
+                        } else {
+                            DiagnosticSeverity::Warning
+                        },
+                    )?);
+                }
             }
         }
         Ok(())
@@ -837,10 +859,13 @@ impl<D> SemanticModel<D> {
             // A dotted target (`subsets a.b`) subsets the implicit feature chain, whose featuring
             // types are its first chaining feature's; the settled target is only the chain's last
             // feature, so it is not the subsetted feature this rule compares.
+            // A connector end's reference subsetting is judged, chain or not, by the connector-end
+            // rule ([`crate::check::access`]).
             if matches!(
                 reference.kind,
                 ReferenceKind::Subsetting | ReferenceKind::References
             ) && !reference.flags.dotted
+                && !self.is_connector_end_feature(reference.source)
                 && self.subsetting_target_not_accessible(reference.source, target)
             {
                 diagnostics.push(self.reference_diagnostic(
@@ -1136,15 +1161,38 @@ impl<D> SemanticModel<D> {
         {
             codes.push(DiagnosticCode::RedefinitionEndMismatch);
         }
-        // Only authored directions are compared. Effective direction under port conjugation is not
-        // a published fact, so a feature that inherits its direction rather than declaring one
-        // leaves this question unanswered rather than answered from a missing operand.
+        // Only authored directions are compared, so a feature that inherits its direction rather
+        // than declaring one leaves this question unanswered rather than answered from a missing
+        // operand.
         let direction = |declaration: DeclarationId| {
             self.storage
                 .declaration_facts(declaration)
                 .and_then(|facts| facts.direction)
         };
-        if let (Some(actual), Some(expected)) = (direction(source), direction(target)) {
+        // KerML 8.3.3.3.8 `validateRedefinitionDirectionConformance` compares against
+        // `featuringType.directionOf(redefinedFeature)`, and `directionOf` reverses `in` and `out`
+        // through a conjugation (KerML 8.3.3.1.10, SysML 8.3.12.2). So a port typed `~PD` that
+        // redefines a feature `PD` declares `out` must redefine it as `in`.
+        let seen_through_conjugation = || {
+            let owner = |declaration: DeclarationId| {
+                self.storage
+                    .declaration(declaration)
+                    .and_then(|declaration| declaration.owner)
+            };
+            let (Some(redefining_owner), Some(definition)) = (owner(source), owner(target)) else {
+                return false;
+            };
+            self.kind_of(definition) == Some(DeclarationKind::PortDefinition)
+                && self.typed_through_conjugation(redefining_owner, definition)
+        };
+        let expected_direction = |declaration: DeclarationId| {
+            direction(declaration).map(|expected| match expected {
+                ParameterDirection::In if seen_through_conjugation() => ParameterDirection::Out,
+                ParameterDirection::Out if seen_through_conjugation() => ParameterDirection::In,
+                other => other,
+            })
+        };
+        if let (Some(actual), Some(expected)) = (direction(source), expected_direction(target)) {
             if !direction_conforms(actual, expected) {
                 codes.push(DiagnosticCode::RedefinitionDirectionMismatch);
             }

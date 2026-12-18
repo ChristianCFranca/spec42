@@ -74,12 +74,6 @@ package PartTest {
       )
       (diagnostic
         (severity warning)
-        (code "unsupported_part_definition_member")
-        (source "semantic")
-        (range (start 22 2) (end 22 15))
-      )
-      (diagnostic
-        (severity warning)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 24 25) (end 24 39))
@@ -115,7 +109,7 @@ package PartTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness unsupported-syntax) (has-evaluation true) (source-digest "blake3:211c1860ae4b74e63a4ba19cf64b1230f8eac81916c4023dd603d4f1a5582bac"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:211c1860ae4b74e63a4ba19cf64b1230f8eac81916c4023dd603d4f1a5582bac"))
   (declarations
     (declaration (id (node (document "memory://snapshot/part_test.md") (qualified-name "PartTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/part_test.md") (qualified-name "PartTest::A"))) (kind part-def) (membership (kind owning) (visibility public)))
@@ -135,6 +129,7 @@ package PartTest {
     (declaration (id (node (document "memory://snapshot/part_test.md") (path (named (kind package) (name "PartTest")) (named (kind part-def) (name "B")) (anonymous (kind succession-flow) (ordinal 0)) (anonymous (kind flow-end) (ordinal 1))))) (kind flow-end) (membership (kind feature) (visibility default)) (facts (positional-end 1)))
     (declaration (id (node (document "memory://snapshot/part_test.md") (path (named (kind package) (name "PartTest")) (named (kind part-def) (name "B")) (anonymous (kind succession-flow) (ordinal 0)) (anonymous (kind flow-end) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (kind kerml-feature) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/part_test.md") (path (named (kind package) (name "PartTest")) (named (kind part-def) (name "B")) (anonymous (kind succession-flow) (ordinal 0)) (anonymous (kind flow-end) (ordinal 1)) (anonymous (kind kerml-feature) (ordinal 0))))) (kind kerml-feature) (membership (kind feature) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/part_test.md") (qualified-name "PartTest::B::P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/part_test.md") (qualified-name "PartTest::B::a"))) (kind part) (membership (kind feature) (visibility public)) (facts (modifiers abstract) (multiplicity (lower 1) (upper 2))) (authored (membership (kind feature) (visibility public)) (relationships (featureTyping (reference "A")))))
     (declaration (id (node (document "memory://snapshot/part_test.md") (qualified-name "PartTest::B::a1"))) (kind action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
     (declaration (id (node (document "memory://snapshot/part_test.md") (path (named (kind package) (name "PartTest")) (named (kind part-def) (name "B")) (named (kind action) (name "a1")) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (authored (membership (kind feature) (visibility default)) (relationships (expressionOperand (reference "S")) (acceptVia (reference "x")))))

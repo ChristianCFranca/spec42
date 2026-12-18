@@ -32,7 +32,7 @@ use crate::resolve::results::ResolutionResults;
 use sysml_contract::ElementKind;
 
 /// Whether a declaration is a KerML `Connector` (including its SysML usage forms).
-fn is_connector(kind: crate::model::DeclarationKind) -> bool {
+pub(crate) fn is_connector(kind: crate::model::DeclarationKind) -> bool {
     matches!(
         element_kind(kind),
         ElementKind::Connector

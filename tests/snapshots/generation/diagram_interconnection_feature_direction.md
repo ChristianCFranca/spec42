@@ -32,12 +32,6 @@ package Feed {
 (fixture-diagnostics
   (document "memory://snapshot/model.sysml"
     (diagnostics
-      (diagnostic
-        (severity warning)
-        (code "unresolved_reference")
-        (source "semantic")
-        (range (start 11 16) (end 11 27))
-      )
     )
   )
 )
@@ -112,7 +106,7 @@ package Feed {
       (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::system")))))
     (reference (id (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Feed")) (named (kind part) (name "system")) (anonymous (kind bare-connect) (ordinal 0))))) (kind memberAccessOperand) (ordinal 0))
       (authored-target "source::feed")
-      (outcome (status unresolved)))
+      (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Source::feed")))))
     (reference (id (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Feed")) (named (kind part) (name "system")) (anonymous (kind bare-connect) (ordinal 0))))) (kind memberAccessOperand) (ordinal 1))
       (authored-target "load::feed")
       (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Load::feed")))))
@@ -134,6 +128,7 @@ package Feed {
     (relationship (kind typing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Supply::volts"))) (target (node (document "memory://snapshot/sysml.library/scalar_values.md") (qualified-name "ScalarValues::Real"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Supply::volts"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::links"))) (target (node (document "memory://snapshot/sysml.library/standard_view_definitions.md") (qualified-name "StandardViewDefinitions::InterconnectionView"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::links"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind viewExpose) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Feed")) (named (kind view) (name "links")) (anonymous (kind expose) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::system"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Feed")) (named (kind view) (name "links")) (anonymous (kind expose) (ordinal 0))))) (kind viewExpose) (ordinal 0)))
+    (relationship (kind memberAccessOperand) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Feed")) (named (kind part) (name "system")) (anonymous (kind bare-connect) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Source::feed"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Feed")) (named (kind part) (name "system")) (anonymous (kind bare-connect) (ordinal 0))))) (kind memberAccessOperand) (ordinal 0)))
     (relationship (kind memberAccessOperand) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Feed")) (named (kind part) (name "system")) (anonymous (kind bare-connect) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Load::feed"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Feed")) (named (kind part) (name "system")) (anonymous (kind bare-connect) (ordinal 0))))) (kind memberAccessOperand) (ordinal 1)))
     (relationship (kind typing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::system::load"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Load"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::system::load"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::system::source"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Source"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::system::source"))) (kind featureTyping) (ordinal 0)))
@@ -522,7 +517,7 @@ package Feed {
 # CONNECTIONS
 ~~~sexpr
 (connections
-  (connector (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Feed")) (named (kind part) (name "system")) (anonymous (kind bare-connect) (ordinal 0))))) (kind connection) (end bare (feature-chain (root (node (document "memory://snapshot/sysml.library/links.md") (qualified-name "Links::BinaryLink::source"))) (terminal unresolved) (path (node (document "memory://snapshot/sysml.library/links.md") (qualified-name "Links::BinaryLink::source")) unresolved) "source::feed")) (end bare (feature-chain (root (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::system::load"))) (terminal (resolved (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Load::feed")))) (path (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::system::load")) (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Load::feed"))) "load::feed")))
+  (connector (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Feed")) (named (kind part) (name "system")) (anonymous (kind bare-connect) (ordinal 0))))) (kind connection) (end bare (feature-chain (root (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::system::source"))) (terminal (resolved (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Source::feed")))) (path (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::system::source")) (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Source::feed"))) "source::feed")) (end bare (feature-chain (root (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::system::load"))) (terminal (resolved (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Load::feed")))) (path (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::system::load")) (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Load::feed"))) "load::feed")))
 )
 ~~~
 # NAVIGATION
@@ -590,7 +585,7 @@ package Feed {
   )
   (query (document "memory://snapshot/model.sysml") (range (start 11 16) (end 11 27)) (probe (position 11 16))
     (reference (id (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Feed")) (named (kind part) (name "system")) (anonymous (kind bare-connect) (ordinal 0))))) (kind memberAccessOperand) (ordinal 0) (authored-target "source::feed")
-      (outcome (status unresolved)))
+      (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Feed::Source::feed")))))
     )
   )
   (query (document "memory://snapshot/model.sysml") (range (start 11 31) (end 11 40)) (probe (position 11 31))
@@ -892,6 +887,12 @@ package Feed {
     },
     {
       "kind": "relationship",
+      "ordinal": 8,
+      "relationshipKind": "connection",
+      "source": 6
+    },
+    {
+      "kind": "relationship",
       "ordinal": 22,
       "relationshipKind": "typing",
       "source": 6
@@ -988,13 +989,8 @@ package Feed {
     "source": 18
   },
   "completeness": {
-    "status": "incomplete",
-    "reasons": [
-      {
-        "code": "relationship-unresolved",
-        "relationshipKind": "connectorEnd"
-      }
-    ]
+    "status": "complete",
+    "reasons": []
   },
   "projection": {
     "edges": [
@@ -1003,7 +999,7 @@ package Feed {
         "navigation": 13,
         "origin": 2,
         "provenance": "authored",
-        "reference": 21,
+        "reference": 22,
         "source": 0,
         "target": 2
       },
@@ -1012,7 +1008,7 @@ package Feed {
         "navigation": 6,
         "origin": 3,
         "provenance": "implied",
-        "reference": 26,
+        "reference": 27,
         "source": 2,
         "target": 3
       },
@@ -1021,7 +1017,7 @@ package Feed {
         "navigation": 8,
         "origin": 4,
         "provenance": "implied",
-        "reference": 27,
+        "reference": 28,
         "source": 2,
         "target": 4
       },
@@ -1030,7 +1026,7 @@ package Feed {
         "navigation": 11,
         "origin": 5,
         "provenance": "authored",
-        "reference": 22,
+        "reference": 23,
         "source": 0,
         "target": 5
       },
@@ -1039,7 +1035,7 @@ package Feed {
         "navigation": 4,
         "origin": 6,
         "provenance": "implied",
-        "reference": 29,
+        "reference": 30,
         "source": 5,
         "target": 6
       },
@@ -1048,7 +1044,7 @@ package Feed {
         "navigation": 0,
         "origin": 7,
         "provenance": "implied",
-        "reference": 30,
+        "reference": 31,
         "source": 5,
         "target": 7
       },
@@ -1057,7 +1053,7 @@ package Feed {
         "navigation": 2,
         "origin": 8,
         "provenance": "implied",
-        "reference": 31,
+        "reference": 32,
         "source": 5,
         "target": 8
       },
@@ -1066,9 +1062,18 @@ package Feed {
         "navigation": 15,
         "origin": 1,
         "provenance": "authored",
-        "reference": 23,
+        "reference": 24,
         "source": 0,
         "target": 1
+      },
+      {
+        "kind": "connector",
+        "navigation": 16,
+        "origin": 1,
+        "provenance": "authored",
+        "reference": 18,
+        "source": 7,
+        "target": 3
       }
     ],
     "exposedRoots": [
@@ -1084,7 +1089,25 @@ package Feed {
         2,
         5
       ],
-      "portFamilies": [],
+      "portFamilies": [
+        {
+          "connectors": [
+            1
+          ],
+          "general": [
+            {
+              "label": "Supply",
+              "reference": 9
+            }
+          ],
+          "types": [
+            {
+              "label": "Supply",
+              "reference": 9
+            }
+          ]
+        }
+      ],
       "ports": [
         3,
         4,
@@ -1348,7 +1371,7 @@ package Feed {
         "kind": "typing",
         "navigation": 14,
         "provenance": "authored",
-        "reference": 28,
+        "reference": 29,
         "source": 2,
         "target": {
           "reference": 1,
@@ -1381,7 +1404,7 @@ package Feed {
         "kind": "typing",
         "navigation": 12,
         "provenance": "authored",
-        "reference": 32,
+        "reference": 33,
         "source": 5,
         "target": {
           "reference": 5,
@@ -1392,7 +1415,7 @@ package Feed {
         "kind": "typing",
         "navigation": 5,
         "provenance": "authored",
-        "reference": 20,
+        "reference": 21,
         "source": 6,
         "target": {
           "reference": 4,
@@ -1403,7 +1426,7 @@ package Feed {
         "kind": "typing",
         "navigation": 1,
         "provenance": "authored",
-        "reference": 18,
+        "reference": 19,
         "source": 7,
         "target": {
           "reference": 9,
@@ -1414,7 +1437,7 @@ package Feed {
         "kind": "typing",
         "navigation": 3,
         "provenance": "authored",
-        "reference": 19,
+        "reference": 20,
         "source": 8,
         "target": {
           "reference": 0,
@@ -1425,17 +1448,18 @@ package Feed {
         "kind": "memberAccessOperand",
         "navigation": 16,
         "provenance": "authored",
-        "reference": 24,
+        "reference": 25,
         "source": 1,
         "target": {
-          "status": "unresolved"
+          "node": 7,
+          "status": "resolved"
         }
       },
       {
         "kind": "memberAccessOperand",
         "navigation": 17,
         "provenance": "authored",
-        "reference": 25,
+        "reference": 26,
         "source": 1,
         "target": {
           "node": 3,

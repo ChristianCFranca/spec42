@@ -114,13 +114,13 @@ impl SemanticModelBuilder {
             PartDefBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
             }
+            // A definition body admits any `DefinitionMember`, packages included (PartTest.sysml
+            // `part def C { package P { } }`).
             PartDefBodyElement::Package(node) => {
-                // New upstream member kind: kept visible as unsupported rather than dropped.
-                self.push_unsupported(document, UnsupportedFamily::PartDefinitionMember, node.span);
+                self.lower_package(document, Some(declaration), node)?;
             }
             PartDefBodyElement::LibraryPackage(node) => {
-                // New upstream member kind: kept visible as unsupported rather than dropped.
-                self.push_unsupported(document, UnsupportedFamily::PartDefinitionMember, node.span);
+                self.lower_library_package(document, Some(declaration), node)?;
             }
             PartDefBodyElement::AttributeDef(attribute) => {
                 self.lower_attribute_def(document, Some(declaration), attribute)?;
@@ -691,8 +691,12 @@ impl SemanticModelBuilder {
             PartUsageBodyElement::SuccessionUsage(node) => {
                 self.lower_succession_usage(document, owner, family, node)?;
             }
-            PartUsageBodyElement::MetadataKeywordUsage(_)
-            | PartUsageBodyElement::IncludeUseCase(_) => {
+            // `IncludeUseCaseUsage` is a `PerformActionUsage`, a `BehaviorUsageMember` every part
+            // body admits (UseCaseTest.sysml `part system : System { include uc2; }`).
+            PartUsageBodyElement::IncludeUseCase(node) => {
+                self.lower_include_use_case(document, owner, node)?;
+            }
+            PartUsageBodyElement::MetadataKeywordUsage(_) => {
                 self.push_unsupported(document, family, element.span)
             }
         }
@@ -1101,6 +1105,8 @@ impl SemanticModelBuilder {
     ) -> Result<(), ConstructionError> {
         let name = self.intern_declaration_name(document, node.value.name)?;
         let short_name = self.intern_short_name(document, node.value.short_name)?;
+        let (is_abstract, variation) =
+            definition_prefix_node_modifiers(node.value.definition_prefix.as_ref());
         let declaration = self.push_typed_declaration(
             document,
             owner,
@@ -1110,6 +1116,8 @@ impl SemanticModelBuilder {
             DeclarationFacts {
                 short_name,
                 modifiers: DeclarationModifiers {
+                    is_abstract,
+                    variation,
                     ordered: node.value.multiplicity_modifiers.is_ordered(),
                     nonunique: !node.value.multiplicity_modifiers.is_unique(),
                     ..DeclarationModifiers::default()
@@ -1177,8 +1185,12 @@ impl SemanticModelBuilder {
                 )?;
             }
             AttributeBodyElement::VariantUsage(node) => {
-                // New upstream member kind: kept visible as unsupported rather than dropped.
-                self.push_unsupported(document, UnsupportedFamily::AttributeMember, node.span);
+                self.lower_variant_usage(
+                    document,
+                    owner,
+                    UnsupportedFamily::AttributeMember,
+                    node,
+                )?;
             }
             AttributeBodyElement::Annotating(member) => {
                 self.lower_annotating_member(

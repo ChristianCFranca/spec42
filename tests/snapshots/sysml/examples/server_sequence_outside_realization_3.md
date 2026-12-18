@@ -220,18 +220,6 @@ package ServerSequenceOutsideRealization_3 {
       )
       (diagnostic
         (severity warning)
-        (code "redefinition_direction_mismatch")
-        (source "semantic")
-        (range (start 31 16) (end 31 23))
-        (related-information
-          (related
-            (uri "memory://snapshot/server_sequence_outside_realization_3.md")
-            (range (start 8 3) (end 8 28))
-          )
-        )
-      )
-      (diagnostic
-        (severity warning)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 36 23) (end 36 30))
@@ -337,30 +325,6 @@ package ServerSequenceOutsideRealization_3 {
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 100 23) (end 100 29))
-      )
-      (diagnostic
-        (severity warning)
-        (code "redefinition_direction_mismatch")
-        (source "semantic")
-        (range (start 103 16) (end 103 25))
-        (related-information
-          (related
-            (uri "memory://snapshot/server_sequence_outside_realization_3.md")
-            (range (start 12 3) (end 12 32))
-          )
-        )
-      )
-      (diagnostic
-        (severity warning)
-        (code "redefinition_direction_mismatch")
-        (source "semantic")
-        (range (start 104 15) (end 104 22))
-        (related-information
-          (related
-            (uri "memory://snapshot/server_sequence_outside_realization_3.md")
-            (range (start 13 3) (end 13 29))
-          )
-        )
       )
       (diagnostic
         (severity warning)
@@ -2499,6 +2463,14 @@ package ServerSequenceOutsideRealization_3 {
   (contextual (context (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::publishing"))) (element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::publishing::publication"))) (outcome unresolved))
   (contextual (context (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::publishing"))) (element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::publishing::topic"))) (outcome unresolved))
   (contextual (context (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::subscribing"))) (element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::subscribing::topic"))) (outcome unresolved))
+  (contextual (context (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (path (named (kind package) (name "ServerSequenceOutsideRealization_3")) (named (kind part) (name "realization_2")) (anonymous (kind part) (ordinal 0)) (anonymous (kind occurrence) (ordinal 0))))) (element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::producer_3::producerBehavior::publish::request"))) (effective-element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::producer_3::producerBehavior::publish::request"))) (authored-element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::producer_3::producerBehavior::publish::request"))) (outcome resolved) (result-typing (status unsupported)) (evaluation non-constant) (unsupported (feature-reference "someTopic" (target (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::producer_3::someTopic")))) (feature-reference "somePublication" (target (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::producer_3::somePublication"))))))
+  (contextual (context (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (path (named (kind package) (name "ServerSequenceOutsideRealization_3")) (named (kind part) (name "realization_2")) (anonymous (kind part) (ordinal 1)) (anonymous (kind occurrence) (ordinal 0))))) (element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::subscribing::topic"))) (outcome unresolved))
+  (contextual (context (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (path (named (kind package) (name "ServerSequenceOutsideRealization_3")) (named (kind part) (name "realization_2")) (anonymous (kind part) (ordinal 1)) (anonymous (kind occurrence) (ordinal 1))))) (element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::publishing::publication"))) (outcome unresolved))
+  (contextual (context (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (path (named (kind package) (name "ServerSequenceOutsideRealization_3")) (named (kind part) (name "realization_2")) (anonymous (kind part) (ordinal 1)) (anonymous (kind occurrence) (ordinal 1))))) (element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::publishing::topic"))) (outcome unresolved))
+  (contextual (context (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (path (named (kind package) (name "ServerSequenceOutsideRealization_3")) (named (kind part) (name "realization_2")) (anonymous (kind part) (ordinal 1)) (anonymous (kind occurrence) (ordinal 2))))) (element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::delivering::publication"))) (effective-element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::delivering::publication"))) (authored-element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::delivering::publication"))) (outcome resolved) (result-typing (status unresolved)) (evaluation unresolved-operand) (feature-reference "publishing::publication" (target (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::publishing::publication")))))
+  (contextual (context (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (path (named (kind package) (name "ServerSequenceOutsideRealization_3")) (named (kind part) (name "realization_2")) (anonymous (kind part) (ordinal 1)) (anonymous (kind occurrence) (ordinal 2))))) (element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::delivering::response"))) (effective-element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::delivering::response"))) (authored-element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::delivering::response"))) (outcome resolved) (result-typing (status unsupported)) (evaluation non-constant) (unsupported (feature-reference "publication" (target (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::delivering::publication"))))))
+  (contextual (context (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (path (named (kind package) (name "ServerSequenceOutsideRealization_3")) (named (kind part) (name "realization_2")) (anonymous (kind part) (ordinal 1)) (anonymous (kind occurrence) (ordinal 2))))) (element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::delivering::topic"))) (effective-element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::delivering::topic"))) (authored-element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::delivering::topic"))) (outcome resolved) (result-typing (status unresolved)) (evaluation unresolved-operand) (feature-reference "subscribing::topic" (target (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::server_3::serverBehavior::subscribing::topic")))))
+  (contextual (context (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (path (named (kind package) (name "ServerSequenceOutsideRealization_3")) (named (kind part) (name "realization_2")) (anonymous (kind part) (ordinal 2)) (anonymous (kind occurrence) (ordinal 0))))) (element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::consumer_3::consumerBehavior::subscribe::request"))) (effective-element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::consumer_3::consumerBehavior::subscribe::request"))) (authored-element (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::consumer_3::consumerBehavior::subscribe::request"))) (outcome resolved) (result-typing (status unsupported)) (evaluation non-constant) (unsupported (feature-reference "myTopic" (target (node (document "memory://snapshot/server_sequence_outside_realization_3.md") (qualified-name "ServerSequenceOutsideRealization_3::Configuration::consumer_3::myTopic"))))))
 )
 ~~~
 # CONNECTIONS

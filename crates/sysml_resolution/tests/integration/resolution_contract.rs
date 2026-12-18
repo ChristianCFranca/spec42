@@ -4094,7 +4094,9 @@ fn a_seeded_publication_matches_an_unseeded_one_for_feature_conformance() {
         seeded, unseeded,
         "feature-conformance decisions must not depend on library-stratum reuse"
     );
-    for code in ["incompatible_type_kind", "specialization_cycle"] {
+    // `part wrong : Lib::Mass` is a part typed by an attribute definition, which the usage-type
+    // rule owns (it reads the library declaration's metaclass).
+    for code in ["invalid_usage_type", "specialization_cycle"] {
         assert!(
             seeded.contains(code),
             "the parity workspace must actually exercise {code}, got: {seeded}"

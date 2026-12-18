@@ -451,6 +451,9 @@ pub(crate) struct DeclarationFacts {
     /// This UseCaseUsage is declared inline by `include use case`, so it is an
     /// IncludeUseCaseUsage that includes itself.
     pub(crate) is_included_use_case: bool,
+    /// This FlowUsage is declared with `message`: its ends are the event occurrences of a
+    /// SysML `MessageEvent`, not KerML FlowEnds, so the flow-end rules do not apply to them.
+    pub(crate) is_message: bool,
     /// This annotating element is the owned annotating element of an Annotation owned by a
     /// relationship body (KerML `RelationshipBody`, `ownedRelationship += OwnedAnnotation`),
     /// not an owned member of a namespace.
@@ -1251,10 +1254,10 @@ pub(crate) struct AuthoredReference {
     /// lookup at an owned expression result or resolved callee/cast. Later boundaries
     /// replace the preceding feature's scope with the resolved cast target.
     pub(crate) member_access_narrowings: Box<[MemberAccessNarrowing]>,
-    /// For a dotted feature chain (`a::b.c`), the zero-based index of the last path segment of
-    /// each KerML chaining feature, in order: a `.` separator ends a chaining feature, while `::`
-    /// qualifies within one. Read from the parser's typed separators; empty for an undotted
-    /// reference.
+    /// For a dotted feature chain (`a::b.c`) or a member-access operand (each chain entry one
+    /// hop), the zero-based index of the last path segment of each KerML chaining feature, in
+    /// order: a `.` separator ends a chaining feature, while `::` qualifies within one. Read from
+    /// the parser's typed separators; empty for an undotted reference.
     pub(crate) chaining_feature_ends: Box<[u32]>,
     pub(crate) span: Span,
 }
