@@ -205,18 +205,6 @@ package Filters {
     (diagnostics
       (diagnostic
         (severity warning)
-        (code "package_shadows_library")
-        (source "semantic")
-        (range (start 8 4) (end 12 5))
-        (related-information
-          (related
-            (uri "memory://snapshot/sysml.library/parts.md")
-            (range (start 0 0) (end 80 1))
-          )
-        )
-      )
-      (diagnostic
-        (severity warning)
         (code "filter_condition_not_model_level_evaluable")
         (source "semantic")
         (range (start 24 42) (end 24 84))
