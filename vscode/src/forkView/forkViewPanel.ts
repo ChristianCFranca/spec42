@@ -1,5 +1,6 @@
-// The fork's view panel: the canonical diagram product of one view and its specification,
-// drawn by `view-renderer` (ELK layout, the fork's SVG and design tokens) inside a webview.
+// The fork's view surfaces: the canonical diagram product of one view and its specification,
+// drawn by `view-renderer` (ELK layout, the fork's SVG and design tokens) inside a webview. The
+// same host drives the "Views" entry of the Spec42 side bar and the editor panel.
 //
 // The extension host only asks the server: `spec42/diagramPresentation` for the catalog and
 // the product, `spec42/viewSpecification` for what the view exposes, filters and renders. The
@@ -18,9 +19,18 @@ import type { DiagramProduct } from "../generated/diagram-product/DiagramProduct
 import type { ViewSpecificationParams } from "../generated/view-specification/ViewSpecificationParams";
 import type { ViewSpecificationResult } from "../generated/view-specification/ViewSpecificationResult";
 import { VIEW_SPECIFICATION_METHOD } from "../generated/view-specification/schemaVersion";
-import type { ForkViewHostMessage, ForkViewOption, ForkViewWebviewMessage } from "./forkViewProtocol";
+import type { ForkViewHostMessage, ForkViewOption, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
 
 const PANEL_TYPE = "spec42.forkView";
+/** The fork's "Views" entry in the Spec42 side bar (package.json `views`). */
+export const FORK_VIEW_ID = "spec42ForkView";
+/** `spec42.views.theme`: the drawing's theme, `auto` following the editor. */
+const THEME_SECTION = "spec42.views";
+const THEME_KEY = "theme";
+/** `spec42.views.showOriginal`: also list upstream Spec42's views; the fork's are the default. */
+const SHOW_ORIGINAL_KEY = "showOriginal";
+/** Refreshes a requested view may wait to be listed, as after Create View declared it. */
+const PENDING_VIEW_REFRESHES = 4;
 const MODEL_GLOB = "**/*.{sysml,kerml}";
 
 function isModelDocument(document: vscode.TextDocument | undefined): document is vscode.TextDocument {
@@ -40,54 +50,96 @@ export function productNodeSource(product: DiagramProduct, node: number): { uri:
   return source && document ? { uri: document.uri, range: source.range } : undefined;
 }
 
-class ForkViewPanel implements vscode.Disposable {
+function themePreference(): ForkViewThemePreference {
+  const value = vscode.workspace.getConfiguration(THEME_SECTION).get<string>(THEME_KEY);
+  return value === "light" || value === "dark" ? value : "auto";
+}
+
+/** Whether upstream Spec42's own views stay in use instead of the fork's. */
+export function showsOriginalViews(): boolean {
+  return vscode.workspace.getConfiguration(THEME_SECTION).get<boolean>(SHOW_ORIGINAL_KEY) === true;
+}
+
+/** Where the fork's view is shown: a side bar view or an editor panel. */
+interface ForkViewSurface {
+  readonly webview: vscode.Webview;
+  readonly visible: boolean;
+  readonly onDidChangeVisibility: vscode.Event<unknown>;
+  readonly onDidDispose: vscode.Event<void>;
+  /** Names the shown view, `undefined` before one is drawn. */
+  setViewName(name: string | undefined): void;
+}
+
+class ForkViewHost implements vscode.Disposable {
   private readonly disposables: vscode.Disposable[] = [];
   private selection: DiagramSelection | null = null;
   private views: DiagramViewChoice[] = [];
   private product: DiagramProduct | undefined;
   private ticket = 0;
   private refreshTimer: ReturnType<typeof setTimeout> | undefined;
+  /** An analysis finished while the surface was hidden: refresh when it is shown again. */
+  private stale = false;
+  private ready = false;
+  private pendingView: { qualifiedName: string; refreshes: number } | undefined;
+  private disposed = false;
 
   constructor(
-    private readonly panel: vscode.WebviewPanel,
+    private readonly surface: ForkViewSurface,
     private readonly extensionUri: vscode.Uri,
     private readonly handles: LspClientHandles,
     private readonly onDispose: () => void,
   ) {
-    panel.webview.html = this.html();
+    surface.webview.html = this.html();
     this.disposables.push(
-      panel.onDidDispose(() => this.dispose()),
-      panel.webview.onDidReceiveMessage((message: ForkViewWebviewMessage) => void this.receive(message)),
+      surface.onDidDispose(() => this.dispose()),
+      surface.onDidChangeVisibility(() => {
+        if (surface.visible && this.stale) this.scheduleRefresh();
+      }),
+      surface.webview.onDidReceiveMessage((message: ForkViewWebviewMessage) => void this.receive(message)),
       handles.client.onNotification(ANALYSIS_STATUS_CHANGED_METHOD, () => this.scheduleRefresh()),
+      vscode.workspace.onDidChangeConfiguration((event) => {
+        if (event.affectsConfiguration(`${THEME_SECTION}.${THEME_KEY}`)) this.post({ type: "theme", theme: themePreference() });
+      }),
     );
   }
 
-  reveal(): void {
-    this.panel.reveal(vscode.ViewColumn.Beside);
-  }
-
   dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
     if (this.refreshTimer) clearTimeout(this.refreshTimer);
     this.disposables.splice(0).forEach((disposable) => disposable.dispose());
     this.onDispose();
   }
 
+  /** Shows the authored view with this qualified name: at once when listed, else once a
+   * refresh lists it, as after Create View declared it. */
+  showView(qualifiedName: string): void {
+    this.pendingView = { qualifiedName, refreshes: 0 };
+    if (this.ready) this.scheduleRefresh();
+  }
+
   private scheduleRefresh(): void {
     if (this.refreshTimer) clearTimeout(this.refreshTimer);
+    if (!this.surface.visible) {
+      this.stale = true;
+      return;
+    }
     this.refreshTimer = setTimeout(() => void this.refresh(), 150);
   }
 
   private post(message: ForkViewHostMessage): void {
-    void this.panel.webview.postMessage(message);
+    void this.surface.webview.postMessage(message);
   }
 
   private async receive(message: ForkViewWebviewMessage): Promise<void> {
     switch (message.type) {
       case "ready":
+        this.ready = true;
         return this.refresh();
       case "select": {
         const view = this.views.find((candidate) => candidate.handle === message.handle);
         if (!view) return;
+        this.pendingView = undefined;
         this.selection = { kind: view.kind, reference: view.reference };
         return this.refresh();
       }
@@ -95,6 +147,9 @@ class ForkViewPanel implements vscode.Disposable {
         return this.navigate(message.node);
       case "export":
         return this.exportSvg(message.svg, message.name);
+      case "setTheme":
+        await vscode.workspace.getConfiguration(THEME_SECTION).update(THEME_KEY, message.theme, vscode.ConfigurationTarget.Global);
+        return;
       case "error":
         void vscode.window.showErrorMessage(`Spec42 view: ${message.text}`);
         return;
@@ -110,9 +165,24 @@ class ForkViewPanel implements vscode.Disposable {
     return found[0]?.toString();
   }
 
+  /** The selection a pending Show View asks for, once the catalog lists it. */
+  private takePendingView(views: readonly DiagramViewChoice[], selectedHandle: string): DiagramSelection | undefined {
+    const pending = this.pendingView;
+    if (!pending) return undefined;
+    const listed = views.find((view) => view.reference.kind === "qualified-name" && view.reference.qualifiedName === pending.qualifiedName);
+    if (listed) {
+      this.pendingView = undefined;
+      return listed.handle === selectedHandle ? undefined : { kind: listed.kind, reference: listed.reference };
+    }
+    pending.refreshes += 1;
+    if (pending.refreshes >= PENDING_VIEW_REFRESHES) this.pendingView = undefined;
+    return undefined;
+  }
+
   private async refresh(): Promise<void> {
     const ticket = ++this.ticket;
     const current = () => ticket === this.ticket;
+    this.stale = false;
     try {
       await this.handles.clientReadyPromise;
       const projectUri = await this.anchorUri();
@@ -142,8 +212,14 @@ class ForkViewPanel implements vscode.Disposable {
           return this.post({ type: "status", text: "Analysis cancelled.", busy: false });
         case "empty":
           this.views = [];
+          this.surface.setViewName(undefined);
           return this.post({ type: "status", text: "The model declares no views Spec42 can draw.", busy: false });
         case "ready": {
+          const requested = this.takePendingView(result.views, result.selectedHandle);
+          if (requested) {
+            this.selection = requested;
+            return this.refresh();
+          }
           const selected = result.views.find((view) => view.handle === result.selectedHandle);
           const product = JSON.parse(result.productJson) as DiagramProduct;
           if (!selected || product.modelDigest !== result.modelDigest) throw new Error("The diagram presentation response is incoherent.");
@@ -157,7 +233,7 @@ class ForkViewPanel implements vscode.Disposable {
           this.views = result.views;
           this.selection = result.selection;
           this.product = product;
-          this.panel.title = `View: ${selected.name}`;
+          this.surface.setViewName(selected.name);
           return this.post({
             type: "render",
             views: result.views.map(optionOf),
@@ -192,7 +268,7 @@ class ForkViewPanel implements vscode.Disposable {
   }
 
   private html(): string {
-    const webview = this.panel.webview;
+    const webview = this.surface.webview;
     const media = vscode.Uri.joinPath(this.extensionUri, "media", "fork-view");
     const script = webview.asWebviewUri(vscode.Uri.joinPath(media, "fork-view.js"));
     const style = webview.asWebviewUri(vscode.Uri.joinPath(media, "fork-view.css"));
@@ -211,13 +287,14 @@ class ForkViewPanel implements vscode.Disposable {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="${style}">
 <title>View</title></head>
-<body data-fonts="${fonts}">
+<body data-fonts="${fonts}" data-theme-preference="${themePreference()}">
 <header class="fv-toolbar">
   <select id="fv-views" aria-label="View"></select>
   <span class="fv-spacer"></span>
-  <button id="fv-fit" title="Fit to window">Fit</button>
+  <button id="fv-fit" title="Fit the view to the window">Fit</button>
   <button id="fv-actual" title="Actual size">1:1</button>
-  <button id="fv-export" title="Export SVG with embedded fonts">Export SVG</button>
+  <button id="fv-theme" class="fv-icon" title="Switch theme" aria-label="Switch theme"></button>
+  <button id="fv-export" title="Export SVG with embedded fonts">SVG</button>
 </header>
 <div id="fv-status" class="fv-status" role="status"></div>
 <main id="fv-canvas" class="fv-canvas" tabindex="0"><div id="fv-stage" class="fv-stage"></div></main>
@@ -225,19 +302,78 @@ class ForkViewPanel implements vscode.Disposable {
   }
 }
 
-/** Registers `spec42.forkView.open`: one panel, revealed again when it is already open. */
-export function registerForkView(context: vscode.ExtensionContext, handles: LspClientHandles): void {
-  let current: ForkViewPanel | undefined;
+function webviewOptions(extensionUri: vscode.Uri): vscode.WebviewOptions {
+  return { enableScripts: true, localResourceRoots: [vscode.Uri.joinPath(extensionUri, "media", "fork-view")] };
+}
+
+/** The "Views" entry of the Spec42 side bar, drawn by the fork's renderer. */
+class ForkSideBarView implements vscode.WebviewViewProvider, vscode.Disposable {
+  private host: ForkViewHost | undefined;
+  private pendingView: string | undefined;
+
+  constructor(private readonly extensionUri: vscode.Uri, private readonly handles: LspClientHandles) {}
+
+  resolveWebviewView(view: vscode.WebviewView): void {
+    view.webview.options = webviewOptions(this.extensionUri);
+    const surface: ForkViewSurface = {
+      webview: view.webview,
+      get visible() {
+        return view.visible;
+      },
+      onDidChangeVisibility: view.onDidChangeVisibility,
+      onDidDispose: view.onDidDispose,
+      setViewName: (name) => (view.description = name),
+    };
+    this.host = new ForkViewHost(surface, this.extensionUri, this.handles, () => (this.host = undefined));
+    if (this.pendingView) this.host.showView(this.pendingView);
+    this.pendingView = undefined;
+  }
+
+  async open(qualifiedName?: string): Promise<void> {
+    if (qualifiedName) {
+      if (this.host) this.host.showView(qualifiedName);
+      else this.pendingView = qualifiedName;
+    }
+    await vscode.commands.executeCommand(`${FORK_VIEW_ID}.focus`);
+  }
+
+  dispose(): void {
+    this.host?.dispose();
+  }
+}
+
+/** Registers the fork's side bar view and `spec42.forkView.open` (side bar) and
+ * `spec42.forkView.openInEditor` (one editor panel, revealed again when it is open). Returns
+ * the side bar, which upstream's view commands open while `spec42.views.showOriginal` is off. */
+export function registerForkView(context: vscode.ExtensionContext, handles: LspClientHandles): { open(qualifiedName?: string): Promise<void> } {
+  const sideBar = new ForkSideBarView(context.extensionUri, handles);
+  let panel: { reveal(): void; host: ForkViewHost } | undefined;
   context.subscriptions.push(
-    vscode.commands.registerCommand("spec42.forkView.open", () => {
-      if (current) return current.reveal();
-      const panel = vscode.window.createWebviewPanel(PANEL_TYPE, "View", vscode.ViewColumn.Beside, {
-        enableScripts: true,
+    sideBar,
+    vscode.window.registerWebviewViewProvider(FORK_VIEW_ID, sideBar, { webviewOptions: { retainContextWhenHidden: true } }),
+    vscode.commands.registerCommand("spec42.forkView.open", () => sideBar.open()),
+    vscode.commands.registerCommand("spec42.forkView.openInEditor", () => {
+      if (panel) return panel.reveal();
+      const webviewPanel = vscode.window.createWebviewPanel(PANEL_TYPE, "View", vscode.ViewColumn.Beside, {
+        ...webviewOptions(context.extensionUri),
         retainContextWhenHidden: true,
-        localResourceRoots: [vscode.Uri.joinPath(context.extensionUri, "media", "fork-view")],
       });
-      current = new ForkViewPanel(panel, context.extensionUri, handles, () => (current = undefined));
+      const surface: ForkViewSurface = {
+        webview: webviewPanel.webview,
+        get visible() {
+          return webviewPanel.visible;
+        },
+        onDidChangeVisibility: webviewPanel.onDidChangeViewState,
+        onDidDispose: webviewPanel.onDidDispose,
+        setViewName: (name) => (webviewPanel.title = name ? `View: ${name}` : "View"),
+      };
+      const host = new ForkViewHost(surface, context.extensionUri, handles, () => {
+        panel = undefined;
+        webviewPanel.dispose();
+      });
+      panel = { reveal: () => webviewPanel.reveal(vscode.ViewColumn.Beside), host };
     }),
-    { dispose: () => current?.dispose() },
+    { dispose: () => panel?.host.dispose() },
   );
+  return sideBar;
 }
