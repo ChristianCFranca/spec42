@@ -1337,21 +1337,21 @@ pub struct DiagramElement {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub objective_text: Option<String>,
     /// The effective short name (`<'SYS-01'>`), drawn before the name; a requirement's ID.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
     pub short_name: Option<String>,
     /// On a requirement or a concern: the texts of its own `doc` comments, in authored order.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(default)]
     pub documentation: Vec<String>,
     /// On a constraint a requirement owns as `assume` or `require`: `"assumption"` or
     /// `"requirement"` (the OMG `RequirementConstraintKind`).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
     pub requirement_constraint_kind: Option<String>,
     /// The authored result expression of an anonymous assumed constraint.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
     pub assumed_constraint_text: Option<String>,
     /// On a prefix metadata annotation (`#sysReq`): the keyword it adds to its owner's name
     /// compartment, the metadata definition's short name, else its name.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
     pub prefix_keyword: Option<String>,
     /// Authored FeatureTyping for compact labels; not the effective-type closure.
     pub typing: DiagramElementTyping,
