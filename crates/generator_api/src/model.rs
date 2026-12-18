@@ -1512,6 +1512,30 @@ impl GeneratorModelView {
                 self.default_view_summary(handle.to_owned(), view)
             }
         };
+        // Local patch: matrix header labels chosen in the view (labelsById, labelsByIdAndName).
+        let matrix_labels = match &projection.rendering {
+            Some(sysml_query::resolved_slice::DiagramRendering::Matrix { selection, .. }) => {
+                selection.labels
+            }
+            _ => sysml_query::resolved_slice::DiagramMatrixLabels::Name,
+        };
+        let matrix_label = |identity: SymbolId, name: Option<&str>| -> Option<String> {
+            use sysml_query::resolved_slice::DiagramMatrixLabels as Labels;
+            if matrix_labels == Labels::Name {
+                return name.map(str::to_owned);
+            }
+            let short = match self.model.inspection().inspect(identity).answer {
+                QueryAnswer::Resolved(inspection) => {
+                    inspection.short_name.as_deref().map(str::to_owned)
+                }
+                _ => None,
+            };
+            match (matrix_labels, short, name) {
+                (Labels::IdAndName, Some(id), Some(name)) => Some(format!("{id} {name}")),
+                (_, Some(id), _) => Some(id),
+                (_, None, name) => name.map(str::to_owned),
+            }
+        };
         let elements = projection
             .elements
             .iter()
@@ -1523,7 +1547,7 @@ impl GeneratorModelView {
                     .expect("published diagram element"),
                 metaclass: api_metaclass(element.kind),
                 notation_role: diagram_notation_role(element.kind),
-                name: element.name.as_deref().map(str::to_owned),
+                name: matrix_label(element.semantic_id, element.name.as_deref()),
                 typing: match &element.typing {
                     sysml_query::resolved_slice::DiagramElementTyping::Absent => spec42_generator_protocol::DiagramElementTyping::Absent,
                     sysml_query::resolved_slice::DiagramElementTyping::Resolved(targets) => spec42_generator_protocol::DiagramElementTyping::Resolved(targets.iter().map(|target| {
@@ -1550,6 +1574,19 @@ impl GeneratorModelView {
                 compartments: element.compartments.iter().map(|compartment| {
                     Ok(DiagramCompartment {
                         kind: match compartment.kind {
+                            sysml_query::resolved_slice::DiagramCompartmentKind::Subject => DiagramCompartmentKind::Subject,
+                            sysml_query::resolved_slice::DiagramCompartmentKind::Actors => DiagramCompartmentKind::Actors,
+                            sysml_query::resolved_slice::DiagramCompartmentKind::Stakeholders => DiagramCompartmentKind::Stakeholders,
+                            sysml_query::resolved_slice::DiagramCompartmentKind::Allocations => DiagramCompartmentKind::Allocations,
+                            sysml_query::resolved_slice::DiagramCompartmentKind::Cases => DiagramCompartmentKind::Cases,
+                            sysml_query::resolved_slice::DiagramCompartmentKind::UseCases => DiagramCompartmentKind::UseCases,
+                            sysml_query::resolved_slice::DiagramCompartmentKind::Analyses => DiagramCompartmentKind::Analyses,
+                            sysml_query::resolved_slice::DiagramCompartmentKind::Verifications => DiagramCompartmentKind::Verifications,
+                            sysml_query::resolved_slice::DiagramCompartmentKind::Views => DiagramCompartmentKind::Views,
+                            sysml_query::resolved_slice::DiagramCompartmentKind::Viewpoints => DiagramCompartmentKind::Viewpoints,
+                            sysml_query::resolved_slice::DiagramCompartmentKind::Renderings => DiagramCompartmentKind::Renderings,
+                            sysml_query::resolved_slice::DiagramCompartmentKind::Metadata => DiagramCompartmentKind::Metadata,
+                            sysml_query::resolved_slice::DiagramCompartmentKind::Members => DiagramCompartmentKind::Members,
                             sysml_query::resolved_slice::DiagramCompartmentKind::Attributes => DiagramCompartmentKind::Attributes,
                             sysml_query::resolved_slice::DiagramCompartmentKind::Parts => DiagramCompartmentKind::Parts,
                             sysml_query::resolved_slice::DiagramCompartmentKind::Ports => DiagramCompartmentKind::Ports,
@@ -2058,7 +2095,21 @@ impl GeneratorModelView {
             if let Some(spec42_generator_protocol::DiagramRendering::Matrix { selection, .. }) =
                 &rendering
             {
-                grid_metadata(&roots, &elements, &edges, Some(*selection))
+                // Local patch: axesByExpose puts the first expose on the rows and the second
+                // on the columns.
+                let axes = (projection.exposure_groups.len() >= 2).then(|| {
+                    let group = |index: usize| {
+                        projection
+                            .exposed_roots
+                            .iter()
+                            .zip(roots.iter())
+                            .filter(|(symbol, _)| projection.exposure_groups[index].contains(symbol))
+                            .map(|(_, occurrence)| occurrence.clone())
+                            .collect::<Vec<_>>()
+                    };
+                    (group(0), group(1))
+                });
+                grid_metadata(&roots, &elements, &edges, Some(*selection), axes)
             } else {
                 diagram_metadata(
                     view.kind,
@@ -3149,7 +3200,7 @@ fn diagram_metadata(
                 .collect(),
             rows: browser_rows,
         },
-        DiagramViewKind::GridView => grid_metadata(roots, elements, edges, None),
+        DiagramViewKind::GridView => grid_metadata(roots, elements, edges, None, None),
         DiagramViewKind::GeometryView => DiagramViewMetadata::Geometry {
             elements: elements
                 .iter()
@@ -3171,6 +3222,7 @@ fn grid_metadata(
     elements: &[DiagramElement],
     edges: &[DiagramEdge],
     selection: Option<spec42_generator_protocol::DiagramMatrixSelection>,
+    axes: Option<(Vec<DiagramOccurrenceIdentity>, Vec<DiagramOccurrenceIdentity>)>,
 ) -> DiagramViewMetadata {
     use spec42_generator_protocol::{
         DiagramGridCell, DiagramGridLayout, DiagramMatrixRelationship, DiagramMatrixRows,
@@ -3293,6 +3345,38 @@ fn grid_metadata(
             |edge| &edge.target_occurrence,
         )
     };
+    if let Some((first, second)) = axes {
+        // Local patch: every element of the first expose that can take the row end is a row,
+        // every element of the second that can take the column end is a column, and a cell is
+        // a relationship from a row to a column.
+        let rows = roots
+            .iter()
+            .filter(|root| first.contains(root))
+            .filter(|root| can_be(root, !rows_are_targets) || relationships.iter().any(|(_, edge)| row(edge) == *root))
+            .cloned()
+            .collect::<Vec<_>>();
+        let columns = roots
+            .iter()
+            .filter(|root| second.contains(root) && !first.contains(root))
+            .filter(|root| can_be(root, rows_are_targets) || relationships.iter().any(|(_, edge)| column(edge) == *root))
+            .cloned()
+            .collect::<Vec<_>>();
+        let cells = relationships
+            .iter()
+            .filter(|(_, edge)| rows.contains(row(edge)) && columns.contains(column(edge)))
+            .map(|(edge_index, edge)| DiagramGridCell {
+                row: row(edge).clone(),
+                column: column(edge).clone(),
+                edge: *edge_index as u32,
+            })
+            .collect();
+        return DiagramViewMetadata::Grid {
+            layout: DiagramGridLayout::RelationshipMatrix,
+            rows,
+            columns,
+            cells,
+        };
+    }
     DiagramViewMetadata::Grid {
         layout: DiagramGridLayout::RelationshipMatrix,
         rows: along(row, !rows_are_targets),

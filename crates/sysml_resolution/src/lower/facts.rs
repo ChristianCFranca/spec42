@@ -1392,6 +1392,9 @@ pub(crate) enum FilterForm {
     Rendering,
     /// A `filter` written directly in a package body, filtering its imports.
     PackageImport,
+    /// Local patch: a bracketed filter on an `expose` (`expose X::**[@Meta]`), owned by the
+    /// expose declaration.
+    Expose,
 }
 
 /// One authored `filter` condition.
@@ -1421,7 +1424,34 @@ pub(crate) enum FilterPredicate {
     Not(Box<FilterPredicate>),
     And(Box<FilterPredicate>, Box<FilterPredicate>),
     Or(Box<FilterPredicate>, Box<FilterPredicate>),
+    /// Local patch: a comparison of metadata feature values (`StatusInfo::status == StatusKind::tbc`).
+    Compare(FilterCompareOp, FilterOperand, FilterOperand),
+    /// Local patch: a bare metadata feature used as a Boolean (`Approval::approved`).
+    Truthy(FilterOperand),
     Unsupported,
+}
+
+/// Local patch: comparison operators a view filter can evaluate.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum FilterCompareOp {
+    Eq,
+    Ne,
+    Lt,
+    Le,
+    Gt,
+    Ge,
+}
+
+/// Local patch: an operand of a view-filter comparison, as authored.
+#[derive(Debug, Clone)]
+pub(crate) enum FilterOperand {
+    Boolean(bool),
+    Integer(i64),
+    Real(f64),
+    String(Box<str>),
+    /// A qualified name or feature chain, by its decoded segments and the span of the
+    /// expression-operand reference lowered for it.
+    Path(Box<[Box<str>]>, Span),
 }
 
 /// One authored invocation, paired with the callee reference that names what it invokes.

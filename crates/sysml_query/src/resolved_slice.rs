@@ -22,7 +22,7 @@ pub use sysml_resolution::{
     DiagramCompartment, DiagramCompartmentKind, DiagramCompartmentProvenance, DiagramDefaultView,
     DiagramEdge, DiagramEdgeKind, DiagramElement, DiagramElementTable, DiagramElementTyping,
     DiagramEndpointOccurrence, DiagramIncompleteReason, DiagramMatrixRelationship,
-    DiagramMatrixRows, DiagramMatrixSelection, DiagramMembership, DiagramNonstandardView,
+    DiagramMatrixLabels, DiagramMatrixRows, DiagramMatrixSelection, DiagramMembership, DiagramNonstandardView,
     DiagramOccurrenceIdentity, DiagramProjectedView, DiagramRelationship,
     DiagramRelationshipEndpoint, DiagramRelationshipKind, DiagramRelationshipTarget,
     DiagramRendering, DiagramRenderingKind, DiagramScene, DiagramSemanticReference,

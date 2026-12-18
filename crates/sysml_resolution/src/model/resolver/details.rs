@@ -18,6 +18,7 @@ use crate::inspection::SymbolEntry;
 use crate::lower::facts::AuthoredReference;
 use crate::lower::facts::FilterForm;
 use crate::lower::facts::FilterPredicate;
+use crate::lower::facts::{FilterCompareOp, FilterOperand};
 use crate::model::element_kind;
 use crate::model::render as writer;
 use crate::model::resolver::SemanticModel;
@@ -295,6 +296,7 @@ impl<D> SemanticModel<D> {
                 &condition.predicate,
                 &metadata,
                 candidate_kind,
+                candidate_id,
             ) {
                 PredicateTruth::True => {}
                 PredicateTruth::False => {
@@ -322,12 +324,42 @@ impl<D> SemanticModel<D> {
         })
     }
 
+    /// Local patch: whether every bracketed filter of `exposure` accepts `candidate`.
+    pub(crate) fn expose_filters_accept(
+        &self,
+        exposure: DeclarationId,
+        candidate: DeclarationId,
+    ) -> bool {
+        let metadata = self.metadata_annotation_targets(candidate);
+        let candidate_kind = self
+            .storage
+            .declaration(candidate)
+            .map(|declaration| crate::model::element_kind::element_kind(declaration.kind));
+        self.expressions
+            .filters_for(exposure)
+            .iter()
+            .filter(|filter| filter.form == FilterForm::Expose)
+            .all(|filter| {
+                matches!(
+                    self.evaluate_view_predicate(
+                        filter.owner,
+                        &filter.predicate,
+                        &metadata,
+                        candidate_kind,
+                        candidate,
+                    ),
+                    PredicateTruth::True
+                )
+            })
+    }
+
     pub(crate) fn evaluate_view_predicate(
         &self,
         owner: DeclarationId,
         predicate: &FilterPredicate,
         metadata: &std::collections::BTreeSet<DeclarationId>,
         candidate_kind: Option<ElementKind>,
+        candidate_id: DeclarationId,
     ) -> PredicateTruth {
         match predicate {
             FilterPredicate::Boolean(value) => PredicateTruth::from(*value),
@@ -370,20 +402,157 @@ impl<D> SemanticModel<D> {
                 }
             }
             FilterPredicate::Not(operand) => self
-                .evaluate_view_predicate(owner, operand, metadata, candidate_kind)
+                .evaluate_view_predicate(owner, operand, metadata, candidate_kind, candidate_id)
                 .not(),
             FilterPredicate::And(left, right) => PredicateTruth::and(
-                self.evaluate_view_predicate(owner, left, metadata, candidate_kind),
-                self.evaluate_view_predicate(owner, right, metadata, candidate_kind),
+                self.evaluate_view_predicate(owner, left, metadata, candidate_kind, candidate_id),
+                self.evaluate_view_predicate(owner, right, metadata, candidate_kind, candidate_id),
             ),
             FilterPredicate::Or(left, right) => PredicateTruth::or(
-                self.evaluate_view_predicate(owner, left, metadata, candidate_kind),
-                self.evaluate_view_predicate(owner, right, metadata, candidate_kind),
+                self.evaluate_view_predicate(owner, left, metadata, candidate_kind, candidate_id),
+                self.evaluate_view_predicate(owner, right, metadata, candidate_kind, candidate_id),
             ),
+            FilterPredicate::Compare(op, left, right) => {
+                let left = self.filter_operand_value(owner, left, candidate_id);
+                let right = self.filter_operand_value(owner, right, candidate_id);
+                PredicateTruth::from(filter_compare(*op, &left, &right))
+            }
+            FilterPredicate::Truthy(operand) => PredicateTruth::from(matches!(
+                self.filter_operand_value(owner, operand, candidate_id),
+                FilterValue::Boolean(true)
+            )),
             FilterPredicate::Unsupported => {
                 PredicateTruth::Indeterminate(vec![ViewSelectionObstacle::UnsupportedPredicate])
             }
         }
+    }
+
+    /// Local patch: the value a filter operand has for one candidate. A name whose target is a
+    /// feature of a metadata definition reads that feature on the candidate's annotation of
+    /// that definition (or its default); any other name stands for the element it names.
+    fn filter_operand_value(
+        &self,
+        owner: DeclarationId,
+        operand: &FilterOperand,
+        candidate: DeclarationId,
+    ) -> FilterValue {
+        match operand {
+            FilterOperand::Boolean(value) => FilterValue::Boolean(*value),
+            FilterOperand::Integer(value) => FilterValue::Number(*value as f64),
+            FilterOperand::Real(value) => FilterValue::Number(*value),
+            FilterOperand::String(value) => FilterValue::String(value.to_string()),
+            FilterOperand::Path(segments, span) => {
+                let target = self.outgoing_reference_ids(owner).iter().find_map(|id| {
+                    let reference = self.storage.references.get(id.index())?;
+                    if reference.kind != ReferenceKind::ExpressionOperand
+                        || reference.span != *span
+                    {
+                        return None;
+                    }
+                    match self.resolution.outcome(*id) {
+                        Some(ResolutionStatus::Resolved(target)) => Some(target),
+                        _ => None,
+                    }
+                });
+                let Some(target) = target else {
+                    return FilterValue::Name(segments.last().map(|s| s.to_string()).unwrap_or_default());
+                };
+                let definition = self
+                    .storage
+                    .declaration(target)
+                    .and_then(|declaration| declaration.owner)
+                    .filter(|owner| {
+                        self.symbol_entry(*owner)
+                            .is_some_and(|entry| entry.kind == ElementKind::MetadataDefinition)
+                    });
+                let Some(definition) = definition else {
+                    return FilterValue::Element(target, self.filter_name(target));
+                };
+                let feature_name = self.filter_name(target);
+                for record in self
+                    .storage
+                    .metadata_annotations
+                    .iter()
+                    .filter(|record| record.annotated_element == candidate)
+                {
+                    let typed_by_definition =
+                        self.outgoing_reference_ids(record.annotation).iter().any(|id| {
+                            self.storage.references.get(id.index()).is_some_and(|reference| {
+                                reference.kind == ReferenceKind::MetadataAnnotation
+                            }) && matches!(
+                                self.resolution.outcome(*id),
+                                Some(ResolutionStatus::Resolved(found)) if found == definition
+                                    || self.types.supertypes(found).iter().any(|(general, _)| *general == definition)
+                            )
+                        });
+                    if !typed_by_definition {
+                        continue;
+                    }
+                    for child in self.child_declarations(record.annotation).iter().copied() {
+                        let redefines = self.outgoing_reference_ids(child).iter().any(|id| {
+                            self.storage.references.get(id.index()).is_some_and(|reference| {
+                                reference.kind == ReferenceKind::Redefinition
+                            }) && matches!(
+                                self.resolution.outcome(*id),
+                                Some(ResolutionStatus::Resolved(found)) if found == target
+                            )
+                        });
+                        let named = feature_name.is_some()
+                            && self.filter_name(child) == feature_name;
+                        if redefines || named {
+                            let value = self.filter_feature_value(child);
+                            if !matches!(value, FilterValue::Absent) {
+                                return value;
+                            }
+                        }
+                    }
+                    return self.filter_feature_value(target);
+                }
+                FilterValue::Absent
+            }
+        }
+    }
+
+    fn filter_name(&self, id: DeclarationId) -> Option<String> {
+        self.symbol_entry(id)
+            .and_then(|entry| entry.name.as_deref().map(str::to_owned))
+    }
+
+    /// Local patch: the authored value of a feature, as a filter value.
+    fn filter_feature_value(&self, feature: DeclarationId) -> FilterValue {
+        if let Some(fact) = self.evaluation_fact(feature) {
+            if let EvaluationState::Literal(scalar) | EvaluationState::Evaluated(scalar) = &fact.state {
+                match scalar {
+                    EvaluatedScalar::Boolean(value) => return FilterValue::Boolean(*value),
+                    EvaluatedScalar::Integer(value) => return FilterValue::Number(*value as f64),
+                    EvaluatedScalar::Real(value) => return FilterValue::Number(*value),
+                    EvaluatedScalar::String(value) => return FilterValue::String(value.to_string()),
+                    _ => {}
+                }
+            }
+        }
+        let Some(record) = self
+            .storage
+            .feature_values
+            .iter()
+            .find(|record| record.declaration == feature)
+        else {
+            return FilterValue::Absent;
+        };
+        let mut pending = vec![record.value];
+        let mut visited = std::collections::BTreeSet::new();
+        while let Some(expression) = pending.pop() {
+            if !visited.insert(expression) {
+                continue;
+            }
+            for id in self.outgoing_reference_ids(expression) {
+                if let Some(ResolutionStatus::Resolved(found)) = self.resolution.outcome(*id) {
+                    return FilterValue::Element(found, self.filter_name(found));
+                }
+            }
+            pending.extend(self.child_declarations(expression).iter().copied());
+        }
+        FilterValue::Absent
     }
 
     /// Maps the standard SysML classification metadata to the element-kind vocabulary owned by
@@ -1067,4 +1236,51 @@ pub(crate) fn canonicalize(mut connected: Vec<ConnectedElement>) -> Box<[Connect
             && left.provenance == right.provenance
     });
     connected.into_boxed_slice()
+}
+
+/// Local patch: the value of a view-filter operand for one candidate.
+#[derive(Debug, Clone)]
+enum FilterValue {
+    Boolean(bool),
+    Number(f64),
+    String(String),
+    /// A model element, with its name.
+    Element(DeclarationId, Option<String>),
+    /// An unresolved name, by its last segment.
+    Name(String),
+    Absent,
+}
+
+fn filter_compare(op: FilterCompareOp, left: &FilterValue, right: &FilterValue) -> bool {
+    use std::cmp::Ordering;
+    let name = |value: &FilterValue| match value {
+        FilterValue::Element(_, name) => name.clone(),
+        FilterValue::Name(name) => Some(name.clone()),
+        _ => None,
+    };
+    let ordering = match (left, right) {
+        (FilterValue::Absent, _) | (_, FilterValue::Absent) => return false,
+        (FilterValue::Number(a), FilterValue::Number(b)) => a.partial_cmp(b),
+        (FilterValue::Boolean(a), FilterValue::Boolean(b)) => Some(a.cmp(b)),
+        (FilterValue::String(a), FilterValue::String(b)) => Some(a.cmp(b)),
+        (FilterValue::Element(a, _), FilterValue::Element(b, _)) if a == b => Some(Ordering::Equal),
+        _ => match (name(left), name(right)) {
+            (Some(a), Some(b)) if a == b => Some(Ordering::Equal),
+            (Some(_), Some(_)) => {
+                return op == FilterCompareOp::Ne;
+            }
+            _ => return op == FilterCompareOp::Ne,
+        },
+    };
+    let Some(ordering) = ordering else {
+        return false;
+    };
+    match op {
+        FilterCompareOp::Eq => ordering == Ordering::Equal,
+        FilterCompareOp::Ne => ordering != Ordering::Equal,
+        FilterCompareOp::Lt => ordering == Ordering::Less,
+        FilterCompareOp::Le => ordering != Ordering::Greater,
+        FilterCompareOp::Gt => ordering == Ordering::Greater,
+        FilterCompareOp::Ge => ordering != Ordering::Less,
+    }
 }

@@ -558,6 +558,8 @@ pub struct DiagramViewProjection {
     pub element_table: Option<DiagramElementTable>,
     pub textual_fragments: Option<Box<[DiagramTextualFragment]>>,
     pub exposed_roots: Box<[SymbolId]>,
+    /// Local patch: for an `axesByExpose` matrix, the elements each `expose` names, in order.
+    pub exposure_groups: Box<[BTreeSet<SymbolId>]>,
     pub elements: Box<[DiagramElement]>,
     pub relationships: Box<[DiagramRelationship]>,
     pub edges: Box<[DiagramEdge]>,
@@ -600,6 +602,18 @@ pub enum DiagramRendering {
 pub struct DiagramMatrixSelection {
     pub relationship: DiagramMatrixRelationship,
     pub rows: DiagramMatrixRows,
+    /// Local patch: how row and column headers are labelled.
+    pub labels: DiagramMatrixLabels,
+    /// Local patch: rows come from the first `expose`, columns from the second.
+    pub axes_by_expose: bool,
+}
+
+/// Local patch: header labels of a relationship matrix.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DiagramMatrixLabels {
+    Name,
+    Id,
+    IdAndName,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -1681,16 +1695,14 @@ impl PublishedResolution {
                 .get(&owner.occurrence_id)
                 .map_or(&[][..], Vec::as_slice)
             {
-                if view_entry.kind() == DiagramViewKind::General
-                    && is_use_case(owner.kind)
-                    && self.case_parameter_edge(*child).is_some()
-                {
-                    continue;
-                }
-                let Some(kind) = element_kinds
-                    .get(child)
-                    .and_then(|kind| compartment_kind(*kind))
-                else {
+                // Patch local: o subject, os actors e os stakeholders de um caso ou requisito
+                // ficam em compartimentos próprios (notação gráfica SysML v2), em vez de sumir
+                // da vista colapsada. Expandido, o nó aparece e o compartimento sai.
+                let Some(kind) = self.parameter_compartment(*child).or_else(|| {
+                    element_kinds
+                        .get(child)
+                        .and_then(|kind| compartment_kind(*kind))
+                }) else {
                     continue;
                 };
                 let provenance = if all.get(child).and_then(|entry| entry.owner.as_ref())
@@ -2049,7 +2061,14 @@ impl PublishedResolution {
             // A `bind a = b.c` usage publishes `bindSource` plus one `memberAccessOperand` for the
             // dotted side. Those are the binding's two ends. Counting only the member-access
             // operand makes a delegation look like an unresolved `connectorEnd`.
-            if interconnection_presentation && is_binding_connector(element.kind) {
+            // SysML 8.2.3.13 and 8.2.3.17: a binding connection is a line marked `=`, in an
+            // interconnection view between parts or ports and in an action flow view between
+            // parameters.
+            let action_flow_binding = view_entry.kind() == DiagramViewKind::ActionFlow
+                && is_binding_connector(element.kind);
+            if (interconnection_presentation || action_flow_binding)
+                && is_binding_connector(element.kind)
+            {
                 let mut ends = outgoing
                     .iter()
                     .filter(|relationship| {
@@ -2091,7 +2110,11 @@ impl PublishedResolution {
                                     origin as u32,
                                     source,
                                     target,
-                                    DiagramEdgeKind::Connector,
+                                    if action_flow_binding {
+                                        DiagramEdgeKind::Relationship("bind".into())
+                                    } else {
+                                        DiagramEdgeKind::Connector
+                                    },
                                     &ends,
                                 ));
                             }
@@ -2229,6 +2252,36 @@ impl PublishedResolution {
                         provenance: RelationshipProvenance::Authored,
                         source_location: Some(element.source),
                     });
+                }
+            }
+            // Local patch. SysML 7.13.4 and Table 15: a feature value that only names another
+            // feature (`in item scene = trigger.scene;`) binds the two, and an action flow view
+            // draws that binding as a line marked `=`, like an authored `bind`.
+            if view_entry.kind() == DiagramViewKind::ActionFlow {
+                if let Some((target, authored, location)) =
+                    self.model.bound_feature_value(element.semantic_id)
+                {
+                    let endpoint = contextual_endpoint(
+                        &element.occurrence_id,
+                        target,
+                        drawn_occurrences(target),
+                        Some(authored.as_str()),
+                        |id| self.symbol_name(id),
+                    );
+                    if let DiagramEndpointOccurrence::Resolved(target) = endpoint.occurrence {
+                        if target != element.occurrence_id {
+                            edges.push(DiagramEdge {
+                                origin: origin as u32,
+                                source_semantic_id: element.semantic_id,
+                                source: element.occurrence_id.clone(),
+                                target_semantic_id: target.semantic_id(),
+                                target,
+                                kind: DiagramEdgeKind::Relationship("bind".into()),
+                                provenance: RelationshipProvenance::Authored,
+                                source_location: location.or(Some(element.source)),
+                            });
+                        }
+                    }
                 }
             }
             // SysML 8.2.3.6: the General View draws authored subclassification, subsetting,
@@ -2382,8 +2435,18 @@ impl PublishedResolution {
                 .collect::<Vec<_>>()
                 .into_boxed_slice()
         });
+        let exposure_groups = match (&rendering, &view_entry) {
+            (
+                Some(DiagramRendering::Matrix { selection, .. }),
+                DiagramProjectedView::Authored(entry),
+            ) if selection.axes_by_expose => self
+                .view_exposure_groups(entry.semantic_id)
+                .into_boxed_slice(),
+            _ => Box::default(),
+        };
         self.model
             .query_outcome(QueryAnswer::Resolved(DiagramViewProjection {
+                exposure_groups,
                 view: view_entry,
                 rendering,
                 element_table,
@@ -3173,6 +3236,16 @@ impl PublishedResolution {
         }
     }
 
+    fn parameter_compartment(&self, symbol: SymbolId) -> Option<DiagramCompartmentKind> {
+        let declaration = self.model.declaration_of(symbol)?;
+        match self.model.effective_membership_role(declaration)? {
+            crate::MembershipRole::Subject => Some(DiagramCompartmentKind::Subject),
+            crate::MembershipRole::Actor => Some(DiagramCompartmentKind::Actors),
+            crate::MembershipRole::Stakeholder => Some(DiagramCompartmentKind::Stakeholders),
+            _ => None,
+        }
+    }
+
     fn case_parameter_edge(&self, symbol: SymbolId) -> Option<&'static str> {
         let declaration = self.model.declaration_of(symbol)?;
         match self.model.effective_membership_role(declaration)? {
@@ -3212,6 +3285,21 @@ fn matrix_rendering(
         .into_iter()
         .filter_map(|(name, rows)| choices.contains(name).then_some(rows))
         .collect::<Vec<_>>();
+    let label_choices = [
+        ("labelsByName", DiagramMatrixLabels::Name),
+        ("labelsById", DiagramMatrixLabels::Id),
+        ("labelsByIdAndName", DiagramMatrixLabels::IdAndName),
+    ]
+    .into_iter()
+    .filter_map(|(name, labels)| choices.contains(name).then_some(labels))
+    .collect::<Vec<_>>();
+    if label_choices.len() > 1 {
+        return DiagramRendering::Ambiguous;
+    }
+    let labels = label_choices
+        .first()
+        .copied()
+        .unwrap_or(DiagramMatrixLabels::Name);
     match (view_kind, relationships.as_slice(), orientations.as_slice()) {
         (_, [_, _, ..], _) | (_, _, [_, _, ..]) => DiagramRendering::Ambiguous,
         (DiagramViewKind::Grid, [relationship], [rows]) => DiagramRendering::Matrix {
@@ -3219,6 +3307,8 @@ fn matrix_rendering(
             selection: DiagramMatrixSelection {
                 relationship: *relationship,
                 rows: *rows,
+                labels,
+                axes_by_expose: choices.contains("axesByExpose"),
             },
         },
         _ => DiagramRendering::Unsupported {
@@ -3532,6 +3622,29 @@ fn compartment_kind(kind: ElementKind) -> Option<DiagramCompartmentKind> {
         | ElementKind::BindingConnector => Compartment::Connections,
         ElementKind::InterfaceUsage => Compartment::Interfaces,
         ElementKind::OccurrenceUsage => Compartment::Occurrences,
+        // Patch local: todo membro desenhável ganha um compartimento.
+        ElementKind::AllocationUsage => Compartment::Allocations,
+        ElementKind::CaseUsage => Compartment::Cases,
+        ElementKind::UseCaseUsage => Compartment::UseCases,
+        ElementKind::AnalysisCaseUsage => Compartment::Analyses,
+        ElementKind::VerificationCaseUsage => Compartment::Verifications,
+        ElementKind::ViewUsage => Compartment::Views,
+        ElementKind::ViewpointUsage => Compartment::Viewpoints,
+        ElementKind::RenderingUsage => Compartment::Renderings,
+        ElementKind::MetadataUsage => Compartment::Metadata,
+        // Ligações e nós de controle são arestas ou pseudo-estados, não membros listáveis.
+        ElementKind::TransitionUsage
+        | ElementKind::SuccessionAsUsage
+        | ElementKind::ForLoopVariable
+        | ElementKind::ControlNode
+        | ElementKind::DecisionNode
+        | ElementKind::MergeNode
+        | ElementKind::ForkNode
+        | ElementKind::JoinNode
+        | ElementKind::Import
+        | ElementKind::Expose
+        | ElementKind::Alias => return None,
+        _ => Compartment::Members,
         _ => return None,
     })
 }
@@ -4535,7 +4648,7 @@ mod tests {
             compartment_kind(ElementKind::OccurrenceUsage),
             Some(DiagramCompartmentKind::Occurrences)
         );
-        assert_eq!(compartment_kind(ElementKind::PartDefinition), None);
+        assert_eq!(compartment_kind(ElementKind::PartDefinition), Some(DiagramCompartmentKind::Members));
     }
 
     #[test]

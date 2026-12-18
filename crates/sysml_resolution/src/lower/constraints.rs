@@ -479,7 +479,11 @@ impl SemanticModelBuilder {
             .get(&(owner, ReferenceKind::FilterMetadataTest))
             .copied()
             .unwrap_or(0);
-        let predicate = classify_filter_predicate(&condition.value, &mut metadata_ordinal);
+        let predicate = classify_filter_predicate(
+            &self.documents[document.index()].parsed,
+            &condition.value,
+            &mut metadata_ordinal,
+        );
         self.push_filter_condition(owner, document, form, condition.span, expression, predicate)?;
         self.lower_filter_expression(document, owner, condition)
     }

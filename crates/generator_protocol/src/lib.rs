@@ -1432,6 +1432,19 @@ pub enum DiagramCompartmentKind {
     Connections,
     Interfaces,
     Occurrences,
+    Subject,
+    Actors,
+    Stakeholders,
+    Allocations,
+    Cases,
+    UseCases,
+    Analyses,
+    Verifications,
+    Views,
+    Viewpoints,
+    Renderings,
+    Metadata,
+    Members,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Schema)]

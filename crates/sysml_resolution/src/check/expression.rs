@@ -874,7 +874,7 @@ impl<D> SemanticModel<D> {
             let code = match filter.form {
                 FilterForm::View => DiagnosticCode::NonBooleanViewFilter,
                 FilterForm::PackageImport => DiagnosticCode::InvalidImportFilter,
-                FilterForm::Rendering => continue,
+                FilterForm::Rendering | FilterForm::Expose => continue,
             };
             let Some(value) = filter.state.value() else {
                 continue;

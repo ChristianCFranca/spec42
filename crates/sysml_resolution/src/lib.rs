@@ -97,7 +97,7 @@ pub use diagram_query::{
     DiagramBrowserMembers, DiagramBrowserRow, DiagramCompartment, DiagramCompartmentKind,
     DiagramCompartmentProvenance, DiagramDefaultView, DiagramEdge, DiagramEdgeKind, DiagramElement,
     DiagramElementTable, DiagramElementTyping, DiagramEndpointOccurrence, DiagramIncompleteReason,
-    DiagramMatrixRelationship, DiagramMatrixRows, DiagramMatrixSelection, DiagramMembership,
+    DiagramMatrixLabels, DiagramMatrixRelationship, DiagramMatrixRows, DiagramMatrixSelection, DiagramMembership,
     DiagramNonstandardView, DiagramOccurrenceIdentity, DiagramProjectedView, DiagramRelationship,
     DiagramRelationshipEndpoint, DiagramRelationshipKind, DiagramRelationshipTarget,
     DiagramRendering, DiagramRenderingKind, DiagramScene, DiagramSemanticReference,
@@ -1503,6 +1503,11 @@ impl PublishedResolution {
     /// The elements exposed by any view usage after namespace expansion and effective filters.
     pub fn view_exposed_elements(&self, view: SymbolId) -> QueryOutcome<ViewExposedElements> {
         self.model.view_exposed_elements(view)
+    }
+
+    /// Local patch: the elements each `expose` of a view names, before filters, in order.
+    pub fn view_exposure_groups(&self, view: SymbolId) -> Vec<std::collections::BTreeSet<SymbolId>> {
+        self.model.view_exposure_groups(view)
     }
 
     /// The rendering reached through this view's direct or inherited rendering membership.

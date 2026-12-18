@@ -280,6 +280,7 @@ pub fn collect_compartments(
     imports.extend(detail_items(attributes, "imports"));
 
     let mut collapsible_sections = Vec::new();
+    let mut objective_section = None;
     // A use case's objective compartment (SysML Table 23): its documentation, one line each.
     if let Some(objective) = attributes.get("objective").and_then(Value::as_str) {
         let items: Vec<DetailItem> = objective
@@ -289,7 +290,7 @@ pub fn collect_compartments(
             .filter_map(|line| normalize_detail_item(&Value::String(line.to_owned())))
             .collect();
         if !items.is_empty() {
-            collapsible_sections.push(Section {
+            objective_section = Some(Section {
                 key: "objective".into(),
                 title: "objective".into(),
                 items,
@@ -350,7 +351,13 @@ pub fn collect_compartments(
                 })
                 .collect();
             if !items.is_empty() {
-                let title = if kind.is_empty() {
+                // Patch local: compartimentos de parâmetros em minúsculas, como `objective`.
+                let parameter = matches!(kind, "subject" | "actors" | "stakeholders");
+                let title = if parameter {
+                    kind.to_string()
+                } else if kind == "use-cases" {
+                    "use cases".to_string()
+                } else if kind.is_empty() {
                     "Members".to_string()
                 } else {
                     let mut c = kind.chars();
@@ -370,6 +377,18 @@ pub fn collect_compartments(
                 });
             }
         }
+    }
+    // Patch local: subject, actors e stakeholders primeiro; o objective logo depois deles.
+    let parameter_key = |key: &str| {
+        key.ends_with("-subject") || key.ends_with("-actors") || key.ends_with("-stakeholders")
+    };
+    collapsible_sections.sort_by_key(|section| !parameter_key(&section.key));
+    if let Some(objective) = objective_section {
+        let at = collapsible_sections
+            .iter()
+            .take_while(|section| parameter_key(&section.key))
+            .count();
+        collapsible_sections.insert(at, objective);
     }
     if !inherited_attributes.is_empty() {
         collapsible_sections.push(Section {

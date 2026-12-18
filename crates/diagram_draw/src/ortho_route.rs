@@ -138,7 +138,19 @@ pub(crate) fn pin_route(
     boxes: &[Rect],
     clearance: f64,
 ) -> Option<Vec<Point>> {
-    if boxes.len() > MAX_BOXES {
+    pin_route_with(from, out_of, to, into, boxes, &[], clearance)
+}
+
+fn pin_route_with(
+    from: Point,
+    out_of: Heading,
+    to: Point,
+    into: Heading,
+    boxes: &[Rect],
+    borders: &[Border],
+    clearance: f64,
+) -> Option<Vec<Point>> {
+    if boxes.len() + borders.len() > MAX_BOXES {
         return None;
     }
     let stub = |(x, y): Point, heading: Heading| match heading {
@@ -157,7 +169,32 @@ pub(crate) fn pin_route(
     // A line one more clearance out from each end, so that the route can turn into the last
     // stretch even where no box stands further out.
     let beyond = [stub(start.1, out_of), stub(end.1, into)];
-    search(&[start], &[end], boxes, &[], &beyond, clearance)
+    search(&[start], &[end], boxes, borders, &beyond, clearance)
+}
+
+/// A [`pin_route`] that may cross the lines already drawn, given as runs, but not run along one
+/// of them closer than `clearance`, where the two would read as one line, nor along the `sides`
+/// of the actions it runs inside.
+pub(crate) fn pin_route_beside(
+    from: Point,
+    out_of: Heading,
+    to: Point,
+    into: Heading,
+    boxes: &[Rect],
+    drawn: &[(Point, Point)],
+    sides: &[Rect],
+    clearance: f64,
+) -> Option<Vec<Point>> {
+    let mut borders: Vec<Border> = sides.iter().map(|rect| (*rect, 0.0)).collect();
+    borders.extend(drawn
+        .iter()
+        .map(|(a, b)| {
+            (
+                (a.0.min(b.0), a.1.min(b.1), (a.0 - b.0).abs(), (a.1 - b.1).abs()),
+                0.0,
+            )
+        }));
+    pin_route_with(from, out_of, to, into, boxes, &borders, clearance)
 }
 
 /// The cheapest route from one of `starts` to one of `ends`: each is a point on a box, the point
