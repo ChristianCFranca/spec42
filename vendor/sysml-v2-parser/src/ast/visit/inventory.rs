@@ -7074,7 +7074,7 @@ macro_rules! ast_traversal {
         pub fn walk_case_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<CaseUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let CaseUsage { name, short_name, typing, multiplicity, subsets, redefines, is_abstract, body, membership } = &$($mutability)? node.value;
+            let CaseUsage { name, short_name, typing, multiplicity, subsets, redefines, is_abstract, is_variation, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
             }
@@ -7094,6 +7094,7 @@ macro_rules! ast_traversal {
                 visitor.visit_subsetting_relationship(inner);
             }
             let _ = is_abstract;
+            let _ = is_variation;
             visitor.visit_use_case_def_body_value(body);
             visitor.visit_membership(membership);
             visitor.leave_node(&$($mutability)? node.span);

@@ -730,6 +730,9 @@ pub(crate) fn emit_case_usage(
     if usage.is_abstract {
         w.push_str("abstract ");
     }
+    if usage.is_variation {
+        w.push_str("variation ");
+    }
     w.push_str("case ");
     emit_identification(
         w,

@@ -47,13 +47,21 @@ pub(crate) fn case_usage(input: Input<'_>) -> IResult<Input<'_>, Node<CaseUsage>
     let (input, _) = ws_and_notes(input)?;
     let (input, (visibility_span, visibility)) = crate::parser::lex::visibility_prefix(input)?;
     let (input, abstract_kw) = opt(preceded(tag(&b"abstract"[..]), ws1)).parse(input)?;
+    // `BasicUsagePrefix`'s other alternative: `variation case uc1 { variant use case uc11; }`
+    // (VariabilityTest.sysml), as `verification_case_usage` already reads it.
+    let (input, variation_kw) = if abstract_kw.is_none() {
+        opt(preceded(tag(&b"variation"[..]), ws1)).parse(input)?
+    } else {
+        (input, None)
+    };
     let (input, _) = tag(&b"case"[..]).parse(input)?;
     let (input, _) = ws1(input)?;
-    let (input, usage) = case_like_usage_body(
+    let (input, mut usage) = case_like_usage_body(
         input,
         abstract_kw.is_some(),
         crate::ast::Membership::feature(visibility, visibility_span),
     )?;
+    usage.is_variation = variation_kw.is_some();
     Ok((input, node_from_to(start, input, usage)))
 }
 
@@ -231,6 +239,7 @@ fn case_like_usage_body(
             subsets: header.subsets,
             redefines: header.redefines,
             is_abstract,
+            is_variation: false,
             body,
             membership,
         },

@@ -635,6 +635,8 @@ pub struct CaseUsage {
     pub redefines: Option<Node<SubsettingRelationship>>,
     /// True for `abstract case ...`.
     pub is_abstract: bool,
+    /// True for `variation case ...` (VariabilityTest.sysml), as on [`UseCaseUsage`].
+    pub is_variation: bool,
     pub body: UseCaseDefBody,
     /// See [`RequirementUsage::membership`]; `case_usage` captures real visibility, `kind` always
     /// [`crate::ast::MembershipKind::FeatureMembership`].

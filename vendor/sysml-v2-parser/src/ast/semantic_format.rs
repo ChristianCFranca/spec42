@@ -6619,6 +6619,10 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             usage.typing.as_ref(),
             usage.subsets.as_ref(),
         )?;
+        // Written only when authored, so existing case usages keep their projection.
+        if usage.is_variation {
+            self.writer.write_str(" (variation true)")?;
+        }
         self.writer.write_char(' ')?;
         self.write_use_case_body(&usage.body)?;
         self.writer.write_char(')')
