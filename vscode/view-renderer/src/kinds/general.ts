@@ -1,24 +1,416 @@
-// General View (SysML v2 9.2.20.2.1; notation 8.2.3.3-8.2.3.10).
+// General View (SysML v2 9.2.20.2.1 GeneralView; graphical notation 8.2.3.2-8.2.3.10).
 //
-// Owner: the "general view" work stream. Today it draws the exposed roots as boxes with their
-// members in compartments (the generic drawing) and the relationships between them as edges.
-// To do here: the relationship glyphs of 8.2.3.6 (specialization, subsetting, redefinition,
-// feature typing, reference subsetting), membership/containment edges with the owner glyph,
-// package nesting, and a compact depth policy for large structures.
-import { genericContent } from "../generic.ts";
-import type { RendererModule } from "../registry.ts";
+// Owner: the "general view" work stream (R1). What this module draws, and the clause for each:
+//
+// - Packages (8.2.3.5, package-with-name-in-tab): an exposed package is a box with its owned
+//   definitions, usages and packages drawn inside it, so ownership is shown by nesting and no
+//   owned-membership line is needed.
+// - Definitions and usages (8.2.3.6-8.2.3.8): boxes with a name compartment and the features
+//   compartments the product reports (`attributes`, `ports`, `enums`...). A feature line is the
+//   usage declaration (`name : Type [m]`) followed by the subsetting (`:>`), reference
+//   subsetting (`::>`) or redefinition (`:>>`) the product states for it. Members inherited from
+//   a type that is itself drawn in the view are shown on that type, not repeated (`^` marks the
+//   inherited members of a node whose general type is not drawn). Annotations (doc, comment,
+//   metadata) are not listed as features.
+// - Decomposition (8.2.3.6 composite-feature-membership and noncomposite-feature-membership): a
+//   part, item or occurrence usage owned by a drawn definition or usage is drawn as its own node
+//   below its owner, joined by a filled diamond (composite) or a hollow diamond (reference) at
+//   the owner. Two levels below each exposed element are drawn this way; deeper usages stay as
+//   lines in their owner's compartments.
+// - Type relationships (8.2.3.6): subclassification (hollow triangle), definition / feature
+//   typing (hollow triangle with two dots), subsetting (hollow triangle), reference subsetting
+//   (hollow triangle with four dots), redefinition (hollow triangle with a bar). They are drawn
+//   only between two drawn nodes; when an end is a compartment line the line says it in text.
+// - Members a notation module places `beside` their owner (ElementNotation.placement) are drawn
+//   as boxes next to it, whatever their depth.
+// - Other relationships (dependencies, flows, satisfy...) keep the core rule: an end that is not
+//   drawn attaches to its nearest drawn owner, and the notation modules pick their glyphs.
+//
+// Everything here is read from typed product facts: exposed roots, ownership, compartments,
+// notation roles, membership edges and relationship edges. Nothing is inferred from names.
+import { MEMBERSHIP_EDGE_KINDS, draftNode, edgeElementNodes, edgeId, memberLine, nodeId } from "../generic.ts";
+import type { Point } from "../geometry.ts";
+import type { ProductEdge, ProductNode } from "../input.ts";
+import type { BuildContext, EdgeNotation, EdgePainter, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
+import { run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneNode, type TextLine } from "../scene.ts";
+import { edgeGroup, paintLabels } from "../paint/edges.ts";
+import { compartmentExtent, nodeGroup, paintCompartments } from "../paint/shapes.ts";
+import { arrowHead, attrs, baselineOf, endDirection, n, roundedPath, shorten, textLine } from "../paint/svg.ts";
+import type { Palette } from "../tokens.ts";
+
+/** Usages drawn as nodes of their own under a drawn owner (decomposition). */
+const DECOMPOSED_METACLASSES: ReadonlySet<string> = new Set(["PartUsage", "ItemUsage", "OccurrenceUsage"]);
+/** Compartments whose members may be decomposed into nodes. */
+const DECOMPOSED_COMPARTMENTS: ReadonlySet<string> = new Set(["parts", "items", "occurrences"]);
+/** Levels of decomposition drawn below each exposed element. */
+export const DECOMPOSITION_DEPTH = 2;
+
+/** The type relationships of 8.2.3.6 and the edge style each is drawn with. */
+const TYPE_RELATIONSHIP_STYLES: Record<string, string> = {
+  specializes: "subclassification",
+  typing: "feature-typing",
+  subsetting: "subsetting",
+  "reference-subsetting": "reference-subsetting",
+  redefinition: "redefinition",
+};
+
+/** The textual symbol a type relationship is written with in a feature line (7.6.2, 7.6.3). */
+const TYPE_RELATIONSHIP_SYMBOLS: Record<string, string> = {
+  specializes: ":>",
+  subsetting: ":>",
+  "reference-subsetting": "::>",
+  redefinition: ":>>",
+};
+
+const isTypeNode = (node: ProductNode) =>
+  node.notationRole === "definition" || node.notationRole === "usage" || node.notationRole === "reference-usage";
+
+/**
+ * Import relationships are owned members of a namespace but are relationships, not elements: a
+ * package does not draw them as boxes. Their «import» edge (8.2.3.5) needs the import's
+ * visibility and recursion, which the product does not carry yet.
+ */
+const IMPORT_METACLASSES: ReadonlySet<string> = new Set(["Import", "NamespaceImport", "MembershipImport"]);
+
+/** The style of the membership edge from a drawn owner to a decomposed usage. */
+function membershipStyle(edge: ProductEdge): string {
+  return edge.kind === "containment" ? "composite-membership" : "noncomposite-membership";
+}
+
+interface Planned {
+  index: number;
+  children: Planned[];
+}
+
+/** Builds the General View scene from the canonical product. */
+export function generalContent(context: BuildContext): SceneContent {
+  const { projection, registry } = context;
+  const nodes = projection.nodes;
+  const edgeElements = edgeElementNodes(projection.edges);
+
+  const owned = new Map<number, number[]>();
+  nodes.forEach((node, index) => {
+    if (node.owner === null) return;
+    const list = owned.get(node.owner) ?? [];
+    list.push(index);
+    owned.set(node.owner, list);
+  });
+
+  // Membership edges by owner and member, and type relationships by their specific end.
+  const membership = new Map<string, number>();
+  const typeRelationships = new Map<number, number[]>();
+  projection.edges.forEach((edge, index) => {
+    if (MEMBERSHIP_EDGE_KINDS.has(edge.kind)) {
+      const key = `${edge.source}>${edge.target}`;
+      if (!membership.has(key)) membership.set(key, index);
+    } else if (edge.kind in TYPE_RELATIONSHIP_STYLES) {
+      const list = typeRelationships.get(edge.source) ?? [];
+      list.push(index);
+      typeRelationships.set(edge.source, list);
+    }
+  });
+
+  const listed = (index: number) =>
+    nodes[index].notationRole !== "annotation" && !edgeElements.has(index) && !IMPORT_METACLASSES.has(nodes[index].metaclass);
+
+  // Pass 1: which product nodes are drawn, and where.
+  const drawn = new Set<number>();
+  const decompositionEdges: { owner: number; member: number; edge: number }[] = [];
+  const plan = (index: number, level: number): Planned[] => {
+    drawn.add(index);
+    const node = nodes[index];
+    if (node.notationRole === "namespace") {
+      const children = (owned.get(index) ?? []).filter((member) => listed(member) && !drawn.has(member)).flatMap((member) => plan(member, 0));
+      return [{ index, children }];
+    }
+    const placed: Planned[] = [{ index, children: [] }];
+    // Members a notation places beside their owner (the actors and subject of a use case,
+    // 8.2.3.25) are drawn next to it at every level, before the decomposition policy applies.
+    for (const member of owned.get(index) ?? []) {
+      if (drawn.has(member) || !listed(member)) continue;
+      if (registry.element(nodes[member], context)?.placement?.(nodes[member], member, context) === "beside") placed.push(...plan(member, level));
+    }
+    if (!isTypeNode(node) || level >= DECOMPOSITION_DEPTH) return placed;
+    for (const compartment of node.compartments) {
+      if (compartment.provenance !== "direct" || !DECOMPOSED_COMPARTMENTS.has(compartment.kind)) continue;
+      for (const member of compartment.members) {
+        const memberNode = nodes[member];
+        if (drawn.has(member) || !DECOMPOSED_METACLASSES.has(memberNode.metaclass) || memberNode.direction) continue;
+        const edge = membership.get(`${index}>${member}`);
+        if (edge === undefined) continue;
+        decompositionEdges.push({ owner: index, member, edge });
+        placed.push(...plan(member, level + 1));
+      }
+    }
+    return placed;
+  };
+  const roots = projection.exposedRoots.filter((root) => nodes[root].notationRole !== "annotation");
+  const planned = roots.filter((root) => !drawn.has(root)).flatMap((root) => plan(root, 0));
+
+  // A node whose general type (typing, specialization, subsetting...) is drawn shows its
+  // inherited members there.
+  const generalDrawn = (index: number) => (typeRelationships.get(index) ?? []).some((edge) => drawn.has(projection.edges[edge].target));
+
+  /** ` :> Owner::name` for each subsetting, reference subsetting or redefinition not drawn as an edge. */
+  const relationshipRuns = (index: number, role: "type" | "memberType", onlyUndrawn: boolean): TextLine => {
+    const runs: TextLine = [];
+    for (const edgeIndex of typeRelationships.get(index) ?? []) {
+      const edge = projection.edges[edgeIndex];
+      const symbol = TYPE_RELATIONSHIP_SYMBOLS[edge.kind];
+      if (!symbol || (onlyUndrawn && drawn.has(edge.target) && drawn.has(index))) continue;
+      const label = nodes[edge.target]?.name;
+      if (label) runs.push(run(` ${symbol} ${label}`, role));
+    }
+    return runs;
+  };
+
+  const compartmentTitle = (node: ProductNode, kind: string, members: readonly number[]): string =>
+    kind === "attributes" && members.length > 0 && members.every((member) => nodes[member].metaclass === "EnumerationUsage") ? "enums" : kind;
+
+  // Pass 2: scene nodes.
+  const emit = (item: Planned): SceneNode => {
+    const node = nodes[item.index];
+    const draft = draftNode(node, item.index);
+    const hideInherited = generalDrawn(item.index);
+    draft.header = draft.header.map((line, position) =>
+      position === draft.header.length - 1 ? [...line, ...relationshipRuns(item.index, "type", true)] : line,
+    );
+    draft.children = item.children.map(emit);
+    draft.compartments = node.compartments
+      .filter((compartment) => !(hideInherited && compartment.provenance === "inherited"))
+      .map((compartment): SceneCompartment => {
+        const members = compartment.members.filter((member) => listed(member) && !drawn.has(member));
+        const inherited = compartment.provenance === "inherited";
+        return {
+          title: compartmentTitle(node, compartment.kind, members),
+          lines: members.map((member) => [...memberLine(nodes[member], inherited), ...relationshipRuns(member, "memberType", false)]),
+        };
+      })
+      .filter((compartment) => compartment.lines.length > 0);
+    // A package whose members are drawn inside it carries its name in the tab (8.2.3.5).
+    if (node.notationRole === "namespace" && draft.children.length > 0) {
+      draft.shape = "package-with-name-in-tab";
+      draft.header = [node.metaclass === "Package" ? [run(node.name ?? "", "name")] : [...draft.header[0], run(" ", "keyword"), ...draft.header[1]]];
+    }
+    const notation = registry.element(node, context);
+    return notation ? notation.decorate(draft, node, item.index, context) : draft;
+  };
+  const sceneNodes = planned.map(emit);
+
+  // Edges: decomposition first, then the product's relationships.
+  const sceneEdges: SceneEdge[] = [];
+  const seen = new Set<string>();
+  for (const { owner, member, edge } of decompositionEdges) {
+    const product = projection.edges[edge];
+    sceneEdges.push({
+      id: edgeId(edge),
+      source: nodeId(owner),
+      target: nodeId(member),
+      style: membershipStyle(product),
+      labels: [],
+      ref: { edge, node: member },
+    });
+  }
+
+  const attach = (index: number): string | undefined => {
+    let current: number | null = index;
+    while (current !== null) {
+      if (drawn.has(current)) return nodeId(current);
+      current = nodes[current]?.owner ?? null;
+    }
+    return undefined;
+  };
+
+  projection.edges.forEach((edge, index) => {
+    if (MEMBERSHIP_EDGE_KINDS.has(edge.kind)) return;
+    let source: string | undefined;
+    let target: string | undefined;
+    if (edge.kind in TYPE_RELATIONSHIP_STYLES) {
+      // A type relationship is a fact about these two elements; moved to an owner it would say
+      // something false, so it is drawn only between drawn ends (the feature line says the rest).
+      if (!drawn.has(edge.source) || !drawn.has(edge.target)) return;
+      source = nodeId(edge.source);
+      target = nodeId(edge.target);
+    } else {
+      source = attach(edge.source);
+      target = attach(edge.target);
+    }
+    if (!source || !target || source === target) return;
+    const key = `${edge.kind}:${source}>${target}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const draft: SceneEdge = { id: edgeId(index), source, target, style: "relationship", labels: [], ref: { edge: index, node: edge.origin } };
+    const notation = registry.edge(edge, context);
+    const decorated = notation ? notation.decorate(draft, edge, index, context) : draft;
+    if (decorated) sceneEdges.push(decorated);
+  });
+
+  const nested = sceneNodes.some((node) => node.children.length > 0);
+  return {
+    nodes: sceneNodes,
+    edges: sceneEdges,
+    layoutOptions: {
+      "elk.direction": "DOWN",
+      // Without nesting, boxes are packed as separate components (ELK packs components only
+      // without INCLUDE_CHILDREN); with packages, edges cross package borders.
+      "elk.hierarchyHandling": nested ? "INCLUDE_CHILDREN" : "SEPARATE_CHILDREN",
+    },
+    notices: [],
+  };
+}
+
+/** The 8.2.3.6 glyph of each type relationship. */
+const typeRelationships: EdgeNotation = {
+  id: "general.type-relationships",
+  appliesTo: (edge) => edge.kind in TYPE_RELATIONSHIP_STYLES,
+  decorate: (draft, edge) => ({ ...draft, style: TYPE_RELATIONSHIP_STYLES[edge.kind], labels: [] }),
+};
+
+// ---- Shapes ---------------------------------------------------------------------------------
+
+/** 8.2.3.5 package-with-name-in-tab: the name in the tab, the general view in the body. */
+const packageWithNameInTab: ShapePainter = {
+  id: "package-with-name-in-tab",
+  measure(node, context) {
+    const s = context.tokens.space;
+    const title = node.header[0] ?? [];
+    const tabHeight = Math.max(s.packageTabH, context.measure.lineHeightOf(title) + 2 * s.compartmentPadY);
+    const compartments = node.compartments.map((compartment) => compartmentExtent(compartment, context));
+    const width = Math.max(s.nodeMinW, context.measure.lineWidth(title) + 2 * s.packageTabPadX, ...compartments.map((c) => c.width + 2 * s.nodePadX));
+    return {
+      width,
+      height: tabHeight + compartments.reduce((sum, c) => sum + c.height, 0),
+      childInset: { top: s.childGap, right: s.childPad, bottom: s.childPad, left: s.childPad },
+    };
+  },
+  paint(placed, context) {
+    const { box, node } = placed;
+    const s = context.tokens.space;
+    const palette = context.theme.package as Palette;
+    const title = node.header[0] ?? [];
+    const tabHeight = Math.max(s.packageTabH, context.measure.lineHeightOf(title) + 2 * s.compartmentPadY);
+    const tabWidth = Math.min(box.width, context.measure.lineWidth(title) + 2 * s.packageTabPadX);
+    const stroke = context.tokens.stroke.definition;
+    const radius = context.tokens.radius.package;
+    const parts = [
+      `<rect ${attrs({ x: box.x, y: box.y, width: tabWidth, height: tabHeight + 1, rx: radius, fill: palette.tabFill, stroke: palette.stroke, "stroke-width": stroke })}/>`,
+      `<rect ${attrs({ x: box.x, y: box.y + tabHeight, width: box.width, height: box.height - tabHeight, rx: radius, fill: palette.fill, stroke: palette.stroke, "stroke-width": stroke })}/>`,
+      textLine(title, box.x + s.packageTabPadX, baselineOf(title, box.y + (tabHeight - context.measure.lineHeightOf(title)) / 2, context), context, palette),
+      paintCompartments(placed, box.y + tabHeight, context, box.x, box.x + box.width),
+    ];
+    return nodeGroup(placed, parts.join(""));
+  },
+};
+
+// ---- Edge painters -------------------------------------------------------------------------
+
+type Mark = "none" | "two-dots" | "four-dots" | "bar";
+
+const along = (point: Point, direction: Point, distance: number): Point => ({ x: point.x + direction.x * distance, y: point.y + direction.y * distance });
+
+function line(points: readonly Point[], context: PaintContext): string {
+  return `<path ${attrs({ d: roundedPath(points, context.tokens.radius.edgeCorner), fill: "none", stroke: context.theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-linejoin": "round" })}/>`;
+}
+
+function labels(placed: Parameters<EdgePainter["paint"]>[0], context: PaintContext): string {
+  const palette = { edgeLabel: context.theme.edge.label, edgeKeyword: context.theme.edge.keyword } as Palette;
+  return paintLabels(placed.labels, context, palette, context.theme.edge.labelFill);
+}
+
+/** A hollow triangle at the general end, with the mark that tells the relationships apart. */
+function generalization(id: string, mark: Mark): EdgePainter {
+  return {
+    id,
+    paint(placed, context) {
+      if (placed.points.length < 2) return "";
+      const { theme, tokens } = context;
+      const stroke = theme.edge.stroke;
+      const head = arrowHead(placed.points, true, "hollow", context, stroke, theme.canvas);
+      const route = shorten(placed.points, true, head.inset);
+      const tip = route[route.length - 1];
+      const back = { x: -endDirection(route, true).x, y: -endDirection(route, true).y };
+      const normal = { x: -back.y, y: back.x };
+      const g = tokens.glyph.mark;
+      const parts: string[] = [];
+      const dot = (centre: Point) => `<circle ${attrs({ cx: centre.x, cy: centre.y, r: g.dot, fill: stroke })}/>`;
+      const column = (distance: number) => {
+        const centre = along(tip, back, distance);
+        return dot(along(centre, normal, g.spread)) + dot(along(centre, normal, -g.spread));
+      };
+      if (mark === "two-dots") parts.push(column(g.gap + g.dot));
+      if (mark === "four-dots") parts.push(column(g.gap + g.dot), column(g.gap + 3 * g.dot + g.gap));
+      if (mark === "bar") {
+        const centre = along(tip, back, g.gap);
+        const a = along(centre, normal, g.bar);
+        const b = along(centre, normal, -g.bar);
+        parts.push(`<path ${attrs({ d: `M${n(a.x)},${n(a.y)} L${n(b.x)},${n(b.y)}`, stroke, "stroke-width": tokens.stroke.edge, "stroke-linecap": "round" })}/>`);
+      }
+      return edgeGroup(placed, line(route, context) + head.svg + parts.join("") + labels(placed, context));
+    },
+  };
+}
+
+/** A diamond at the owner (source) end: filled for composite, hollow for reference membership. */
+function membershipDiamond(id: string, filled: boolean): EdgePainter {
+  return {
+    id,
+    paint(placed, context) {
+      if (placed.points.length < 2) return "";
+      const { theme, tokens } = context;
+      const stroke = theme.edge.stroke;
+      const size = tokens.glyph.diamond;
+      const tip = placed.points[0];
+      const out = endDirection(placed.points, false);
+      const inward = { x: -out.x, y: -out.y };
+      const normal = { x: -inward.y, y: inward.x };
+      const middle = along(tip, inward, size.length / 2);
+      const far = along(tip, inward, size.length);
+      const left = along(middle, normal, size.width / 2);
+      const right = along(middle, normal, -size.width / 2);
+      const diamond = `<path ${attrs({ d: `M${n(tip.x)},${n(tip.y)} L${n(left.x)},${n(left.y)} L${n(far.x)},${n(far.y)} L${n(right.x)},${n(right.y)} Z`, fill: filled ? stroke : theme.canvas, stroke, "stroke-width": tokens.stroke.edge, "stroke-linejoin": "round" })}/>`;
+      const route = shorten(placed.points, false, size.length);
+      return edgeGroup(placed, line(route, context) + diamond + labels(placed, context));
+    },
+  };
+}
+
+/** A circle with a cross at the namespace (source) end: owned membership (8.2.3.5). */
+const ownedMembership: EdgePainter = {
+  id: "owned-membership",
+  paint(placed, context) {
+    if (placed.points.length < 2) return "";
+    const { theme, tokens } = context;
+    const stroke = theme.edge.stroke;
+    const r = tokens.glyph.membership.radius;
+    const tip = placed.points[0];
+    const out = endDirection(placed.points, false);
+    const inward = { x: -out.x, y: -out.y };
+    const normal = { x: -inward.y, y: inward.x };
+    const centre = along(tip, inward, r);
+    const a = along(centre, normal, r);
+    const b = along(centre, normal, -r);
+    const far = along(tip, inward, 2 * r);
+    const glyph =
+      `<circle ${attrs({ cx: centre.x, cy: centre.y, r, fill: theme.canvas, stroke, "stroke-width": tokens.stroke.edge })}/>` +
+      `<path ${attrs({ d: `M${n(a.x)},${n(a.y)} L${n(b.x)},${n(b.y)} M${n(tip.x)},${n(tip.y)} L${n(far.x)},${n(far.y)}`, stroke, "stroke-width": tokens.stroke.edge })}/>`;
+    const route = shorten(placed.points, false, 2 * r);
+    return edgeGroup(placed, line(route, context) + glyph + labels(placed, context));
+  },
+};
 
 export const generalModule: RendererModule = {
   id: "general",
-  kinds: [
-    {
-      kind: "general-view",
-      build(context) {
-        const content = genericContent(context, { depth: 0 });
-        // Boxes do not nest at depth 0, so components can be packed (ELK packs components only
-        // without INCLUDE_CHILDREN).
-        return { ...content, layoutOptions: { "elk.direction": "DOWN", "elk.hierarchyHandling": "SEPARATE_CHILDREN" } };
-      },
-    },
+  kinds: [{ kind: "general-view", build: generalContent }],
+  edges: [typeRelationships],
+  shapes: [packageWithNameInTab],
+  edgeStyles: [
+    generalization("subclassification", "none"),
+    generalization("feature-typing", "two-dots"),
+    generalization("subsetting", "none"),
+    generalization("reference-subsetting", "four-dots"),
+    generalization("redefinition", "bar"),
+    membershipDiamond("composite-membership", true),
+    membershipDiamond("noncomposite-membership", false),
+    ownedMembership,
   ],
 };
