@@ -287,6 +287,7 @@ standard library package Base {
       (subtype (node (document "memory://snapshot/base.md") (qualified-name "Base::things::that")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/base.md") (qualified-name "Base::Anything::self")))
+      (featured-by (node (document "memory://snapshot/base.md") (qualified-name "Base::Anything")))
       (type (node (document "memory://snapshot/base.md") (qualified-name "Base::Anything")) (provenance authored))
       (effective-type (node (document "memory://snapshot/base.md") (qualified-name "Base::Anything")) (source direct))
       (effective-type (node (document "memory://snapshot/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/base.md") (qualified-name "Base::things"))))

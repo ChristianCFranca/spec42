@@ -2989,12 +2989,36 @@ pub(crate) fn resolve_member_access_reference_with_path<R: ResolutionReferenceFa
     // `lesConnection`'s typing, and named to match the part it is meant to connect, an ordinary
     // interface-authoring idiom -- shadows the sibling part `launchEscapeSystem` the endpoint
     // actually names, and the chain's root segment resolves to the wrong declaration.
-    let lexical_scope = if reference.kind() == ReferenceKind::ConnectorEnd
-        && matches!(
-            source.kind,
-            DeclarationKind::InterfaceUsage | DeclarationKind::ConnectionUsage
-        ) {
+    let lexical_scope = if matches!(
+        reference.kind(),
+        ReferenceKind::ConnectorEnd | ReferenceKind::MemberAccessOperand
+    ) && (is_connector_declaration(source.kind)
+        || source.kind == DeclarationKind::BareConnect)
+    {
+        // A dotted endpoint of a `connect` clause is lowered as a `MemberAccessOperand` sourced
+        // at the connector, and a bare `connect a.b to c.d;` in a part body is a `BareConnect`.
+        // Both resolve in the connector's owning namespace like the `ConnectorEnd` form: starting
+        // inside the connector would let its inherited `BinaryLink::source` shadow a sibling
+        // part named `source` in `connect source.feed to load.feed;`.
         source.owner
+    } else if matches!(
+        reference.kind(),
+        ReferenceKind::ConnectorEnd
+            | ReferenceKind::References
+            | ReferenceKind::MemberAccessOperand
+    ) && source.owner.is_some_and(|owner| {
+        declarations
+            .get(owner.index())
+            .is_some_and(|declaration| is_connector_declaration(declaration.kind))
+    }) {
+        // The dotted form of `resolve_reference`'s connector-end case: an end Feature's
+        // ReferenceSubsetting resolves in the owningNamespace of its Connector (KerML 8.2.3.5.2).
+        // Starting at the Connector would let the end itself shadow the feature it names, as in
+        // the library's `from [0..*] separateSpaceToo references separateSpaceToo.spaceSlices`.
+        source
+            .owner
+            .and_then(|connector| declarations.get(connector.index()))
+            .and_then(|connector| connector.owner)
     } else if matches!(
         reference.kind(),
         ReferenceKind::Subsetting

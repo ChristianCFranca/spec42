@@ -35,10 +35,10 @@ package Flows {
   (document "memory://snapshot/sysml_flow_definition_flow_ends.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "invalid_binary_connection_like_end_count")
         (source "semantic")
-        (range (start 10 4) (end 14 5))
+        (range (start 13 8) (end 13 31))
       )
     )
   )
@@ -50,10 +50,10 @@ package Flows {
   (document "memory://snapshot/sysml_flow_definition_flow_ends.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "invalid_binary_connection_like_end_count")
         (source "semantic")
-        (range (start 10 4) (end 14 5))
+        (range (start 13 8) (end 13 31))
       )
     )
   )

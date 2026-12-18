@@ -106,9 +106,13 @@ package Chains {
 ~~~sexpr
 (types
     (declaration (id (node (document "memory://snapshot/kerml_feature_chaining_features_not_self.md") (qualified-name "Chains::Holder::bad")))
+      (featured-by (node (document "memory://snapshot/kerml_feature_chaining_features_not_self.md") (qualified-name "Chains::Holder")))
       (type (node (document "memory://snapshot/kerml_feature_chaining_features_not_self.md") (qualified-name "Chains::Thing")) (provenance authored))
       (effective-type (node (document "memory://snapshot/kerml_feature_chaining_features_not_self.md") (qualified-name "Chains::Thing")) (source direct))
       (supertype (node (document "memory://snapshot/kerml_feature_chaining_features_not_self.md") (qualified-name "Chains::Thing")) (scopes any))
+    )
+    (declaration (id (node (document "memory://snapshot/kerml_feature_chaining_features_not_self.md") (qualified-name "Chains::Holder::good")))
+      (featured-by (node (document "memory://snapshot/kerml_feature_chaining_features_not_self.md") (qualified-name "Chains::Holder")))
     )
     (declaration (id (node (document "memory://snapshot/kerml_feature_chaining_features_not_self.md") (qualified-name "Chains::Holder::outer")))
       (featured-by (node (document "memory://snapshot/kerml_feature_chaining_features_not_self.md") (qualified-name "Chains::Holder")))

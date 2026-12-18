@@ -32,6 +32,24 @@ package Payloads {
 (fixture-diagnostics
   (document "memory://snapshot/kerml_payload_feature_redefinition_lowering_gap.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 5 8) (end 5 51))
+      )
+      (diagnostic
+        (severity warning)
+        (code "flow_end_not_identified")
+        (source "semantic")
+        (range (start 5 35) (end 5 41))
+      )
+      (diagnostic
+        (severity warning)
+        (code "flow_end_not_identified")
+        (source "semantic")
+        (range (start 5 45) (end 5 50))
+      )
     )
   )
 )

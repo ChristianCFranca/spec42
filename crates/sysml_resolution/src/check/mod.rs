@@ -1,6 +1,8 @@
 //! Phase 7: conformance rules, evaluated over the assembled model.
 
+pub(crate) mod access;
 pub(crate) mod conformance;
+pub(crate) mod connection_ends;
 pub(crate) mod control_nodes;
 pub(crate) mod ends;
 pub(crate) mod expression;

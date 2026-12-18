@@ -58,7 +58,7 @@ cada ocorrência no corpus antes.
 | Suíte | Erros do pilot | Pegos (como erro) | FN | SEV | FP erro | FP warning | Próprias (OWN) | Arquivos calados | Exercícios |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | omg-corpus | 0 | 0 | 0 | 0 | 3 | 80 | 12 | 0 | |
-| xpect | 254 | 214 (123) | 40 | 91 | 5 | 20 | 1 | 7 | |
+| xpect | 254 | 236 (146) | 18 | 90 | 5 | 19 | 1 | 0 | |
 | guide | 32 | 28 (14) | 4 | 14 | 0 | 2 | 1 | 2 | 7/9 |
 | awos | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
 

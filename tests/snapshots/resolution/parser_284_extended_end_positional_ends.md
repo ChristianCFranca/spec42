@@ -52,6 +52,12 @@ package ExtendedEnds {
 (fixture-diagnostics
   (document "memory://snapshot/parser_284_extended_end_positional_ends.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 14 4) (end 17 5))
+      )
     )
   )
 )
