@@ -891,13 +891,11 @@ impl SemanticModelBuilder {
                     InterfaceDefBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
                     }
+                    // An interface definition body is a `DefinitionBody`: a constraint usage is
+                    // an ordinary feature (SimpleVehicleModel `constraint {lugNutPort.threadDia
+                    // == shankPort.threadDia}`).
                     InterfaceDefBodyElement::ConstraintUsage(node) => {
-                        // New upstream member kind: kept visible as unsupported rather than dropped.
-                        self.push_unsupported(
-                            document,
-                            UnsupportedFamily::InterfaceDefinitionMember,
-                            node.span,
-                        );
+                        self.lower_constraint_usage(document, Some(declaration), node)?;
                     }
                     InterfaceDefBodyElement::MetadataKeywordUsage(_) => self.push_unsupported(
                         document,

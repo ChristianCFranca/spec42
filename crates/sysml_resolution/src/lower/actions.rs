@@ -54,6 +54,8 @@ impl SemanticModelBuilder {
     ) -> Result<(), ConstructionError> {
         let name = self.intern_declaration_name(document, node.value.identification.name)?;
         let short_name = self.intern_short_name(document, node.value.identification.short_name)?;
+        let (is_abstract, variation) =
+            definition_prefix_node_modifiers(node.value.definition_prefix.as_ref());
         let declaration = self.push_typed_declaration(
             document,
             owner,
@@ -63,6 +65,8 @@ impl SemanticModelBuilder {
             DeclarationFacts {
                 short_name,
                 modifiers: DeclarationModifiers {
+                    is_abstract,
+                    variation,
                     individual: node.value.is_individual,
                     ..DeclarationModifiers::default()
                 },
@@ -178,13 +182,9 @@ impl SemanticModelBuilder {
             ActionDefBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
             }
+            // An action body is a namespace: its imports are ordinary memberships.
             ActionDefBodyElement::Import(node) => {
-                // New upstream member kind: kept visible as unsupported rather than dropped.
-                self.push_unsupported(
-                    document,
-                    UnsupportedFamily::ActionDefinitionMember,
-                    node.span,
-                );
+                self.lower_import(document, Some(owner), node)?;
             }
             ActionDefBodyElement::VariantUsage(node) => {
                 self.lower_variant_usage(
@@ -670,9 +670,9 @@ impl SemanticModelBuilder {
             ActionUsageBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
             }
+            // An action body is a namespace (Metadata Example-2 `private import AnalysisTooling::*;`).
             ActionUsageBodyElement::Import(node) => {
-                // New upstream member kind: kept visible as unsupported rather than dropped.
-                self.push_unsupported(document, UnsupportedFamily::ActionUsageMember, node.span);
+                self.lower_import(document, Some(owner), node)?;
             }
             ActionUsageBodyElement::ActionUsage(action_usage) => {
                 self.lower_action_usage(document, Some(owner), action_usage)?;

@@ -98,7 +98,7 @@ package Legal {
   (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:fe379f1f870c638d4ff852697a9e959ca2be193bc3666c0a9ffd2dd219c2e235"))
   (declarations
     (declaration (id (node (document "memory://snapshot/invalid.sysml") (qualified-name "DisjointTest"))) (kind package) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/invalid.sysml") (qualified-name "DisjointTest::A"))) (kind action-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/invalid.sysml") (qualified-name "DisjointTest::A"))) (kind action-def) (membership (kind owning) (visibility default)) (facts (modifiers abstract)))
     (declaration (id (node (document "memory://snapshot/invalid.sysml") (qualified-name "DisjointTest::Good"))) (kind action-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "A")))))
     (declaration (id (node (document "memory://snapshot/occurrence.sysml") (qualified-name "OccurrenceDisjointTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/occurrence.sysml") (qualified-name "OccurrenceDisjointTest::A"))) (kind occurrence-def) (membership (kind owning) (visibility default)))

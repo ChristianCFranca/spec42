@@ -22,9 +22,9 @@ use sysml_v2_parser::ast::{
     ActorUsage, AnalysisCaseDef, AnalysisCaseUsage as ParserAnalysisCaseUsage, CaseDef,
     CaseUsage as ParserCaseUsage, ConcernUsage as ParserConcernUsage, Expression, FrameMember,
     IncludeUseCase, MembershipKind as ParserMembershipKind, Node, PurposeMember,
-    QualifiedReferenceId, ReferenceSeparator, RequirementDef,
-    RequirementDefBody, RequirementDefBodyElement, RequirementUsage as ParserRequirementUsage,
-    ReturnRef, ReturnRefBody, ReturnRefBodyElement, SatisfiedRequirement, SatisfyRequirementUsage,
+    QualifiedReferenceId, RefRedefinition, ReferenceSeparator, RequirementDef, RequirementDefBody,
+    RequirementDefBodyElement, RequirementUsage as ParserRequirementUsage, ReturnRef,
+    ReturnRefBody, ReturnRefBodyElement, SatisfiedRequirement, SatisfyRequirementUsage,
     StakeholderMember, SubjectDecl, UseCaseDef, UseCaseDefBody, UseCaseDefBodyElement,
     UseCaseUsage as ParserUseCaseUsage, VerificationCaseDef,
     VerificationCaseUsage as ParserVerificationCaseUsage, VerifyRequirementMember, ViewpointDef,
@@ -32,6 +32,49 @@ use sysml_v2_parser::ast::{
 };
 
 impl SemanticModelBuilder {
+    /// Lowers a case-family `ref :>> target { ... }` (18-Use Case.sysml `ref :>> start { ... }`):
+    /// the anonymous `ReferenceUsage` it declares, its `Redefinition` of `target`, and its body
+    /// through the shared case-family walker.
+    pub(crate) fn lower_case_ref_redefinition(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        family: UnsupportedFamily,
+        node: &Node<RefRedefinition>,
+    ) -> Result<(), ConstructionError> {
+        let declaration = self.push_typed_declaration(
+            document,
+            Some(owner),
+            DeclarationKind::ReferenceUsage,
+            None,
+            node.span,
+            DeclarationFacts::none(),
+        )?;
+        self.push_membership(
+            declaration,
+            MembershipKind::Feature,
+            Visibility::Default,
+            node.span,
+        )?;
+        let target = node.value.target;
+        let span = self.documents[document.index()]
+            .parsed
+            .qualified_reference(target)
+            .ok_or(ConstructionError::InvalidParserReference)?
+            .metadata
+            .span;
+        self.push_reference(PendingReference {
+            source: declaration,
+            kind: ReferenceKind::Redefinition,
+            document,
+            local: target,
+            flags: RelationshipFlags::default(),
+            span,
+            import: None,
+        })?;
+        self.lower_case_family_def_body(document, declaration, &node.value.body.value, family)
+    }
+
     /// Lowers a case-family `return ref` as the referential result feature it declares.
     pub(crate) fn lower_return_ref(
         &mut self,
@@ -1888,8 +1931,10 @@ impl SemanticModelBuilder {
                 UseCaseDefBodyElement::DefaultReferenceUsage(node) => {
                     self.lower_default_reference_usage(document, Some(owner), unsupported, node)?;
                 }
-                UseCaseDefBodyElement::MetadataKeywordUsage(_)
-                | UseCaseDefBodyElement::RefRedefinition(_) => {
+                UseCaseDefBodyElement::RefRedefinition(node) => {
+                    self.lower_case_ref_redefinition(document, owner, unsupported, node)?;
+                }
+                UseCaseDefBodyElement::MetadataKeywordUsage(_) => {
                     self.push_unsupported(document, unsupported, element.span)
                 }
                 UseCaseDefBodyElement::ReturnRef(node) => {
