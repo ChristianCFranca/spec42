@@ -29,9 +29,8 @@ casos esperados escritos à mão, em suíte própria a criar na etapa 2.
 
 | Etapa | Entrega |
 |---|---|
-| 0 | Zerar os 12 FP_WARNING `unsupported_package_member` que o patch de filtros criou em `expose X::**[(as M).f ...]` (corpus, guia, AWOS) |
-| 1. Costura no núcleo | Publicar na fachada (`sysml_query`) a condição de cada `filter`, os alvos de `expose` antes do filtro e o `render` escolhido (200 a 400 linhas). Tentar PR no upstream |
-| 2. Crate `views` | expose (membro, `::*`, `::**`, `[cond]`), filtro por metaclasse e por valor de metadado, filtros herdados da `view def`, `viewpoint`/`frame`, escolha de render; suíte de casos esperados |
+| 1. Costura no núcleo | Tentar PR no upstream da costura que já está em `main` (`InspectionQueries::view_specification`, `view_selection`, `view_rendering`, `view_exposure_groups`, e `(as M).f` resolvido no núcleo) |
+| 2. Crate `views` | Consome `view_specification` (exposes, membros antes do filtro, condições classificadas com origem) e `exposed_elements`/`view_selection` para o conjunto final, sem avaliar filtro por conta própria; `viewpoint`/`frame`, escolha de render; suíte de casos esperados |
 | 3. Ligar no produto | `diagram_query` usa o conjunto exposto do crate novo; desenho e webview do upstream intactos |
 | R1–R6 (paralelo) | General/tree com notação de use case e requisitos; interconnection; action flow; state transition; tabela/grid (matrizes); textual e browser |
 | 4. VS Code | Estilo aprovado do protótipo (tokens claro/escuro), seletor por `view`, atualização ao digitar, exportar SVG/PNG |

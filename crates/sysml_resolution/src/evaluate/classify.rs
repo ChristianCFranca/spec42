@@ -1,7 +1,7 @@
 //! Phase 5: classifying an authored expression into the shape evaluation folds.
 
 use sysml_v2_parser::{
-    ast::{BinaryOperator, Expression, UnaryOperator},
+    ast::{BinaryOperator, Expression, Node, UnaryOperator},
     ParsedDocument,
 };
 
@@ -15,6 +15,7 @@ use crate::lower::facts::{
 };
 use crate::lower::storage::ParsedSources;
 use crate::model::EvaluatedValue;
+use crate::model::ReferenceKind;
 
 /// The classification `classify_expression` assign to one
 /// expression node before resolution's fixed point runs. `Literal` expressions need no resolved
@@ -186,9 +187,15 @@ pub(crate) fn classify_constraint_node(
     }
 }
 
-/// Local patch: an authored filter operand (literal or name), or `None`.
-fn classify_filter_operand(parsed: &ParsedDocument, node: &Expression) -> Option<FilterOperand> {
-    match node {
+/// An authored filter operand (literal, name or member access), or `None`.
+///
+/// A name records the kind and span of the reference `lower_filter_expression` lowers for it, so
+/// evaluation reads that reference's settled outcome instead of the spelling.
+fn classify_filter_operand(
+    parsed: &ParsedDocument,
+    node: &Node<Expression>,
+) -> Option<FilterOperand> {
+    match &node.value {
         Expression::LiteralBoolean(value) => Some(FilterOperand::Boolean(*value)),
         Expression::LiteralInteger(value) => Some(FilterOperand::Integer(*value)),
         Expression::LiteralReal(value) => parsed
@@ -201,35 +208,21 @@ fn classify_filter_operand(parsed: &ParsedDocument, node: &Expression) -> Option
         )),
         Expression::FeatureRef(target) | Expression::FeatureChainRef(target) => {
             let reference = parsed.qualified_reference(*target)?;
-            let segments = (0..reference.segments.len())
-                .map(|index| {
-                    reference
-                        .segment_decoded_text(index)
-                        .map(|text| text.as_ref().into())
-                })
-                .collect::<Option<Vec<Box<str>>>>()?;
-            Some(FilterOperand::Path(
-                segments.into_boxed_slice(),
+            Some(FilterOperand::Reference(
+                ReferenceKind::ExpressionOperand,
                 reference.metadata.span,
             ))
         }
-        Expression::MemberAccess { base, member, .. } => {
-            let Some(FilterOperand::Path(base, span)) =
-                classify_filter_operand(parsed, &base.value)
-            else {
-                return None;
-            };
-            let reference = parsed.qualified_reference(*member)?;
-            let mut segments = base.into_vec();
-            for index in 0..reference.segments.len() {
-                segments.push(reference.segment_decoded_text(index)?.as_ref().into());
-            }
-            Some(FilterOperand::Path(segments.into_boxed_slice(), span))
-        }
+        // `a.b` and `(as Safety).isMandatory` lower to one member-access reference spanning the
+        // whole access (`push_member_access_expression`).
+        Expression::MemberAccess { .. } => Some(FilterOperand::Reference(
+            ReferenceKind::MemberAccessOperand,
+            node.span,
+        )),
         Expression::UnaryOp {
             op: UnaryOperator::Minus,
             operand,
-        } => match classify_filter_operand(parsed, &operand.value)? {
+        } => match classify_filter_operand(parsed, operand)? {
             FilterOperand::Integer(value) => Some(FilterOperand::Integer(-value)),
             FilterOperand::Real(value) => Some(FilterOperand::Real(-value)),
             _ => None,
@@ -237,7 +230,7 @@ fn classify_filter_operand(parsed: &ParsedDocument, node: &Expression) -> Option
         Expression::Sequence { operands, .. }
             if matches!(operands.value.elements.as_slice(), [_]) =>
         {
-            classify_filter_operand(parsed, &operands.value.elements[0].expression.value)
+            classify_filter_operand(parsed, &operands.value.elements[0].expression)
         }
         _ => None,
     }
@@ -245,7 +238,7 @@ fn classify_filter_operand(parsed: &ParsedDocument, node: &Expression) -> Option
 
 pub(crate) fn classify_filter_predicate(
     parsed: &ParsedDocument,
-    node: &Expression,
+    node: &Node<Expression>,
     metadata_ordinal: &mut u32,
 ) -> FilterPredicate {
     let compare = |op: &BinaryOperator| match op {
@@ -257,21 +250,21 @@ pub(crate) fn classify_filter_predicate(
         BinaryOperator::Ge => Some(FilterCompareOp::Ge),
         _ => None,
     };
-    if let Expression::BinaryOp { op, left, right } = node {
+    if let Expression::BinaryOp { op, left, right } = &node.value {
         if let Some(op) = compare(op) {
             return match (
-                classify_filter_operand(parsed, &left.value),
-                classify_filter_operand(parsed, &right.value),
+                classify_filter_operand(parsed, left),
+                classify_filter_operand(parsed, right),
             ) {
                 (Some(left), Some(right)) => FilterPredicate::Compare(op, left, right),
                 _ => FilterPredicate::Unsupported,
             };
         }
     }
-    if let Some(operand @ FilterOperand::Path(..)) = classify_filter_operand(parsed, node) {
+    if let Some(operand @ FilterOperand::Reference(..)) = classify_filter_operand(parsed, node) {
         return FilterPredicate::Truthy(operand);
     }
-    match node {
+    match &node.value {
         Expression::LiteralBoolean(value) => FilterPredicate::Boolean(*value),
         Expression::Classification { .. } => {
             let ordinal = *metadata_ordinal;
@@ -283,7 +276,7 @@ pub(crate) fn classify_filter_predicate(
             operand,
         } => FilterPredicate::Not(Box::new(classify_filter_predicate(
             parsed,
-            &operand.value,
+            operand,
             metadata_ordinal,
         ))),
         Expression::Sequence { operands, .. }
@@ -291,7 +284,7 @@ pub(crate) fn classify_filter_predicate(
         {
             classify_filter_predicate(
                 parsed,
-                &operands.value.elements[0].expression.value,
+                &operands.value.elements[0].expression,
                 metadata_ordinal,
             )
         }
@@ -300,32 +293,16 @@ pub(crate) fn classify_filter_predicate(
             left,
             right,
         } => FilterPredicate::And(
-            Box::new(classify_filter_predicate(
-                parsed,
-                &left.value,
-                metadata_ordinal,
-            )),
-            Box::new(classify_filter_predicate(
-                parsed,
-                &right.value,
-                metadata_ordinal,
-            )),
+            Box::new(classify_filter_predicate(parsed, left, metadata_ordinal)),
+            Box::new(classify_filter_predicate(parsed, right, metadata_ordinal)),
         ),
         Expression::BinaryOp {
             op: BinaryOperator::Or | BinaryOperator::BitOr,
             left,
             right,
         } => FilterPredicate::Or(
-            Box::new(classify_filter_predicate(
-                parsed,
-                &left.value,
-                metadata_ordinal,
-            )),
-            Box::new(classify_filter_predicate(
-                parsed,
-                &right.value,
-                metadata_ordinal,
-            )),
+            Box::new(classify_filter_predicate(parsed, left, metadata_ordinal)),
+            Box::new(classify_filter_predicate(parsed, right, metadata_ordinal)),
         ),
         _ => FilterPredicate::Unsupported,
     }
