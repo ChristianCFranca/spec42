@@ -491,30 +491,6 @@ package 'Vehicle Analysis Demo' {
       )
       (diagnostic
         (severity warning)
-        (code "redefinition_direction_mismatch")
-        (source "semantic")
-        (range (start 65 25) (end 65 29))
-        (related-information
-          (related
-            (uri "memory://snapshot/vehicle_analysis_demo.md")
-            (range (start 34 9) (end 34 29))
-          )
-        )
-      )
-      (diagnostic
-        (severity warning)
-        (code "redefinition_direction_mismatch")
-        (source "semantic")
-        (range (start 70 29) (end 70 33))
-        (related-information
-          (related
-            (uri "memory://snapshot/vehicle_analysis_demo.md")
-            (range (start 34 9) (end 34 29))
-          )
-        )
-      )
-      (diagnostic
-        (severity warning)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 100 36) (end 100 46))

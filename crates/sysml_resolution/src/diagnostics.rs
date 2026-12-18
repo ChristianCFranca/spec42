@@ -405,6 +405,10 @@ semantic_diagnostic_codes! {
         "This import target names several elements, so it identifies none of them.";
     AmbiguousReference => "ambiguous_reference",
         "This reference names several elements, so it identifies none of them.";
+    /// A simple name reaches members of several namespaces through imports of one scope, and no
+    /// owned or inherited member of that name shadows them.
+    AmbiguousImportedName => "ambiguous_imported_name",
+        "This name is imported from several namespaces, so it identifies none of them.";
     }
 
     Validation {
@@ -692,6 +696,10 @@ semantic_diagnostic_codes! {
     /// both is ambiguous.
     DuplicateRootPackage => "duplicate_root_package",
         "Another root package in the workspace has this name, so a reference to it is ambiguous.";
+    /// A workspace package has the name of a root package of an admitted standard library, so
+    /// the library package is hidden wherever the workspace one is visible.
+    PackageShadowsLibrary => "package_shadows_library",
+        "This package has the name of a standard library package and hides it.";
 
     // --- Connection conformance ---------------------------------------------------------------
     /// A connector end resolves to something that is not a port.
@@ -703,6 +711,9 @@ semantic_diagnostic_codes! {
     /// Two connected ports mirror the same direction, so nothing can flow between them.
     FlowDirectionIncompatible => "flow_direction_incompatible",
         "These connected ports mirror the same direction, so nothing can flow between them.";
+    /// A flow's payload type is unrelated to the type of the item feature at one of its ends.
+    FlowItemTypeIncompatible => "flow_item_type_incompatible",
+        "The flow's payload type is unrelated to the type of the item at this end.";
     }
     Validation {
     /// Connected elements are neither ports nor a pair of structural parts.

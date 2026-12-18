@@ -34,15 +34,16 @@
   "FP_WARNING": {
    "attribute_value_type_mismatch": 1,
    "duplicate_namespace_member": 1,
-   "flow_direction_incompatible": 1,
    "invalid_binary_connection_like_end_count": 1,
-   "perform_target_invalid_kind": 1,
    "transition_guard_non_boolean": 1,
    "unresolved_reference": 12,
    "unsupported_action_usage_member": 1,
    "unsupported_filtered_import": 2,
    "unsupported_part_usage_member": 1,
    "unsupported_view_definition_member": 2
+  },
+  "OWN": {
+   "package_shadows_library": 1
   },
   "SEV": {
    "Linking": 22,
@@ -477,13 +478,6 @@
    "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
-   "code": "perform_target_invalid_kind",
-   "file": "simpletests/UseCaseTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 89,
-   "message": "Performed behavior 'u' does not resolve to an action."
-  },
-  {
    "code": "unresolved_reference",
    "file": "simpletests/VariabilityTest.sysml.xt",
    "kind": "FP_WARNING",
@@ -538,13 +532,6 @@
    "kind": "FP_WARNING",
    "line": 58,
    "message": "A transition guard must evaluate to a Boolean."
-  },
-  {
-   "code": "flow_direction_incompatible",
-   "file": "validation/valid/InterfaceUsage.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 81,
-   "message": "These connected ports mirror the same direction, so nothing can flow between them. Connecting '<anonymous>' to '<anonymous>'."
   },
   {
    "code": "duplicate_namespace_member",
@@ -1212,11 +1199,21 @@
    "message": "Subsetting/redefining feature cannot be nonunique if subsetted/redefined feature is unique"
   }
  ],
+ "own_findings": [
+  {
+   "code": "package_shadows_library",
+   "file": "linking/GlobalQualification.sysml.xt",
+   "kind": "OWN",
+   "line": 40,
+   "message": "This package has the name of a standard library package and hides it."
+  }
+ ],
  "suite": "xpect",
  "summary": {
   "FN": 40,
   "FP_ERROR": 5,
-  "FP_WARNING": 24,
+  "FP_WARNING": 22,
+  "OWN": 1,
   "SEV": 91,
   "caught": 214,
   "caught_as_error": 123,

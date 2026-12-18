@@ -102,8 +102,8 @@ probe reference_repairs.md 25 40 repairs
         (range (start 20 19) (end 20 23))
       )
       (diagnostic
-        (severity error)
-        (code "ambiguous_reference")
+        (severity warning)
+        (code "ambiguous_imported_name")
         (source "semantic")
         (range (start 22 17) (end 22 22))
         (related-information

@@ -82,8 +82,8 @@ probe model.sysml 11 16 hover
         (range (start 5 17) (end 5 24))
       )
       (diagnostic
-        (severity error)
-        (code "ambiguous_reference")
+        (severity warning)
+        (code "ambiguous_imported_name")
         (source "semantic")
         (range (start 6 21) (end 6 28))
         (related-information

@@ -1,10 +1,9 @@
 # META
 ~~~ini
-description=A workspace package named like a standard-library anchor package (Parts) still namespace-imports
+description=A workspace package named like a standard-library anchor package (Parts) still namespace-imports; the only diagnostic is the package_shadows_library guidance warning
 type=file
 libraries=standard
 require_complete_publication=true
-require_no_diagnostics=true
 ~~~
 # SOURCE
 ~~~sysml
@@ -21,6 +20,18 @@ package UsesParts {
 (fixture-diagnostics
   (document "memory://snapshot/workspace_shadows_library_anchor_package.md"
     (diagnostics
+      (diagnostic
+        (severity warning)
+        (code "package_shadows_library")
+        (source "semantic")
+        (range (start 0 0) (end 2 1))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml.library/parts.md")
+            (range (start 0 0) (end 80 1))
+          )
+        )
+      )
     )
   )
 )

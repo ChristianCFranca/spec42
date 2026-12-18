@@ -1136,15 +1136,38 @@ impl<D> SemanticModel<D> {
         {
             codes.push(DiagnosticCode::RedefinitionEndMismatch);
         }
-        // Only authored directions are compared. Effective direction under port conjugation is not
-        // a published fact, so a feature that inherits its direction rather than declaring one
-        // leaves this question unanswered rather than answered from a missing operand.
+        // Only authored directions are compared, so a feature that inherits its direction rather
+        // than declaring one leaves this question unanswered rather than answered from a missing
+        // operand.
         let direction = |declaration: DeclarationId| {
             self.storage
                 .declaration_facts(declaration)
                 .and_then(|facts| facts.direction)
         };
-        if let (Some(actual), Some(expected)) = (direction(source), direction(target)) {
+        // KerML 8.3.3.3.8 `validateRedefinitionDirectionConformance` compares against
+        // `featuringType.directionOf(redefinedFeature)`, and `directionOf` reverses `in` and `out`
+        // through a conjugation (KerML 8.3.3.1.10, SysML 8.3.12.2). So a port typed `~PD` that
+        // redefines a feature `PD` declares `out` must redefine it as `in`.
+        let seen_through_conjugation = || {
+            let owner = |declaration: DeclarationId| {
+                self.storage
+                    .declaration(declaration)
+                    .and_then(|declaration| declaration.owner)
+            };
+            let (Some(redefining_owner), Some(definition)) = (owner(source), owner(target)) else {
+                return false;
+            };
+            self.kind_of(definition) == Some(DeclarationKind::PortDefinition)
+                && self.typed_through_conjugation(redefining_owner, definition)
+        };
+        let expected_direction = |declaration: DeclarationId| {
+            direction(declaration).map(|expected| match expected {
+                ParameterDirection::In if seen_through_conjugation() => ParameterDirection::Out,
+                ParameterDirection::Out if seen_through_conjugation() => ParameterDirection::In,
+                other => other,
+            })
+        };
+        if let (Some(actual), Some(expected)) = (direction(source), expected_direction(target)) {
             if !direction_conforms(actual, expected) {
                 codes.push(DiagnosticCode::RedefinitionDirectionMismatch);
             }
