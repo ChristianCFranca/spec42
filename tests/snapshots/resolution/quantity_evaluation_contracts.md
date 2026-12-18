@@ -69,8 +69,8 @@ package QuantityEvaluation {
   (document "memory://snapshot/quantity_evaluation_contracts.md"
     (diagnostics
       (diagnostic
-        (severity error)
-        (code "ambiguous_reference")
+        (severity warning)
+        (code "ambiguous_imported_name")
         (source "semantic")
         (range (start 26 49) (end 26 52))
         (related-information

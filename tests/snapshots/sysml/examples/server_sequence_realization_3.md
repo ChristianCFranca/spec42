@@ -212,18 +212,6 @@ package ServerSequenceRealization_3 {
       )
       (diagnostic
         (severity warning)
-        (code "redefinition_direction_mismatch")
-        (source "semantic")
-        (range (start 31 16) (end 31 23))
-        (related-information
-          (related
-            (uri "memory://snapshot/server_sequence_realization_3.md")
-            (range (start 8 3) (end 8 28))
-          )
-        )
-      )
-      (diagnostic
-        (severity warning)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 36 23) (end 36 30))
@@ -305,30 +293,6 @@ package ServerSequenceRealization_3 {
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 94 23) (end 94 29))
-      )
-      (diagnostic
-        (severity warning)
-        (code "redefinition_direction_mismatch")
-        (source "semantic")
-        (range (start 97 16) (end 97 25))
-        (related-information
-          (related
-            (uri "memory://snapshot/server_sequence_realization_3.md")
-            (range (start 12 3) (end 12 32))
-          )
-        )
-      )
-      (diagnostic
-        (severity warning)
-        (code "redefinition_direction_mismatch")
-        (source "semantic")
-        (range (start 98 15) (end 98 22))
-        (related-information
-          (related
-            (uri "memory://snapshot/server_sequence_realization_3.md")
-            (range (start 13 3) (end 13 29))
-          )
-        )
       )
       (diagnostic
         (severity warning)

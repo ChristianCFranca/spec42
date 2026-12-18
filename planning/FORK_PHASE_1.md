@@ -17,10 +17,10 @@ snapshots com cláusula da spec) e, quando forem gerais, viram PR também no `el
 | V3. Parser e membros não modelados | FP_ERROR de recuperação em arquivos válidos (6 no corpus, 15 no Xpect: `port` em interface usage, `assume`, corpo de use case, decisão) e FP_WARNING `unsupported_*_member` (37 no corpus) | parser (repo `sysml-v2-parser`) e lowering |
 | V4. Resolução de nomes | FP_WARNING `unresolved_reference`/`unresolved_type_reference` (177 no corpus, 12 no Xpect) e SEV `Linking` (22 no Xpect) | resolução de cadeias de features por herança/redefinição |
 | V5. Case, requisito, estado, variação, metadata | FN de subject primeiro, objetivo único, estado paralelo com transição, transição com accepter, variação/variante, metadata, individual (14) | checagens específicas |
-| V6. Regras próprias do Spec42 | FP do Spec42 que o pilot não tem: `implicit_redefinition_without_operator` (4 erros), `redefinition_direction_mismatch` (8), `perform_target_invalid_kind` (7), `duplicate_root_package` (3) | decidir caso a caso: alinhar ao pilot e à spec, ou documentar por que o Spec42 está certo e marcar como exceção |
 
-Achados reais que o pilot não verifica (dimensão de unidade, direção de flow) não são erro do
-Spec42. Quem cuidar deles deve registrar a exceção com a cláusula da spec, não apagar a checagem.
+Um aviso que o Spec42 dá de propósito e o pilot não procura (dimensão de unidade, orientação de
+modelagem) não é divergência: entra em `conformance/own_rules.json` com a base, um caso no corpus
+de snapshots e a evidência conferida (`conformance/README.md`). Erro nunca entra nessa lista.
 
 ## B. Vistas (em série até a etapa 3, depois em paralelo)
 

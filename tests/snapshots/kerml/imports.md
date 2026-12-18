@@ -58,8 +58,8 @@ package Imports {
   (document "memory://snapshot/imports.md"
     (diagnostics
       (diagnostic
-        (severity error)
-        (code "ambiguous_reference")
+        (severity warning)
+        (code "ambiguous_imported_name")
         (source "semantic")
         (range (start 34 13) (end 34 14))
         (related-information
@@ -74,8 +74,8 @@ package Imports {
         )
       )
       (diagnostic
-        (severity error)
-        (code "ambiguous_reference")
+        (severity warning)
+        (code "ambiguous_imported_name")
         (source "semantic")
         (range (start 43 13) (end 43 14))
         (related-information

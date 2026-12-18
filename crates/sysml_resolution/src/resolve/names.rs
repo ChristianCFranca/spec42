@@ -34,6 +34,12 @@ pub(crate) struct NameKey {
 pub(crate) struct CandidateRange {
     pub(crate) start: u32,
     pub(crate) len: u32,
+    /// Whether every candidate came from the import tier of one lexical scope, with no owned or
+    /// inherited member of that name in between: `import A::*; import B::*;` reaching two
+    /// different `M`s. KerML 8.2.3.5 leaves the reference ambiguous either way; the provenance is
+    /// kept so a host can report this form, which other tools resolve to the first import, apart
+    /// from two owned or inherited members with one name.
+    pub(crate) between_imports: bool,
 }
 
 impl CandidateRange {
@@ -45,7 +51,11 @@ impl CandidateRange {
         )
         .map_err(|_| ResolutionError::Capacity)?;
         start.checked_add(len).ok_or(ResolutionError::Capacity)?;
-        Ok(Self { start, len })
+        Ok(Self {
+            start,
+            len,
+            between_imports: false,
+        })
     }
 
     pub(crate) fn slice<'a, T>(&self, values: &'a [T]) -> Option<&'a [T]> {
@@ -963,6 +973,17 @@ pub(crate) fn is_anonymous_perform(declarations: &[Declaration], entry: Declarat
     })
 }
 
+/// The tier of one lexical scope that supplied a simple name's candidates (KerML 8.2.3.5.3):
+/// owned memberships shadow inherited ones, which shadow imported ones.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum NameTier {
+    /// No scope had a membership of that name.
+    None,
+    Owned,
+    Inherited,
+    Imported,
+}
+
 pub(crate) fn lookup_lexical_into(
     declarations: &[Declaration],
     indexes: &ResolutionIndexes<'_>,
@@ -971,7 +992,7 @@ pub(crate) fn lookup_lexical_into(
     target: LookupTarget,
     candidates: &mut Vec<DeclarationId>,
     work: &mut ResolutionWork,
-) -> Result<(), ResolutionError> {
+) -> Result<NameTier, ResolutionError> {
     let LookupTarget {
         domain,
         excluded,
@@ -1019,7 +1040,7 @@ pub(crate) fn lookup_lexical_into(
             }
             if !direct.is_empty() {
                 select_tier(direct, candidates);
-                return Ok(());
+                return Ok(NameTier::Owned);
             }
         }
         if let Some(inherited) = indexes.inherited_names {
@@ -1030,7 +1051,7 @@ pub(crate) fn lookup_lexical_into(
             }
             if !inherited.is_empty() {
                 select_tier(inherited, candidates);
-                return Ok(());
+                return Ok(NameTier::Inherited);
             }
         }
         if let Some(imports) = indexes.effective_imports {
@@ -1041,11 +1062,11 @@ pub(crate) fn lookup_lexical_into(
             }
             if !imported.is_empty() {
                 select_tier(imported, candidates);
-                return Ok(());
+                return Ok(NameTier::Imported);
             }
         }
         let Some(current) = owner else {
-            return Ok(());
+            return Ok(NameTier::None);
         };
         owner = declarations
             .get(current.index())

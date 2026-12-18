@@ -110,6 +110,7 @@ impl<D> SemanticModel<D> {
         // derived, and the reason a library's own documents could not be.
         let declarations_by_document = self.declarations_by_document()?;
         let duplicate_root_packages = self.duplicate_root_packages()?;
+        let packages_shadowing_library = self.packages_shadowing_library()?;
         for document_index in self.reported_document_indices(reported) {
             let document_id = DocumentIdx(document_index as u32);
             // Preserve the source context of failures from every descendant diagnostic check.
@@ -295,6 +296,18 @@ impl<D> SemanticModel<D> {
                         )?]);
                         diagnostics.push(diagnostic);
                     }
+                    if let Some(library) = packages_shadowing_library.get(root) {
+                        let mut diagnostic = self.declaration_diagnostic(
+                            *root,
+                            DiagnosticCode::PackageShadowsLibrary,
+                            DiagnosticSeverity::Warning,
+                        )?;
+                        diagnostic.related = Box::from([self.related_declaration(
+                            *library,
+                            crate::check::host::RELATED_HIDDEN_LIBRARY_PACKAGE,
+                        )?]);
+                        diagnostics.push(diagnostic);
+                    }
                 }
                 self.collect_host_conformance(document_id, declared, &mut diagnostics)?;
                 self.collect_library_context(
@@ -472,6 +485,22 @@ pub(crate) fn reference_diagnostic(
             DiagnosticSeverity::Error,
             DiagnosticCode::NonConvergedResolution,
         )),
+        // KerML resolves a simple name through the imports of a scope only when no owned or
+        // inherited member has it. Two wildcard imports that both supply it leave the reference
+        // ambiguous here as everywhere; the OMG pilot instead settles it on the first import and
+        // reports nothing, so the form is a warning that names its cause rather than an error.
+        ResolutionStatus::Ambiguous(range)
+            if range.between_imports
+                && !matches!(
+                    kind,
+                    ReferenceKind::NamespaceImport | ReferenceKind::MembershipImport
+                ) =>
+        {
+            Some((
+                DiagnosticSeverity::Warning,
+                DiagnosticCode::AmbiguousImportedName,
+            ))
+        }
         ResolutionStatus::Ambiguous(_) => Some((
             DiagnosticSeverity::Error,
             match kind {
@@ -554,6 +583,11 @@ fn reference_message(
         }
         DiagnosticCode::AmbiguousReference => {
             format!("Reference {target} names several elements.")
+        }
+        DiagnosticCode::AmbiguousImportedName => {
+            format!(
+                "Name {target} is imported from several namespaces; qualify it or import only one."
+            )
         }
         DiagnosticCode::UnsupportedFilteredImport => {
             format!("Filtered import target {target} is parsed but not semantically supported.")

@@ -2,9 +2,7 @@
  "by_category": {
   "FN": {},
   "FP_ERROR": {
-   "ambiguous_reference": 1,
    "attribute_value_type_mismatch": 1,
-   "implicit_redefinition_without_operator": 4,
    "missing_semicolon": 1,
    "recovered_action_body_element": 1,
    "recovered_definition_body_element": 1,
@@ -18,15 +16,9 @@
    "attribute_value_type_mismatch": 1,
    "connection_context_invalid": 4,
    "connection_endpoint_not_port": 1,
-   "duplicate_root_package": 3,
-   "flow_direction_incompatible": 1,
-   "incompatible_quantity_dimensions": 1,
    "incompatible_subset_redefine_kind": 1,
-   "incompatible_unit_dimension": 3,
    "invocation_argument_redefines_no_parameter": 1,
-   "perform_target_invalid_kind": 7,
    "recovery_cascade_suppressed": 1,
-   "redefinition_direction_mismatch": 8,
    "subsetting_target_not_accessible": 4,
    "succession_endpoint_invalid": 3,
    "unresolved_reference": 144,
@@ -45,6 +37,13 @@
    "unsupported_requirement_definition_member": 1,
    "unsupported_use_case_definition_member": 2,
    "unsupported_view_definition_member": 3
+  },
+  "OWN": {
+   "ambiguous_imported_name": 1,
+   "duplicate_root_package": 3,
+   "incompatible_quantity_dimensions": 1,
+   "incompatible_unit_dimension": 3,
+   "package_shadows_library": 4
   },
   "SEV": {}
  },
@@ -99,67 +98,11 @@
    "message": "unexpected token in definition body"
   },
   {
-   "code": "implicit_redefinition_without_operator",
-   "file": "training/35. Use Cases/Use Case Usage Example.sysml",
-   "kind": "FP_ERROR",
-   "line": 14,
-   "message": "'driver' overrides inherited member 'driver' but is missing the explicit ':>>' operator."
-  },
-  {
-   "code": "implicit_redefinition_without_operator",
-   "file": "training/35. Use Cases/Use Case Usage Example.sysml",
-   "kind": "FP_ERROR",
-   "line": 15,
-   "message": "'passengers' overrides inherited member 'passengers' but is missing the explicit ':>>' operator."
-  },
-  {
-   "code": "implicit_redefinition_without_operator",
-   "file": "training/35. Use Cases/Use Case Usage Example.sysml",
-   "kind": "FP_ERROR",
-   "line": 31,
-   "message": "'driver' overrides inherited member 'driver' but is missing the explicit ':>>' operator."
-  },
-  {
-   "code": "implicit_redefinition_without_operator",
-   "file": "training/35. Use Cases/Use Case Usage Example.sysml",
-   "kind": "FP_ERROR",
-   "line": 32,
-   "message": "'passengers' overrides inherited member 'passengers' but is missing the explicit ':>>' operator."
-  },
-  {
-   "code": "ambiguous_reference",
-   "file": "validation/13-Model Containment/13a-Model Containment.sysml",
-   "kind": "FP_ERROR",
-   "line": 21,
-   "message": "Reference 'vehicle1_c1' names several elements."
-  },
-  {
    "code": "attribute_value_type_mismatch",
    "file": "validation/15-Properties-Values-Expressions/15_12-Compound Value Type.sysml",
    "kind": "FP_ERROR",
    "line": 28,
    "message": "The value is a measured quantity, but feature 'hubDiameter' expects '15_12-Compound Value Type'::LengthValue."
-  },
-  {
-   "code": "incompatible_quantity_dimensions",
-   "file": "examples/Analysis Examples/Dynamics.sysml",
-   "kind": "FP_WARNING",
-   "line": 9,
-   "message": "Operator '-' combines incompatible quantity dimensions L^2·M·T^-3 and L·T^-1."
-  },
-  {
-   "code": "redefinition_direction_mismatch",
-   "file": "examples/Analysis Examples/Vehicle Analysis Demo.sysml",
-   "kind": "FP_WARNING",
-   "line": 66,
-   "message": "This redefinition's direction does not conform to the redefined feature's."
-  },
-  {
-   "code": "redefinition_direction_mismatch",
-   "file": "examples/Analysis Examples/Vehicle Analysis Demo.sysml",
-   "kind": "FP_WARNING",
-   "line": 71,
-   "message": "This redefinition's direction does not conform to the redefined feature's."
   },
   {
    "code": "unsupported_occurrence_definition_member",
@@ -274,13 +217,6 @@
    "message": "Reference 'onOffCmd' does not resolve."
   },
   {
-   "code": "perform_target_invalid_kind",
-   "file": "examples/Flashlight Example/Flashlight Example.sysml",
-   "kind": "FP_WARNING",
-   "line": 23,
-   "message": "Performed behavior 'onOffCmdFlow' does not resolve to an action."
-  },
-  {
    "code": "unresolved_reference",
    "file": "examples/Flashlight Example/Flashlight Example.sysml",
    "kind": "FP_WARNING",
@@ -309,13 +245,6 @@
    "message": "Reference 'lbcf.transformation' does not resolve."
   },
   {
-   "code": "incompatible_unit_dimension",
-   "file": "examples/Individuals Examples/AnalysisIndividualExample.sysml",
-   "kind": "FP_WARNING",
-   "line": 88,
-   "message": "This value's unit has a dimension the feature's type does not admit."
-  },
-  {
    "code": "unresolved_reference",
    "file": "examples/Interaction Sequencing Examples/ServerSequenceOutsideRealization-2.sysml",
    "kind": "FP_WARNING",
@@ -337,27 +266,6 @@
    "message": "Reference 'server_2.serverBehavior.delivering.effect.sentMessage' does not resolve."
   },
   {
-   "code": "redefinition_direction_mismatch",
-   "file": "examples/Interaction Sequencing Examples/ServerSequenceOutsideRealization-3.sysml",
-   "kind": "FP_WARNING",
-   "line": 32,
-   "message": "This redefinition's direction does not conform to the redefined feature's."
-  },
-  {
-   "code": "redefinition_direction_mismatch",
-   "file": "examples/Interaction Sequencing Examples/ServerSequenceOutsideRealization-3.sysml",
-   "kind": "FP_WARNING",
-   "line": 104,
-   "message": "This redefinition's direction does not conform to the redefined feature's."
-  },
-  {
-   "code": "redefinition_direction_mismatch",
-   "file": "examples/Interaction Sequencing Examples/ServerSequenceOutsideRealization-3.sysml",
-   "kind": "FP_WARNING",
-   "line": 105,
-   "message": "This redefinition's direction does not conform to the redefined feature's."
-  },
-  {
    "code": "unresolved_reference",
    "file": "examples/Interaction Sequencing Examples/ServerSequenceRealization-2.sysml",
    "kind": "FP_WARNING",
@@ -377,27 +285,6 @@
    "kind": "FP_WARNING",
    "line": 96,
    "message": "Reference 'server_2.serverBehavior.delivering.effect.sentMessage' does not resolve."
-  },
-  {
-   "code": "redefinition_direction_mismatch",
-   "file": "examples/Interaction Sequencing Examples/ServerSequenceRealization-3.sysml",
-   "kind": "FP_WARNING",
-   "line": 32,
-   "message": "This redefinition's direction does not conform to the redefined feature's."
-  },
-  {
-   "code": "redefinition_direction_mismatch",
-   "file": "examples/Interaction Sequencing Examples/ServerSequenceRealization-3.sysml",
-   "kind": "FP_WARNING",
-   "line": 98,
-   "message": "This redefinition's direction does not conform to the redefined feature's."
-  },
-  {
-   "code": "redefinition_direction_mismatch",
-   "file": "examples/Interaction Sequencing Examples/ServerSequenceRealization-3.sysml",
-   "kind": "FP_WARNING",
-   "line": 99,
-   "message": "This redefinition's direction does not conform to the redefined feature's."
   },
   {
    "code": "unsupported_part_usage_member",
@@ -496,13 +383,6 @@
    "kind": "FP_WARNING",
    "line": 33,
    "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "perform_target_invalid_kind",
-   "file": "examples/Simple Tests/UseCaseTest.sysml",
-   "kind": "FP_WARNING",
-   "line": 34,
-   "message": "Performed behavior 'u' does not resolve to an action."
   },
   {
    "code": "unresolved_reference",
@@ -1205,13 +1085,6 @@
    "message": "A subsetted feature must be accessible from the featuring types of the subsetting feature."
   },
   {
-   "code": "perform_target_invalid_kind",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 711,
-   "message": "Performed behavior 'massTests' does not resolve to an action."
-  },
-  {
    "code": "unsupported_attribute_member",
    "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
    "kind": "FP_WARNING",
@@ -1224,13 +1097,6 @@
    "kind": "FP_WARNING",
    "line": 810,
    "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "incompatible_unit_dimension",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 852,
-   "message": "This value's unit has a dimension the feature's type does not admit."
   },
   {
    "code": "unresolved_reference",
@@ -1359,34 +1225,6 @@
    "message": "A subsetted feature must be accessible from the featuring types of the subsetting feature."
   },
   {
-   "code": "perform_target_invalid_kind",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1240,
-   "message": "Performed behavior 'massTests' does not resolve to an action."
-  },
-  {
-   "code": "incompatible_unit_dimension",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1264,
-   "message": "This value's unit has a dimension the feature's type does not admit."
-  },
-  {
-   "code": "perform_target_invalid_kind",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1448,
-   "message": "Performed behavior 'transportPassenger' does not resolve to an action."
-  },
-  {
-   "code": "flow_direction_incompatible",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1477,
-   "message": "These connected ports mirror the same direction, so nothing can flow between them. Connecting 'handPort' to 'ignitionCmdPort'."
-  },
-  {
    "code": "connection_endpoint_not_port",
    "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
    "kind": "FP_WARNING",
@@ -1429,13 +1267,6 @@
    "message": "Reference 'transDrive.driveTorque' does not resolve."
   },
   {
-   "code": "duplicate_root_package",
-   "file": "training/14. Action Definitions/Action Succession Example-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 1,
-   "message": "Another root package in the workspace has this name, so a reference to it is ambiguous."
-  },
-  {
    "code": "unresolved_reference",
    "file": "training/16. Conditional Succession/Conditional Succession Example-1.sysml",
    "kind": "FP_WARNING",
@@ -1457,13 +1288,6 @@
    "message": "Reference 'trigger.scene' does not resolve."
   },
   {
-   "code": "duplicate_root_package",
-   "file": "training/21. Asynchronous Messaging/Messaging with Ports.sysml",
-   "kind": "FP_WARNING",
-   "line": 1,
-   "message": "Another root package in the workspace has this name, so a reference to it is ambiguous."
-  },
-  {
    "code": "unresolved_reference",
    "file": "training/21. Asynchronous Messaging/Messaging with Ports.sysml",
    "kind": "FP_WARNING",
@@ -1471,25 +1295,11 @@
    "message": "Reference 'trigger.scene' does not resolve."
   },
   {
-   "code": "duplicate_root_package",
-   "file": "training/24. States/State Decomposition-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 1,
-   "message": "Another root package in the workspace has this name, so a reference to it is ambiguous."
-  },
-  {
    "code": "invocation_argument_redefines_no_parameter",
    "file": "training/34. Verification/Verification Case Definition Example.sysml",
    "kind": "FP_WARNING",
    "line": 41,
    "message": "An invocation argument must redefine one input parameter of the invoked type."
-  },
-  {
-   "code": "perform_target_invalid_kind",
-   "file": "training/34. Verification/Verification Case Usage Example.sysml",
-   "kind": "FP_WARNING",
-   "line": 16,
-   "message": "Performed behavior 'vehicleMassTest' does not resolve to an action."
   },
   {
    "code": "unresolved_reference",
@@ -1744,13 +1554,6 @@
    "message": "Feature 'massRequirement' does not resolve in 'vehicleMassVerificationObjective'."
   },
   {
-   "code": "perform_target_invalid_kind",
-   "file": "validation/09-Verification/9-Verification-simplified.sysml",
-   "kind": "FP_WARNING",
-   "line": 79,
-   "message": "Performed behavior 'vehicleMassTest' does not resolve to an action."
-  },
-  {
    "code": "unresolved_reference",
    "file": "validation/09-Verification/9-Verification-simplified.sysml",
    "kind": "FP_WARNING",
@@ -1961,16 +1764,103 @@
    "message": "This member is parsed but not modelled by the semantic publication."
   }
  ],
+ "own_findings": [
+  {
+   "code": "incompatible_quantity_dimensions",
+   "file": "examples/Analysis Examples/Dynamics.sysml",
+   "kind": "OWN",
+   "line": 9,
+   "message": "Operator '-' combines incompatible quantity dimensions L^2·M·T^-3 and L·T^-1."
+  },
+  {
+   "code": "incompatible_unit_dimension",
+   "file": "examples/Individuals Examples/AnalysisIndividualExample.sysml",
+   "kind": "OWN",
+   "line": 88,
+   "message": "This value's unit has a dimension the feature's type does not admit."
+  },
+  {
+   "code": "package_shadows_library",
+   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
+   "kind": "OWN",
+   "line": 28,
+   "message": "This package has the name of a standard library package and hides it."
+  },
+  {
+   "code": "incompatible_unit_dimension",
+   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
+   "kind": "OWN",
+   "line": 852,
+   "message": "This value's unit has a dimension the feature's type does not admit."
+  },
+  {
+   "code": "package_shadows_library",
+   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
+   "kind": "OWN",
+   "line": 545,
+   "message": "This package has the name of a standard library package and hides it."
+  },
+  {
+   "code": "package_shadows_library",
+   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
+   "kind": "OWN",
+   "line": 859,
+   "message": "This package has the name of a standard library package and hides it."
+  },
+  {
+   "code": "incompatible_unit_dimension",
+   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
+   "kind": "OWN",
+   "line": 1264,
+   "message": "This value's unit has a dimension the feature's type does not admit."
+  },
+  {
+   "code": "duplicate_root_package",
+   "file": "training/14. Action Definitions/Action Succession Example-2.sysml",
+   "kind": "OWN",
+   "line": 1,
+   "message": "Another root package in the workspace has this name, so a reference to it is ambiguous."
+  },
+  {
+   "code": "duplicate_root_package",
+   "file": "training/21. Asynchronous Messaging/Messaging with Ports.sysml",
+   "kind": "OWN",
+   "line": 1,
+   "message": "Another root package in the workspace has this name, so a reference to it is ambiguous."
+  },
+  {
+   "code": "duplicate_root_package",
+   "file": "training/24. States/State Decomposition-2.sysml",
+   "kind": "OWN",
+   "line": 1,
+   "message": "Another root package in the workspace has this name, so a reference to it is ambiguous."
+  },
+  {
+   "code": "package_shadows_library",
+   "file": "validation/11-View and Viewpoint/11b-Safety and Security Feature Views.sysml",
+   "kind": "OWN",
+   "line": 47,
+   "message": "This package has the name of a standard library package and hides it."
+  },
+  {
+   "code": "ambiguous_imported_name",
+   "file": "validation/13-Model Containment/13a-Model Containment.sysml",
+   "kind": "OWN",
+   "line": 21,
+   "message": "Name 'vehicle1_c1' is imported from several namespaces; qualify it or import only one."
+  }
+ ],
  "suite": "omg-corpus",
  "summary": {
   "FN": 0,
-  "FP_ERROR": 13,
-  "FP_WARNING": 260,
+  "FP_ERROR": 8,
+  "FP_WARNING": 237,
+  "OWN": 12,
   "SEV": 0,
   "caught": 0,
   "caught_as_error": 0,
   "files": 255,
-  "fp_error_files": 8,
+  "fp_error_files": 6,
   "pilot_error_files": 0,
   "pilot_errors": 0,
   "silent_files": 0
