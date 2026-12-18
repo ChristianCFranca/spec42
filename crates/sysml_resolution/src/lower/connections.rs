@@ -1099,6 +1099,15 @@ impl SemanticModelBuilder {
             ReferenceKind::References,
             references,
         )?;
+        // `InterfaceUsageDeclaration`'s `ValuePart` (`abstract interface i = i1;`).
+        let value = match &node.value {
+            ParserInterfaceUsage::TypedConnect { value, .. }
+            | ParserInterfaceUsage::Declaration { value, .. } => value.as_deref(),
+            ParserInterfaceUsage::Connection { .. } => None,
+        };
+        if let Some(value) = value {
+            self.record_feature_value(document, declaration, value)?;
+        }
         if let Some(part) = ends {
             self.lower_interface_part(document, declaration, part)?;
         }
