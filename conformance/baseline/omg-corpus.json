@@ -5,16 +5,11 @@
    "ambiguous_reference": 1,
    "attribute_value_type_mismatch": 1,
    "implicit_redefinition_without_operator": 4,
-   "missing_semicolon": 1,
-   "recovered_action_body_element": 1,
    "recovered_definition_body_element": 1,
-   "recovered_part_def_body_element": 1,
-   "recovered_requirement_body_element": 1,
-   "redefinition_multiplicity_widened": 1,
-   "unexpected_keyword_in_scope": 1
+   "redefinition_multiplicity_widened": 1
   },
   "FP_WARNING": {
-   "analysis_evaluation_unresolved": 4,
+   "analysis_evaluation_unresolved": 3,
    "attribute_value_type_mismatch": 1,
    "connection_context_invalid": 4,
    "connection_endpoint_not_port": 1,
@@ -29,61 +24,20 @@
    "redefinition_direction_mismatch": 8,
    "subsetting_target_not_accessible": 4,
    "succession_endpoint_invalid": 3,
-   "unresolved_reference": 144,
-   "unresolved_type_reference": 33,
-   "unsupported_action_definition_member": 2,
-   "unsupported_action_usage_member": 2,
-   "unsupported_attribute_member": 8,
+   "unresolved_reference": 134,
+   "unresolved_type_reference": 32,
+   "unsupported_action_usage_member": 1,
    "unsupported_connection_definition_member": 1,
    "unsupported_filtered_import": 6,
-   "unsupported_interface_definition_member": 2,
+   "unsupported_interface_definition_member": 1,
    "unsupported_occurrence_definition_member": 2,
    "unsupported_package_member": 5,
-   "unsupported_part_definition_member": 1,
-   "unsupported_part_usage_member": 3,
-   "unsupported_port_usage_member": 2,
-   "unsupported_requirement_definition_member": 1,
-   "unsupported_use_case_definition_member": 2,
-   "unsupported_view_definition_member": 3
+   "unsupported_part_usage_member": 1,
+   "unsupported_view_definition_member": 2
   },
   "SEV": {}
  },
  "divergences": [
-  {
-   "code": "missing_semicolon",
-   "file": "examples/Simple Tests/DecisionTest.sysml",
-   "kind": "FP_ERROR",
-   "line": 17,
-   "message": "missing semicolon before next declaration"
-  },
-  {
-   "code": "recovered_action_body_element",
-   "file": "examples/Simple Tests/DecisionTest.sysml",
-   "kind": "FP_ERROR",
-   "line": 20,
-   "message": "unexpected token in action body"
-  },
-  {
-   "code": "recovered_part_def_body_element",
-   "file": "examples/Simple Tests/InterfaceTest.sysml",
-   "kind": "FP_ERROR",
-   "line": 24,
-   "message": "unexpected token in part definition body"
-  },
-  {
-   "code": "unexpected_keyword_in_scope",
-   "file": "examples/Simple Tests/RequirementTest.sysml",
-   "kind": "FP_ERROR",
-   "line": 34,
-   "message": "unexpected keyword `assume` in requirement body"
-  },
-  {
-   "code": "recovered_requirement_body_element",
-   "file": "examples/Simple Tests/RequirementTest.sysml",
-   "kind": "FP_ERROR",
-   "line": 35,
-   "message": "unexpected token in requirement body"
-  },
   {
    "code": "redefinition_multiplicity_widened",
    "file": "examples/Simple Tests/ViewTest.sysml",
@@ -400,53 +354,11 @@
    "message": "This redefinition's direction does not conform to the redefined feature's."
   },
   {
-   "code": "unsupported_part_usage_member",
-   "file": "examples/Interaction Sequencing Examples/SwimlaneExample.sysml",
-   "kind": "FP_WARNING",
-   "line": 38,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Interaction Sequencing Examples/SwimlaneExample.sysml",
-   "kind": "FP_WARNING",
-   "line": 43,
-   "message": "Reference 'uc.step3' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Interaction Sequencing Examples/SwimlaneExample.sysml",
-   "kind": "FP_WARNING",
-   "line": 44,
-   "message": "Reference 'uc.step4' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Interaction Sequencing Examples/SwimlaneExample.sysml",
-   "kind": "FP_WARNING",
-   "line": 47,
-   "message": "Reference 'uc.step1' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Interaction Sequencing Examples/SwimlaneExample.sysml",
-   "kind": "FP_WARNING",
-   "line": 48,
-   "message": "Reference 'uc.step2' does not resolve."
-  },
-  {
    "code": "incompatible_subset_redefine_kind",
    "file": "examples/Metadata Examples/RequirementMetadataExample.sysml",
    "kind": "FP_WARNING",
    "line": 18,
    "message": "This usage subsets or redefines a feature of an incompatible kind."
-  },
-  {
-   "code": "unsupported_requirement_definition_member",
-   "file": "examples/Metadata Examples/RequirementMetadataExample.sysml",
-   "kind": "FP_WARNING",
-   "line": 31,
-   "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
    "code": "unresolved_reference",
@@ -484,20 +396,6 @@
    "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
-   "code": "unsupported_part_definition_member",
-   "file": "examples/Simple Tests/PartTest.sysml",
-   "kind": "FP_WARNING",
-   "line": 25,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_part_usage_member",
-   "file": "examples/Simple Tests/UseCaseTest.sysml",
-   "kind": "FP_WARNING",
-   "line": 33,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
    "code": "perform_target_invalid_kind",
    "file": "examples/Simple Tests/UseCaseTest.sysml",
    "kind": "FP_WARNING",
@@ -512,32 +410,11 @@
    "message": "Reference 'v::q' does not resolve."
   },
   {
-   "code": "unsupported_action_definition_member",
-   "file": "examples/Simple Tests/VariabilityTest.sysml",
-   "kind": "FP_WARNING",
-   "line": 24,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_action_definition_member",
-   "file": "examples/Simple Tests/VariabilityTest.sysml",
-   "kind": "FP_WARNING",
-   "line": 25,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
    "code": "unresolved_reference",
    "file": "examples/Simple Tests/ViewTest.sysml",
    "kind": "FP_WARNING",
    "line": 16,
    "message": "Reference 's1' does not resolve."
-  },
-  {
-   "code": "unsupported_view_definition_member",
-   "file": "examples/Simple Tests/ViewTest.sysml",
-   "kind": "FP_WARNING",
-   "line": 38,
-   "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
    "code": "unsupported_view_definition_member",
@@ -981,69 +858,6 @@
    "message": "The value has type ScalarValues::Real, which is not proven to conform to ScalarValues::Integer, as the receiving feature expects."
   },
   {
-   "code": "unsupported_attribute_member",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 72,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_attribute_member",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 73,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_port_usage_member",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 80,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_port_usage_member",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 81,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "analysis_evaluation_unresolved",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 88,
-   "message": "Analysis expression on '<anonymous>' could not be evaluated: unresolved-operand."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 89,
-   "message": "Reference 'autoPort::autoPort1' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 89,
-   "message": "Reference 'cylinder::diameter::diameterSmall' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 90,
-   "message": "Reference 'autoPort::autoPort2' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 90,
-   "message": "Reference 'cylinder::diameter::diameterLarge' does not resolve."
-  },
-  {
    "code": "analysis_evaluation_unresolved",
    "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
    "kind": "FP_WARNING",
@@ -1212,20 +1026,6 @@
    "message": "Performed behavior 'massTests' does not resolve to an action."
   },
   {
-   "code": "unsupported_attribute_member",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 809,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_attribute_member",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 810,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
    "code": "incompatible_unit_dimension",
    "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
    "kind": "FP_WARNING",
@@ -1238,13 +1038,6 @@
    "kind": "FP_WARNING",
    "line": 94,
    "message": "Reference 'senseTemperature.temp' does not resolve."
-  },
-  {
-   "code": "unsupported_interface_definition_member",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 328,
-   "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
    "code": "unresolved_reference",
@@ -1394,20 +1187,6 @@
    "message": "Connector end 'road' does not resolve to a port."
   },
   {
-   "code": "unsupported_attribute_member",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1498,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_attribute_member",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1499,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
    "code": "unsupported_package_member",
    "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
    "kind": "FP_WARNING",
@@ -1541,20 +1320,6 @@
    "message": "Reference 'transmission::manualTransmission' does not resolve."
   },
   {
-   "code": "unsupported_attribute_member",
-   "file": "training/36. Variability/Variation Definitions.sysml",
-   "kind": "FP_WARNING",
-   "line": 26,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_attribute_member",
-   "file": "training/36. Variability/Variation Definitions.sysml",
-   "kind": "FP_WARNING",
-   "line": 27,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
    "code": "analysis_evaluation_unresolved",
    "file": "training/36. Variability/Variation Usages.sysml",
    "kind": "FP_WARNING",
@@ -1602,34 +1367,6 @@
    "kind": "FP_WARNING",
    "line": 30,
    "message": "Reference 'torqueGenerator.generateTorque' does not resolve."
-  },
-  {
-   "code": "unsupported_action_usage_member",
-   "file": "training/39. Metadata/Metadata Example-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 4,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "training/39. Metadata/Metadata Example-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 6,
-   "message": "Type 'ToolExecution' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/39. Metadata/Metadata Example-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 7,
-   "message": "Feature 'toolName' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/39. Metadata/Metadata Example-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 8,
-   "message": "Feature 'uri' does not resolve."
   },
   {
    "code": "unsupported_package_member",
@@ -1945,32 +1682,18 @@
    "kind": "FP_WARNING",
    "line": 72,
    "message": "Type 'AscentSample' does not resolve."
-  },
-  {
-   "code": "unsupported_use_case_definition_member",
-   "file": "validation/18-Use Case/18-Use Case.sysml",
-   "kind": "FP_WARNING",
-   "line": 24,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_use_case_definition_member",
-   "file": "validation/18-Use Case/18-Use Case.sysml",
-   "kind": "FP_WARNING",
-   "line": 63,
-   "message": "This member is parsed but not modelled by the semantic publication."
   }
  ],
  "suite": "omg-corpus",
  "summary": {
   "FN": 0,
-  "FP_ERROR": 13,
-  "FP_WARNING": 260,
+  "FP_ERROR": 8,
+  "FP_WARNING": 227,
   "SEV": 0,
   "caught": 0,
   "caught_as_error": 0,
   "files": 255,
-  "fp_error_files": 8,
+  "fp_error_files": 5,
   "pilot_error_files": 0,
   "pilot_errors": 0,
   "silent_files": 0
