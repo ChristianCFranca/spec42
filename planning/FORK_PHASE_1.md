@@ -38,7 +38,7 @@ Contrato de extensão e regras em [`vscode/view-renderer/README.md`](../vscode/v
 | R2. Interconnection (IBD) | `src/kinds/interconnection.ts` | Detalhes do protótipo aprovado: flow sobre connection numa linha com pílula, `~`, famílias de porta, interfaces, binding, portas proxy em fronteiras aninhadas |
 | R3. Action Flow | `src/kinds/action-flow.ts` + produto | Raias de `perform` (o produto não publica alocações); corpo de `if`/`loop`; nome do payload do `accept` e payload do `send` (o produto só traz o tipo e o alvo); `action x send ...` nomeado sai como `ActionUsage` no produto (núcleo) |
 | R4. State Transition | `src/kinds/state-transition.ts` | Pseudoestados, transição com rótulo (trigger, guard, effect) numa aresta só, estados paralelos; hoje sai transição e succession duplicadas e um nó "succession" no inicial |
-| R6. Requisitos | `src/notations/requirement.ts` | Requirement, concern, stakeholder, satisfy/verify/derive/refine (8.2.3.23–8.2.3.24) |
+| R6. Requisitos | `src/notations/requirement.ts` | Falta: valores no compartimento de metadata (`level = essential`, Tabela 26) e de atributo redefinido (`limit = 240 [s]`), que o produto não publica; `#refinement dependency` com o rótulo (o produto não traz a metadata de prefixo de uma dependency); aresta «frame» em vez da tipagem do concern emoldurado; `satisfy R by x` liga ao subject homônimo de `R` em vez da part `x` (traceabilidade do núcleo) |
 
 Pendências comuns, fora das seis frentes:
 

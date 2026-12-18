@@ -1336,6 +1336,23 @@ pub struct DiagramElement {
     /// else its name.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub objective_text: Option<String>,
+    /// The effective short name (`<'SYS-01'>`), drawn before the name; a requirement's ID.
+    #[serde(default)]
+    pub short_name: Option<String>,
+    /// On a requirement or a concern: the texts of its own `doc` comments, in authored order.
+    #[serde(default)]
+    pub documentation: Vec<String>,
+    /// On a constraint a requirement owns as `assume` or `require`: `"assumption"` or
+    /// `"requirement"` (the OMG `RequirementConstraintKind`).
+    #[serde(default)]
+    pub requirement_constraint_kind: Option<String>,
+    /// The authored result expression of an anonymous assumed constraint.
+    #[serde(default)]
+    pub assumed_constraint_text: Option<String>,
+    /// On a prefix metadata annotation (`#sysReq`): the keyword it adds to its owner's name
+    /// compartment, the metadata definition's short name, else its name.
+    #[serde(default)]
+    pub prefix_keyword: Option<String>,
     /// Authored FeatureTyping for compact labels; not the effective-type closure.
     pub typing: DiagramElementTyping,
     pub owner: Option<DiagramOccurrenceIdentity>,
@@ -1435,6 +1452,7 @@ pub enum DiagramCompartmentKind {
     Subject,
     Actors,
     Stakeholders,
+    Frames,
     Allocations,
     Cases,
     UseCases,
@@ -1905,7 +1923,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0x69fc8047f6ff35f9,
+            SCHEMA_FINGERPRINT, 0x3f25fdb766f1849a,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -1913,7 +1931,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0x3b78355c774d0ea1,
+            COMPATIBILITY_TOKEN, 0xb738d188a42d4d23,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }
