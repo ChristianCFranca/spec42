@@ -42,7 +42,7 @@ switches on your view kind or metaclass, so streams do not conflict.
 
 | Work stream | File | Registers |
 |---|---|---|
-| R1 General View | `src/kinds/general.ts` | `kinds` for `general-view` |
+| R1 General View | `src/kinds/general.ts` | `kinds` for `general-view`; the 8.2.3.6 type-relationship and membership edge styles; the package-with-name-in-tab shape |
 | R2 Interconnection View (IBD) | `src/kinds/interconnection.ts` | `kinds` for `interconnection-view`, port painters |
 | R3 Action Flow View | `src/kinds/action-flow.ts` | `kinds` for `action-flow-view`, control-node shapes |
 | R4 State Transition View | `src/kinds/state-transition.ts` | `kinds` for `state-transition-view`, pseudostate shapes |
@@ -56,6 +56,9 @@ The contracts, all in `src/registry.ts`:
 - `ElementNotation.appliesTo/decorate`: rewrites the drafted `SceneNode` of a product node (shape
   id, header lines, compartments). Later registrations are asked first, so a notation module
   overrides the core in every view kind that draws that element.
+- `ElementNotation.placement`: `beside` draws a member as a box of its own next to its owner
+  (at the owner's level) instead of nesting it or listing it in a compartment, for shorthand
+  notations that link a member to its owner with an edge (a use case's actors and subject).
 - `EdgeNotation.appliesTo/decorate`: picks an edge's style and labels, or returns `null` to leave
   a relationship out of the drawing when a node already shows it.
 - `ShapePainter { id, measure, paint }`, `PortPainter`, `EdgePainter`: SVG for one shape id,
