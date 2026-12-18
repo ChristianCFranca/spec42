@@ -25,6 +25,7 @@ const FIXTURES = [
   ["action-flow-fulfilment", "vscode/view-renderer/test/models/action-flow", "ActionFlow::fulfilment"],
   ["general-structure", "vscode/view-renderer/test/models/general", "General::structure"],
   ["general-packages", "vscode/view-renderer/test/models/general", "General::fleet"],
+  ["solar-pump-station", "vscode/view-renderer/test/models/interconnection", "SolarPump::stationView"],
 ];
 
 const repositoryUri = pathToFileURL(root).href;
