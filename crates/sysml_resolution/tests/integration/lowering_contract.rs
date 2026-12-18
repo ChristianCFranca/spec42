@@ -70,18 +70,28 @@ fn every_variant_typed_usage_delegates_to_its_ordinary_lowering() {
         })
     ));
 
-    // `variant attribute` inside a `variation attribute def` body never reaches this lowering:
-    // `ast::AttributeBodyElement` has no `VariantUsage` variant at all, so the member is
-    // dropped upstream. Pinned here so the silence is visible rather than mistaken for
-    // coverage; see planning/UPSTREAM_PARSER_GAPS.md.
-    let attribute_variant = build_semantic_sexpr(
-        "package Demo {\n\tattribute def Size;\n\tvariation attribute def V :> Size {\n\t\tvariant attribute a;\n\t}\n}\n",
+    // `variant attribute` inside a `variation attribute def` body lowers through the same
+    // delegation and records the variant role (training 36 `variation attribute def
+    // DiameterChoices { variant attribute diameterSmall = 70[mm]; }`).
+    let attribute_publication = detail_publication(
+        &[(
+            "memory://attribute-variants.sysml",
+            "package Demo { attribute def Size; variation attribute def V :> Size { variant attribute a; } }",
+        )],
+        ConstructionSchedule::Sequential,
     );
-    assert!(
-        !attribute_variant.contains("(qualified-name \"Demo::V::a\")"),
-        "a `variant attribute` member became representable upstream; dispatch it here and \
-         retire the gap entry, got:\n{attribute_variant}"
+    let attribute_variant = identity_of(
+        &attribute_publication,
+        "memory://attribute-variants.sysml",
+        "Demo::V::a",
     );
+    assert!(matches!(
+        attribute_publication.inspect(attribute_variant).answer,
+        QueryAnswer::Resolved(ElementInspection {
+            role: Some(MembershipRole::Variant),
+            ..
+        })
+    ));
 
     // A brace after the typing belongs to the *inner* usage, so `VariantUsage.body` is None and
     // the member lowers in full, owned members and all. The `body.is_none()` guard is about the
