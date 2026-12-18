@@ -22,7 +22,7 @@ use sysml_v2_parser::ast::{
     ActorUsage, AnalysisCaseDef, AnalysisCaseUsage as ParserAnalysisCaseUsage, CaseDef,
     CaseUsage as ParserCaseUsage, ConcernUsage as ParserConcernUsage, Expression, FrameMember,
     IncludeUseCase, MembershipKind as ParserMembershipKind, Node, PurposeMember,
-    QualifiedReferenceId, ReferenceSeparator, RequirementActorDecl, RequirementDef,
+    QualifiedReferenceId, ReferenceSeparator, RequirementDef,
     RequirementDefBody, RequirementDefBodyElement, RequirementUsage as ParserRequirementUsage,
     ReturnRef, ReturnRefBody, ReturnRefBodyElement, SatisfiedRequirement, SatisfyRequirementUsage,
     StakeholderMember, SubjectDecl, UseCaseDef, UseCaseDefBody, UseCaseDefBodyElement,
@@ -245,65 +245,17 @@ impl SemanticModelBuilder {
         Ok(())
     }
 
-    /// Lowers a typed `actor` parameter declaration found in a requirement def body (BNF
-    /// `RequirementActorDecl`), mirroring `lower_subject_decl`'s shape (ownership, membership,
-    /// a `FeatureTyping` reference to the declared type), except `type_name` is unconditional here
-    /// (never optional, unlike `SubjectDecl::type_name`).
-    pub(crate) fn lower_requirement_actor_decl(
-        &mut self,
-        document: DocumentIdx,
-        owner: Option<DeclarationId>,
-        node: &Node<RequirementActorDecl>,
-    ) -> Result<(), ConstructionError> {
-        let name = self.intern_declaration_name(document, node.value.name)?;
-        let declaration = self.push_typed_declaration(
-            document,
-            owner,
-            DeclarationKind::RequirementActor,
-            name,
-            node.span,
-            DeclarationFacts {
-                multiplicity: multiplicity_facts(node.value.multiplicity.as_ref()),
-                ..DeclarationFacts::none()
-            },
-        )?;
-        self.push_membership(
-            declaration,
-            MembershipKind::Feature,
-            Visibility::Default,
-            node.span,
-        )?;
-        let type_name = node.value.type_name;
-        let span = self.documents[document.index()]
-            .parsed
-            .qualified_reference(type_name)
-            .ok_or(ConstructionError::InvalidParserReference)?
-            .metadata
-            .span;
-        self.push_reference(PendingReference {
-            source: declaration,
-            kind: ReferenceKind::FeatureTyping,
-            document,
-            local: type_name,
-            flags: RelationshipFlags::default(),
-            span,
-            import: None,
-        })?;
-        Ok(())
-    }
-
-    /// Lowers an `actor` member found in a use-case-family def/usage body (BNF `ActorUsage`,
-    /// e.g. `actor driver : Person;`, `actor passengers : Person[0..4];`), mirroring
-    /// `lower_requirement_actor_decl`'s shape (ownership, membership, a `FeatureTyping` reference
-    /// to the declared type) but reading visibility off `ActorUsage::membership` (kind
-    /// `ActorMembership`) instead. The bare untyped form (`actor environment;`) authors no type,
-    /// so it contributes the declaration and its membership and no typing reference. The optional
-    /// trailing multiplicity is not modeled as a distinct fact, mirroring `lower_subject_decl`'s
-    /// own out-of-scope multiplicity.
+    /// Lowers an `actor` member (BNF `ActorUsage`, e.g. `actor driver : Person;`, `actor
+    /// passengers : Person[0..4];`, `actor #B a;`) found in a use-case-family body (`kind`
+    /// `CaseActor`) or a requirement-family body (`kind` `RequirementActor`): ownership, the
+    /// `ActorMembership`'s visibility, a `FeatureTyping` reference to the declared type, and the
+    /// `#Tag` extension keywords. The bare untyped form (`actor environment;`) authors no type,
+    /// so it contributes the declaration and its membership and no typing reference.
     pub(crate) fn lower_actor_usage(
         &mut self,
         document: DocumentIdx,
         owner: DeclarationId,
+        kind: DeclarationKind,
         node: &Node<ActorUsage>,
     ) -> Result<(), ConstructionError> {
         let name = self.intern_declaration_name(document, node.value.name)?;
@@ -311,7 +263,7 @@ impl SemanticModelBuilder {
         let declaration = self.push_typed_declaration(
             document,
             Some(owner),
-            DeclarationKind::CaseActor,
+            kind,
             name,
             node.span,
             DeclarationFacts {
@@ -352,6 +304,7 @@ impl SemanticModelBuilder {
         if let Some(value) = &node.value.value {
             self.record_feature_value(document, declaration, value)?;
         }
+        self.lower_usage_extension_keywords(document, declaration, &node.value.extension_keywords)?;
         Ok(())
     }
 
@@ -1069,8 +1022,8 @@ impl SemanticModelBuilder {
             // than reported as an unsupported member, mirroring `Doc`/`TextualRep`'s inert
             // handling above.
             RequirementDefBodyElement::SubjectRef(_) => {}
-            RequirementDefBodyElement::RequirementActorDecl(actor) => {
-                self.lower_requirement_actor_decl(document, Some(owner), actor)?;
+            RequirementDefBodyElement::ActorUsage(actor) => {
+                self.lower_actor_usage(document, owner, DeclarationKind::RequirementActor, actor)?;
             }
             RequirementDefBodyElement::Stakeholder(stakeholder) => {
                 self.lower_stakeholder_member(document, Some(owner), stakeholder)?;
@@ -1864,7 +1817,7 @@ impl SemanticModelBuilder {
                 // node with nothing to lower, recognized and silently ignored.
                 UseCaseDefBodyElement::SubjectRef(_) => {}
                 UseCaseDefBodyElement::ActorUsage(node) => {
-                    self.lower_actor_usage(document, owner, node)?;
+                    self.lower_actor_usage(document, owner, DeclarationKind::CaseActor, node)?;
                 }
                 // `objective { ... }`/`objective <name> [: Type] { ... }` wraps a fully typed
                 // `RequirementUsage` (`Objective::requirement`) -- lower it through the exact same
