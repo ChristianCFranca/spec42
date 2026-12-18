@@ -638,10 +638,17 @@ fn interface_usage_body_element(
     alt((
         interface_usage_ref_redef,
         // An `end`-led kind-keyworded usage is that family's node with an `end` head; give it
-        // first refusal ahead of the keyword-less `EndDecl`, as every other body does.
+        // first refusal ahead of the keyword-less `EndDecl`, as every other body does. A plain
+        // `port p : P;` is the same `PortUsage` (`InterfaceBodyItem` -> `DefinitionBodyItem` ->
+        // `StructureUsageElement`), e.g. `ConjugationTest.sysml` `interface i : I connect ... {
+        // port p3 : P; }`.
         map(
             |input| {
-                if crate::parser::occurrence_prefix::starts_contended_prefix(input) {
+                if crate::parser::occurrence_prefix::starts_contended_prefix(input)
+                    || ws_and_notes(input).is_ok_and(|(input, _)| {
+                        starts_with_keyword(input.fragment(), b"port")
+                    })
+                {
                     crate::parser::port::port_usage(input)
                 } else {
                     Err(nom::Err::Error(nom::error::Error::new(

@@ -627,6 +627,7 @@ pub(crate) const INTERFACE_DEF_BODY_STARTERS: &[&[u8]] = &[
 pub(crate) const INTERFACE_USAGE_BODY_STARTERS: &[&[u8]] = &[
     b"ref",
     b"end",
+    b"port",
     b"flow",
     b"message",
     b"succession",
