@@ -36,16 +36,14 @@ Spec42 para FP).
 
 | Suíte | Erros do pilot | Pegos (como erro) | FN | SEV | FP erro | FP warning | Arquivos calados | Exercícios |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| omg-corpus | 0 | 0 | 0 | 0 | 8 | 227 | 0 | |
+| omg-corpus | 0 | 0 | 0 | 0 | 8 | 222 | 0 | |
 | xpect | 254 | 191 (79) | 63 | 112 | 6 | 23 | 7 | |
-| guide | 32 | 27 (13) | 5 | 14 | 0 | 9 | 2 | 7/9 |
-| awos | 0 | 0 | 0 | 0 | 0 | 7 | 0 | |
+| guide | 32 | 27 (13) | 5 | 14 | 0 | 3 | 2 | 7/9 |
+| awos | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
 
-O `main` do upstream (94f1738) sem os patches dá 259 FP warning no corpus, 5 no guia e 0 no
-AWOS. Os 12 a mais vêm do patch de filtros por valor: ele passou a baixar a condição de
-`expose X::**[...]`, e formas que ele não modela, como `(as StatusInfo).status`, caem no aviso
-existente `unsupported_package_member`. Fica registrado aqui e é a primeira coisa que a frente de
-vistas deve zerar.
+O `main` do upstream (94f1738) sem os patches dá 259 FP warning no corpus. A diferença para
+menos vem de `(as M).f` em condições de `filter` e de `expose X::**[...]`, que o núcleo do fork
+passou a resolver (o membro é procurado em `M`) em vez de cair em `unsupported_package_member`.
 
 ## Uso
 

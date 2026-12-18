@@ -50,7 +50,8 @@ use sysml_query::resolved_slice::{
     RequirementDerivedFactPrerequisite, SourceKind, SpecializationCheckOutcome,
     SpecializationCheckPrerequisite, SymbolId, TextPosition, TypeDerivedElementCollection,
     TypeDerivedFactCollection, TypeDerivedFactOutcome, TypeDerivedFactValue,
-    TypeDerivedRelationshipCollection,
+    TypeDerivedRelationshipCollection, ViewFilterCondition, ViewFilterOperand, ViewFilterPredicate,
+    ViewFilterSource, ViewFilterTarget,
 };
 use sysml_query::source::{SourceDocument as AdmittedDocument, SourceLanguage, SourceService};
 
@@ -344,6 +345,7 @@ struct SemanticExpectations {
     namespace_derived_elements: Vec<NamespaceDerivedElementExpectation>,
     namespace_import_derived_elements: Vec<NamespaceImportDerivedElementExpectation>,
     view_exposed_elements: Vec<ViewExposedElementExpectation>,
+    view_filter_operands: Vec<ViewFilterOperandExpectation>,
     binding_connector_checks: Vec<BindingConnectorCheckExpectation>,
     redefinition_checks: Vec<RedefinitionCheckExpectation>,
     specialization_checks: Vec<SpecializationCheckExpectation>,
@@ -1348,6 +1350,38 @@ struct ViewExposedElementExpectation {
     source: String,
     target: Option<String>,
     outcome: NamespaceDerivedElementOutcome,
+}
+
+/// An operand of a view's settled filter conditions, read from the typed view specification
+/// (`PublishedModel::view_specification`) that feeds `deriveViewUsageExposedElement`.
+///
+/// `resolved` asserts that a condition of the given origin reads `feature` of metadata
+/// definition `metadata` on each candidate; `absent` asserts that none does; `unresolved` asserts
+/// that one of its names (a metadata test or an operand) did not settle.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct ViewFilterOperandExpectation {
+    source: String,
+    origin: ViewFilterSource,
+    metadata_feature: Option<(String, String)>,
+    outcome: ViewFilterOperandOutcome,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum ViewFilterOperandOutcome {
+    Resolved,
+    Absent,
+    Unresolved,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum ViewFilterOperandObservation {
+    Conditions {
+        metadata_features: Vec<(SymbolId, SymbolId)>,
+        unresolved: bool,
+        expected: Option<(SymbolId, SymbolId)>,
+    },
+    Incomplete,
+    Unsupported,
 }
 
 /// An exact named BindingConnector check selected by the manifest-owned query family.
@@ -3672,6 +3706,7 @@ fn parse_expected_semantics_with_manifest(
     let mut namespace_derived_elements = Vec::new();
     let mut namespace_import_derived_elements = Vec::new();
     let mut view_exposed_elements = Vec::new();
+    let mut view_filter_operands = Vec::new();
     let mut binding_connector_checks = Vec::new();
     let mut redefinition_checks = Vec::new();
     let mut specialization_checks = Vec::new();
@@ -3721,6 +3756,9 @@ fn parse_expected_semantics_with_manifest(
             "view-exposed-element" => view_exposed_elements.push(
                 parse_view_exposed_element_expectation(item, fallback_name, manifest)?,
             ),
+            "view-filter-operand" => view_filter_operands.push(
+                parse_view_filter_operand_expectation(item, fallback_name, manifest)?,
+            ),
             "binding-connector-check" => binding_connector_checks.push(
                 parse_binding_connector_check_expectation(item, fallback_name, manifest)?,
             ),
@@ -3752,6 +3790,7 @@ fn parse_expected_semantics_with_manifest(
         && namespace_derived_elements.is_empty()
         && namespace_import_derived_elements.is_empty()
         && view_exposed_elements.is_empty()
+        && view_filter_operands.is_empty()
         && binding_connector_checks.is_empty()
         && redefinition_checks.is_empty()
         && specialization_checks.is_empty()
@@ -3774,6 +3813,7 @@ fn parse_expected_semantics_with_manifest(
         namespace_derived_elements,
         namespace_import_derived_elements,
         view_exposed_elements,
+        view_filter_operands,
         binding_connector_checks,
         redefinition_checks,
         specialization_checks,
@@ -4753,6 +4793,91 @@ fn parse_view_exposed_element_expectation(
     })
 }
 
+fn parse_view_filter_operand_expectation(
+    expression: &AuthoredSexpr,
+    fallback_name: &str,
+    manifest: Option<&ConstraintManifest>,
+) -> Result<ViewFilterOperandExpectation, String> {
+    let AuthoredSexpr::List(items) = expression else {
+        return Err(format!(
+            "{fallback_name}: View filter-operand expectation must be a list"
+        ));
+    };
+    let fields = parse_semantic_assertion_fields(
+        &items[1..],
+        &[
+            "rule_id", "source", "origin", "metadata", "feature", "outcome",
+        ],
+        "semantic View filter operand",
+        fallback_name,
+    )?;
+    let rule_id = fields
+        .get("rule_id")
+        .ok_or_else(|| format!("{fallback_name}: semantic View filter operand requires rule_id"))?;
+    let entry = manifest
+        .ok_or_else(|| {
+            format!("{fallback_name}: semantic View filter operand requires a loaded manifest")
+        })?
+        .find_rule(rule_id)
+        .ok_or_else(|| {
+            format!(
+                "{fallback_name}: semantic View filter operand rule_id {rule_id:?} is absent from the manifest"
+            )
+        })?;
+    if entry.metaclass != "ViewUsage" || entry.constraint != "deriveViewUsageExposedElement" {
+        return Err(format!(
+            "{fallback_name}: semantic View filter operand rule_id {rule_id:?} does not select deriveViewUsageExposedElement"
+        ));
+    }
+    let source = fields
+        .get("source")
+        .filter(|value| !value.is_empty())
+        .cloned()
+        .ok_or_else(|| format!("{fallback_name}: semantic View filter operand requires source"))?;
+    let origin = match fields.get("origin").map(String::as_str) {
+        Some("view") => ViewFilterSource::View,
+        Some("inherited") => ViewFilterSource::Inherited,
+        Some("expose") => ViewFilterSource::Expose,
+        other => {
+            return Err(format!(
+                "{fallback_name}: semantic View filter operand origin must be view, inherited or expose, got {other:?}"
+            ))
+        }
+    };
+    let outcome = match fields.get("outcome").map(String::as_str) {
+        Some("resolved") => ViewFilterOperandOutcome::Resolved,
+        Some("absent") => ViewFilterOperandOutcome::Absent,
+        Some("unresolved") => ViewFilterOperandOutcome::Unresolved,
+        other => {
+            return Err(format!(
+                "{fallback_name}: semantic View filter operand outcome must be resolved, absent or unresolved, got {other:?}"
+            ))
+        }
+    };
+    let metadata_feature = match (fields.get("metadata"), fields.get("feature")) {
+        (Some(metadata), Some(feature)) if !metadata.is_empty() && !feature.is_empty() => {
+            Some((metadata.clone(), feature.clone()))
+        }
+        (None, None) => None,
+        _ => {
+            return Err(format!(
+            "{fallback_name}: semantic View filter operand declares metadata and feature together"
+        ))
+        }
+    };
+    if (outcome == ViewFilterOperandOutcome::Unresolved) == metadata_feature.is_some() {
+        return Err(format!(
+            "{fallback_name}: semantic View filter operand requires metadata and feature unless its outcome is unresolved"
+        ));
+    }
+    Ok(ViewFilterOperandExpectation {
+        source,
+        origin,
+        metadata_feature,
+        outcome,
+    })
+}
+
 fn parse_binding_connector_check_expectation(
     expression: &AuthoredSexpr,
     fallback_name: &str,
@@ -5067,6 +5192,7 @@ struct SemanticExpectationObservations {
     namespace_derived_elements: Vec<NamespaceDerivedElementObservation>,
     namespace_import_derived_elements: Vec<SemanticRelationshipObservation>,
     view_exposed_elements: Vec<NamespaceDerivedElementObservation>,
+    view_filter_operands: Vec<ViewFilterOperandObservation>,
     binding_connector_checks: Vec<BindingConnectorCheckObservation>,
     redefinition_checks: Vec<RedefinitionCheckObservation>,
     specialization_checks: Vec<SpecializationCheckObservation>,
@@ -5223,6 +5349,11 @@ fn observe_semantic_expectations(
             .view_exposed_elements
             .iter()
             .map(|expectation| observe_view_exposed_element(model, expectation))
+            .collect::<Result<_, _>>()?,
+        view_filter_operands: expectations
+            .view_filter_operands
+            .iter()
+            .map(|expectation| observe_view_filter_operand(model, expectation))
             .collect::<Result<_, _>>()?,
         binding_connector_checks: expectations
             .binding_connector_checks
@@ -5764,6 +5895,97 @@ fn observe_view_exposed_element(
     })
 }
 
+fn observe_view_filter_operand(
+    model: &PublishedModel,
+    expectation: &ViewFilterOperandExpectation,
+) -> Result<ViewFilterOperandObservation, String> {
+    let source = match resolve_semantic_identity(model, &expectation.source) {
+        Ok(source) => source,
+        Err(SemanticIdentityStatus::Incomplete) => {
+            return Ok(ViewFilterOperandObservation::Incomplete)
+        }
+        Err(status) => return Err(format!("source reference is {}", status.description())),
+    };
+    let specification = match snapshot_answer(model.inspection().view_specification(source)) {
+        QueryAnswer::Resolved(specification) => specification,
+        QueryAnswer::Incomplete => return Ok(ViewFilterOperandObservation::Incomplete),
+        QueryAnswer::Unsupported => return Ok(ViewFilterOperandObservation::Unsupported),
+        QueryAnswer::Unresolved => return Err("View specification query is unresolved".to_string()),
+        QueryAnswer::Ambiguous(_) => {
+            return Err("View specification query is ambiguous".to_string())
+        }
+        QueryAnswer::Recovery => return Err("View specification query is recovery".to_string()),
+    };
+    let conditions = specification
+        .filters
+        .iter()
+        .chain(
+            specification
+                .exposures
+                .iter()
+                .flat_map(|exposure| exposure.filters.iter()),
+        )
+        .filter(|condition| condition.source == expectation.origin)
+        .collect::<Vec<&ViewFilterCondition>>();
+    let mut metadata_features = Vec::new();
+    let mut unresolved = false;
+    for condition in conditions {
+        collect_view_filter_operands(
+            &condition.predicate,
+            &mut metadata_features,
+            &mut unresolved,
+        );
+    }
+    let expected = expectation
+        .metadata_feature
+        .as_ref()
+        .map(|(metadata, feature)| {
+            let metadata = resolve_semantic_identity(model, metadata)
+                .map_err(|status| format!("metadata reference is {}", status.description()))?;
+            let feature = resolve_semantic_identity(model, feature)
+                .map_err(|status| format!("feature reference is {}", status.description()))?;
+            Ok::<_, String>((metadata, feature))
+        })
+        .transpose()?;
+    Ok(ViewFilterOperandObservation::Conditions {
+        metadata_features,
+        unresolved,
+        expected,
+    })
+}
+
+fn collect_view_filter_operands(
+    predicate: &ViewFilterPredicate,
+    metadata_features: &mut Vec<(SymbolId, SymbolId)>,
+    unresolved: &mut bool,
+) {
+    let mut operand = |operand: &ViewFilterOperand| match operand {
+        ViewFilterOperand::MetadataFeature { metadata, feature } => {
+            metadata_features.push((*metadata, *feature))
+        }
+        ViewFilterOperand::Unsettled(ViewFilterTarget::Unresolved) => *unresolved = true,
+        _ => {}
+    };
+    match predicate {
+        ViewFilterPredicate::Metadata(ViewFilterTarget::Unresolved) => *unresolved = true,
+        ViewFilterPredicate::Compare(_, left, right) => {
+            operand(left);
+            operand(right);
+        }
+        ViewFilterPredicate::Truthy(value) => operand(value),
+        ViewFilterPredicate::Not(inner) => {
+            collect_view_filter_operands(inner, metadata_features, unresolved)
+        }
+        ViewFilterPredicate::And(left, right) | ViewFilterPredicate::Or(left, right) => {
+            collect_view_filter_operands(left, metadata_features, unresolved);
+            collect_view_filter_operands(right, metadata_features, unresolved);
+        }
+        ViewFilterPredicate::Boolean(_)
+        | ViewFilterPredicate::Metadata(_)
+        | ViewFilterPredicate::Unsupported => {}
+    }
+}
+
 fn observe_binding_connector_check(
     model: &PublishedModel,
     expectation: &BindingConnectorCheckExpectation,
@@ -6035,6 +6257,13 @@ fn compare_semantic_expectations(
         compare_view_exposed_element_observation(expectation, observation)?;
     }
     for (expectation, observation) in expectations
+        .view_filter_operands
+        .iter()
+        .zip(&observations.view_filter_operands)
+    {
+        compare_view_filter_operand_observation(expectation, observation)?;
+    }
+    for (expectation, observation) in expectations
         .binding_connector_checks
         .iter()
         .zip(&observations.binding_connector_checks)
@@ -6225,6 +6454,43 @@ fn compare_namespace_derived_element_observation(
             "semantic Namespace element expectation for {} did not match its typed outcome",
             expectation.source
         )),
+    }
+}
+
+fn compare_view_filter_operand_observation(
+    expectation: &ViewFilterOperandExpectation,
+    observation: &ViewFilterOperandObservation,
+) -> Result<(), String> {
+    let matched = match (expectation.outcome, observation) {
+        (
+            ViewFilterOperandOutcome::Resolved,
+            ViewFilterOperandObservation::Conditions {
+                metadata_features,
+                expected: Some(expected),
+                ..
+            },
+        ) => metadata_features.contains(expected),
+        (
+            ViewFilterOperandOutcome::Absent,
+            ViewFilterOperandObservation::Conditions {
+                metadata_features,
+                expected: Some(expected),
+                ..
+            },
+        ) => !metadata_features.contains(expected),
+        (
+            ViewFilterOperandOutcome::Unresolved,
+            ViewFilterOperandObservation::Conditions { unresolved, .. },
+        ) => *unresolved,
+        _ => false,
+    };
+    if matched {
+        Ok(())
+    } else {
+        Err(format!(
+            "semantic View filter-operand expectation for {} did not match its typed outcome",
+            expectation.source
+        ))
     }
 }
 
@@ -8958,6 +9224,7 @@ mod tests {
                 namespace_derived_elements: Vec::new(),
                 namespace_import_derived_elements: Vec::new(),
                 view_exposed_elements: Vec::new(),
+                view_filter_operands: Vec::new(),
                 binding_connector_checks: Vec::new(),
                 redefinition_checks: Vec::new(),
                 specialization_checks: Vec::new(),

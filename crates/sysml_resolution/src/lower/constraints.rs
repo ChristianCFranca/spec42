@@ -481,7 +481,7 @@ impl SemanticModelBuilder {
             .unwrap_or(0);
         let predicate = classify_filter_predicate(
             &self.documents[document.index()].parsed,
-            &condition.value,
+            condition,
             &mut metadata_ordinal,
         );
         self.push_filter_condition(owner, document, form, condition.span, expression, predicate)?;
