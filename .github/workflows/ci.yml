@@ -306,10 +306,22 @@ jobs:
           cache: "npm"
           cache-dependency-path: |
             vscode/diagram-renderer/package-lock.json
+            vscode/view-renderer/package-lock.json
             vscode/package-lock.json
 
       - name: npm ci (diagram renderer)
         run: cd vscode/diagram-renderer && npm ci
+
+      - name: npm ci (view renderer)
+        run: cd vscode/view-renderer && npm ci
+
+      - name: npm typecheck (view renderer and fork view webview)
+        run: cd vscode/view-renderer && npm run typecheck
+
+      - name: npm test (view renderer)
+        run: cd vscode/view-renderer && npm test
+        env:
+          CI: "true"
 
       - name: npm typecheck (diagram renderer)
         run: cd vscode/diagram-renderer && npm run typecheck
@@ -328,6 +340,9 @@ jobs:
 
       - name: Build diagram webview
         run: cd vscode && npm run build:diagram-webview
+
+      - name: Build fork view webview
+        run: cd vscode && npm run build:fork-view-webview
 
       - name: Diagram viewer unit tests
         run: cd vscode && npm run test:diagram-unit
@@ -455,6 +470,9 @@ jobs:
       - name: npm ci (diagram renderer)
         run: cd vscode/diagram-renderer && npm ci
 
+      - name: npm ci (view renderer)
+        run: cd vscode/view-renderer && npm ci
+
       - name: Build extension
         run: cd vscode && npm run compile
 
@@ -567,6 +585,9 @@ jobs:
 
       - name: npm ci (diagram renderer)
         run: cd vscode/diagram-renderer && npm ci
+
+      - name: npm ci (view renderer)
+        run: cd vscode/view-renderer && npm ci
 
       - name: Build extension
         run: cd vscode && npm run compile

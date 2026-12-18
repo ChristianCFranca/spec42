@@ -1,0 +1,228 @@
+// Layout with ELK (layered, orthogonal routing, nested hierarchy). The scene's shapes are sized
+// by their painters from measured text; ELK places nodes, ports, edges and edge labels; the
+// result is returned in absolute coordinates.
+import ELK from "elkjs/lib/elk.bundled.js";
+import type { ElkExtendedEdge, ElkLabel, ElkNode, ElkPort, LayoutOptions } from "elkjs/lib/elk-api.js";
+import { sideOf, type Box, type PlacedEdge, type PlacedNode, type PlacedPort, type PlacedScene, type Point } from "../geometry.ts";
+import type { MeasureContext, Registry, ShapeMetrics } from "../registry.ts";
+import type { Scene, SceneEdgeLabel, SceneNode, ScenePort, Side, TextLine } from "../scene.ts";
+
+const ELK_SIDE: Record<Side, string> = { north: "NORTH", south: "SOUTH", east: "EAST", west: "WEST" };
+
+/** Spacing options every graph level gets; ELK reads them on each parent. */
+function spacing(context: MeasureContext): LayoutOptions {
+  const s = context.tokens.space;
+  return {
+    "elk.spacing.nodeNode": String(s.nodeNodeGap),
+    "elk.layered.spacing.nodeNodeBetweenLayers": String(s.layerGap),
+    "elk.spacing.edgeNode": String(s.edgeNodeGap),
+    "elk.spacing.edgeEdge": String(s.edgeEdgeGap),
+    "elk.layered.spacing.edgeNodeBetweenLayers": String(s.edgeNodeGap),
+    "elk.layered.spacing.edgeEdgeBetweenLayers": String(s.edgeEdgeGap),
+    "elk.spacing.componentComponent": String(s.componentGap),
+    "elk.spacing.portPort": String(s.portPortGap),
+    "elk.spacing.labelPortHorizontal": String(s.portLabelGap),
+    "elk.spacing.labelPortVertical": "3",
+    "elk.spacing.edgeLabel": "4",
+  };
+}
+
+/** The defaults a view-kind module's layout options are merged over. */
+export function defaultLayoutOptions(context: MeasureContext): LayoutOptions {
+  return {
+    "elk.algorithm": "layered",
+    "elk.direction": "DOWN",
+    "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+    "elk.edgeRouting": "ORTHOGONAL",
+    "elk.json.shapeCoords": "ROOT",
+    "elk.json.edgeCoords": "ROOT",
+    "elk.layered.nodePlacement.strategy": "NETWORK_SIMPLEX",
+    "elk.layered.crossingMinimization.forceNodeModelOrder": "true",
+    "elk.separateConnectedComponents": "true",
+    "elk.aspectRatio": "1.6",
+    "elk.portLabels.placement": "OUTSIDE",
+    "elk.edgeLabels.placement": "CENTER",
+    ...spacing(context),
+  };
+}
+
+function labelSize(line: TextLine, context: MeasureContext): { width: number; height: number } {
+  const s = context.tokens.space;
+  return {
+    width: Math.ceil(context.measure.lineWidth(line) + 2 * s.edgeLabelPadX),
+    height: Math.ceil(context.measure.lineHeightOf(line) + 2 * s.edgeLabelPadY),
+  };
+}
+
+function defaultSide(port: ScenePort): Side | undefined {
+  if (port.side) return port.side;
+  if (port.direction === "in") return "west";
+  if (port.direction === "out") return "east";
+  return undefined;
+}
+
+interface Built {
+  metrics: Map<string, ShapeMetrics>;
+  ports: Map<string, ScenePort>;
+  labels: Map<string, SceneEdgeLabel>;
+}
+
+function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, built: Built): ElkNode {
+  const metrics = registry.shape(node.shape).measure(node, context);
+  built.metrics.set(node.id, metrics);
+  const sides = node.ports.map(defaultSide);
+  const ports: ElkPort[] = node.ports.map((port, index) => {
+    built.ports.set(port.id, port);
+    const size = registry.port(port.shape).size(port, context);
+    const side = sides[index];
+    return {
+      id: port.id,
+      width: size.width,
+      height: size.height,
+      layoutOptions: side ? { "elk.port.side": ELK_SIDE[side] } : ({} as LayoutOptions),
+      // ELK ignores a label without text; the text is only a placeholder for its measured size.
+      labels: port.label ? [{ id: `${port.id}:label`, text: plain(port.label), ...labelSize(port.label, context) }] : [],
+    };
+  });
+  const options: LayoutOptions = {
+    "elk.portConstraints": sides.every((side) => side !== undefined) ? "FIXED_SIDE" : "FREE",
+    ...(node.layoutOptions ?? {}),
+  };
+  const base: ElkNode = { id: node.id, ports, layoutOptions: options };
+  if (node.children.length === 0) {
+    const width = Math.ceil(metrics.width);
+    const height = Math.ceil(metrics.height);
+    if (ports.length === 0) return { ...base, width, height };
+    // A node with ports grows to keep its ports apart.
+    return {
+      ...base,
+      width,
+      height,
+      layoutOptions: {
+        "elk.spacing.portPort": String(context.tokens.space.portPortGap),
+        "elk.portLabels.placement": "OUTSIDE",
+        "elk.nodeSize.constraints": "PORTS MINIMUM_SIZE",
+        "elk.nodeSize.minimum": `(${width},${height})`,
+        ...options,
+      },
+    };
+  }
+  const inset = metrics.childInset;
+  return {
+    ...base,
+    layoutOptions: {
+      ...spacing(context),
+      ...options,
+      "elk.padding": `[top=${Math.ceil(metrics.height + inset.top)},left=${inset.left},bottom=${inset.bottom},right=${inset.right}]`,
+      "elk.nodeSize.constraints": "MINIMUM_SIZE",
+      "elk.nodeSize.minimum": `(${Math.ceil(metrics.width)},${Math.ceil(metrics.height + inset.top + inset.bottom)})`,
+    },
+    children: node.children.map((child) => elkNode(child, registry, context, built)),
+  };
+}
+
+/** Height of the frame's tab and specification block. */
+export function frameHeaderHeight(scene: Scene, context: MeasureContext): number {
+  const s = context.tokens.space;
+  const rows = [...scene.frame.specification, ...scene.frame.warnings];
+  const body = rows.reduce((sum, line) => sum + context.measure.lineHeightOf(line), 0);
+  return s.frameTabH + (rows.length > 0 ? body + 2 * s.frameSpecPadY : 0) + s.frameSpecGap;
+}
+
+function frameMinWidth(scene: Scene, context: MeasureContext): number {
+  const s = context.tokens.space;
+  const tab = context.measure.lineWidth(scene.frame.title) + 2 * s.frameTabPadX + 8;
+  const rows = [...scene.frame.specification, ...scene.frame.warnings].map((line) => context.measure.lineWidth(line) + 2 * s.frameTabPadX);
+  return Math.max(tab, ...rows, 0);
+}
+
+export async function layoutScene(scene: Scene, registry: Registry, context: MeasureContext): Promise<PlacedScene> {
+  const s = context.tokens.space;
+  const built: Built = { metrics: new Map(), ports: new Map(), labels: new Map() };
+  const header = frameHeaderHeight(scene, context);
+  const inset = s.frameInset + s.framePad;
+  const edges: ElkExtendedEdge[] = scene.edges.map((edge) => ({
+    id: edge.id,
+    sources: [edge.source],
+    targets: [edge.target],
+    labels: edge.labels.map((label, index): ElkLabel => {
+      const id = `${edge.id}:label:${index}`;
+      built.labels.set(id, label);
+      return { id, text: plain(label.line), ...labelSize(label.line, context) };
+    }),
+  }));
+  const graph: ElkNode = {
+    id: "view",
+    layoutOptions: {
+      ...defaultLayoutOptions(context),
+      ...scene.layoutOptions,
+      "elk.padding": `[top=${Math.ceil(s.frameInset + header + s.framePad)},left=${inset},bottom=${inset},right=${inset}]`,
+    },
+    children: scene.nodes.map((node) => elkNode(node, registry, context, built)),
+    edges,
+  };
+  const result = await new ELK().layout(graph);
+
+  const place = (elk: ElkNode, node: SceneNode): PlacedNode => {
+    const box = boxOf(elk);
+    const children = new Map((elk.children ?? []).map((child) => [child.id, child]));
+    const ports = new Map((elk.ports ?? []).map((port) => [port.id, port]));
+    return {
+      node,
+      box,
+      contentHeight: built.metrics.get(node.id)?.height ?? box.height,
+      children: node.children.map((child) => place(children.get(child.id)!, child)),
+      ports: node.ports.map((port): PlacedPort => {
+        const placed = ports.get(port.id)!;
+        const portBox = boxOf(placed);
+        const label = placed.labels?.[0];
+        return {
+          port,
+          box: portBox,
+          side: sideOf(portBox, box),
+          labelBox: label ? boxOf(label) : undefined,
+        };
+      }),
+    };
+  };
+  const roots = new Map((result.children ?? []).map((child) => [child.id, child]));
+  const nodes = scene.nodes.map((node) => place(roots.get(node.id)!, node));
+
+  const byId = new Map(scene.edges.map((edge) => [edge.id, edge]));
+  const placedEdges: PlacedEdge[] = (result.edges ?? []).map((elk) => {
+    const edge = byId.get(elk.id)!;
+    const points: Point[] = [];
+    for (const section of elk.sections ?? []) {
+      const sectionPoints = [section.startPoint, ...(section.bendPoints ?? []), section.endPoint];
+      for (const point of sectionPoints) {
+        const last = points[points.length - 1];
+        if (!last || last.x !== point.x || last.y !== point.y) points.push({ x: point.x, y: point.y });
+      }
+    }
+    return {
+      edge,
+      points,
+      labels: (elk.labels ?? []).map((label) => ({ label: built.labels.get(label.id!)!, box: boxOf(label) })),
+    };
+  });
+
+  const width = Math.max(Math.ceil(result.width ?? 0), Math.ceil(frameMinWidth(scene, context) + 2 * s.frameInset));
+  // An empty view still draws its frame, specification and warnings.
+  const height = Math.max(Math.ceil(result.height ?? 0), Math.ceil(2 * s.frameInset + header + 2 * s.framePad));
+  return {
+    width,
+    height,
+    frame: { x: s.frameInset, y: s.frameInset, width: width - 2 * s.frameInset, height: height - 2 * s.frameInset },
+    frameHeaderHeight: header,
+    nodes,
+    edges: placedEdges.sort((a, b) => scene.edges.indexOf(a.edge) - scene.edges.indexOf(b.edge)),
+  };
+}
+
+function boxOf(shape: { x?: number; y?: number; width?: number; height?: number }): Box {
+  return { x: shape.x ?? 0, y: shape.y ?? 0, width: shape.width ?? 0, height: shape.height ?? 0 };
+}
+
+function plain(line: TextLine): string {
+  return line.map((part) => part.text).join("") || " ";
+}

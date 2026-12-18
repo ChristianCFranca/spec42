@@ -1,0 +1,1522 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///spec42/examples/webshop/WebShopBehavior.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/ScalarValues.kerml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     27,
+     9,
+     27,
+     25
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     36,
+     15,
+     36,
+     31
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     37,
+     11,
+     37,
+     17
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     37,
+     20,
+     37,
+     26
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     38,
+     12,
+     38,
+     26
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     38,
+     29,
+     38,
+     35
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     40,
+     15,
+     40,
+     27
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     40,
+     34,
+     40,
+     43
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     40,
+     46,
+     40,
+     53
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     41,
+     15,
+     41,
+     31
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     41,
+     38,
+     41,
+     47
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     41,
+     50,
+     41,
+     57
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     42,
+     15,
+     42,
+     31
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     42,
+     38,
+     42,
+     51
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     42,
+     54,
+     42,
+     61
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     43,
+     15,
+     43,
+     34
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     43,
+     41,
+     43,
+     60
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     43,
+     63,
+     43,
+     70
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     44,
+     15,
+     44,
+     31
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     44,
+     38,
+     44,
+     54
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     44,
+     57,
+     44,
+     64
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     46,
+     8,
+     46,
+     49
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     46,
+     14,
+     46,
+     26
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     46,
+     32,
+     46,
+     48
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     47,
+     8,
+     47,
+     53
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     47,
+     14,
+     47,
+     30
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     47,
+     36,
+     47,
+     52
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     48,
+     8,
+     48,
+     56
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     48,
+     14,
+     48,
+     30
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     48,
+     36,
+     48,
+     55
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     49,
+     8,
+     49,
+     56
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     49,
+     14,
+     49,
+     33
+    ]
+   },
+   {
+    "document": 1,
+    "range": [
+     49,
+     39,
+     49,
+     55
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WebShopViews::checkoutPipeline"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline::authorizePayment"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline::authorizePayment::paymentOk"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline::cartId"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline::checkoutStatus"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline::completeCheckout"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline::completeCheckout::checkoutComplete"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline::publishOrderCreated"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline::publishOrderCreated::orderEventPublished"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline::reserveInventory"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline::reserveInventory::stockReserved"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline::validateCart"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopBehavior::CheckoutPipeline::validateCart::cartValid"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "ScalarValues::Boolean"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "ScalarValues::String"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 21,
+    "ownerQualifiedName": "WebShopBehavior::CheckoutPipeline",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 24,
+    "ownerQualifiedName": "WebShopBehavior::CheckoutPipeline",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 27,
+    "ownerQualifiedName": "WebShopBehavior::CheckoutPipeline",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 30,
+    "ownerQualifiedName": "WebShopBehavior::CheckoutPipeline",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "succession",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "succession",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "succession",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "succession",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "succession",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "succession",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "succession",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "succession",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "containment",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "typing",
+    "ordinal": 27
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "typing",
+    "ordinal": 39
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "containment",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 32
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "containment",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "succession",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "typing",
+    "ordinal": 44
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "containment",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "succession",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "typing",
+    "ordinal": 37
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "containment",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "succession",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "typing",
+    "ordinal": 22
+   }
+  ],
+  "selectedView": {
+   "reference": 0,
+   "kind": "action-flow-view",
+   "name": "checkoutPipeline",
+   "source": 0
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "action-flow-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 1,
+     "presentationKey": "p:6ef78c24d5b9b1c0e46ea23cf4d68ec6b814da5c20b11016b6ed9d505896635f",
+     "metaclass": "ActionDefinition",
+     "notationRole": "definition",
+     "name": "CheckoutPipeline",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 1,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        15,
+        16
+       ]
+      },
+      {
+       "kind": "actions",
+       "provenance": "direct",
+       "members": [
+        5,
+        7,
+        9,
+        11,
+        13
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 17,
+     "presentationKey": "p:47ef3fc0a020a5bf4e44e80ff7b26afb1e55a6bf4cccbed32d17f4ef3b06d6eb",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 21,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:5dc1d817783ef95c902aee8fa502e0dd398a848d2b13630220837335c03365e4",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 24,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 19,
+     "presentationKey": "p:d11f2aa1fe7e42a4c88f66a20536ea28e39b7e3b021ba758ca4890bc9dc2fae9",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 27,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 20,
+     "presentationKey": "p:c5d20105eab31212f215a710c9e5decc73ccb86b87f13c94fbd3faeab680ccee",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 30,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:747e24fe09b2bfe9efca5a3cf7a9f326348f13e797ca6974a728832f692e0a6b",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "validateCart",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 6,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:91568640de4393eb1396d388f175566e6679b0a54d271380d727e8eaf27dc5ab",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "cartValid",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 15,
+        "label": "Boolean"
+       }
+      ]
+     },
+     "owner": 5,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "out",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:29ff1d9ea40ede85104d0afd2f82995072cae860eefb716c025e1cb7efd565be",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "authorizePayment",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 9,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        8
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:12a9dcf458b894a84f4ab2dbc714258b15d638f2f1d10b169b0be1b8a2657b49",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "paymentOk",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 15,
+        "label": "Boolean"
+       }
+      ]
+     },
+     "owner": 7,
+     "source": 10,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "out",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:9dbf60f84dcac3031b47999efcbcfa76d07159e18da904de42c0cc3b6d925d12",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "completeCheckout",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 18,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        10
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:b8ca2e520591d6cc78ef71e8e441490e12cea49319d79e0f562cd2027fa074ab",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "checkoutComplete",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 15,
+        "label": "Boolean"
+       }
+      ]
+     },
+     "owner": 9,
+     "source": 19,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "out",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:78fc154258bfc34b1928c9f0d8f5f76fe8763820efcfd427f63af81342583a4a",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "reserveInventory",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 12,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        12
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:6ec027c74eab68500406dd629b235dd100a6f6662a753848a9c8f5033ea64be2",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "stockReserved",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 15,
+        "label": "Boolean"
+       }
+      ]
+     },
+     "owner": 11,
+     "source": 13,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "out",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:eb124232411a1fb24cfdff15d8508cc59c74dc8a96c2b40e3a126f84518daf99",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "publishOrderCreated",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 15,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        14
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:d8a5e0e5d3f0da9cb09009ca648e33d52dbde0547fddc72782e2397a91536a61",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "orderEventPublished",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 15,
+        "label": "Boolean"
+       }
+      ]
+     },
+     "owner": 13,
+     "source": 16,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "out",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:3ee976e89ff9e79943fec292ca4276ad66bb84df48b8b5826a9c37169efc4439",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "checkoutStatus",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 16,
+        "label": "String"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "out",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:d2278c24105b4853590b0a59aa2520d938b941d896451a3139e03eacba776f26",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "cartId",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 16,
+        "label": "String"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 32,
+     "source": 1,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 5
+     },
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 33,
+     "source": 1,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 34,
+     "source": 2,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 35,
+     "source": 2,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 11
+     },
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 36,
+     "source": 3,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 11
+     },
+     "provenance": "authored",
+     "navigation": 28
+    },
+    {
+     "reference": 37,
+     "source": 3,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 13
+     },
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 38,
+     "source": 4,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 13
+     },
+     "provenance": "authored",
+     "navigation": 31
+    },
+    {
+     "reference": 39,
+     "source": 4,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 9
+     },
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 43,
+     "source": 16,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 16
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 55,
+     "source": 6,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 42,
+     "source": 8,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 46,
+     "source": 10,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 52,
+     "source": 12,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 44,
+     "source": 15,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 16
+     },
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 49,
+     "source": 14,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "authored",
+     "navigation": 17
+    }
+   ],
+   "edges": [
+    {
+     "reference": 21,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 54,
+     "source": 5,
+     "target": 7,
+     "origin": 1,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 22
+    },
+    {
+     "reference": 22,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 24
+    },
+    {
+     "reference": 41,
+     "source": 7,
+     "target": 11,
+     "origin": 2,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 25
+    },
+    {
+     "reference": 23,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 51,
+     "source": 11,
+     "target": 13,
+     "origin": 3,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 28
+    },
+    {
+     "reference": 24,
+     "source": 0,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 30
+    },
+    {
+     "reference": 48,
+     "source": 13,
+     "target": 9,
+     "origin": 4,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 31
+    },
+    {
+     "reference": 25,
+     "source": 0,
+     "target": 16,
+     "origin": 16,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 26,
+     "source": 0,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 53,
+     "source": 5,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 27,
+     "source": 0,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 40,
+     "source": 7,
+     "target": 8,
+     "origin": 8,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 28,
+     "source": 0,
+     "target": 9,
+     "origin": 9,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 45,
+     "source": 9,
+     "target": 10,
+     "origin": 10,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 29,
+     "source": 0,
+     "target": 11,
+     "origin": 11,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 50,
+     "source": 11,
+     "target": 12,
+     "origin": 12,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 30,
+     "source": 0,
+     "target": 15,
+     "origin": 15,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 31,
+     "source": 0,
+     "target": 13,
+     "origin": 13,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 47,
+     "source": 13,
+     "target": 14,
+     "origin": 14,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 16
+    }
+   ],
+   "metadata": {
+    "actions": [
+     0,
+     5,
+     7,
+     9,
+     11,
+     13
+    ],
+    "controlNodes": []
+   },
+   "scene": {
+    "kind": "action-flow"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "checkoutPipeline",
+   "shortName": null,
+   "qualifiedName": "WebShopViews::checkoutPipeline",
+   "source": {
+    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "range": [
+     27,
+     9,
+     27,
+     25
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "ActionFlowView",
+    "shortName": "afv",
+    "qualifiedName": "StandardViewDefinitions::ActionFlowView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      32,
+      19,
+      32,
+      33
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "CheckoutPipeline",
+      "shortName": null,
+      "qualifiedName": "WebShopBehavior::CheckoutPipeline",
+      "source": {
+       "uri": "file:///spec42/examples/webshop/WebShopBehavior.sysml",
+       "range": [
+        36,
+        15,
+        36,
+        31
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

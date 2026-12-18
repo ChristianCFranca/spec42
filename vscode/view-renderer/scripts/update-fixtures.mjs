@@ -1,0 +1,41 @@
+// Regenerates test/fixtures/*.view-input.json with the spec42 CLI:
+//   node scripts/update-fixtures.mjs [path/to/spec42]   (default: ../../target/debug/spec42)
+// Absolute document URIs are rewritten to stable placeholders so fixtures are reproducible.
+import { execFileSync } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, "../../..");
+const binary = process.argv[2] ?? path.join(root, "target/debug/spec42");
+
+/** [fixture name, model directory relative to the repository, view qualified name]. */
+const FIXTURES = [
+  ["webshop-connections", "examples/webshop", "WebShopViews::connections"],
+  ["webshop-checkout-pipeline", "examples/webshop", "WebShopViews::checkoutPipeline"],
+  ["webshop-order-lifecycle", "examples/webshop", "WebShopViews::orderLifecycle"],
+  ["webshop-requirements", "examples/webshop", "WebShopViews::requirements"],
+  ["drone-missions", "examples/drone", "DroneViews::missions"],
+  ["filters-mandatory", "vscode/view-renderer/test/models/filters", "Filters::mandatory"],
+  ["filters-unknown", "vscode/view-renderer/test/models/filters", "Filters::unknown"],
+];
+
+const repositoryUri = pathToFileURL(root).href;
+function normalize(text) {
+  return text
+    .split(repositoryUri).join("file:///spec42")
+    // The standard library is read from the user's data directory; keep only its file name.
+    .replace(/file:\/\/\/[^"]*\/standard-library\/versions\/([^/"]+)\/[^"]*\/([^/"]+\.(?:sysml|kerml))/g, "file:///stdlib/$1/$2");
+}
+
+const out = path.join(here, "../test/fixtures");
+mkdirSync(out, { recursive: true });
+for (const [name, model, view] of FIXTURES) {
+  const json = execFileSync(binary, ["diagram", path.join(root, model), "--view", view, "--format", "view-input"], { encoding: "utf8", maxBuffer: 64 << 20 });
+  const input = JSON.parse(normalize(json));
+  // The digest commits to the machine's absolute paths; the renderer never reads it.
+  input.product.modelDigest = "fixture";
+  writeFileSync(path.join(out, `${name}.view-input.json`), `${JSON.stringify(input, null, 1)}\n`);
+  console.log(`wrote ${name}`);
+}

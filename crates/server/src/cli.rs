@@ -135,7 +135,8 @@ pub struct DiagramArgs {
     #[arg(long = "document", requires = "target")]
     pub document: Option<String>,
     /// `svg` renders the view; `json` writes its diagram product, or lists the views
-    /// as JSON when no view is given.
+    /// as JSON when no view is given; `view-input` writes the diagram product together with the
+    /// view's specification document, the input of the fork's view renderer.
     #[arg(long = "format", value_enum, default_value_t = DiagramFormat::Svg)]
     pub format: DiagramFormat,
     /// For general and interconnection views: how many levels of members to draw below the
@@ -165,6 +166,7 @@ fn parse_depth(value: &str) -> Result<diagram_draw::Nesting, String> {
 pub enum DiagramFormat {
     Svg,
     Json,
+    ViewInput,
 }
 
 #[derive(Debug, Clone, Args)]

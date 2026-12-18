@@ -329,6 +329,7 @@ jobs:
       - name: Install vscode deps and package
         run: |
           cd vscode/diagram-renderer && npm ci && cd ..
+          (cd view-renderer && npm ci)
           npm ci && npm run compile && npm run package
 
       - name: Verify packaged VSIX layout

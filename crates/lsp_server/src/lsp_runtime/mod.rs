@@ -948,6 +948,36 @@ impl Backend {
         .map_err(tower_lsp::jsonrpc::Error::invalid_params)
     }
 
+    async fn spec42_view_specification(
+        &self,
+        params: generation::ViewSpecificationParams,
+    ) -> Result<generation::ViewSpecificationResult> {
+        let model_uri = Url::parse(&params.model_uri).map_err(|error| {
+            tower_lsp::jsonrpc::Error::invalid_params(format!("invalid model URI: {error}"))
+        })?;
+        let state = self.state_for_uri(&model_uri)?;
+        if !state
+            .index
+            .contains_key(&crate::common::util::normalize_file_uri(&model_uri))
+        {
+            return Err(tower_lsp::jsonrpc::Error::invalid_params(
+                "model URI is not part of the current workspace publication",
+            ));
+        }
+        let publication = Arc::clone(state.session.current());
+        let service = Arc::clone(&self.generator_service);
+        tokio::task::spawn_blocking(move || {
+            service.view_specification(publication, &params.handle, &params.expected_model_digest)
+        })
+        .await
+        .map_err(|error| {
+            tower_lsp::jsonrpc::Error::invalid_params(format!(
+                "view specification worker did not complete: {error}"
+            ))
+        })?
+        .map_err(tower_lsp::jsonrpc::Error::invalid_params)
+    }
+
     async fn spec42_layout(&self, params: LayoutParams) -> Result<LayoutResult> {
         if legacy_engine_requested() {
             return Err(tower_lsp::jsonrpc::Error::invalid_params(
@@ -1123,6 +1153,10 @@ pub async fn run(config: Arc<Spec42Config>, server_name: &str) {
         Backend::spec42_diagram_presentation,
     )
     .custom_method("spec42/diagram", Backend::spec42_diagram)
+    .custom_method(
+        generation::VIEW_SPECIFICATION_METHOD,
+        Backend::spec42_view_specification,
+    )
     .custom_method("spec42/modelEdit", Backend::spec42_model_edit)
     .custom_method(
         "spec42/modelEditAffordances",
