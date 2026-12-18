@@ -14,18 +14,11 @@
    "validateCaseUsageOnlyOneObjective": 2,
    "validateCaseUsageSubjectParameterPosition": 1,
    "validateCaseUsageType_": 1,
-   "validateConnectionDefinitionEndsAreUsages_": 1,
    "validateConnectionUsageType_": 1,
-   "validateConnectorRelatedFeatures": 2,
-   "validateConnectorTypeFeaturing": 2,
+   "validateConnectorTypeFeaturing": 1,
    "validateDefinitionVariationMembership": 1,
    "validateDefinitionVariationSpecialization": 1,
    "validateEnumerationUsageType_": 2,
-   "validateFlowDefinitionConnectionEnds": 1,
-   "validateFlowDefinitionEndsAreUsages_": 1,
-   "validateFlowEndSubsetting": 2,
-   "validateInterfaceDefinitionEnd_": 1,
-   "validateInterfaceUsageEnd_": 1,
    "validateInterfaceUsageType_": 1,
    "validateOccurrenceUsageType_": 5,
    "validatePortUsageType_": 1,
@@ -33,7 +26,6 @@
    "validateRequirementUsageSubjectParameterPosition": 1,
    "validateRequirementUsageType_": 3,
    "validateStateUsageType_": 1,
-   "validateSubsettingFeaturingTypes": 12,
    "validateTransitionUsageTriggerActions": 1,
    "validateUseCaseUsageType_": 3
   },
@@ -52,7 +44,6 @@
    "attribute_value_type_mismatch": 1,
    "duplicate_namespace_member": 1,
    "flow_direction_incompatible": 1,
-   "invalid_binary_connection_like_end_count": 1,
    "perform_target_invalid_kind": 1,
    "transition_guard_non_boolean": 1,
    "unresolved_reference": 12,
@@ -87,7 +78,6 @@
    "validateEventOccurrenceUsageReferent": 1,
    "validateExhibitStateUsageReference": 1,
    "validateExpressionResultParameterMembership": 1,
-   "validateFlowDefinitionConnectionEnds": 1,
    "validateFlowUsageType_": 1,
    "validateFunctionResultParameterMembership": 1,
    "validateIncludeUseCaseUsageReference": 1,
@@ -131,48 +121,6 @@
    "kind": "FN",
    "line": 43,
    "message": "Couldn't resolve reference to Element 'c'."
-  },
-  {
-   "code": "validateSubsettingFeaturingTypes",
-   "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
-   "kind": "FN",
-   "line": 106,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
-  },
-  {
-   "code": "validateSubsettingFeaturingTypes",
-   "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
-   "kind": "FN",
-   "line": 106,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
-  },
-  {
-   "code": "validateSubsettingFeaturingTypes",
-   "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
-   "kind": "FN",
-   "line": 111,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
-  },
-  {
-   "code": "validateSubsettingFeaturingTypes",
-   "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
-   "kind": "FN",
-   "line": 111,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
-  },
-  {
-   "code": "validateSubsettingFeaturingTypes",
-   "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
-   "kind": "FN",
-   "line": 116,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
-  },
-  {
-   "code": "validateSubsettingFeaturingTypes",
-   "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
-   "kind": "FN",
-   "line": 116,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
   },
   {
    "code": "validateCalculationUsageType_",
@@ -259,46 +207,11 @@
    "message": "A use case must be typed by one use case definition."
   },
   {
-   "code": "validateConnectionDefinitionEndsAreUsages_",
-   "file": "validation/invalid/ConnectionUsage_End_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 33,
-   "message": "A connection definition end must be a usage."
-  },
-  {
    "code": "validateConnectionUsageType_",
    "file": "validation/invalid/ConnectionUsage_Invalid.sysml.xt",
    "kind": "FN",
    "line": 58,
    "message": "A connection must be typed by connection definitions."
-  },
-  {
-   "code": "validateSubsettingFeaturingTypes",
-   "file": "validation/invalid/Connector_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 45,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
-  },
-  {
-   "code": "validateSubsettingFeaturingTypes",
-   "file": "validation/invalid/Connector_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 45,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
-  },
-  {
-   "code": "validateConnectorTypeFeaturing",
-   "file": "validation/invalid/Connector_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 50,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
-  },
-  {
-   "code": "validateSubsettingFeaturingTypes",
-   "file": "validation/invalid/Connector_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 54,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
   },
   {
    "code": "Invalid Constraint Usage - invalid type",
@@ -350,27 +263,6 @@
    "message": "Must be an accessible feature (use dot notation for nesting)"
   },
   {
-   "code": "validateSubsettingFeaturingTypes",
-   "file": "validation/invalid/FeaturePath_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 62,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
-  },
-  {
-   "code": "validateFlowDefinitionEndsAreUsages_",
-   "file": "validation/invalid/FlowUsage_End_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 33,
-   "message": "A flow definition end must be a usage."
-  },
-  {
-   "code": "validateFlowDefinitionConnectionEnds",
-   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 53,
-   "message": "A flow definition can have at most two ends."
-  },
-  {
    "code": "Syntax",
    "file": "validation/invalid/Import_Visibility_Invalid.sysml.xt",
    "kind": "FN",
@@ -385,25 +277,11 @@
    "message": "At most one individual definition is allowed."
   },
   {
-   "code": "validateInterfaceDefinitionEnd_",
-   "file": "validation/invalid/InterfaceUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 53,
-   "message": "An interface definition end must be a port."
-  },
-  {
    "code": "validateInterfaceUsageType_",
    "file": "validation/invalid/InterfaceUsage_Invalid.sysml.xt",
    "kind": "FN",
    "line": 71,
    "message": "An interface must be typed by interface definitions."
-  },
-  {
-   "code": "validateInterfaceUsageEnd_",
-   "file": "validation/invalid/InterfaceUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 79,
-   "message": "An interface end must be a port."
   },
   {
    "code": "validateOccurrenceUsageType_",
@@ -453,48 +331,6 @@
    "kind": "FN",
    "line": 57,
    "message": "A port must be typed by port definitions."
-  },
-  {
-   "code": "validateConnectorRelatedFeatures",
-   "file": "validation/invalid/Relationship_invalid_relatedElement0.sysml.xt",
-   "kind": "FN",
-   "line": 33,
-   "message": "Must have at least two related elements"
-  },
-  {
-   "code": "validateConnectorRelatedFeatures",
-   "file": "validation/invalid/Relationship_invalid_relatedElement1.sysml.xt",
-   "kind": "FN",
-   "line": 54,
-   "message": "Must have at least two related elements"
-  },
-  {
-   "code": "validateFlowEndSubsetting",
-   "file": "validation/invalid/Relationship_invalid_relatedElement1.sysml.xt",
-   "kind": "FN",
-   "line": 54,
-   "message": "Cannot identify flow end (use dot notation)"
-  },
-  {
-   "code": "validateFlowEndSubsetting",
-   "file": "validation/invalid/Relationship_invalid_relatedElement1.sysml.xt",
-   "kind": "FN",
-   "line": 54,
-   "message": "Cannot identify flow end (use dot notation)"
-  },
-  {
-   "code": "validateSubsettingFeaturingTypes",
-   "file": "validation/invalid/Relationship_invalid_relatedElement1.sysml.xt",
-   "kind": "FN",
-   "line": 54,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
-  },
-  {
-   "code": "validateSubsettingFeaturingTypes",
-   "file": "validation/invalid/Relationship_invalid_relatedElement1.sysml.xt",
-   "kind": "FN",
-   "line": 54,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
   },
   {
    "code": "validateRequirementDefinitionSubjectParameterPosition",
@@ -838,13 +674,6 @@
    "kind": "FP_WARNING",
    "line": 58,
    "message": "Feature 'a' does not resolve in 'c'."
-  },
-  {
-   "code": "invalid_binary_connection_like_end_count",
-   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 49,
-   "message": "This binary connection-like definition declares more than two ends."
   },
   {
    "code": "unresolved_reference",
@@ -1265,13 +1094,6 @@
    "kind": "SEV",
    "line": 99,
    "message": "Must reference a use case."
-  },
-  {
-   "code": "validateFlowDefinitionConnectionEnds",
-   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 57,
-   "message": "A flow definition can have at most two ends."
   },
   {
    "code": "validateFlowUsageType_",
@@ -1710,16 +1532,16 @@
  ],
  "suite": "xpect",
  "summary": {
-  "FN": 65,
+  "FN": 43,
   "FP_ERROR": 18,
-  "FP_WARNING": 34,
-  "SEV": 110,
-  "caught": 189,
-  "caught_as_error": 79,
+  "FP_WARNING": 33,
+  "SEV": 109,
+  "caught": 211,
+  "caught_as_error": 102,
   "files": 128,
   "fp_error_files": 13,
   "pilot_error_files": 45,
   "pilot_errors": 254,
-  "silent_files": 7
+  "silent_files": 1
  }
 }
