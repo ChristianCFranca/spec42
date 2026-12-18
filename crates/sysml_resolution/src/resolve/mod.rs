@@ -903,6 +903,36 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
         // quantityPowerFactors = ...; }`: the outer redefinition first inherits
         // `QuantityDimension`, which makes the inner redefinition's target visible on the next
         // pass.
+        // FeatureTyping joins the relationship fixed point below only where its scope can change
+        // during it: a typing nested (at any depth) in a declaration that is itself the source of
+        // a specialization-like relationship gains that declaration's inherited members once its
+        // generals settle. A typing whose owners have no such relationship already resolved
+        // against its final scope in the pass above, so it is not re-evaluated.
+        let relationship_sources = subsetting_slots
+            .iter()
+            .chain(&redefinition_slots)
+            .chain(&typing_slots)
+            .chain(&dotted_specialization_slots)
+            .chain(&satisfied_requirement_slots)
+            .map(|index| references[*index].source())
+            .collect::<std::collections::BTreeSet<_>>();
+        let mut relationship_typing_slots = Vec::new();
+        for index in typing_slots.iter().copied() {
+            let mut owner = declarations
+                .get(references[index].source().index())
+                .ok_or(ResolutionError::InvalidStorage)?
+                .owner;
+            while let Some(current) = owner {
+                if relationship_sources.contains(&current) {
+                    relationship_typing_slots.push(index);
+                    break;
+                }
+                owner = declarations
+                    .get(current.index())
+                    .ok_or(ResolutionError::InvalidStorage)?
+                    .owner;
+            }
+        }
         let relationship_pass_limit = declarations
             .len()
             .checked_add(1)
@@ -917,7 +947,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
         for index in subsetting_slots
             .iter()
             .chain(&redefinition_slots)
-            .chain(&typing_slots)
+            .chain(&relationship_typing_slots)
             .chain(&dotted_specialization_slots)
             .chain(&satisfied_requirement_slots)
         {
@@ -967,7 +997,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
         for index in subsetting_slots
             .iter()
             .chain(&redefinition_slots)
-            .chain(&typing_slots)
+            .chain(&relationship_typing_slots)
             .chain(&dotted_specialization_slots)
             .chain(&satisfied_requirement_slots)
         {
@@ -1034,7 +1064,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .iter()
                 .chain(&redefinition_slots)
                 .chain(&alias_slots)
-                .chain(&typing_slots)
+                .chain(&relationship_typing_slots)
                 .chain(&dotted_specialization_slots)
                 .chain(&satisfied_requirement_slots)
                 .filter_map(|index| match outcomes[*index] {
@@ -1169,7 +1199,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             for index in subsetting_slots
                 .iter()
                 .chain(&redefinition_slots)
-                .chain(&typing_slots)
+                .chain(&relationship_typing_slots)
                 .chain(&satisfied_requirement_slots)
                 .copied()
             {
@@ -1246,7 +1276,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .iter()
                 .chain(&redefinition_slots)
                 .chain(&alias_slots)
-                .chain(&typing_slots)
+                .chain(&relationship_typing_slots)
                 .chain(&dotted_specialization_slots)
                 .chain(&satisfied_requirement_slots)
                 .filter_map(|index| match outcomes[*index] {
@@ -1298,7 +1328,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             for index in subsetting_slots
                 .iter()
                 .chain(&redefinition_slots)
-                .chain(&typing_slots)
+                .chain(&relationship_typing_slots)
                 .chain(&type_relationship_slots)
                 .chain(&member_access_slots)
                 .copied()
