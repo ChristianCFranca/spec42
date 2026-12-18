@@ -58,18 +58,6 @@ package VariabilityTest {
         (source "semantic")
         (range (start 20 14) (end 20 18))
       )
-      (diagnostic
-        (severity warning)
-        (code "unsupported_action_definition_member")
-        (source "semantic")
-        (range (start 23 2) (end 23 20))
-      )
-      (diagnostic
-        (severity warning)
-        (code "unsupported_action_definition_member")
-        (source "semantic")
-        (range (start 24 2) (end 24 20))
-      )
     )
   )
 )
@@ -77,10 +65,12 @@ package VariabilityTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness unsupported-syntax) (has-evaluation true) (source-digest "blake3:b60606b8ef9ac9089778efeb0a3f45b01c3f744a1bd9c96046dfa0bba506c72d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b60606b8ef9ac9089778efeb0a3f45b01c3f744a1bd9c96046dfa0bba506c72d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/variability_test.md") (qualified-name "VariabilityTest"))) (kind package) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/variability_test.md") (qualified-name "VariabilityTest::A"))) (kind action-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/variability_test.md") (qualified-name "VariabilityTest::A"))) (kind action-def) (membership (kind owning) (visibility default)) (facts (modifiers variation) (implied-modifiers abstract)))
+    (declaration (id (node (document "memory://snapshot/variability_test.md") (qualified-name "VariabilityTest::A::a1"))) (kind action) (membership (kind owning) (visibility default) (role variant)) (facts (modifiers composite)))
+    (declaration (id (node (document "memory://snapshot/variability_test.md") (qualified-name "VariabilityTest::A::a2"))) (kind action) (membership (kind owning) (visibility default) (role variant)) (facts (modifiers composite)))
     (declaration (id (node (document "memory://snapshot/variability_test.md") (qualified-name "VariabilityTest::B"))) (kind attribute-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/variability_test.md") (qualified-name "VariabilityTest::P"))) (kind part-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/variability_test.md") (qualified-name "VariabilityTest::P::a"))) (kind attribute) (membership (kind feature) (visibility default)))

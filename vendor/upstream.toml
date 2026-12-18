@@ -1,0 +1,5 @@
+# Upstream base of each vendored crate. The vendored tree is this revision plus the fork's own
+# commits (FORK.md, "Parser vendorizado"); `git log -- vendor/<crate>` lists them.
+[sysml-v2-parser]
+repository = "https://github.com/elan8/sysml-v2-parser"
+rev = "eb6cf5bcadd68073ffe89e3e93fda7bb5d312ed8"

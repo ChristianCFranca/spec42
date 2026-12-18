@@ -1,0 +1,491 @@
+//! Public parse entry points.
+
+use super::collect_errors::collect_recovery_errors;
+use super::delimiters::DelimiterScan;
+use super::diagnostics::{
+    dedup_errors, extra_closing_brace_at_eof, fragment_to_found_snippet,
+    missing_closing_brace_error, missing_closing_brace_error_at_eof, nom_err_to_parse_error,
+    root_body_recovery_error, root_body_scope, suppress_diagnostic_cascades,
+    suppress_redundant_closing_brace_errors, trim_ascii_start,
+    unexpected_closing_brace_parse_error,
+};
+use super::lex;
+use super::package;
+use super::redundant_semicolon::collect_redundant_semicolon_warnings;
+use super::span::{node_from_to, ParseContext};
+use crate::ast::{
+    PackageBodyElement, ParseErrorNode, ParsedDocument, RootElement, RootNamespace, SourceStorage,
+};
+use crate::error::{DiagnosticCategory, DiagnosticSeverity, ParseError};
+
+/// Maximum structural brace nesting accepted by the recursive-descent parser.
+///
+/// Flat model size does not consume recursive stack, but each nested package/body does. Rejecting
+/// pathological nesting before descent keeps parser stack usage bounded on every host.
+pub const MAX_SYNTAX_NESTING: usize = 32;
+
+/// Build the `nesting_too_deep` diagnostic for the offending `{` recorded by the prescan.
+fn nesting_limit_error(input: &[u8], delimiters: &DelimiterScan) -> Option<ParseError> {
+    let offset = delimiters.nesting_overflow()?;
+    let prefix = &input[..offset];
+    let line = 1 + prefix.iter().filter(|&&b| b == b'\n').count();
+    let column = prefix
+        .iter()
+        .rposition(|&b| b == b'\n')
+        .map_or(offset + 1, |newline| offset - newline);
+    Some(
+        ParseError::new(format!(
+            "model nesting exceeds the supported limit of {MAX_SYNTAX_NESTING}"
+        ))
+        .with_location(offset, line as u32, column)
+        .with_length(1)
+        .with_code("nesting_too_deep")
+        .with_category(DiagnosticCategory::ParseError)
+        .with_suggestion(
+            "Split deeply nested declarations into packages or definitions referenced by name.",
+        ),
+    )
+}
+
+/// Result of parsing with error recovery: a (possibly partial) AST and zero or more diagnostics.
+#[derive(Debug, Clone)]
+pub struct ParseResult {
+    /// Source, reference arena, and root AST. The AST is partial when errors occurred.
+    pub document: ParsedDocument,
+    /// All parser diagnostics, including non-fatal warnings, in source order.
+    pub errors: Vec<ParseError>,
+}
+
+impl ParseResult {
+    /// True for a fully recognized document. Non-fatal warnings about recognized syntax do not reject it.
+    pub fn is_ok(&self) -> bool {
+        !self.errors.iter().any(ParseError::prevents_strict_parsing)
+    }
+}
+/// Parse full input; must consume entire input. Strips UTF-8 BOM if present.
+///
+/// Rejects input that structurally parses but contains a body member the grammar could not
+/// match (surfaced as an embedded recovery diagnostic, the same ones [`parse_with_diagnostics`]
+/// reports) so both entry points agree on whether a document is valid.
+#[allow(clippy::result_large_err)]
+pub fn parse_root(input: &str) -> Result<ParsedDocument, ParseError> {
+    parse_root_inner(input)
+}
+
+/// Parse an owned source buffer without cloning the complete document.
+#[allow(clippy::result_large_err)]
+pub fn parse_root_owned(input: String) -> Result<ParsedDocument, ParseError> {
+    parse_root_source(SourceStorage::new(input), crate::ast::NameLanguage::Sysml)
+}
+
+#[allow(clippy::result_large_err)]
+fn parse_root_inner(input: &str) -> Result<ParsedDocument, ParseError> {
+    parse_root_source(
+        SourceStorage::new(input.to_owned()),
+        crate::ast::NameLanguage::Sysml,
+    )
+}
+
+#[allow(clippy::result_large_err)]
+fn parse_root_source(
+    source: SourceStorage,
+    name_language: crate::ast::NameLanguage,
+) -> Result<ParsedDocument, ParseError> {
+    // Diagnostics are ordered by offset, so nothing after the first root-level failure can
+    // precede it: stop recovering there instead of collecting errors only to discard them.
+    let ParseResult { document, errors } =
+        parse_source_with_root_error_limit(source, name_language, 1);
+    match errors.into_iter().find(ParseError::prevents_strict_parsing) {
+        Some(error) => Err(error),
+        None => Ok(document),
+    }
+}
+
+#[allow(clippy::result_large_err)]
+pub fn parse_root_owned_with_name_language(
+    input: String,
+    language: crate::ast::NameLanguage,
+) -> Result<ParsedDocument, ParseError> {
+    parse_root_source(SourceStorage::new(input), language)
+}
+
+pub fn parse_with_diagnostics_owned_with_name_language(
+    input: String,
+    language: crate::ast::NameLanguage,
+) -> ParseResult {
+    parse_with_diagnostics_source(SourceStorage::new(input), language)
+}
+
+const MAX_RECOVERY_ERRORS: usize = 100;
+
+/// Parse input with error recovery: collects multiple diagnostics and returns a partial AST when errors occur.
+/// Use this for language servers so the user sees all parse errors and features (e.g. hover) can use the partial AST.
+pub fn parse_with_diagnostics(input: &str) -> ParseResult {
+    parse_with_diagnostics_inner(input)
+}
+
+/// Parse an owned source buffer for editor use without cloning the complete document.
+pub fn parse_with_diagnostics_owned(input: String) -> ParseResult {
+    parse_with_diagnostics_source(SourceStorage::new(input), crate::ast::NameLanguage::Sysml)
+}
+
+fn parse_with_diagnostics_inner(input: &str) -> ParseResult {
+    parse_with_diagnostics_source(
+        SourceStorage::new(input.to_owned()),
+        crate::ast::NameLanguage::Sysml,
+    )
+}
+
+fn parse_with_diagnostics_source(
+    source: SourceStorage,
+    name_language: crate::ast::NameLanguage,
+) -> ParseResult {
+    parse_source_with_root_error_limit(source, name_language, MAX_RECOVERY_ERRORS)
+}
+
+fn parse_source_with_root_error_limit(
+    source: SourceStorage,
+    name_language: crate::ast::NameLanguage,
+    max_root_errors: usize,
+) -> ParseResult {
+    let context = ParseContext::with_name_language(name_language);
+    let (root, errors) =
+        parse_with_diagnostics_document(source.as_str(), &context, max_root_errors);
+    ParseResult {
+        document: ParsedDocument {
+            name_language,
+            source,
+            qualified_references: context.finish(),
+            root,
+        },
+        errors,
+    }
+}
+
+fn parse_with_diagnostics_document(
+    source: &str,
+    context: &ParseContext,
+    max_root_errors: usize,
+) -> (RootNamespace, Vec<ParseError>) {
+    let bytes = source.as_bytes();
+    let delimiters = DelimiterScan::new(bytes);
+    if let Some(error) = nesting_limit_error(bytes, &delimiters) {
+        return (RootNamespace { elements: vec![] }, vec![error]);
+    }
+    let located = context.input(bytes);
+
+    let mut elements = Vec::new();
+    let mut errors = Vec::new();
+
+    // `ws_and_notes`, matching the strict entry point: a leading `/* ... */` is the document's
+    // first member, not trivia ahead of it.
+    let (mut input, _) = match lex::ws_and_notes(located) {
+        Ok(x) => x,
+        Err(_) => {
+            return (
+                RootNamespace { elements: vec![] },
+                vec![ParseError::new("invalid input")
+                    .with_code("invalid_input")
+                    .with_category(DiagnosticCategory::ParseError)],
+            );
+        }
+    };
+
+    while errors.len() < max_root_errors {
+        // Skip leading whitespace and notes; if nothing left, we're done (avoids parsing "" as
+        // root_element). A bare `/* ... */` is left for `root_element`, because at a member
+        // boundary it is the `Comment` production rather than trivia.
+        let (rest, _) = lex::ws_and_notes(input).unwrap_or((input, ()));
+        input = rest;
+        if input.fragment().is_empty() {
+            break;
+        }
+        match package::root_element(input) {
+            Ok((rest, elem)) => {
+                elements.push(elem);
+                input = rest;
+            }
+            Err(nom::Err::Error(e)) | Err(nom::Err::Failure(e)) => {
+                let (trimmed, _) = lex::ws_and_notes(input).unwrap_or((input, ()));
+                if trim_ascii_start(trimmed.fragment()).starts_with(b"}") {
+                    errors.push(unexpected_closing_brace_parse_error(trimmed));
+                    let skip_result = lex::skip_to_next_sync_point(trimmed);
+                    match skip_result {
+                        Ok((rest, _)) => input = rest,
+                        Err(_) => break,
+                    }
+                    continue;
+                }
+                if errors.is_empty()
+                    && delimiters.has_unclosed_brace()
+                    && (lex::starts_with_keyword(trimmed.fragment(), b"package")
+                        || lex::starts_with_keyword(trimmed.fragment(), b"namespace")
+                        || lex::starts_with_keyword(trimmed.fragment(), b"library")
+                        || lex::starts_with_keyword(trimmed.fragment(), b"standard"))
+                {
+                    let pe = missing_closing_brace_error_at_eof(bytes);
+                    errors.push(pe.clone());
+                    // Keep the entire unterminated root declaration as one explicit recovery
+                    // node. Returning an empty root here loses the user's source and prevents the
+                    // editor emitter from reproducing it while the closing brace is being typed.
+                    if let Ok((rest, _)) = lex::skip_to_next_balanced_sync_point(input) {
+                        if rest.location_offset() > input.location_offset() {
+                            let recovery = ParseErrorNode {
+                                diagnostic_span: None,
+                                message: pe.message,
+                                code: pe
+                                    .code
+                                    .unwrap_or_else(|| "missing_closing_brace".to_owned()),
+                                expected: pe.expected,
+                                found: pe.found,
+                                suggestion: pe.suggestion,
+                                category: pe.category,
+                            };
+                            let error =
+                                PackageBodyElement::Error(node_from_to(input, rest, recovery));
+                            let member = node_from_to(input, rest, error);
+                            elements.push(node_from_to(
+                                input,
+                                rest,
+                                RootElement::Member(Box::new(member)),
+                            ));
+                            input = rest;
+                        }
+                    }
+                    break;
+                }
+                if let Some(scope) = root_body_scope(input.fragment()) {
+                    let (error_input, _) = lex::ws_and_notes(e.input).unwrap_or((e.input, ()));
+                    if error_input.fragment().starts_with(b"{") {
+                        errors.push(root_body_recovery_error(error_input, scope));
+                        match lex::skip_statement_or_block(error_input) {
+                            Ok((rest, _))
+                                if rest.location_offset() > error_input.location_offset() =>
+                            {
+                                input = rest;
+                                continue;
+                            }
+                            _ => {}
+                        }
+                    }
+                }
+                let grammar_diagnostic = super::import::missing_visibility_error(input)
+                    .or_else(|| super::import::alias_clause_error(input));
+                let pe = grammar_diagnostic.as_ref().map(|error| {
+                    super::recovery::parse_error_from_recovery_node(&crate::parser::span_from_to(input, input), error)
+                }).unwrap_or_else(|| missing_closing_brace_error(bytes, e.input, &delimiters).unwrap_or_else(|| {
+                    nom_err_to_parse_error(
+                        &e,
+                        None,
+                        Some("package-body element at root (package, namespace, import, definition, or usage)"),
+                    )
+                }));
+                let recovery_start = input;
+                errors.push(pe.clone());
+                let skip_result = lex::skip_to_next_balanced_sync_point(recovery_start);
+                match skip_result {
+                    Ok((rest, _)) if rest.location_offset() > recovery_start.location_offset() => {
+                        let recovery = grammar_diagnostic.unwrap_or_else(|| ParseErrorNode {
+                            diagnostic_span: None,
+                            message: pe.message,
+                            code: pe
+                                .code
+                                .unwrap_or_else(|| "recovered_root_element".to_owned()),
+                            expected: pe.expected,
+                            found: pe.found,
+                            suggestion: pe.suggestion,
+                            category: pe.category,
+                        });
+                        let error =
+                            PackageBodyElement::Error(node_from_to(recovery_start, rest, recovery));
+                        let member = node_from_to(recovery_start, rest, error);
+                        elements.push(node_from_to(
+                            recovery_start,
+                            rest,
+                            RootElement::Member(Box::new(member)),
+                        ));
+                        input = rest;
+                    }
+                    Err(_) => break,
+                    _ => break,
+                }
+            }
+            Err(nom::Err::Incomplete(_)) => {
+                errors.push(
+                    ParseError::new("unexpected end of input")
+                        .with_location(
+                            input.location_offset(),
+                            input.location_line(),
+                            crate::parser::span::column_of(&input),
+                        )
+                        .with_length(1)
+                        .with_code("unexpected_eof")
+                        .with_category(DiagnosticCategory::ParseError),
+                );
+                break;
+            }
+        }
+    }
+
+    let (input, _) = lex::ws_and_notes(input).unwrap_or((input, ()));
+
+    if input.fragment().is_empty()
+        && !errors.iter().any(|e| {
+            matches!(
+                e.code.as_deref(),
+                Some("missing_closing_brace") | Some("unexpected_closing_brace")
+            )
+        })
+    {
+        if let Some(err) = extra_closing_brace_at_eof(bytes, &delimiters) {
+            errors.push(err);
+        } else if delimiters.has_unclosed_brace() {
+            errors.push(missing_closing_brace_error_at_eof(bytes));
+        }
+    }
+
+    if !input.fragment().is_empty()
+        && !errors
+            .iter()
+            .any(|e| e.code.as_deref() == Some("missing_closing_brace"))
+    {
+        if trim_ascii_start(input.fragment()).starts_with(b"}") {
+            errors.push(unexpected_closing_brace_parse_error(input));
+        } else {
+            let (found_snippet, found_len) = fragment_to_found_snippet(input.fragment());
+            let mut pe = ParseError::new("expected end of input")
+                .with_location(
+                    input.location_offset(),
+                    input.location_line(),
+                    crate::parser::span::column_of(&input),
+                )
+                .with_length(found_len.max(1))
+                .with_code("expected_end_of_input")
+                .with_severity(DiagnosticSeverity::Error)
+                .with_category(DiagnosticCategory::ParseError);
+            if !found_snippet.is_empty() {
+                pe = pe.with_found(found_snippet);
+            }
+            errors.push(pe);
+        }
+    }
+
+    let root = RootNamespace { elements };
+    errors.extend(collect_recovery_errors(source, &root));
+    errors.extend(collect_redundant_semicolon_warnings(&root));
+    errors = suppress_redundant_closing_brace_errors(errors);
+    errors = dedup_errors(errors);
+    errors = suppress_diagnostic_cascades(errors);
+
+    (root, errors)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn nested_packages(depth: usize) -> String {
+        let mut source = String::new();
+        for index in 0..depth {
+            source.push_str(&format!("package P{index} {{\n"));
+        }
+        source.push_str("attribute value : Real;\n");
+        for _ in 0..depth {
+            source.push_str("}\n");
+        }
+        source
+    }
+
+    #[test]
+    fn accepts_nesting_at_the_limit() {
+        assert!(parse_root(&nested_packages(MAX_SYNTAX_NESTING)).is_ok());
+    }
+
+    #[test]
+    fn flat_model_size_does_not_consume_nesting_budget() {
+        let mut source = String::from("package Stress {\n");
+        for index in 0..10_000 {
+            source.push_str(&format!("attribute value{index} : Real;\n"));
+        }
+        source.push_str("}\n");
+
+        let parsed = parse_root(&source).expect("large flat model");
+        assert_eq!(parsed.root.elements.len(), 1);
+    }
+
+    #[test]
+    fn rejects_nesting_beyond_the_limit_before_descent() {
+        let error = parse_root(&nested_packages(MAX_SYNTAX_NESTING + 1))
+            .expect_err("excessive nesting should be rejected");
+        assert_eq!(error.code.as_deref(), Some("nesting_too_deep"));
+
+        let editor = parse_with_diagnostics(&nested_packages(MAX_SYNTAX_NESTING + 1));
+        assert_eq!(editor.errors.len(), 1);
+        assert_eq!(editor.errors[0].code.as_deref(), Some("nesting_too_deep"));
+    }
+
+    #[test]
+    fn braces_in_comments_and_quoted_text_do_not_count_as_nesting() {
+        let source = format!(
+            "package P {{ doc /* {} */ attribute text = \"{}\"; }}",
+            "{".repeat(MAX_SYNTAX_NESTING + 1),
+            "{".repeat(MAX_SYNTAX_NESTING + 1)
+        );
+        let bytes = source.as_bytes();
+        let error = nesting_limit_error(bytes, &DelimiterScan::new(bytes));
+        assert!(error.is_none(), "comments and strings are not model scopes");
+    }
+
+    /// GH-2: `parse_root` previously returned `Ok` for input the grammar could not fully match,
+    /// because it never inspected the AST for the same embedded recovery diagnostics
+    /// `parse_with_diagnostics` surfaces. These cases all structurally parse (balanced braces,
+    /// full input consumed) while still containing a body member the grammar dropped.
+    #[test]
+    fn rejects_misspelled_keyword_that_recovery_would_flag() {
+        let source = "package P { attribut def X { } }";
+        let error = parse_root(source).expect_err("misspelled keyword should be rejected");
+        assert!(error.code.is_some());
+
+        let editor = parse_with_diagnostics(source);
+        assert!(!editor.errors.is_empty());
+        assert_eq!(error.code, editor.errors[0].code);
+    }
+
+    #[test]
+    fn rejects_unknown_keyword_that_recovery_would_flag() {
+        let source = "package P { frobnicate def Q { } }";
+        let error = parse_root(source).expect_err("unknown keyword should be rejected");
+        assert!(error.code.is_some());
+
+        let editor = parse_with_diagnostics(source);
+        assert!(!editor.errors.is_empty());
+        assert_eq!(error.code, editor.errors[0].code);
+    }
+
+    #[test]
+    fn rejects_typo_that_recovery_would_flag_and_does_not_silently_drop_it() {
+        let source = "package P { parts def A { } }";
+        let error = parse_root(source).expect_err("typo'd declaration should be rejected");
+        assert!(error.code.is_some());
+    }
+
+    #[test]
+    fn still_accepts_clean_input() {
+        let source = "package P { part def A { attribute x : Real; } }";
+        let document = parse_root(source).expect("well-formed input should still parse");
+        assert_eq!(document.root.elements.len(), 1);
+        let editor = parse_with_diagnostics(source);
+        assert!(editor.is_ok());
+    }
+
+    #[test]
+    fn parsed_documents_retain_the_bom_stripped_source() {
+        let source = "\u{FEFF}package P;";
+        let strict = parse_root(source).expect("well-formed input should parse");
+        assert_eq!(strict.source.as_str(), "package P;");
+
+        let editor = parse_with_diagnostics(source);
+        assert!(editor.is_ok());
+        assert_eq!(editor.document.source.as_str(), "package P;");
+    }
+}

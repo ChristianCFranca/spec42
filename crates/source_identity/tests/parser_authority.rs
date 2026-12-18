@@ -27,8 +27,10 @@ const AUTHORITY_CRATE: &str = "sysml_resolution";
 /// The upstream package name, as `Cargo.lock` spells it -- renames do not survive into the lockfile.
 const PARSER_PACKAGE: &str = "sysml-v2-parser";
 
-/// The upstream the pin must come from.
-const PARSER_GIT_URL: &str = "https://github.com/elan8/sysml-v2-parser.git";
+/// Fork: the parser is vendored from upstream `elan8/sysml-v2-parser` into this directory, and
+/// the pin is a path dependency on it (`FORK.md`, "Parser vendorizado"). The authority rule is
+/// unchanged; only the source of the one permitted copy moved.
+const PARSER_VENDOR_PATH: &str = "vendor/sysml-v2-parser";
 
 fn repo_root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -58,6 +60,10 @@ fn manifests(root: &Path) -> Vec<PathBuf> {
                     name.as_ref(),
                     "target" | ".git" | ".claude" | ".cache" | "node_modules"
                 ) {
+                    continue;
+                }
+                // The vendored parser's own manifests are the parser, not dependants of it.
+                if path.ends_with(PARSER_VENDOR_PATH) {
                     continue;
                 }
                 walk(&path, out);
@@ -131,6 +137,11 @@ fn parser_lines_with_aliases(manifest: &Path, aliases: &[String]) -> Vec<String>
             if line.starts_with("[profile.") {
                 return false;
             }
+            // Fork: the workspace `exclude` keeps the vendored parser out of the member set; it
+            // is not a dependency either.
+            if line.starts_with("exclude = ") {
+                return false;
+            }
             line.contains(PARSER_PACKAGE)
                 || aliases.iter().any(|alias| alias == dependency_key(line))
         })
@@ -138,7 +149,7 @@ fn parser_lines_with_aliases(manifest: &Path, aliases: &[String]) -> Vec<String>
         .collect()
 }
 
-/// Rule 1: the root workspace owns the pin, as a git revision and nothing else.
+/// Rule 1: the root workspace owns the pin, as the vendored path and nothing else.
 #[test]
 fn the_root_workspace_owns_the_parser_pin() {
     let root = repo_root();
@@ -150,27 +161,24 @@ fn the_root_workspace_owns_the_parser_pin() {
     );
     let line = &lines[0];
     assert!(
-        line.contains(PARSER_GIT_URL),
-        "the parser pin must name the upstream git repository, got: {line}"
-    );
-    let rev = line
-        .split("rev = \"")
-        .nth(1)
-        .and_then(|rest| rest.split('"').next())
-        .unwrap_or_default();
-    assert_eq!(
-        rev.len(),
-        40,
-        "the parser pin must be a full 40-character revision, got: {rev:?}"
+        line.contains(&format!("path = \"{PARSER_VENDOR_PATH}\"")),
+        "the parser pin must be the vendored copy `{PARSER_VENDOR_PATH}`, got: {line}"
     );
     assert!(
-        rev.chars().all(|c| c.is_ascii_hexdigit()),
-        "the parser revision must be hexadecimal, got: {rev:?}"
+        root.join(PARSER_VENDOR_PATH).join("Cargo.toml").is_file(),
+        "the vendored parser `{PARSER_VENDOR_PATH}` is missing"
     );
-    for forbidden in ["version = ", "branch = ", "tag = ", "path = "] {
+    for forbidden in [
+        "version = ",
+        "branch = ",
+        "tag = ",
+        "git = ",
+        "rev = ",
+        "package = ",
+    ] {
         assert!(
             !line.contains(forbidden),
-            "the parser pin must be a bare git revision; found `{forbidden}` in: {line}"
+            "the parser pin must be a bare vendored path; found `{forbidden}` in: {line}"
         );
     }
 }
@@ -246,14 +254,14 @@ fn no_manifest_reintroduces_a_local_parser_facade() {
     );
 }
 
-/// Rule 4: the lockfile resolves exactly one parser, from git.
+/// Rule 4: the lockfile resolves exactly one parser, from the vendored path.
 ///
 /// Cheap, textual, and it catches what a manifest scan cannot: a stray transitive dependency
 /// pulling a second copy in. Both identities carried version `0.54.0` before the facade was
 /// removed, so a version comparison would have proved nothing -- only the source distinguishes
 /// them.
 #[test]
-fn the_lockfile_resolves_one_parser_from_git() {
+fn the_lockfile_resolves_one_parser_from_the_vendored_path() {
     let lock = fs::read_to_string(repo_root().join("Cargo.lock")).expect("read Cargo.lock");
     let stanzas: Vec<&str> = lock
         .split("[[package]]")
@@ -266,9 +274,10 @@ fn the_lockfile_resolves_one_parser_from_git() {
         stanzas.len()
     );
     let stanza = stanzas[0];
+    // A path dependency is the only lockfile entry without a `source`.
     assert!(
-        stanza.contains("source = \"git+"),
-        "the resolved parser must come from git, got:\n{stanza}"
+        !stanza.contains("source = "),
+        "the resolved parser must be the vendored path, got:\n{stanza}"
     );
     assert!(
         !stanza.contains("checksum = "),

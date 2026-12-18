@@ -1,0 +1,2 @@
+# Parser-oracle ratchet: every corpus file the two parsers do not both accept.
+# Regenerate with `scripts/parser-oracle.sh --update` after triaging the change.

@@ -3019,12 +3019,15 @@ impl SemanticModelBuilder {
                 },
             ),
             ImportShape::Filter {
-                recursive_suffix, ..
+                wildcard_suffix,
+                recursive_suffix,
+                ..
             } => (
                 ReferenceKind::FilterImport,
                 RelationshipFlags {
                     recursive: recursive_suffix.is_some(),
                     import_all,
+                    wildcard: wildcard_suffix.is_some(),
                     ..RelationshipFlags::default()
                 },
             ),
@@ -3090,10 +3093,14 @@ impl SemanticModelBuilder {
                 wildcard: true,
                 ..RelationshipFlags::default()
             },
+            // `X::*[f]` filters the namespace's members, `X[f]` the element itself.
             ImportShape::Filter {
-                recursive_suffix, ..
+                wildcard_suffix,
+                recursive_suffix,
+                ..
             } => RelationshipFlags {
                 recursive: recursive_suffix.is_some(),
+                wildcard: wildcard_suffix.is_some(),
                 filtered: true,
                 ..RelationshipFlags::default()
             },

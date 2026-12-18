@@ -26,11 +26,13 @@ function extractProductions(filePath) {
   return [...new Set(names)].sort();
 }
 
-function parserRev(cargoToml) {
-  const match = cargoToml.match(
-    /sysml-v2-parser\s*=\s*\{[^}]*rev\s*=\s*"([0-9a-f]+)"/s,
+// Fork: the parser is vendored (FORK.md), so its revision is the upstream base recorded in
+// vendor/upstream.toml rather than a git pin in Cargo.toml.
+function parserRev(upstreamToml) {
+  const match = upstreamToml.match(
+    /\[sysml-v2-parser\][^[]*?rev\s*=\s*"([0-9a-f]{40})"/s,
   );
-  if (!match) throw new Error("could not read sysml-v2-parser rev from Cargo.toml");
+  if (!match) throw new Error("could not read sysml-v2-parser rev from vendor/upstream.toml");
   return match[1];
 }
 
@@ -66,8 +68,8 @@ if (kerml.length !== pin.kerml_bnf_productions) {
   );
 }
 
-const cargoToml = fs.readFileSync(path.join(root, "Cargo.toml"), "utf8");
-const parserRevision = parserRev(cargoToml);
+const upstreamToml = fs.readFileSync(path.join(root, "vendor", "upstream.toml"), "utf8");
+const parserRevision = parserRev(upstreamToml);
 
 const byKey = new Map();
 for (const overlay of map.overlays) {
