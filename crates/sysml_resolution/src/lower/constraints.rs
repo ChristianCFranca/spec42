@@ -965,7 +965,12 @@ impl SemanticModelBuilder {
         family: UnsupportedFamily,
         node: &Node<RequireConstraint>,
     ) -> Result<(), ConstructionError> {
-        let name = if node.value.has_constraint_keyword {
+        // `( UsageExtensionKeyword* 'constraint' | UsageExtensionKeyword+ )
+        // ConstraintUsageDeclaration`: extension keywords alone also select the declared form
+        // (`require #goal vehicleMassRequirement;` declares `vehicleMassRequirement`).
+        let declares =
+            node.value.has_constraint_keyword || !node.value.extension_keywords.is_empty();
+        let name = if declares {
             self.intern_declaration_name(document, node.value.name)?
         } else {
             super::facts::DeclaredName::Absent
@@ -1007,6 +1012,7 @@ impl SemanticModelBuilder {
             // what makes `RequirementConstraintMembership.kind` derivable.
             DeclarationFacts {
                 required_constraint_text,
+                multiplicity: multiplicity_facts(node.value.multiplicity.as_ref()),
                 ..DeclarationFacts::none()
             },
         )?;
@@ -1027,7 +1033,8 @@ impl SemanticModelBuilder {
         if let Some(value) = &node.value.value {
             self.record_feature_value(document, declaration, value)?;
         }
-        if !node.value.has_constraint_keyword {
+        self.lower_usage_extension_keywords(document, declaration, &node.value.extension_keywords)?;
+        if !declares {
             let Some(target) = node.value.target else {
                 self.push_unsupported(document, family, node.span);
                 return Ok(());

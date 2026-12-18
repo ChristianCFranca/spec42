@@ -33,9 +33,15 @@ package 'Metadata Example-2' {
     (diagnostics
       (diagnostic
         (severity warning)
-        (code "unsupported_action_usage_member")
+        (code "missing_library_context")
         (source "semantic")
-        (range (start 3 2) (end 3 36))
+        (range (start 3 17) (end 3 35))
+      )
+      (diagnostic
+        (severity warning)
+        (code "unresolved_import_target")
+        (source "semantic")
+        (range (start 3 17) (end 3 35))
       )
       (diagnostic
         (severity warning)
@@ -98,10 +104,11 @@ package 'Metadata Example-2' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness unsupported-syntax) (has-evaluation true) (source-digest "blake3:06dcf825c5caaeab4b80e38313e3363f908aee08ac0313d0a9a8c50d5841a457"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:06dcf825c5caaeab4b80e38313e3363f908aee08ac0313d0a9a8c50d5841a457"))
   (declarations
     (declaration (id (node (document "memory://snapshot/39_metadata_example_2.md") (qualified-name "Metadata Example-2"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/39_metadata_example_2.md") (qualified-name "Metadata Example-2::computeDynamics"))) (kind action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
+    (declaration (id (node (document "memory://snapshot/39_metadata_example_2.md") (path (named (kind package) (name "Metadata Example-2")) (named (kind action) (name "computeDynamics")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "AnalysisTooling") (import (shape namespace) (recursive false))))))
     (declaration (id (node (document "memory://snapshot/39_metadata_example_2.md") (path (named (kind package) (name "Metadata Example-2")) (named (kind action) (name "computeDynamics")) (anonymous (kind metadata) (ordinal 0))))) (kind metadata) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (featureTyping (reference "ToolExecution")))))
     (declaration (id (node (document "memory://snapshot/39_metadata_example_2.md") (path (named (kind package) (name "Metadata Example-2")) (named (kind action) (name "computeDynamics")) (anonymous (kind metadata) (ordinal 0)) (named (kind attribute) (name "toolName"))))) (kind attribute) (membership (kind feature) (visibility default)) (feature-value (kind bind) (value (node (document "memory://snapshot/39_metadata_example_2.md") (path (named (kind package) (name "Metadata Example-2")) (named (kind action) (name "computeDynamics")) (anonymous (kind metadata) (ordinal 0)) (named (kind attribute) (name "toolName")) (anonymous (kind kerml-literal-string) (ordinal 0))))) (result (node (document "memory://snapshot/39_metadata_example_2.md") (path (named (kind package) (name "Metadata Example-2")) (named (kind action) (name "computeDynamics")) (anonymous (kind metadata) (ordinal 0)) (named (kind attribute) (name "toolName")) (anonymous (kind kerml-literal-string) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))) (authored (membership (kind feature) (visibility default)) (relationships (redefinition (reference "toolName")))))
     (declaration (id (node (document "memory://snapshot/39_metadata_example_2.md") (path (named (kind package) (name "Metadata Example-2")) (named (kind action) (name "computeDynamics")) (anonymous (kind metadata) (ordinal 0)) (named (kind attribute) (name "toolName")) (anonymous (kind kerml-literal-string) (ordinal 0))))) (kind kerml-literal-string) (membership (kind owning) (visibility default)) (facts (expression-result (node (document "memory://snapshot/39_metadata_example_2.md") (path (named (kind package) (name "Metadata Example-2")) (named (kind action) (name "computeDynamics")) (anonymous (kind metadata) (ordinal 0)) (named (kind attribute) (name "toolName")) (anonymous (kind kerml-literal-string) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))))
@@ -117,6 +124,9 @@ package 'Metadata Example-2' {
     (declaration (id (node (document "memory://snapshot/39_metadata_example_2.md") (qualified-name "Metadata Example-2::computeDynamics::x_out"))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction out)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "ISQ::LengthValue") (direction out)))))
   )
   (references
+    (reference (id (source (node (document "memory://snapshot/39_metadata_example_2.md") (path (named (kind package) (name "Metadata Example-2")) (named (kind action) (name "computeDynamics")) (anonymous (kind import) (ordinal 0))))) (kind namespaceImport) (ordinal 0))
+      (authored-target "AnalysisTooling")
+      (outcome (status unresolved)))
     (reference (id (source (node (document "memory://snapshot/39_metadata_example_2.md") (path (named (kind package) (name "Metadata Example-2")) (named (kind action) (name "computeDynamics")) (anonymous (kind metadata) (ordinal 0))))) (kind featureTyping) (ordinal 0))
       (authored-target "ToolExecution")
       (outcome (status unresolved)))
@@ -222,6 +232,11 @@ package 'Metadata Example-2' {
 # NAVIGATION
 ~~~sexpr
 (navigation
+  (query (document "memory://snapshot/39_metadata_example_2.md") (range (start 3 17) (end 3 35)) (probe (position 3 17))
+    (reference (id (source (node (document "memory://snapshot/39_metadata_example_2.md") (path (named (kind package) (name "Metadata Example-2")) (named (kind action) (name "computeDynamics")) (anonymous (kind import) (ordinal 0))))) (kind namespaceImport) (ordinal 0) (authored-target "AnalysisTooling")
+      (outcome (status unresolved)))
+    )
+  )
   (query (document "memory://snapshot/39_metadata_example_2.md") (range (start 5 11) (end 5 24)) (probe (position 5 11))
     (reference (id (source (node (document "memory://snapshot/39_metadata_example_2.md") (path (named (kind package) (name "Metadata Example-2")) (named (kind action) (name "computeDynamics")) (anonymous (kind metadata) (ordinal 0))))) (kind featureTyping) (ordinal 0) (authored-target "ToolExecution")
       (outcome (status unresolved)))
