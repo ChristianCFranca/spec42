@@ -1,7 +1,7 @@
 // The core shape painters: the SysML v2 box shapes every view uses (8.2.3 graphical notation).
 // Definition: square corners. Usage: rounded corners with the accent stripe. Reference usage:
 // rounded, dashed. Package: folder tab. Annotation: folded corner. A view-kind or notation module
-// registers more (use case ellipse, actor figure, state, pseudostates...).
+// registers more (use case shapes, actor figure, state, pseudostates...).
 import type { PlacedNode } from "../geometry.ts";
 import type { MeasureContext, PaintContext, ShapeMetrics, ShapePainter } from "../registry.ts";
 import type { SceneCompartment, SceneNode, TextLine } from "../scene.ts";

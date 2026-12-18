@@ -21,6 +21,8 @@
 //   typing (hollow triangle with two dots), subsetting (hollow triangle), reference subsetting
 //   (hollow triangle with four dots), redefinition (hollow triangle with a bar). They are drawn
 //   only between two drawn nodes; when an end is a compartment line the line says it in text.
+// - Members a notation module places `beside` their owner (ElementNotation.placement) are drawn
+//   as boxes next to it, whatever their depth.
 // - Other relationships (dependencies, flows, satisfy...) keep the core rule: an end that is not
 //   drawn attaches to its nearest drawn owner, and the notation modules pick their glyphs.
 //
@@ -122,6 +124,12 @@ export function generalContent(context: BuildContext): SceneContent {
       return [{ index, children }];
     }
     const placed: Planned[] = [{ index, children: [] }];
+    // Members a notation places beside their owner (the actors and subject of a use case,
+    // 8.2.3.25) are drawn next to it at every level, before the decomposition policy applies.
+    for (const member of owned.get(index) ?? []) {
+      if (drawn.has(member) || !listed(member)) continue;
+      if (registry.element(nodes[member], context)?.placement?.(nodes[member], member, context) === "beside") placed.push(...plan(member, level));
+    }
     if (!isTypeNode(node) || level >= DECOMPOSITION_DEPTH) return placed;
     for (const compartment of node.compartments) {
       if (compartment.provenance !== "direct" || !DECOMPOSED_COMPARTMENTS.has(compartment.kind)) continue;

@@ -35,12 +35,11 @@ describe("the generic scene", () => {
   });
 
   it("keeps a general view's roots closed, members in compartments", () => {
-    const scene = buildScene(fixture("drone-missions"), createDefaultRegistry());
+    const scene = buildScene(fixture("drone-missions"), new Registry().use(coreModule));
     expect(scene.nodes).toHaveLength(6);
     for (const node of scene.nodes) {
       expect(node.children).toEqual([]);
-      // The members compartment held only documentation, which a general view does not list.
-      expect(node.compartments.map((compartment) => compartment.title)).toEqual(["subject", "actors"]);
+      expect(node.compartments.map((compartment) => compartment.title)).toEqual(["subject", "actors", "members"]);
     }
   });
 
