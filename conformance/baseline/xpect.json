@@ -38,7 +38,6 @@
   "FP_ERROR": {
    "missing_semicolon": 1,
    "non_converged_resolution": 1,
-   "recovered_package_body_element": 1,
    "redefinition_multiplicity_widened": 1,
    "unexpected_keyword_in_scope": 2
   },
@@ -51,7 +50,7 @@
    "transition_guard_non_boolean": 1,
    "unresolved_reference": 12,
    "unsupported_action_usage_member": 1,
-   "unsupported_filtered_import": 1,
+   "unsupported_filtered_import": 2,
    "unsupported_part_usage_member": 1,
    "unsupported_view_definition_member": 2
   },
@@ -551,13 +550,6 @@
    "message": "A parallel state cannot have successions or transitions."
   },
   {
-   "code": "recovered_package_body_element",
-   "file": "simpletests/ElementFilter.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 79,
-   "message": "unexpected token in package body"
-  },
-  {
    "code": "redefinition_multiplicity_widened",
    "file": "simpletests/ViewTest.sysml.xt",
    "kind": "FP_ERROR",
@@ -640,6 +632,13 @@
    "kind": "FP_WARNING",
    "line": 67,
    "message": "The value has type ScalarValues::ScalarValue, which is not proven to conform to ScalarValues::Real, as feature 'totalMass' expects."
+  },
+  {
+   "code": "unsupported_filtered_import",
+   "file": "simpletests/ElementFilter.sysml.xt",
+   "kind": "FP_WARNING",
+   "line": 79,
+   "message": "Filtered import target 'vehicle1_c1::interior::*[@Security]' is parsed but not semantically supported."
   },
   {
    "code": "unsupported_filtered_import",
@@ -1541,13 +1540,13 @@
  "suite": "xpect",
  "summary": {
   "FN": 63,
-  "FP_ERROR": 6,
-  "FP_WARNING": 23,
+  "FP_ERROR": 5,
+  "FP_WARNING": 24,
   "SEV": 112,
   "caught": 191,
   "caught_as_error": 79,
   "files": 128,
-  "fp_error_files": 4,
+  "fp_error_files": 3,
   "pilot_error_files": 45,
   "pilot_errors": 254,
   "silent_files": 7
