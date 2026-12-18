@@ -619,43 +619,114 @@ impl<D> SemanticModel<D> {
         if library_roots.is_empty() {
             return Ok(shadowing);
         }
-        // Only a name the workspace writes as the first segment of a reference (`ISQ::MassValue`,
-        // `import Views::*;`) can be misread; a package named `Requirements` that nothing
-        // reaches through that name hides nothing anyone asks for.
-        let mut written_roots = BTreeSet::new();
-        for reference in self.storage.references.iter() {
-            let in_workspace = self
-                .storage
-                .declaration(reference.source)
-                .map(role)
-                .transpose()?
-                == Some(source_identity::SourceRole::Workspace);
-            if !in_workspace {
-                continue;
-            }
-            if let Some(first) = self
-                .storage
-                .paths
-                .get(reference.path)
-                .and_then(|(segments, _)| segments.first().copied())
-            {
-                written_roots.insert(first);
-            }
-        }
+        // A package reaches a member when it owns it or exports it through a public import
+        // (`ISQ` re-exports `ISQBase::*`); packages inherit nothing.
+        let reaches = |package: DeclarationId, member: crate::model::NameId| {
+            !self
+                .direct_names
+                .candidates(Some(package), member)
+                .is_empty()
+                || !self
+                    .exported_imports
+                    .candidates(Some(package), member)
+                    .is_empty()
+        };
+        let mut workspace_packages = BTreeMap::<crate::model::NameId, Vec<DeclarationId>>::new();
         for (index, declaration) in self.storage.declarations.iter().enumerate() {
             if !is_package(declaration)
                 || role(declaration)? != source_identity::SourceRole::Workspace
             {
                 continue;
             }
-            if let Some(library) = declaration
+            if let Some(name) = declaration
                 .name
                 .resolved()
-                .filter(|name| written_roots.contains(name))
-                .and_then(|name| library_roots.get(&name))
+                .filter(|name| library_roots.contains_key(name))
             {
                 let id = DeclarationId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
-                shadowing.insert(id, *library);
+                workspace_packages.entry(name).or_default().push(id);
+            }
+        }
+        if workspace_packages.is_empty() {
+            return Ok(shadowing);
+        }
+        // Only a reference that wanted the library is misled. Either it names the package
+        // (`ISQ::MassValue`), or a `*` import brought the workspace package in its place and a
+        // simple name in the same document (`MassValue`) found nothing. It must have failed to
+        // resolve, and the library package must have what it asked for while the workspace
+        // package does not. A reference that resolved, that names a member the workspace package
+        // has (`Parts::seatBelt`), or that stops at the package (`expose Parts::*`) asked for the
+        // workspace package or for nothing the library could give.
+        let workspace_document = |reference: &AuthoredReference| {
+            let Some(declaration) = self.storage.declaration(reference.source) else {
+                return Err(ResolutionError::InvalidStorage);
+            };
+            Ok(
+                (role(declaration)? == source_identity::SourceRole::Workspace)
+                    .then_some(declaration.document),
+            )
+        };
+        let segments = |reference: &AuthoredReference| {
+            self.storage
+                .paths
+                .get(reference.path)
+                .map(|(segments, _)| segments)
+        };
+        let mut imported = BTreeMap::<_, Vec<(DeclarationId, DeclarationId)>>::new();
+        for (index, reference) in self.storage.references.iter().enumerate() {
+            let Some(ResolutionStatus::Resolved(target)) = self.resolution.outcomes.get(index)
+            else {
+                continue;
+            };
+            let Some(document) = workspace_document(reference)? else {
+                continue;
+            };
+            let Some(&[root]) = reference.import.and(segments(reference)) else {
+                continue;
+            };
+            if let (Some(library), Some(packages)) =
+                (library_roots.get(&root), workspace_packages.get(&root))
+            {
+                if packages.contains(target) {
+                    imported
+                        .entry(document)
+                        .or_default()
+                        .push((*target, *library));
+                }
+            }
+        }
+        for (index, reference) in self.storage.references.iter().enumerate() {
+            if matches!(
+                self.resolution.outcomes.get(index),
+                Some(ResolutionStatus::Resolved(_)) | None
+            ) {
+                continue;
+            }
+            let Some(document) = workspace_document(reference)? else {
+                continue;
+            };
+            let Some(path) = segments(reference) else {
+                continue;
+            };
+            if let [root, member, ..] = path {
+                if let (Some(library), Some(packages)) =
+                    (library_roots.get(root), workspace_packages.get(root))
+                {
+                    if reaches(*library, *member) {
+                        for package in packages {
+                            if !reaches(*package, *member) {
+                                shadowing.insert(*package, *library);
+                            }
+                        }
+                    }
+                }
+            }
+            if let Some(first) = path.first() {
+                for (package, library) in imported.get(&document).into_iter().flatten() {
+                    if reaches(*library, *first) && !reaches(*package, *first) {
+                        shadowing.insert(*package, *library);
+                    }
+                }
             }
         }
         Ok(shadowing)

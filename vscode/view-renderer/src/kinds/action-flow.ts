@@ -1,21 +1,481 @@
-// Action Flow View (SysML v2 9.2.20.2.3; notation 8.2.3.18-8.2.3.22).
+// Action Flow View (SysML v2 9.2.20.2.3; notation 8.2.3.16 flows, 8.2.3.17 actions).
 //
-// Owner: the "action flow view" work stream. Today it nests actions inside their owner and draws
-// successions as arrows. To do here: parameters as pins on the action border, start/done and
-// control nodes (fork, join, decision, merge) with their own shapes, guards on successions,
-// item flows between pins, perform/accept/send action notation, swimlanes for allocations.
-import { genericContent } from "../generic.ts";
-import type { RendererModule } from "../registry.ts";
+// Owner: the "action flow view" work stream. The view draws, from typed product facts only:
+//
+// - an action def or action as a box whose body is its own action flow (8.2.3.17 `action-def`,
+//   `action`: the `action-flow-view` between the name compartment and the compartment stack),
+//   nested to any depth. The name compartment says what the action is: «action def», «action»,
+//   «perform action», «accept action», «send action», «assign», «if», «loop».
+// - the action's directed features as parameters on its border (`param-l`, `param-r`,
+//   `param-t`): a small box with the direction inside and `name : Type` beside it. In on the
+//   left, out on the right, inout on top, so the flow reads left to right.
+// - the control nodes with their own shapes: `start-node` filled circle, `done-node` bullseye,
+//   `terminate-node` circled cross, `fork-node`/`join-node` bar, `decision-node`/`merge-node`
+//   diamond. Start and done are the `start` and `done` features every action inherits
+//   (Actions::Action::start/done), recognised by that identity, not by name.
+// - `send-action-node` and `accept-action-node` with their flag glyph and expression line
+//   (`to target`, `: PayloadType`, `via port`) from the product's send/accept relationships;
+//   `assign-action-node` with `target :=`.
+// - `aflow-succession`: dashed with an open head and the guard as `[guard]`; `else-branch`
+//   labelled `else`. 8.2.3.16 `flow`: solid with a filled head, between parameters;
+//   `succession-flow`: dashed with a filled head. Binding connections as the core's `=` line.
+//
+// Not drawn yet: `perform-actions-swimlanes` (the product carries no allocation lanes), loop and
+// if bodies (`loop-body`, `then-body`), the payload name of an accept action and the payload of
+// a send action (the product carries the payload type and the target only).
+import { edgeElementNodes, edgeId, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, shapeForRole, typeLabels } from "../generic.ts";
+import type { ProductNode } from "../input.ts";
+import type { BuildContext, EdgePainter, MeasureContext, PaintContext, PortPainter, RendererModule, ShapeMetrics, ShapePainter } from "../registry.ts";
+import { run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneEdgeLabel, type SceneNode, type ScenePort, type Side, type TextLine } from "../scene.ts";
+import type { PlacedNode } from "../geometry.ts";
+import { boxPainter, nodeGroup } from "../paint/shapes.ts";
+import { edgeGroup, paintLabels } from "../paint/edges.ts";
+import { arrowHead, attrs, baselineOf, esc, n, roundedPath, shorten, textLine } from "../paint/svg.ts";
+import { TOKENS, type Palette } from "../tokens.ts";
+
+/** The qualified names of the library features a flow starts and ends at (Actions::Action). */
+const START_FEATURE = "Actions::Action::start";
+const DONE_FEATURE = "Actions::Action::done";
+
+type ControlRole = "start" | "done" | "terminate" | "fork" | "join" | "decide" | "merge";
+
+const CONTROL_METACLASSES: Record<string, ControlRole> = {
+  ForkNode: "fork",
+  JoinNode: "join",
+  DecisionNode: "decide",
+  MergeNode: "merge",
+  TerminateActionUsage: "terminate",
+};
+
+/** The shape painter each control node is drawn with. */
+const CONTROL_SHAPES: Record<ControlRole, string> = {
+  start: "af-start",
+  done: "af-done",
+  terminate: "af-terminate",
+  fork: "af-bar",
+  join: "af-bar",
+  decide: "af-diamond",
+  merge: "af-diamond",
+};
+
+/** The name-compartment keyword of an action node (8.2.3.17 `*-name-compartment`). */
+const ACTION_KEYWORDS: Record<string, string> = {
+  ActionDefinition: "action def",
+  ActionUsage: "action",
+  PerformActionUsage: "perform action",
+  AcceptActionUsage: "accept action",
+  SendActionUsage: "send action",
+  AssignmentActionUsage: "assign",
+  IfActionUsage: "if",
+  WhileLoopActionUsage: "loop",
+  ForLoopActionUsage: "loop",
+};
+
+const PIN_SIDES: Record<string, Side> = { in: "west", out: "east", inout: "north" };
+
+export function controlRole(node: ProductNode, context: BuildContext): ControlRole | undefined {
+  const reference = context.product.references[node.reference];
+  if (reference?.kind === "qualified-name") {
+    if (reference.qualifiedName === START_FEATURE) return "start";
+    if (reference.qualifiedName === DONE_FEATURE) return "done";
+  }
+  return CONTROL_METACLASSES[node.metaclass];
+}
+
+function parameterDirection(node: ProductNode): "in" | "out" | "inout" | undefined {
+  const direction = node.direction;
+  return direction === "in" || direction === "out" || direction === "inout" ? direction : undefined;
+}
+
+/** The label of a relationship's resolved target: a drawn node's name or a library name. */
+function targetLabel(context: BuildContext, target: BuildContext["projection"]["relationships"][number]["target"]): string | undefined {
+  if (target.status !== "resolved") return undefined;
+  if ("node" in target) return context.projection.nodes[target.node]?.name ?? undefined;
+  const reference = context.product.references[target.reference];
+  if (reference?.kind !== "qualified-name") return undefined;
+  const segments = reference.qualifiedName.split("::");
+  return segments[segments.length - 1];
+}
+
+/** `to target`, `: Payload via port` or `target :=`: the expression line of a send, accept or assign node. */
+function expressionLine(index: number, node: ProductNode, context: BuildContext): TextLine | undefined {
+  const facts = new Map<string, string>();
+  for (const relationship of context.projection.relationships) {
+    if (relationship.source !== index || facts.has(relationship.kind)) continue;
+    const label = targetLabel(context, relationship.target);
+    if (label) facts.set(relationship.kind, label);
+  }
+  const line: TextLine = [];
+  switch (node.metaclass) {
+    case "SendActionUsage":
+      if (facts.has("sendTarget")) line.push(run("to ", "keyword"), run(facts.get("sendTarget")!, "type"));
+      break;
+    case "AcceptActionUsage":
+      if (facts.has("acceptPayloadType")) line.push(run(": ", "type"), run(facts.get("acceptPayloadType")!, "type"));
+      if (facts.has("acceptVia")) line.push(run(line.length > 0 ? " via " : "via ", "keyword"), run(facts.get("acceptVia")!, "type"));
+      break;
+    case "AssignmentActionUsage":
+      if (facts.has("assignTarget")) line.push(run(facts.get("assignTarget")!, "type"), run(" := …", "type"));
+      break;
+  }
+  return line.length > 0 ? line : undefined;
+}
+
+/** `name : Type [m]` when the action has a name or a type; nothing for an anonymous action. */
+function actionNameLine(node: ProductNode): TextLine | undefined {
+  const types = typeLabels(node);
+  if (!node.name && types.length === 0) return undefined;
+  const line: TextLine = [];
+  if (node.name) line.push(run(node.name, "name"));
+  if (types.length > 0) line.push(run(node.name ? " : " : ": ", "type"), run(types.join(", "), "type"));
+  if (node.multiplicity) line.push(run(` ${node.multiplicity}`, "type"));
+  return line;
+}
+
+function pinOf(node: ProductNode, index: number, direction: "in" | "out" | "inout"): ScenePort {
+  const types = typeLabels(node);
+  const label: TextLine = [run(node.name ?? "", "port")];
+  if (types.length > 0) label.push(run(" : ", "portType"), run(types.join(", "), "portType"));
+  return { id: nodeId(index), shape: "af-pin", side: PIN_SIDES[direction], direction, label, ref: { node: index } };
+}
+
+/** The `[guard]` or `else` of a succession (8.2.3.17 `aflow-succession`, `else-branch`). */
+function guardLabel(guard: string | null): SceneEdgeLabel[] {
+  if (guard === null) return [];
+  return [{ line: guard === "else" ? [run("else", "edgeKeyword")] : [run(`[${guard}]`, "edgeLabel")] }];
+}
+
+/** `name : Type` of a named or typed flow; nothing for an anonymous one. */
+function flowLabel(node: ProductNode | undefined): SceneEdgeLabel[] {
+  if (!node) return [];
+  const types = node.typing.status === "resolved" || node.typing.status === "partial" ? node.typing.types.map((type) => type.label) : [];
+  const line: TextLine = [];
+  if (node.name) line.push(run(node.name, "edgeLabel"));
+  if (types.length > 0) line.push(run(`${node.name ? " : " : ""}${types.join(", ")}`, "edgeLabel"));
+  return line.length > 0 ? [{ line }] : [];
+}
+
+const EDGE_STYLES: Record<string, string> = {
+  succession: "af-succession",
+  flow: "af-flow",
+  successionFlow: "af-succession-flow",
+};
+
+const controlPort = (box: string, end: "in" | "out") => `${box}:${end}`;
+
+export function buildActionFlow(context: BuildContext): SceneContent {
+  const { projection, registry } = context;
+  const nodes = projection.nodes;
+  const metadata = projection.kind === "action-flow-view" ? projection.metadata : { actions: [], controlNodes: [] };
+  const flowNodes = new Set<number>([...metadata.actions, ...metadata.controlNodes]);
+  const edgeElements = edgeElementNodes(projection.edges);
+  const children = new Map<number, number[]>();
+  nodes.forEach((node, index) => {
+    if (node.owner === null) return;
+    const list = children.get(node.owner) ?? [];
+    list.push(index);
+    children.set(node.owner, list);
+  });
+
+  // A node that is not itself an action (a package, a part) is drawn only to hold actions.
+  const holdsFlow = new Map<number, boolean>();
+  const hasFlow = (index: number): boolean => {
+    const known = holdsFlow.get(index);
+    if (known !== undefined) return known;
+    holdsFlow.set(index, false);
+    const result = flowNodes.has(index) || (children.get(index) ?? []).some((child) => !edgeElements.has(child) && hasFlow(child));
+    holdsFlow.set(index, result);
+    return result;
+  };
+  // A parameter is a named directed feature of an action. Unnamed directed features are the
+  // inner parameters of send, accept and assign nodes; their expression line shows them.
+  const isParameterOf = (child: number, owner: number) =>
+    flowNodes.has(owner) && !flowNodes.has(child) && !edgeElements.has(child) && nodes[child].metaclass !== "PortUsage" && parameterDirection(nodes[child]) !== undefined;
+
+  const drawn = new Map<number, string>();
+  /** Boxes that have control ports for successions. */
+  const controlled = new Set<string>();
+
+  const controlNode = (index: number, role: ControlRole): SceneNode => {
+    const node = nodes[index];
+    drawn.set(index, nodeId(index));
+    return {
+      id: nodeId(index),
+      shape: CONTROL_SHAPES[role],
+      // Control nodes have no visible text (8.2.3.17); the name is kept for the hover title.
+      header: node.name && role !== "start" && role !== "done" ? [[run(node.name, "name")]] : [],
+      compartments: [],
+      children: [],
+      ports: [],
+      ref: { node: index },
+    };
+  };
+
+  const box = (index: number): SceneNode => {
+    const node = nodes[index];
+    const role = controlRole(node, context);
+    if (role) return controlNode(index, role);
+    const isAction = flowNodes.has(index);
+    const header: TextLine[] = [];
+    let shape = shapeForRole(node);
+    if (isAction) {
+      header.push([run(`«${ACTION_KEYWORDS[node.metaclass] ?? keywordOf(node.metaclass)}»`, "keyword")]);
+      const name = actionNameLine(node);
+      if (name) header.push(name);
+      const expression = expressionLine(index, node, context);
+      if (expression) header.push(expression);
+      if (node.metaclass === "AcceptActionUsage") shape = "af-accept";
+      else if (node.metaclass === "SendActionUsage") shape = "af-send";
+    } else {
+      header.push([run(`«${keywordOf(node.metaclass)}»`, "keyword")], actionNameLine(node) ?? [run(`(${keywordOf(node.metaclass)})`, "keyword")]);
+    }
+    const draft: SceneNode = { id: nodeId(index), shape, header, compartments: [], children: [], ports: [], ref: { node: index } };
+    drawn.set(index, draft.id);
+    const shown = new Set<number>();
+    for (const child of children.get(index) ?? []) {
+      if (edgeElements.has(child)) continue;
+      if (isParameterOf(child, index)) {
+        shown.add(child);
+        if (!nodes[child].name) continue;
+        draft.ports.push(pinOf(nodes[child], child, parameterDirection(nodes[child])!));
+        drawn.set(child, nodeId(child));
+      } else if (hasFlow(child)) {
+        shown.add(child);
+        draft.children.push(box(child));
+      }
+    }
+    if (isAction) {
+      // Successions enter and leave an action at one point near the top of its left and right
+      // sides, whatever parameters it has, so a chain of actions lines up straight. ELK orders a
+      // side's ports clockwise: the east side top to bottom, the west side bottom to top.
+      const bySide = (side: Side) => draft.ports.filter((port) => port.side === side);
+      draft.ports = [
+        { id: controlPort(draft.id, "out"), shape: "af-control", side: "east" },
+        ...bySide("north"),
+        ...bySide("east"),
+        ...bySide("west").reverse(),
+        { id: controlPort(draft.id, "in"), shape: "af-control", side: "west" },
+      ];
+      const offset = TOKENS.actionFlow.controlPortOffset;
+      draft.layoutOptions = {
+        "elk.portConstraints": "FIXED_ORDER",
+        "elk.portAlignment.default": "BEGIN",
+        "elk.spacing.portsSurrounding": `[top=${offset},left=${offset},bottom=0,right=0]`,
+      };
+      controlled.add(draft.id);
+    }
+    draft.compartments = node.compartments
+      .map((compartment): SceneCompartment => ({
+        title: compartment.kind,
+        lines: compartment.members
+          // Documentation and comments are annotations, not members drawn in a compartment.
+          .filter((member) => !shown.has(member) && !edgeElements.has(member) && !flowNodes.has(member) && nodes[member].notationRole !== "annotation")
+          .map((member) => memberLine(nodes[member], compartment.provenance === "inherited")),
+      }))
+      .filter((compartment) => compartment.lines.length > 0);
+    if (isAction) return draft;
+    const notation = registry.element(node, context);
+    return notation ? notation.decorate(draft, node, index, context) : draft;
+  };
+
+  const sceneNodes = projection.exposedRoots.filter((root) => nodes[root].notationRole !== "annotation").map(box);
+
+  // An end that is not drawn (an anonymous parameter, a feature deeper down) attaches to its
+  // nearest drawn owner; an edge that then starts and ends on one box says nothing and is left out.
+  const attach = (index: number): string | undefined => {
+    let current: number | null = index;
+    while (current !== null) {
+      const id = drawn.get(current);
+      if (id) return id;
+      current = nodes[current]?.owner ?? null;
+    }
+    return undefined;
+  };
+
+  const sceneEdges: SceneEdge[] = [];
+  projection.edges.forEach((edge, index) => {
+    if (MEMBERSHIP_EDGE_KINDS.has(edge.kind)) return;
+    const source = attach(edge.source);
+    const target = attach(edge.target);
+    if (!source || !target || source === target) return;
+    const draft: SceneEdge = { id: edgeId(index), source, target, style: "relationship", labels: [], ref: { edge: index, node: edge.origin } };
+    const style = EDGE_STYLES[edge.kind];
+    if (edge.kind === "succession") {
+      if (controlled.has(source)) draft.source = controlPort(source, "out");
+      if (controlled.has(target)) draft.target = controlPort(target, "in");
+    }
+    if (style) {
+      const origin = nodes[edge.origin];
+      const labels = edge.kind === "succession" ? guardLabel(origin?.successionGuard ?? null) : flowLabel(origin);
+      sceneEdges.push({ ...draft, style, labels });
+      return;
+    }
+    const notation = registry.edge(edge, context);
+    const decorated = notation ? notation.decorate(draft, edge, index, context) : draft;
+    if (decorated) sceneEdges.push(decorated);
+  });
+
+  return { nodes: sceneNodes, edges: sceneEdges, layoutOptions: { "elk.direction": "RIGHT" }, notices: [] };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Painters
+
+const NO_INSET = { top: 0, right: 0, bottom: 0, left: 0 };
+
+/** A fixed-size control node: no text, the name (if any) as the hover title. */
+function controlPainter(id: string, size: (context: MeasureContext) => { width: number; height: number }, body: (placed: PlacedNode, context: PaintContext) => string): ShapePainter {
+  return {
+    id,
+    measure: (_node, context): ShapeMetrics => ({ ...size(context), childInset: NO_INSET }),
+    paint(placed, context) {
+      const name = placed.node.header[0]?.map((part) => part.text).join("");
+      return nodeGroup(placed, (name ? `<title>${esc(name)}</title>` : "") + body(placed, context));
+    },
+  };
+}
+
+const square = (key: "start" | "done" | "terminate" | "diamond") => (context: MeasureContext) => ({
+  width: context.tokens.actionFlow[key],
+  height: context.tokens.actionFlow[key],
+});
+
+const centre = (placed: PlacedNode) => ({ x: placed.box.x + placed.box.width / 2, y: placed.box.y + placed.box.height / 2 });
+
+const startPainter = controlPainter("af-start", square("start"), (placed, context) => {
+  const c = centre(placed);
+  return `<circle ${attrs({ cx: c.x, cy: c.y, r: placed.box.width / 2, fill: context.theme.actionFlow.ink })}/>`;
+});
+
+const donePainter = controlPainter("af-done", square("done"), (placed, context) => {
+  const c = centre(placed);
+  const af = context.tokens.actionFlow;
+  const ink = context.theme.actionFlow.ink;
+  return (
+    `<circle ${attrs({ cx: c.x, cy: c.y, r: placed.box.width / 2 - af.doneRing / 2, fill: context.theme.actionFlow.diamondFill, stroke: ink, "stroke-width": af.doneRing })}/>` +
+    `<circle ${attrs({ cx: c.x, cy: c.y, r: af.doneInner / 2, fill: ink })}/>`
+  );
+});
+
+const terminatePainter = controlPainter("af-terminate", square("terminate"), (placed, context) => {
+  const c = centre(placed);
+  const af = context.tokens.actionFlow;
+  const ink = context.theme.actionFlow.ink;
+  const r = placed.box.width / 2 - af.doneRing / 2;
+  const d = r * Math.SQRT1_2;
+  return (
+    `<circle ${attrs({ cx: c.x, cy: c.y, r, fill: context.theme.actionFlow.diamondFill, stroke: ink, "stroke-width": af.doneRing })}/>` +
+    `<path ${attrs({ d: `M${n(c.x - d)},${n(c.y - d)} L${n(c.x + d)},${n(c.y + d)} M${n(c.x - d)},${n(c.y + d)} L${n(c.x + d)},${n(c.y - d)}`, stroke: ink, "stroke-width": af.doneRing, "stroke-linecap": "round" })}/>`
+  );
+});
+
+// The bar stands across the flow: the view flows left to right, so fork and join are vertical.
+const barPainter = controlPainter(
+  "af-bar",
+  (context) => ({ width: context.tokens.actionFlow.barThickness, height: context.tokens.actionFlow.barLength }),
+  (placed, context) => {
+    const { box } = placed;
+    return `<rect ${attrs({ x: box.x, y: box.y, width: box.width, height: box.height, rx: box.width / 3, fill: context.theme.actionFlow.ink })}/>`;
+  },
+);
+
+const diamondPainter = controlPainter("af-diamond", square("diamond"), (placed, context) => {
+  const { box } = placed;
+  const c = centre(placed);
+  const inset = context.tokens.actionFlow.diamondStroke / 2;
+  const d = `M${n(c.x)},${n(box.y + inset)} L${n(box.x + box.width - inset)},${n(c.y)} L${n(c.x)},${n(box.y + box.height - inset)} L${n(box.x + inset)},${n(c.y)} Z`;
+  return `<path ${attrs({ d, fill: context.theme.actionFlow.diamondFill, stroke: context.theme.actionFlow.diamondStroke, "stroke-width": context.tokens.actionFlow.diamondStroke, "stroke-linejoin": "round" })}/>`;
+});
+
+/** An action box with the send or accept flag in its top left corner (8.2.3.17). */
+function flaggedPainter(id: string, flag: (x: number, y: number, w: number, h: number) => string): ShapePainter {
+  const base = boxPainter({ id, palette: "usage", radius: (c) => c.tokens.radius.usage, stroke: (c) => c.tokens.stroke.usage, accent: true, shadow: true });
+  return {
+    id,
+    measure(node, context) {
+      const metrics = base.measure(node, context);
+      const af = context.tokens.actionFlow;
+      return { ...metrics, width: metrics.width + 2 * (af.flagW + af.flagInset) };
+    },
+    paint(placed, context) {
+      const af = context.tokens.actionFlow;
+      const x = placed.box.x + context.tokens.space.accentW + af.flagInset;
+      const y = placed.box.y + af.flagInset;
+      const glyph = `<path ${attrs({ d: flag(x, y, af.flagW, af.flagH), fill: context.theme.actionFlow.flag })}/>`;
+      return base.paint(placed, context).replace(/<\/g>$/, `${glyph}</g>`);
+    },
+  };
+}
+
+const sendPainter = flaggedPainter("af-send", (x, y, w, h) => `M${n(x)},${n(y)} H${n(x + w * 0.62)} L${n(x + w)},${n(y + h / 2)} L${n(x + w * 0.62)},${n(y + h)} H${n(x)} Z`);
+const acceptPainter = flaggedPainter("af-accept", (x, y, w, h) => `M${n(x)},${n(y)} H${n(x + w)} V${n(y + h)} H${n(x)} L${n(x + w * 0.38)},${n(y + h / 2)} Z`);
+
+/** A parameter: a small box on its action's border with its direction inside (`pdh`, `pdv`). */
+const pinPainter: PortPainter = {
+  id: "af-pin",
+  size: (_port, context) => ({ width: context.tokens.actionFlow.pinSize, height: context.tokens.actionFlow.pinSize }),
+  paint(placed, _owner, context) {
+    const { box, port, side } = placed;
+    const af = context.tokens.actionFlow;
+    const theme = context.theme.actionFlow;
+    const parts = [`<rect ${attrs({ x: box.x, y: box.y, width: box.width, height: box.height, rx: af.pinRadius, fill: theme.pinFill, stroke: theme.pinStroke, "stroke-width": af.pinStroke })}/>`];
+    const inward = side === "west" ? { x: 1, y: 0 } : side === "east" ? { x: -1, y: 0 } : side === "north" ? { x: 0, y: 1 } : { x: 0, y: -1 };
+    const cx = box.x + box.width / 2;
+    const cy = box.y + box.height / 2;
+    const half = context.tokens.portArrow.length / 2;
+    const wing = context.tokens.portArrow.width / 2;
+    const glyph = { fill: "none", stroke: theme.pinGlyph, "stroke-width": context.tokens.portArrow.stroke, "stroke-linecap": "round", "stroke-linejoin": "round" };
+    const head = (dx: number, dy: number) => {
+      const tip = { x: cx + dx * half, y: cy + dy * half };
+      const back = { x: tip.x - dx * wing, y: tip.y - dy * wing };
+      return `M${n(back.x - dy * wing)},${n(back.y + dx * wing)} L${n(tip.x)},${n(tip.y)} L${n(back.x + dy * wing)},${n(back.y - dx * wing)}`;
+    };
+    const shaft = `M${n(cx - inward.x * half)},${n(cy - inward.y * half)} L${n(cx + inward.x * half)},${n(cy + inward.y * half)}`;
+    const sign = port.direction === "in" ? 1 : port.direction === "out" ? -1 : 0;
+    const heads = sign === 0 ? `${head(inward.x, inward.y)} ${head(-inward.x, -inward.y)}` : head(inward.x * sign, inward.y * sign);
+    parts.push(`<path ${attrs({ d: `${shaft} ${heads}`, ...glyph })}/>`);
+    if (port.label && placed.labelBox) {
+      const palette = { port: theme.pinLabel, portType: theme.pinLabelType } as Palette;
+      parts.push(textLine(port.label, placed.labelBox.x, baselineOf(port.label, placed.labelBox.y, context), context, palette));
+    }
+    return `<g ${attrs({ class: "vr-port vr-pin", "data-id": port.id, "data-node": port.ref?.node })}>${parts.join("")}</g>`;
+  },
+};
+
+/** Where successions meet an action: a layout anchor with nothing drawn. */
+const controlPortPainter: PortPainter = {
+  id: "af-control",
+  size: () => ({ width: 1, height: 1 }),
+  paint: () => "",
+};
+
+/** A succession or flow line: dashed or solid, open head or a filled head in the flow colour. */
+function flowLine(id: string, options: { dashed: boolean; head: "open" | "filled" }): EdgePainter {
+  return {
+    id,
+    paint(placed, context) {
+      if (placed.points.length < 2) return "";
+      const theme = context.theme;
+      const isFlow = options.head === "filled";
+      const headColour = isFlow ? theme.flow.arrow : theme.edge.stroke;
+      const head = arrowHead(placed.points, true, options.head, context, headColour, headColour);
+      const route = shorten(placed.points, true, head.inset);
+      const dash = options.dashed ? context.tokens.actionFlow.successionDash : undefined;
+      const line = `<path ${attrs({ d: roundedPath(route, context.tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-dasharray": dash, "stroke-linejoin": "round" })}/>`;
+      const palette = (isFlow ? { edgeLabel: theme.flow.label, edgeKeyword: theme.flow.label } : { edgeLabel: theme.edge.label, edgeKeyword: theme.edge.keyword }) as Palette;
+      return edgeGroup(placed, line + head.svg + paintLabels(placed.labels, context, palette, isFlow ? theme.flow.pillFill : theme.edge.labelFill));
+    },
+  };
+}
 
 export const actionFlowModule: RendererModule = {
   id: "action-flow",
-  kinds: [
-    {
-      kind: "action-flow-view",
-      build(context) {
-        const content = genericContent(context, { depth: Number.POSITIVE_INFINITY });
-        return { ...content, layoutOptions: { "elk.direction": "RIGHT" } };
-      },
-    },
+  kinds: [{ kind: "action-flow-view", build: buildActionFlow }],
+  shapes: [startPainter, donePainter, terminatePainter, barPainter, diamondPainter, sendPainter, acceptPainter],
+  ports: [pinPainter, controlPortPainter],
+  edgeStyles: [
+    flowLine("af-succession", { dashed: true, head: "open" }),
+    flowLine("af-flow", { dashed: false, head: "filled" }),
+    flowLine("af-succession-flow", { dashed: true, head: "filled" }),
   ],
 };

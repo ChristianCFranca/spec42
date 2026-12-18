@@ -56,18 +56,6 @@ resolve * Architecture::Unbound::latency AttributeUsage
     (diagnostics
       (diagnostic
         (severity warning)
-        (code "package_shadows_library")
-        (source "semantic")
-        (range (start 11 0) (end 14 1))
-        (related-information
-          (related
-            (uri "memory://snapshot/sysml.library/parts.md")
-            (range (start 0 0) (end 80 1))
-          )
-        )
-      )
-      (diagnostic
-        (severity warning)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 17 22) (end 17 36))
