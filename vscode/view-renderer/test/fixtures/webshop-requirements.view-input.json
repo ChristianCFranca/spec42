@@ -713,7 +713,10 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "documentation": [
+      "The checkout path shall keep p95 end-user latency below 300 ms."
+     ]
     },
     {
      "reference": 24,
@@ -759,7 +762,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "requirementConstraintKind": "requirement"
     },
     {
      "reference": 25,
@@ -844,7 +848,10 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "documentation": [
+      "Order events shall be retained for replay and incident recovery."
+     ]
     },
     {
      "reference": 27,
@@ -890,7 +897,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "requirementConstraintKind": "requirement"
     },
     {
      "reference": 28,
@@ -975,7 +983,10 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "documentation": [
+      "Public traffic shall cross an explicit ingress boundary before business services."
+     ]
     },
     {
      "reference": 33,
@@ -1021,7 +1032,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "requirementConstraintKind": "requirement"
     },
     {
      "reference": 34,
@@ -1106,7 +1118,10 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "documentation": [
+      "Payment authorization calls shall meet the business reliability objective."
+     ]
     },
     {
      "reference": 30,
@@ -1152,7 +1167,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "requirementConstraintKind": "requirement"
     },
     {
      "reference": 31,
@@ -1237,7 +1253,10 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "documentation": [
+      "The public checkout API shall maintain at least 99.95% monthly availability."
+     ]
     },
     {
      "reference": 21,
@@ -1283,7 +1302,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "requirementConstraintKind": "requirement"
     },
     {
      "reference": 22,

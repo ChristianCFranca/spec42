@@ -58,6 +58,8 @@ pub enum DiagramCompartmentKind {
     Subject,
     Actors,
     Stakeholders,
+    /// The concerns a requirement or viewpoint frames (`frames-compartment`, 8.2.3.21).
+    Frames,
     Attributes,
     Parts,
     Ports,

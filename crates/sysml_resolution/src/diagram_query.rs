@@ -5,8 +5,8 @@ use sysml_contract::{CASE_ACTOR_EDGE, CASE_SUBJECT_EDGE, INCLUDE_USE_CASE_EDGE};
 use crate::{
     ElementDetails, ElementKind, ElementSearch, ElementSource, FeatureDirection,
     PublishedResolution, QueryAnswer, QueryOutcome, RelationshipOutcome, RelationshipProvenance,
-    RelationshipTarget, SourceLocation, StateSubactionKind, SymbolEntry, SymbolId,
-    ViewExposureObstacle, ViewSelectionObstacle, ViewSelectionOutcome,
+    RelationshipTarget, RequirementConstraintKind, SourceLocation, StateSubactionKind, SymbolEntry,
+    SymbolId, ViewExposureObstacle, ViewSelectionObstacle, ViewSelectionOutcome,
 };
 
 pub use sysml_contract::{
@@ -130,6 +130,21 @@ pub struct DiagramElement {
     /// A use case's objective, as its `objective` compartment shows it in a General View
     /// (SysML Table 23): the objective's documentation, else its name.
     pub objective_text: Option<Box<str>>,
+    /// The effective short name (`<'SYS-01'>`), drawn before the name in a name compartment
+    /// (`definition-name-with-alias`, `usage-name-with-alias`). A requirement's ID (SysML 7.21.2).
+    pub short_name: Option<Box<str>>,
+    /// The texts of the element's own `doc` comments, in authored order, on a requirement or a
+    /// concern: its informal text (SysML 7.21.2), drawn in its `doc` compartment (8.2.3.4).
+    pub documentation: Box<[Box<str>]>,
+    /// On a constraint owned through a `RequirementConstraintMembership`: whether it is an
+    /// `assume` or a `require` constraint, which picks its compartment (8.2.3.21).
+    pub requirement_constraint_kind: Option<RequirementConstraintKind>,
+    /// The authored result expression of an anonymous assumed constraint in a General View.
+    pub assumed_constraint_text: Option<Box<str>>,
+    /// On a prefix metadata annotation (`#sysReq requirement r;`): the keyword it adds to its
+    /// owner's name compartment (`OccurrenceUsagePrefix`, 8.2.3.21): the annotating metadata
+    /// definition's short name, else its name.
+    pub prefix_keyword: Option<Box<str>>,
     /// Authored FeatureTyping for compact labels; not the effective-type closure.
     pub typing: DiagramElementTyping,
     pub owner: Option<DiagramOccurrenceIdentity>,
@@ -1591,6 +1606,20 @@ impl PublishedResolution {
                         });
                     }
                 }
+                let identification = usable_value(self.effective_identification(entry.identity));
+                let requirement_constraint_kind = self
+                    .model
+                    .declaration_of(entry.identity)
+                    .and_then(|declaration| self.model.effective_membership_role(declaration))
+                    .and_then(|role| match role {
+                        crate::MembershipRole::RequirementConstraint(kind) => Some(kind),
+                        _ => None,
+                    });
+                let constraint_text = self
+                    .model
+                    .declaration_of(entry.identity)
+                    .and_then(|id| self.model.storage.declaration_facts(id))
+                    .and_then(|facts| facts.constraint_text.clone());
                 DiagramElement {
                     occurrence_id: occurrence_id.clone(),
                     semantic_id: entry.identity,
@@ -1604,7 +1633,8 @@ impl PublishedResolution {
                     kind: entry.kind,
                     // A declared name is its own effective name, so it survives an effective
                     // identification the publication cannot answer.
-                    name: usable_value(self.effective_identification(entry.identity))
+                    name: identification
+                        .as_ref()
                         .and_then(|identification| match identification.name {
                             crate::EffectiveName::Resolved(name) => Some(name.into()),
                             crate::EffectiveName::Absent
@@ -1619,11 +1649,38 @@ impl PublishedResolution {
                     } else {
                         None
                     },
-                    required_constraint_text: if view_entry.kind() == DiagramViewKind::General {
-                        self.model
-                            .declaration_of(entry.identity)
-                            .and_then(|id| self.model.storage.declaration_facts(id))
-                            .and_then(|facts| facts.required_constraint_text.clone())
+                    required_constraint_text: if view_entry.kind() == DiagramViewKind::General
+                        && requirement_constraint_kind
+                            != Some(RequirementConstraintKind::Assumption)
+                    {
+                        constraint_text.clone()
+                    } else {
+                        None
+                    },
+                    assumed_constraint_text: if view_entry.kind() == DiagramViewKind::General
+                        && requirement_constraint_kind
+                            == Some(RequirementConstraintKind::Assumption)
+                    {
+                        constraint_text
+                    } else {
+                        None
+                    },
+                    short_name: identification.as_ref().and_then(|identification| {
+                        match identification.short_name {
+                            crate::EffectiveName::Resolved(name) => Some(name.into()),
+                            crate::EffectiveName::Absent
+                            | crate::EffectiveName::Unresolved
+                            | crate::EffectiveName::NonConverged => None,
+                        }
+                    }),
+                    documentation: if is_documented_requirement(entry.kind) {
+                        self.own_documentation(entry.identity)
+                    } else {
+                        Box::default()
+                    },
+                    requirement_constraint_kind,
+                    prefix_keyword: if entry.kind == ElementKind::MetadataUsage {
+                        self.prefix_keyword(entry.identity, entry.owner)
                     } else {
                         None
                     },
@@ -3209,6 +3266,46 @@ impl PublishedResolution {
             == Some(crate::MembershipRole::Objective)
     }
 
+    /// The texts of `element`'s own `doc` comments, trimmed, in authored order.
+    fn own_documentation(&self, element: SymbolId) -> Box<[Box<str>]> {
+        let QueryAnswer::Resolved(inspection) = self.inspect(element).answer else {
+            return Box::default();
+        };
+        inspection
+            .documentation
+            .iter()
+            .filter(|doc| doc.form == crate::AnnotationForm::Documentation)
+            .filter_map(|doc| self.text(doc.text))
+            .map(str::trim)
+            .filter(|text| !text.is_empty())
+            .map(Box::from)
+            .collect()
+    }
+
+    /// The keyword a prefix metadata annotation (`#Tag`) adds to its owner: the annotating
+    /// definition's short name, else its name. `None` for any other metadata usage and for an
+    /// annotation whose definition does not resolve.
+    fn prefix_keyword(&self, annotation: SymbolId, owner: Option<SymbolId>) -> Option<Box<str>> {
+        let owner = owner?;
+        let QueryAnswer::Resolved(annotations) = self.metadata_annotations(owner).answer else {
+            return None;
+        };
+        let found = annotations.iter().find(|value| {
+            value.annotation == annotation
+                && value.form == crate::MetadataAnnotationForm::PrefixKeyword
+        })?;
+        let crate::RelationshipTarget::Resolved(definition) = found.definition else {
+            return None;
+        };
+        let identification = usable_value(self.effective_identification(definition))?;
+        [identification.short_name, identification.name]
+            .into_iter()
+            .find_map(|name| match name {
+                crate::EffectiveName::Resolved(name) => Some(name.into()),
+                _ => None,
+            })
+    }
+
     /// The documentation of `case`'s objective, else the objective's name.
     fn use_case_objective_text(&self, case: SymbolId) -> Option<Box<str>> {
         let declaration = self.model.declaration_of(case)?;
@@ -3242,6 +3339,7 @@ impl PublishedResolution {
             crate::MembershipRole::Subject => Some(DiagramCompartmentKind::Subject),
             crate::MembershipRole::Actor => Some(DiagramCompartmentKind::Actors),
             crate::MembershipRole::Stakeholder => Some(DiagramCompartmentKind::Stakeholders),
+            crate::MembershipRole::FramedConcern => Some(DiagramCompartmentKind::Frames),
             _ => None,
         }
     }
@@ -3316,6 +3414,18 @@ fn matrix_rendering(
             kind: Some(DiagramRenderingKind::RelationshipMatrix),
         },
     }
+}
+
+/// Elements whose `doc` comments are their informal text in a requirement notation: requirement
+/// and concern definitions and usages (SysML 7.21.2, 7.21.4).
+fn is_documented_requirement(kind: ElementKind) -> bool {
+    matches!(
+        kind,
+        ElementKind::RequirementDefinition
+            | ElementKind::RequirementUsage
+            | ElementKind::ConcernDefinition
+            | ElementKind::ConcernUsage
+    )
 }
 
 fn is_table_requirement(kind: ElementKind) -> bool {
