@@ -202,7 +202,11 @@ fn classify_filter_operand(parsed: &ParsedDocument, node: &Expression) -> Option
         Expression::FeatureRef(target) | Expression::FeatureChainRef(target) => {
             let reference = parsed.qualified_reference(*target)?;
             let segments = (0..reference.segments.len())
-                .map(|index| reference.segment_decoded_text(index).map(|text| text.as_ref().into()))
+                .map(|index| {
+                    reference
+                        .segment_decoded_text(index)
+                        .map(|text| text.as_ref().into())
+                })
                 .collect::<Option<Vec<Box<str>>>>()?;
             Some(FilterOperand::Path(
                 segments.into_boxed_slice(),
@@ -210,7 +214,8 @@ fn classify_filter_operand(parsed: &ParsedDocument, node: &Expression) -> Option
             ))
         }
         Expression::MemberAccess { base, member, .. } => {
-            let Some(FilterOperand::Path(base, span)) = classify_filter_operand(parsed, &base.value)
+            let Some(FilterOperand::Path(base, span)) =
+                classify_filter_operand(parsed, &base.value)
             else {
                 return None;
             };
@@ -295,16 +300,32 @@ pub(crate) fn classify_filter_predicate(
             left,
             right,
         } => FilterPredicate::And(
-            Box::new(classify_filter_predicate(parsed, &left.value, metadata_ordinal)),
-            Box::new(classify_filter_predicate(parsed, &right.value, metadata_ordinal)),
+            Box::new(classify_filter_predicate(
+                parsed,
+                &left.value,
+                metadata_ordinal,
+            )),
+            Box::new(classify_filter_predicate(
+                parsed,
+                &right.value,
+                metadata_ordinal,
+            )),
         ),
         Expression::BinaryOp {
             op: BinaryOperator::Or | BinaryOperator::BitOr,
             left,
             right,
         } => FilterPredicate::Or(
-            Box::new(classify_filter_predicate(parsed, &left.value, metadata_ordinal)),
-            Box::new(classify_filter_predicate(parsed, &right.value, metadata_ordinal)),
+            Box::new(classify_filter_predicate(
+                parsed,
+                &left.value,
+                metadata_ordinal,
+            )),
+            Box::new(classify_filter_predicate(
+                parsed,
+                &right.value,
+                metadata_ordinal,
+            )),
         ),
         _ => FilterPredicate::Unsupported,
     }

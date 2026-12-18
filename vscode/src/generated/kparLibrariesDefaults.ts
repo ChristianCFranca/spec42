@@ -22,7 +22,7 @@ export const KPAR_LIBRARIES_DEFAULTS: readonly KparLibraryDefaults[] = [
   {
     "id": "renderings",
     "displayName": "Spec42 view renderings",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "repo": "elan8/spec42",
     "format": "kpar",
     "artifact": "",

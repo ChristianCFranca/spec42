@@ -2103,7 +2103,9 @@ impl GeneratorModelView {
                             .exposed_roots
                             .iter()
                             .zip(roots.iter())
-                            .filter(|(symbol, _)| projection.exposure_groups[index].contains(symbol))
+                            .filter(|(symbol, _)| {
+                                projection.exposure_groups[index].contains(symbol)
+                            })
                             .map(|(_, occurrence)| occurrence.clone())
                             .collect::<Vec<_>>()
                     };
@@ -3222,7 +3224,10 @@ fn grid_metadata(
     elements: &[DiagramElement],
     edges: &[DiagramEdge],
     selection: Option<spec42_generator_protocol::DiagramMatrixSelection>,
-    axes: Option<(Vec<DiagramOccurrenceIdentity>, Vec<DiagramOccurrenceIdentity>)>,
+    axes: Option<(
+        Vec<DiagramOccurrenceIdentity>,
+        Vec<DiagramOccurrenceIdentity>,
+    )>,
 ) -> DiagramViewMetadata {
     use spec42_generator_protocol::{
         DiagramGridCell, DiagramGridLayout, DiagramMatrixRelationship, DiagramMatrixRows,
@@ -3352,13 +3357,19 @@ fn grid_metadata(
         let rows = roots
             .iter()
             .filter(|root| first.contains(root))
-            .filter(|root| can_be(root, !rows_are_targets) || relationships.iter().any(|(_, edge)| row(edge) == *root))
+            .filter(|root| {
+                can_be(root, !rows_are_targets)
+                    || relationships.iter().any(|(_, edge)| row(edge) == *root)
+            })
             .cloned()
             .collect::<Vec<_>>();
         let columns = roots
             .iter()
             .filter(|root| second.contains(root) && !first.contains(root))
-            .filter(|root| can_be(root, rows_are_targets) || relationships.iter().any(|(_, edge)| column(edge) == *root))
+            .filter(|root| {
+                can_be(root, rows_are_targets)
+                    || relationships.iter().any(|(_, edge)| column(edge) == *root)
+            })
             .cloned()
             .collect::<Vec<_>>();
         let cells = relationships

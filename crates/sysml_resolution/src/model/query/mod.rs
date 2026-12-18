@@ -4695,7 +4695,9 @@ impl<D> SemanticModel<D> {
                 }
             }
             if references.len() == 1
-                && self.storage.references[references[0].index()].flags.filtered
+                && self.storage.references[references[0].index()]
+                    .flags
+                    .filtered
             {
                 candidates.retain(|candidate| self.expose_filters_accept(exposure, *candidate));
             }

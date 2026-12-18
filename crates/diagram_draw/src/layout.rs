@@ -1457,10 +1457,8 @@ fn route_parameter_flows(prepared: &Value, layout: &mut Value, horizontal: bool)
             .filter_map(|id| rect_of(layout, &id))
             .chain(names.iter().copied())
             .collect();
-        let sides: Vec<crate::ortho_route::Rect> = around
-            .iter()
-            .filter_map(|id| rect_of(layout, id))
-            .collect();
+        let sides: Vec<crate::ortho_route::Rect> =
+            around.iter().filter_map(|id| rect_of(layout, id)).collect();
         // A line between a parameter on the edge of an action and one inside it stays inside
         // that action: a closed ring just outside its sides keeps the route from leaving.
         for (end, other) in [(&from.1, &to.1), (&to.1, &from.1)] {

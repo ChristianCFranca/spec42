@@ -3645,7 +3645,6 @@ fn compartment_kind(kind: ElementKind) -> Option<DiagramCompartmentKind> {
         | ElementKind::Expose
         | ElementKind::Alias => return None,
         _ => Compartment::Members,
-        _ => return None,
     })
 }
 
@@ -4648,7 +4647,10 @@ mod tests {
             compartment_kind(ElementKind::OccurrenceUsage),
             Some(DiagramCompartmentKind::Occurrences)
         );
-        assert_eq!(compartment_kind(ElementKind::PartDefinition), Some(DiagramCompartmentKind::Members));
+        assert_eq!(
+            compartment_kind(ElementKind::PartDefinition),
+            Some(DiagramCompartmentKind::Members)
+        );
     }
 
     #[test]

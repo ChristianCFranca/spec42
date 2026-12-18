@@ -872,7 +872,13 @@ pub fn render_action_flow_view(
 
 /// The `=` of a binding connection, beside the middle of the line (right of an upright run,
 /// above a level one), and part of the edge for a click.
-pub(crate) fn binding_mark(x: f64, y: f64, vertical: bool, edge_id: &str, theme: &Theme) -> Element {
+pub(crate) fn binding_mark(
+    x: f64,
+    y: f64,
+    vertical: bool,
+    edge_id: &str,
+    theme: &Theme,
+) -> Element {
     let (tx, ty, anchor) = if vertical {
         (x + 5.0, y + 5.0, "start")
     } else {

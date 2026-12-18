@@ -444,8 +444,7 @@ impl<D> SemanticModel<D> {
             FilterOperand::Path(segments, span) => {
                 let target = self.outgoing_reference_ids(owner).iter().find_map(|id| {
                     let reference = self.storage.references.get(id.index())?;
-                    if reference.kind != ReferenceKind::ExpressionOperand
-                        || reference.span != *span
+                    if reference.kind != ReferenceKind::ExpressionOperand || reference.span != *span
                     {
                         return None;
                     }
@@ -455,7 +454,9 @@ impl<D> SemanticModel<D> {
                     }
                 });
                 let Some(target) = target else {
-                    return FilterValue::Name(segments.last().map(|s| s.to_string()).unwrap_or_default());
+                    return FilterValue::Name(
+                        segments.last().map(|s| s.to_string()).unwrap_or_default(),
+                    );
                 };
                 let definition = self
                     .storage
@@ -490,15 +491,19 @@ impl<D> SemanticModel<D> {
                     }
                     for child in self.child_declarations(record.annotation).iter().copied() {
                         let redefines = self.outgoing_reference_ids(child).iter().any(|id| {
-                            self.storage.references.get(id.index()).is_some_and(|reference| {
-                                reference.kind == ReferenceKind::Redefinition
-                            }) && matches!(
-                                self.resolution.outcome(*id),
-                                Some(ResolutionStatus::Resolved(found)) if found == target
-                            )
+                            self.storage
+                                .references
+                                .get(id.index())
+                                .is_some_and(|reference| {
+                                    reference.kind == ReferenceKind::Redefinition
+                                })
+                                && matches!(
+                                    self.resolution.outcome(*id),
+                                    Some(ResolutionStatus::Resolved(found)) if found == target
+                                )
                         });
-                        let named = feature_name.is_some()
-                            && self.filter_name(child) == feature_name;
+                        let named =
+                            feature_name.is_some() && self.filter_name(child) == feature_name;
                         if redefines || named {
                             let value = self.filter_feature_value(child);
                             if !matches!(value, FilterValue::Absent) {
@@ -521,12 +526,16 @@ impl<D> SemanticModel<D> {
     /// Local patch: the authored value of a feature, as a filter value.
     fn filter_feature_value(&self, feature: DeclarationId) -> FilterValue {
         if let Some(fact) = self.evaluation_fact(feature) {
-            if let EvaluationState::Literal(scalar) | EvaluationState::Evaluated(scalar) = &fact.state {
+            if let EvaluationState::Literal(scalar) | EvaluationState::Evaluated(scalar) =
+                &fact.state
+            {
                 match scalar {
                     EvaluatedScalar::Boolean(value) => return FilterValue::Boolean(*value),
                     EvaluatedScalar::Integer(value) => return FilterValue::Number(*value as f64),
                     EvaluatedScalar::Real(value) => return FilterValue::Number(*value),
-                    EvaluatedScalar::String(value) => return FilterValue::String(value.to_string()),
+                    EvaluatedScalar::String(value) => {
+                        return FilterValue::String(value.to_string())
+                    }
                     _ => {}
                 }
             }

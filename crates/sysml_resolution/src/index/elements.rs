@@ -945,10 +945,7 @@ impl<D> SemanticModel<D> {
             .feature_values
             .iter()
             .find(|record| record.declaration == id)?;
-        if record.is_default
-            || record.is_expression_body
-            || record.kind != FeatureValueKind::Bind
-        {
+        if record.is_default || record.is_expression_body || record.kind != FeatureValueKind::Bind {
             return None;
         }
         // The value must be a bare reference: a feature reference expression (`= a`), or one
@@ -975,13 +972,10 @@ impl<D> SemanticModel<D> {
             .any(|record| record.expression == value);
         let reference = self.storage.references.get(reference_id.index())?;
         // The reference must be the whole value: `-a` and `-a.b` own one reference too.
-        let whole = self
-            .storage
-            .declaration(value)
-            .is_some_and(|declaration| {
-                declaration.span.offset == reference.span.offset
-                    && declaration.span.len == reference.span.len
-            });
+        let whole = self.storage.declaration(value).is_some_and(|declaration| {
+            declaration.span.offset == reference.span.offset
+                && declaration.span.len == reference.span.len
+        });
         let bare = whole
             && match reference.kind {
                 ReferenceKind::MemberAccessOperand => true,

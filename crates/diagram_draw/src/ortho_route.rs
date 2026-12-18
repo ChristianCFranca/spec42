@@ -175,6 +175,7 @@ fn pin_route_with(
 /// A [`pin_route`] that may cross the lines already drawn, given as runs, but not run along one
 /// of them closer than `clearance`, where the two would read as one line, nor along the `sides`
 /// of the actions it runs inside.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn pin_route_beside(
     from: Point,
     out_of: Heading,
@@ -186,14 +187,17 @@ pub(crate) fn pin_route_beside(
     clearance: f64,
 ) -> Option<Vec<Point>> {
     let mut borders: Vec<Border> = sides.iter().map(|rect| (*rect, 0.0)).collect();
-    borders.extend(drawn
-        .iter()
-        .map(|(a, b)| {
+    borders.extend(drawn.iter().map(|(a, b)| {
+        (
             (
-                (a.0.min(b.0), a.1.min(b.1), (a.0 - b.0).abs(), (a.1 - b.1).abs()),
-                0.0,
-            )
-        }));
+                a.0.min(b.0),
+                a.1.min(b.1),
+                (a.0 - b.0).abs(),
+                (a.1 - b.1).abs(),
+            ),
+            0.0,
+        )
+    }));
     pin_route_with(from, out_of, to, into, boxes, &borders, clearance)
 }
 
