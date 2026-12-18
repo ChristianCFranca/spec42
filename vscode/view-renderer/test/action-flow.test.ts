@@ -82,10 +82,11 @@ describe("action flow view", () => {
     for (const edge of view.edges.filter((edge) => edge.style === "af-flow" || edge.style === "binding")) {
       expect(pinIds.has(edge.source) && pinIds.has(edge.target), edge.id).toBe(true);
     }
-    // A succession between actions meets each at its control point, the same for every action.
+    // A succession between actions meets each at its control point, the same for every action;
+    // a join takes each incoming branch at a port of its own along the bar.
     const check = byName(view, "check");
     const join = byName(view, "joinWork");
-    expect(view.edges.some((edge) => edge.style === "af-succession" && edge.source === `${check.id}:out` && edge.target === join.id)).toBe(true);
+    expect(view.edges.some((edge) => edge.style === "af-succession" && edge.source === `${check.id}:out` && edge.target.startsWith(`${join.id}:in:`))).toBe(true);
   });
 
   it("keeps the webshop pipeline's results as pins and its successions dashed and straight", async () => {
@@ -149,5 +150,15 @@ describe("action flow view", () => {
     const controlY = (node: PlacedNode) => centreY(node.ports.find((port) => port.port.id.endsWith(":in"))!.box);
     expect(centreY(route.box)).toBeCloseTo(controlY(express), 0);
     for (const name of ["rejoin", "notify", "done"]) expect(controlY(named(name)), name).toBeCloseTo(controlY(express), 0);
+    // A fork takes its incoming succession at the centre of the bar, level with the start,
+    // the accept action and its control line; its branches leave from evenly spaced points.
+    const fork = placed.find((node) => node.node.shape === "af-bar" && node.ports.some((port) => port.port.id.endsWith(":in")))!;
+    const accept = placed.find((node) => node.node.shape === "af-accept")!;
+    expect(centreY(fork.box)).toBeCloseTo(controlY(accept), 0);
+    expect(controlY(named("start"))).toBeCloseTo(controlY(accept), 0);
+    const branches = fork.ports.filter((port) => port.port.id.includes(":out:")).map((port) => centreY(port.box) - fork.box.y);
+    expect(branches).toHaveLength(2);
+    expect(branches[0]).toBeCloseTo(fork.box.height / 4, 0);
+    expect(branches[1]).toBeCloseTo((3 * fork.box.height) / 4, 0);
   });
 });

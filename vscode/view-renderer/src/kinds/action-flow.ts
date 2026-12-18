@@ -195,29 +195,50 @@ export function buildActionFlow(context: BuildContext): SceneContent {
   const drawn = new Map<number, string>();
   /** Boxes that have control ports for successions. */
   const controlled = new Set<string>();
+  /** Successions leaving and entering each product node: a fork bar gets one port per branch. */
+  const successionsOut = new Map<number, number>();
+  const successionsIn = new Map<number, number>();
+  for (const edge of projection.edges) {
+    if (edge.kind !== "succession") continue;
+    successionsOut.set(edge.source, (successionsOut.get(edge.source) ?? 0) + 1);
+    successionsIn.set(edge.target, (successionsIn.get(edge.target) ?? 0) + 1);
+  }
+  /** Branch ports of fork and join bars, handed out to successions in model order. */
+  const branchPorts = new Map<string, string[]>();
 
   const controlNode = (index: number, role: ControlRole): SceneNode => {
     const node = nodes[index];
     const id = nodeId(index);
     drawn.set(index, id);
-    // Successions meet a round or diamond control node at its centre line, so a decision or
-    // merge sits level with the control row of the actions around it. Fork and join bars take
-    // their edges along their length instead.
-    const centred = role !== "fork" && role !== "join";
-    if (centred) controlled.add(id);
+    controlled.add(id);
+    // Successions meet a control node on its centre line, so it sits level with the control
+    // row of the actions around it. A fork takes its one incoming succession at the centre and
+    // spreads its branches along the bar; a join does the reverse.
+    const centre = (end: "in" | "out"): ScenePort => ({ id: controlPort(id, end), shape: "af-control", side: end === "in" ? "west" : "east", ratio: { x: end === "in" ? 0 : 1, y: 0.5 } });
+    const branches = (end: "in" | "out", count: number): ScenePort[] => {
+      const ports = Array.from({ length: Math.max(1, count) }, (_, branch): ScenePort => ({
+        id: `${controlPort(id, end)}:${branch}`,
+        shape: "af-control",
+        side: end === "in" ? "west" : "east",
+        ratio: { x: end === "in" ? 0 : 1, y: (branch + 0.5) / Math.max(1, count) },
+      }));
+      branchPorts.set(controlPort(id, end), ports.map((port) => port.id));
+      return ports;
+    };
+    const ports =
+      role === "fork"
+        ? [centre("in"), ...branches("out", successionsOut.get(index) ?? 0)]
+        : role === "join"
+          ? [...branches("in", successionsIn.get(index) ?? 0), centre("out")]
+          : [centre("in"), centre("out")];
     return {
-      id: nodeId(index),
+      id,
       shape: CONTROL_SHAPES[role],
       // Control nodes have no visible text (8.2.3.17); the name is kept for the hover title.
       header: node.name && role !== "start" && role !== "done" ? [[run(node.name, "name")]] : [],
       compartments: [],
       children: [],
-      ports: centred
-        ? [
-            { id: controlPort(id, "in"), shape: "af-control", side: "west", ratio: { x: 0, y: 0.5 } },
-            { id: controlPort(id, "out"), shape: "af-control", side: "east", ratio: { x: 1, y: 0.5 } },
-          ]
-        : [],
+      ports,
       ref: { node: index },
     };
   };
@@ -334,8 +355,12 @@ export function buildActionFlow(context: BuildContext): SceneContent {
     const draft: SceneEdge = { id: edgeId(index), source, target, style: "relationship", labels: [], ref: { edge: index, node: edge.origin } };
     const style = EDGE_STYLES[edge.kind];
     if (edge.kind === "succession") {
-      if (controlled.has(source)) draft.source = controlPort(source, "out");
-      if (controlled.has(target)) draft.target = controlPort(target, "in");
+      const end = (box: string, side: "in" | "out") => {
+        const branches = branchPorts.get(controlPort(box, side));
+        return branches && branches.length > 0 ? (branches.length > 1 ? branches.shift()! : branches[0]) : controlPort(box, side);
+      };
+      if (controlled.has(source)) draft.source = end(source, "out");
+      if (controlled.has(target)) draft.target = end(target, "in");
     }
     if (style) {
       const origin = nodes[edge.origin];
