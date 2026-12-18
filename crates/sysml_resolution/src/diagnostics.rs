@@ -598,10 +598,10 @@ semantic_diagnostic_codes! {
     /// not featured within every featuring type of the connector.
     ConnectorEndOutsideContext => "connector_end_outside_context",
         "A connected feature must be featured within the connector's context; use dot notation from that context.";
-    /// The Pilot's `validateFlowEndSubsetting`: a flow end names its feature with dot notation
-    /// (`part.port`), whose prefix the FlowEnd subsets; a bare name leaves nothing to subset.
+    /// The Pilot's `validateFlowEndSubsetting` / `validateFlowEndImplicitSubsetting`: a flow end
+    /// names its feature with dot notation (`part.port`), whose prefix the FlowEnd subsets.
     FlowEndNotIdentified => "flow_end_not_identified",
-        "Cannot identify the flow end; use dot notation to name the feature that flows, such as `part.port`.";
+        "Flow ends should use dot notation to name the feature that flows, such as `part.port`.";
     /// SysML `validateConnectionDefinitionEndsAreUsages_`.
     ConnectionDefinitionEndNotUsage => "connection_definition_end_not_usage",
         "A connection definition end must be a usage; redefine inherited KerML ends with usages.";

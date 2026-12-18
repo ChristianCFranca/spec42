@@ -7,13 +7,15 @@
 //! - `validateInterfaceDefinitionEnd_` / `validateInterfaceUsageEnd_`: every owned end of an
 //!   interface definition or usage is a port.
 //! - KerML 8.3.4.5.3 `validateConnectorRelatedFeatures` for SysML connection usages that author
-//!   their ends: a concrete connector relates at least two features.
+//!   their ends, and for flows with a bare `from`/`to` end: a concrete connector relates at least
+//!   two features.
 //!
 //! The operands are owned facts only: the canonical `Type::endFeature` row, declaration kinds and
 //! ownership, and the authored end references. A specialization hierarchy that did not settle, an
 //! end that is not a declaration of its own, or an end reference that did not settle leaves the
 //! rule unanswered.
 
+use crate::check::access::FlowEndForm;
 use crate::lower::facts::OwnedEndFeature;
 use crate::model::element_kind::element_kind;
 use crate::model::resolver::SemanticModel;
@@ -71,6 +73,24 @@ impl<D> SemanticModel<D> {
             ) && !self.is_end_feature(id)
             {
                 self.collect_connection_usage_related_features(id, diagnostics)?;
+            }
+            // KerML `validateConnectorRelatedFeatures` for a flow with a bare `from`/`to` end:
+            // its FlowEnd subsets nothing, so the flow relates fewer than two features.
+            if matches!(
+                declaration.kind,
+                DeclarationKind::Flow | DeclarationKind::SuccessionFlow
+            ) && self
+                .authored_references(id, &[ReferenceKind::FlowSource, ReferenceKind::FlowTarget])
+                .into_iter()
+                .any(|(_, reference)| {
+                    matches!(self.flow_end_form(id, reference), FlowEndForm::Bare)
+                })
+            {
+                diagnostics.push(self.declaration_diagnostic(
+                    id,
+                    DiagnosticCode::ConnectorRelatedFeaturesInsufficient,
+                    DiagnosticSeverity::Error,
+                )?);
             }
             // An owned end of an interface definition or usage must be a port.
             let owner_kind = declaration.owner.and_then(|owner| self.kind_of(owner));

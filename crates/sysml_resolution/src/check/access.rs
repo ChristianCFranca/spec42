@@ -38,7 +38,7 @@ use crate::DiagnosticSeverity;
 /// ends and `end ::> x` members (`ConnectorEnd`, or `MemberAccessOperand` for a dotted
 /// `connect`), `bind`, `flow` and `allocate` operands.
 /// How a flow states one of its ends.
-enum FlowEndForm {
+pub(crate) enum FlowEndForm {
     /// Not a `from`/`to` end of a SysML flow.
     NotFlow,
     /// A `message` end.
@@ -110,13 +110,15 @@ impl<D> SemanticModel<D> {
                 // the occurrence they stand for without subsetting it: neither rule applies.
                 FlowEndForm::Message => continue,
                 FlowEndForm::Dotted => {}
-                // A bare flow end leaves the FlowEnd nothing to subset, so the end is not
-                // identified at all; that is the diagnostic, not its accessibility.
+                // A bare flow end gives the FlowEnd no owning feature to subset, so the flow
+                // relates nothing there (reported on the flow, see `connection_ends`); the end
+                // itself only gets the advice, as the Pilot gives it when an implicit subsetting
+                // still identifies the end. Its accessibility is not what is wrong.
                 FlowEndForm::Bare => {
                     diagnostics.push(self.reference_diagnostic(
                         reference,
                         DiagnosticCode::FlowEndNotIdentified,
-                        DiagnosticSeverity::Error,
+                        DiagnosticSeverity::Warning,
                         None,
                     )?);
                     continue;
@@ -155,7 +157,7 @@ impl<D> SemanticModel<D> {
     }
 
     /// How one end reference of `connector` names a flow end.
-    fn flow_end_form(
+    pub(crate) fn flow_end_form(
         &self,
         connector: DeclarationId,
         reference: &AuthoredReference,

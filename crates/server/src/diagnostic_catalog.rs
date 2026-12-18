@@ -604,8 +604,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "flow_end_not_identified",
-        severity: "error",
-        meaning: "A `flow` names an end with a bare or qualified name instead of dot notation, so the flow end has no owning feature to subset and the feature that flows cannot be identified (the Pilot's validateFlowEndSubsetting). `message` ends are event occurrences and are not affected.",
+        severity: "warning",
+        meaning: "A `flow` names an end with a bare or qualified name instead of dot notation, so the flow end has no owning feature to subset and the feature that flows cannot be identified (the Pilot's validateFlowEndSubsetting and validateFlowEndImplicitSubsetting). The flow itself is reported as relating fewer than two features. `message` ends are event occurrences and are not affected.",
         typical_fix: "Name the end as `owner.feature`, such as `flow from engine.fuelOut to tank.fuelIn`.",
         editor_quick_fixes: None,
     },
