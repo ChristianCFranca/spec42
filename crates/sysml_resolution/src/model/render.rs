@@ -1159,6 +1159,7 @@ fn write_effective_identification(
         EffectiveNameProvenance::FirstRedefinition => "first-redefinition",
         EffectiveNameProvenance::PerformedAction => "performed-action",
         EffectiveNameProvenance::OriginalPortDefinition => "original-port-definition",
+        EffectiveNameProvenance::VariantReference => "variant-reference",
     };
     output.write_str(" (effective-identification")?;
     match facts.name {

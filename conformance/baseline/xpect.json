@@ -27,7 +27,7 @@
    "attribute_value_type_mismatch": 1,
    "duplicate_namespace_member": 1,
    "transition_guard_non_boolean": 1,
-   "unresolved_reference": 12,
+   "unresolved_reference": 10,
    "unsupported_action_usage_member": 1,
    "unsupported_filtered_import": 2,
    "unsupported_part_usage_member": 1,
@@ -315,13 +315,6 @@
   },
   {
    "code": "unresolved_reference",
-   "file": "simpletests/VariabilityTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 69,
-   "message": "Reference 'v::q' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
    "file": "simpletests/ViewTest.sysml.xt",
    "kind": "FP_WARNING",
    "line": 71,
@@ -340,13 +333,6 @@
    "kind": "FP_WARNING",
    "line": 98,
    "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/invalid/FeaturePath_Invalid.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 58,
-   "message": "Feature 'a' does not resolve in 'c'."
   },
   {
    "code": "unresolved_reference",
@@ -1034,7 +1020,7 @@
  "summary": {
   "FN": 18,
   "FP_ERROR": 5,
-  "FP_WARNING": 21,
+  "FP_WARNING": 19,
   "OWN": 1,
   "SEV": 90,
   "caught": 236,

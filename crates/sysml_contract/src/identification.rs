@@ -18,6 +18,9 @@ pub enum EffectiveNameProvenance {
     PerformedAction,
     /// The original port definition supplies the conjugated identification.
     OriginalPortDefinition,
+    /// The feature a `variant <feature>;` member references supplies the identification
+    /// (SysML `Usage::namingFeature` of a variant).
+    VariantReference,
 }
 
 /// Semantic identification, separate from the syntax-owned authored names.

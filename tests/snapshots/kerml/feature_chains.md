@@ -45,18 +45,6 @@ package FeatureChains {
 (fixture-diagnostics
   (document "memory://snapshot/feature_chains.md"
     (diagnostics
-      (diagnostic
-        (severity warning)
-        (code "unresolved_reference")
-        (source "semantic")
-        (range (start 22 8) (end 22 11))
-      )
-      (diagnostic
-        (severity warning)
-        (code "unresolved_reference")
-        (source "semantic")
-        (range (start 25 9) (end 25 12))
-      )
     )
   )
 )
@@ -91,7 +79,7 @@ package FeatureChains {
   (references
     (reference (id (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains"))) (kind explicitRelationshipEndpoint) (ordinal 0))
       (authored-target "g::g")
-      (outcome (status unresolved)))
+      (outcome (status resolved) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g")))))
     (reference (id (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains"))) (kind explicitRelationshipEndpoint) (ordinal 1))
       (authored-target "b::f::a")
       (outcome (status resolved) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::F::a")))))
@@ -103,7 +91,7 @@ package FeatureChains {
       (outcome (status resolved) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::B::a")))))
     (reference (id (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains"))) (kind explicitRelationshipEndpoint) (ordinal 4))
       (authored-target "g::g")
-      (outcome (status unresolved)))
+      (outcome (status resolved) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g")))))
     (reference (id (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains"))) (kind explicitRelationshipEndpoint) (ordinal 5))
       (authored-target "b::f::a")
       (outcome (status resolved) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::F::a")))))
@@ -199,6 +187,8 @@ package FeatureChains {
     (relationship (kind differencing) (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::h2"))) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::B::f"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::h2"))) (kind differencing) (ordinal 0)))
     (relationship (kind differencing) (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::h2"))) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::B::a"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::h2"))) (kind differencing) (ordinal 1)))
     (relationship (kind disjoining) (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::h2"))) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::h1"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::h2"))) (kind disjoining) (ordinal 0)))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g"))) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::F::a"))) (provenance authored))
+    (relationship (kind specialization) (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g"))) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::F::a"))) (provenance authored))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::B::f"))) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::B::a"))) (provenance authored))
     (relationship (kind disjoining) (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::F::a"))) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::B::a"))) (provenance authored))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g"))) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A"))) (provenance implied))
@@ -326,6 +316,7 @@ package FeatureChains {
   (declaration (id (node (document "memory://snapshot/feature_chains.md") (path (named (kind package) (name "FeatureChains")) (named (kind kerml-classifier) (name "A")) (named (kind kerml-feature) (name "g")) (anonymous (kind kerml-expression) (ordinal 0))))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A")))) (feature-reference "f::a" (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::F::a")))))
   (contextual (context (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::B::a"))) (element (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g"))) (effective-element (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g"))) (authored-element (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A")))) (evaluation non-constant) (feature-reference "f::a" (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::F::a")))))
   (contextual (context (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::F::a"))) (element (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g"))) (effective-element (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g"))) (authored-element (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A")))) (evaluation non-constant) (feature-reference "f::a" (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::F::a")))))
+  (contextual (context (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::g"))) (element (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g"))) (effective-element (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g"))) (authored-element (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A")))) (evaluation non-constant) (feature-reference "f::a" (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::F::a")))))
 )
 ~~~
 # CONNECTIONS
@@ -339,7 +330,7 @@ package FeatureChains {
 (navigation
   (query (document "memory://snapshot/feature_chains.md") (range (start 22 8) (end 22 11)) (probe (position 22 8))
     (reference (id (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains"))) (kind explicitRelationshipEndpoint) (ordinal 0) (authored-target "g::g")
-      (outcome (status unresolved)))
+      (outcome (status resolved) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g")))))
     )
   )
   (query (document "memory://snapshot/feature_chains.md") (range (start 22 20) (end 22 25)) (probe (position 22 20))
@@ -359,7 +350,7 @@ package FeatureChains {
   )
   (query (document "memory://snapshot/feature_chains.md") (range (start 25 9) (end 25 12)) (probe (position 25 9))
     (reference (id (source (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains"))) (kind explicitRelationshipEndpoint) (ordinal 4) (authored-target "g::g")
-      (outcome (status unresolved)))
+      (outcome (status resolved) (target (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A::g")))))
     )
   )
   (query (document "memory://snapshot/feature_chains.md") (range (start 25 25) (end 25 30)) (probe (position 25 25))
