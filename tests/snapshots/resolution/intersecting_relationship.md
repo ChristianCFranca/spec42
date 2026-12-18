@@ -19,10 +19,10 @@ package IntersectCoverage {
   (document "memory://snapshot/intersecting_relationship.md"
     (diagnostics
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (range (start 4 24) (end 4 28))
+        (range (start 4 4) (end 4 45))
         (related-information
           (related
             (uri "memory://snapshot/intersecting_relationship.md")

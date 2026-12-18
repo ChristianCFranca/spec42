@@ -55,6 +55,18 @@ package KeywordAsName {
         (source "parser")
         (range (start 22 7) (end 22 19))
       )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 29 2) (end 29 25))
+        (related-information
+          (related
+            (uri "memory://snapshot/keyword_as_name.md")
+            (range (start 15 1) (end 15 25))
+          )
+        )
+      )
     )
   )
 )
