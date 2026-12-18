@@ -46,6 +46,7 @@ use crate::resolve::names::InheritedNameIndex;
 use crate::resolve::names::LookupTarget;
 use crate::resolve::names::MembershipIndex;
 use crate::resolve::names::NameIndex;
+use crate::resolve::names::NameTier;
 use crate::resolve::names::ResultParameterScope;
 use crate::resolve::results::EffectiveNameFacts;
 use crate::resolve::results::EffectiveNameOutcome;
@@ -2718,6 +2719,7 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
         && source.kind == DeclarationKind::PerformActionUsage;
     scratch.candidates.clear();
     scratch.next_candidates.clear();
+    let mut first_segment_tier = NameTier::None;
     if rooted {
         record_lookup(scratch.work)?;
         scratch
@@ -2808,7 +2810,7 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
         } else {
             source.owner
         };
-        lookup_lexical_into(
+        first_segment_tier = lookup_lexical_into(
             declarations,
             &indexes,
             lexical_scope,
@@ -2879,7 +2881,20 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
             .candidates
             .retain(|candidate| !names::is_anonymous_perform(declarations, *candidate));
     }
-    status_from_candidates(scratch.candidates, scratch.ambiguous_candidates)
+    let status = status_from_candidates(scratch.candidates, scratch.ambiguous_candidates)?;
+    // A simple name whose only candidates came from one scope's imports keeps that provenance on
+    // its ambiguity; a qualified name's last segment was not chosen by the lexical tiers.
+    Ok(match status {
+        ResolutionStatus::Ambiguous(range)
+            if segments.len() == 1 && first_segment_tier == NameTier::Imported =>
+        {
+            ResolutionStatus::Ambiguous(CandidateRange {
+                between_imports: true,
+                ..range
+            })
+        }
+        status => status,
+    })
 }
 
 /// Resolves a `ReferenceKind::MemberAccessOperand` reference (a dotted feature-chain access, e.g.

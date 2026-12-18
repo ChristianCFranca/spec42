@@ -98,6 +98,7 @@ fn is_shadowable_semantic_code(diagnostic: &SemanticDiagnostic) -> bool {
             | "unresolved_specializes_reference"
             | "unresolved_reference"
             | "ambiguous_reference"
+            | "ambiguous_imported_name"
             | "ambiguous_import_target"
     )
 }
