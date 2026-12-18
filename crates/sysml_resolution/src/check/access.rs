@@ -159,17 +159,18 @@ impl<D> SemanticModel<D> {
                     DiagnosticSeverity::Error,
                     Some(related),
                 )?),
-                Some(true) => {
-                    if self.featured_within_connector_context(connector, related) == Some(false) {
-                        diagnostics.push(self.reference_diagnostic(
-                            reference,
-                            DiagnosticCode::ConnectorEndOutsideContext,
-                            DiagnosticSeverity::Error,
-                            Some(related),
-                        )?);
-                    }
+                Some(true)
+                    if self.featured_within_connector_context(connector, related)
+                        == Some(false) =>
+                {
+                    diagnostics.push(self.reference_diagnostic(
+                        reference,
+                        DiagnosticCode::ConnectorEndOutsideContext,
+                        DiagnosticSeverity::Error,
+                        Some(related),
+                    )?);
                 }
-                None => {}
+                Some(true) | None => {}
             }
         }
         Ok(())
