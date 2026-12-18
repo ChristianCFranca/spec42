@@ -17,6 +17,8 @@ const FIXTURES = [
   ["webshop-order-lifecycle", "examples/webshop", "WebShopViews::orderLifecycle"],
   ["webshop-requirements", "examples/webshop", "WebShopViews::requirements"],
   ["drone-missions", "examples/drone", "DroneViews::missions"],
+  ["use-case-rental", "vscode/view-renderer/test/models/use-cases", "BikeRental::rental"],
+  ["use-case-service", "vscode/view-renderer/test/models/use-cases", "BikeRental::service"],
   ["filters-mandatory", "vscode/view-renderer/test/models/filters", "Filters::mandatory"],
   ["filters-unknown", "vscode/view-renderer/test/models/filters", "Filters::unknown"],
   ["solar-pump-station", "vscode/view-renderer/test/models/interconnection", "SolarPump::stationView"],
