@@ -9,9 +9,9 @@
   },
   {
    "code": "package_shadows_library",
-   "basis": "Modeling guidance (KerML 8.2.3.5.3 shadowing): a workspace package named like a standard library root package that the workspace reaches by that name hides the library package.",
+   "basis": "Modeling guidance (KerML 8.2.3.5.3 shadowing): a workspace package named like a standard library root package hides it where the reference wanted the library: a qualified name (`ISQ::MassValue`) or a simple name after a `*` import of that package fails, and the library package has the member the workspace package lacks.",
    "fixture": "tests/snapshots/conformance/package_shadows_library.md",
-   "evidence": "xpect linking/GlobalQualification.sysml.xt:40 (the pilot itself then fails 'Parts::parts' at line 46); omg-corpus validation/11-View and Viewpoint/11b-Safety and Security Feature Views.sysml:47, whose line 1 comment warns about the same confusion; Annex A packages 'Requirements' and 'Views'."
+   "evidence": "xpect linking/GlobalQualification.sysml.xt:40 (the pilot itself then fails 'Parts::parts' at line 46). Checked as not reported: omg-corpus 11b-Safety and Security Feature Views.sysml (its root `import Views::*` reaches the library, as its line 1 comment says) and the Annex A packages 'Requirements' and 'Views', whose references all resolve."
   },
   {
    "code": "flow_item_type_incompatible",

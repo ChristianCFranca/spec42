@@ -30,8 +30,7 @@
    "ambiguous_imported_name": 1,
    "duplicate_root_package": 3,
    "incompatible_quantity_dimensions": 1,
-   "incompatible_unit_dimension": 3,
-   "package_shadows_library": 4
+   "incompatible_unit_dimension": 3
   },
   "SEV": {}
  },
@@ -1467,32 +1466,11 @@
    "message": "This value's unit has a dimension the feature's type does not admit."
   },
   {
-   "code": "package_shadows_library",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "OWN",
-   "line": 28,
-   "message": "This package has the name of a standard library package and hides it."
-  },
-  {
    "code": "incompatible_unit_dimension",
    "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
    "kind": "OWN",
    "line": 852,
    "message": "This value's unit has a dimension the feature's type does not admit."
-  },
-  {
-   "code": "package_shadows_library",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "OWN",
-   "line": 545,
-   "message": "This package has the name of a standard library package and hides it."
-  },
-  {
-   "code": "package_shadows_library",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "OWN",
-   "line": 859,
-   "message": "This package has the name of a standard library package and hides it."
   },
   {
    "code": "incompatible_unit_dimension",
@@ -1523,13 +1501,6 @@
    "message": "Another root package in the workspace has this name, so a reference to it is ambiguous."
   },
   {
-   "code": "package_shadows_library",
-   "file": "validation/11-View and Viewpoint/11b-Safety and Security Feature Views.sysml",
-   "kind": "OWN",
-   "line": 47,
-   "message": "This package has the name of a standard library package and hides it."
-  },
-  {
    "code": "ambiguous_imported_name",
    "file": "validation/13-Model Containment/13a-Model Containment.sysml",
    "kind": "OWN",
@@ -1542,7 +1513,7 @@
   "FN": 0,
   "FP_ERROR": 3,
   "FP_WARNING": 199,
-  "OWN": 12,
+  "OWN": 8,
   "SEV": 0,
   "caught": 0,
   "caught_as_error": 0,
