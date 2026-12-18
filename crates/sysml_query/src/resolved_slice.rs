@@ -68,7 +68,10 @@ pub use sysml_resolution::{
     TypeDerivedRelationshipCollection, TypeFeaturingCheckKind, TypeFeaturingCheckOutcome,
     TypeFeaturingCheckPrerequisite, TypeReference, UnitResolution, UnsupportedConstruct,
     UnsupportedConstructId, UsageKind, ValueKind, VerificationOutcome, VerificationRequirement,
-    ViewExposedElements, ViewExposureObstacle, ViewSuggestion, Visibility, VisibilityProvenance,
+    ViewExposedElements, ViewExposure, ViewExposureObstacle, ViewExposureTarget,
+    ViewFilterComparison, ViewFilterCondition, ViewFilterOperand, ViewFilterPredicate,
+    ViewFilterSource, ViewFilterTarget, ViewRendering, ViewSelection, ViewSelectionObstacle,
+    ViewSelectionOutcome, ViewSpecification, ViewSuggestion, Visibility, VisibilityProvenance,
     VisibleMemberRef, VisibleMembers,
 };
 
@@ -891,6 +894,38 @@ impl InspectionQueries<'_> {
     /// unresolved or unsupported expose and filter facts alongside the usable subset.
     pub fn exposed_elements(&self, view: SymbolId) -> QueryOutcome<ViewExposedElements> {
         self.model.view_exposed_elements(view)
+    }
+
+    /// What a view usage specifies before any candidate is evaluated: each `expose` with its
+    /// settled target and the elements it names, and every filter condition that applies,
+    /// classified (metadata test, comparison of metadata feature values, Boolean structure).
+    /// A view renderer reads its inputs here instead of re-reading the source.
+    pub fn view_specification(&self, view: SymbolId) -> QueryOutcome<ViewSpecification> {
+        self.model.view_specification(view)
+    }
+
+    /// The canonical decision of a view's own and inherited filter conditions for one candidate.
+    pub fn view_selection(
+        &self,
+        view: SymbolId,
+        candidate: SymbolId,
+    ) -> QueryOutcome<ViewSelection> {
+        self.model.view_selection(view, candidate)
+    }
+
+    /// The rendering a view selects through a direct or inherited `render` membership.
+    pub fn view_rendering(&self, view: SymbolId) -> QueryOutcome<Option<ViewRendering>> {
+        self.model.view_rendering(view)
+    }
+
+    /// The elements each `expose` of a view selects with its own bracketed filter, before the
+    /// view's conditions, in declaration order.
+    pub fn view_exposure_groups(&self, view: SymbolId) -> Box<[Box<[SymbolId]>]> {
+        self.model
+            .view_exposure_groups(view)
+            .into_iter()
+            .map(|group| group.into_iter().collect())
+            .collect()
     }
 
     /// Resolves a canonical Membership relationship identity without substituting its member

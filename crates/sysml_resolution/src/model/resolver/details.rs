@@ -20,6 +20,7 @@ use crate::lower::facts::FilterForm;
 use crate::lower::facts::FilterPredicate;
 use crate::lower::facts::{FilterCompareOp, FilterOperand};
 use crate::model::element_kind;
+use crate::model::query::ExposureTarget;
 use crate::model::render as writer;
 use crate::model::resolver::SemanticModel;
 use crate::model::span::document_range;
@@ -262,32 +263,11 @@ impl<D> SemanticModel<D> {
             .declaration(candidate_id)
             .map(|declaration| crate::model::element_kind::element_kind(declaration.kind));
 
-        let mut owners = std::collections::VecDeque::from([view_id]);
-        owners.extend(
-            self.types
-                .direct_types(view_id)
-                .iter()
-                .map(|(target, _)| *target),
-        );
-        let mut visited = std::collections::BTreeSet::new();
-        let mut conditions = Vec::new();
-        while let Some(owner) = owners.pop_front() {
-            if !visited.insert(owner) {
-                continue;
-            }
-            conditions.extend(
-                self.expressions
-                    .filters_for(owner)
-                    .iter()
-                    .filter(|filter| filter.form == FilterForm::View),
-            );
-            owners.extend(
-                self.types
-                    .supertypes(owner)
-                    .iter()
-                    .map(|(target, _)| *target),
-            );
-        }
+        let conditions = self
+            .effective_view_filters(view_id)
+            .into_iter()
+            .map(|(condition, _)| condition)
+            .collect::<Vec<_>>();
 
         let mut obstacles = Vec::new();
         for condition in conditions {
@@ -324,12 +304,56 @@ impl<D> SemanticModel<D> {
         })
     }
 
-    /// Local patch: whether every bracketed filter of `exposure` accepts `candidate`.
-    pub(crate) fn expose_filters_accept(
+    /// The `filter` conditions a view applies, with the declaration each comes from: the view's
+    /// own first, then those of its types and their supertypes, breadth first (SysML 8.3.26.11,
+    /// `ViewUsage::viewCondition` includes the inherited `viewConditions`). Each owner appears once.
+    pub(crate) fn effective_view_filters(
+        &self,
+        view: DeclarationId,
+    ) -> Vec<(&crate::index::expressions::SettledFilter, ViewFilterSource)> {
+        let mut owners = std::collections::VecDeque::from([view]);
+        owners.extend(
+            self.types
+                .direct_types(view)
+                .iter()
+                .map(|(target, _)| *target),
+        );
+        let mut visited = std::collections::BTreeSet::new();
+        let mut conditions = Vec::new();
+        while let Some(owner) = owners.pop_front() {
+            if !visited.insert(owner) {
+                continue;
+            }
+            let source = if owner == view {
+                ViewFilterSource::Own
+            } else {
+                ViewFilterSource::Inherited
+            };
+            conditions.extend(
+                self.expressions
+                    .filters_for(owner)
+                    .iter()
+                    .filter(|filter| filter.form == FilterForm::View)
+                    .map(|filter| (filter, source)),
+            );
+            owners.extend(
+                self.types
+                    .supertypes(owner)
+                    .iter()
+                    .map(|(target, _)| *target),
+            );
+        }
+        conditions
+    }
+
+    /// Whether the bracketed filter conditions of one `expose` (`expose X::**[@Safety]`) select
+    /// `candidate`. Every condition must hold (KerML 7.4.14: a filtered import is a sequence of
+    /// filter conditions); a condition that cannot be decided keeps its obstacle.
+    pub(crate) fn expose_filter_truth(
         &self,
         exposure: DeclarationId,
         candidate: DeclarationId,
-    ) -> bool {
+    ) -> PredicateTruth {
         let metadata = self.metadata_annotation_targets(candidate);
         let candidate_kind = self
             .storage
@@ -339,8 +363,9 @@ impl<D> SemanticModel<D> {
             .filters_for(exposure)
             .iter()
             .filter(|filter| filter.form == FilterForm::Expose)
-            .all(|filter| {
-                matches!(
+            .fold(PredicateTruth::True, |truth, filter| {
+                PredicateTruth::and(
+                    truth,
                     self.evaluate_view_predicate(
                         filter.owner,
                         &filter.predicate,
@@ -348,7 +373,6 @@ impl<D> SemanticModel<D> {
                         candidate_kind,
                         candidate,
                     ),
-                    PredicateTruth::True
                 )
             })
     }
@@ -364,11 +388,8 @@ impl<D> SemanticModel<D> {
         match predicate {
             FilterPredicate::Boolean(value) => PredicateTruth::from(*value),
             FilterPredicate::Metadata(ordinal) => {
-                let reference_id = self.outgoing_reference_ids(owner).iter().find(|id| {
-                    self.storage.references[id.index()].kind == ReferenceKind::FilterMetadataTest
-                        && self.storage.references[id.index()].ordinal == *ordinal
-                });
-                match reference_id.and_then(|id| self.resolution.outcome(*id)) {
+                let reference_id = self.filter_metadata_test(owner, *ordinal);
+                match reference_id.and_then(|id| self.resolution.outcome(id)) {
                     Some(ResolutionStatus::Resolved(target)) => PredicateTruth::from(
                         metadata.contains(&target)
                             || self.standard_element_classification(target).is_some_and(
@@ -415,129 +436,389 @@ impl<D> SemanticModel<D> {
             FilterPredicate::Compare(op, left, right) => {
                 let left = self.filter_operand_value(owner, left, candidate_id);
                 let right = self.filter_operand_value(owner, right, candidate_id);
-                PredicateTruth::from(filter_compare(*op, &left, &right))
+                match (left, right) {
+                    (Ok(left), Ok(right)) => {
+                        PredicateTruth::from(filter_compare(*op, &left, &right))
+                    }
+                    (Err(left), Err(right)) => PredicateTruth::Indeterminate(vec![left, right]),
+                    (Err(obstacle), _) | (_, Err(obstacle)) => {
+                        PredicateTruth::Indeterminate(vec![obstacle])
+                    }
+                }
             }
-            FilterPredicate::Truthy(operand) => PredicateTruth::from(matches!(
-                self.filter_operand_value(owner, operand, candidate_id),
-                FilterValue::Boolean(true)
-            )),
+            FilterPredicate::Truthy(operand) => {
+                match self.filter_operand_value(owner, operand, candidate_id) {
+                    Ok(value) => PredicateTruth::from(value == FilterValue::Boolean(true)),
+                    Err(obstacle) => PredicateTruth::Indeterminate(vec![obstacle]),
+                }
+            }
             FilterPredicate::Unsupported => {
                 PredicateTruth::Indeterminate(vec![ViewSelectionObstacle::UnsupportedPredicate])
             }
         }
     }
 
-    /// Local patch: the value a filter operand has for one candidate. A name whose target is a
-    /// feature of a metadata definition reads that feature on the candidate's annotation of
-    /// that definition (or its default); any other name stands for the element it names.
+    /// The `@M` reference a filter condition of `owner` records at `ordinal`.
+    fn filter_metadata_test(
+        &self,
+        owner: DeclarationId,
+        ordinal: u32,
+    ) -> Option<AuthoredReferenceId> {
+        self.outgoing_reference_ids(owner)
+            .iter()
+            .copied()
+            .find(|id| {
+                self.storage.references[id.index()].kind == ReferenceKind::FilterMetadataTest
+                    && self.storage.references[id.index()].ordinal == ordinal
+            })
+    }
+
+    /// The exposes and filter conditions a view usage specifies, settled; see
+    /// [`crate::ViewSpecification`].
+    pub(crate) fn view_specification(
+        &self,
+        view: SymbolId,
+    ) -> QueryOutcome<crate::ViewSpecification> {
+        let view_id = match self.single_declaration(view) {
+            Ok(id) => id,
+            Err(outcome) => return outcome,
+        };
+        if self
+            .storage
+            .declaration(view_id)
+            .is_none_or(|declaration| declaration.kind != crate::model::DeclarationKind::ViewUsage)
+        {
+            return self.query_outcome(QueryAnswer::Unsupported);
+        }
+        let mut exposures = Vec::new();
+        for exposure in self.view_exposures(view_id) {
+            let Some(exposure_symbol) = self.symbol_id(exposure) else {
+                return self.query_outcome(QueryAnswer::Unsupported);
+            };
+            let members = self.exposure_members(exposure);
+            let target = match members.target {
+                ExposureTarget::Resolved(target) => match self.symbol_id(target) {
+                    Some(target) => crate::ViewExposureTarget::Resolved(target),
+                    None => crate::ViewExposureTarget::Unsupported,
+                },
+                ExposureTarget::Ambiguous(candidates) => {
+                    crate::ViewExposureTarget::Ambiguous(candidates)
+                }
+                ExposureTarget::Unresolved => crate::ViewExposureTarget::Unresolved,
+                ExposureTarget::Unsupported => crate::ViewExposureTarget::Unsupported,
+            };
+            let filters = self
+                .expressions
+                .filters_for(exposure)
+                .iter()
+                .filter(|filter| filter.form == FilterForm::Expose)
+                .filter_map(|filter| {
+                    self.view_filter_condition(filter, crate::ViewFilterSource::Expose)
+                })
+                .collect();
+            exposures.push(crate::ViewExposure {
+                exposure: exposure_symbol,
+                target,
+                wildcard: members.wildcard,
+                recursive: members.recursive,
+                members: self.symbols(members.candidates.into_iter()),
+                filters,
+            });
+        }
+        let filters = self
+            .effective_view_filters(view_id)
+            .into_iter()
+            .filter_map(|(filter, source)| {
+                self.view_filter_condition(
+                    filter,
+                    match source {
+                        ViewFilterSource::Own => crate::ViewFilterSource::View,
+                        ViewFilterSource::Inherited => crate::ViewFilterSource::Inherited,
+                    },
+                )
+            })
+            .collect();
+        self.resolved_outcome(crate::ViewSpecification {
+            view,
+            exposures: exposures.into_boxed_slice(),
+            filters,
+        })
+    }
+
+    fn view_filter_condition(
+        &self,
+        filter: &crate::index::expressions::SettledFilter,
+        source: crate::ViewFilterSource,
+    ) -> Option<crate::ViewFilterCondition> {
+        let location = document_range(&self.storage, filter.document, &filter.span)
+            .ok()
+            .and_then(|range| {
+                Some(SourceLocation {
+                    document: self.document_handle(filter.document)?,
+                    range,
+                    role: OccurrenceRole::Declaration,
+                })
+            });
+        Some(crate::ViewFilterCondition {
+            owner: self.symbol_id(filter.owner)?,
+            source,
+            location,
+            predicate: self.view_filter_predicate(filter.owner, &filter.predicate),
+        })
+    }
+
+    fn view_filter_predicate(
+        &self,
+        owner: DeclarationId,
+        predicate: &FilterPredicate,
+    ) -> crate::ViewFilterPredicate {
+        use crate::ViewFilterPredicate as Published;
+        let boxed =
+            |predicate: &FilterPredicate| Box::new(self.view_filter_predicate(owner, predicate));
+        match predicate {
+            FilterPredicate::Boolean(value) => Published::Boolean(*value),
+            FilterPredicate::Metadata(ordinal) => {
+                Published::Metadata(match self.filter_metadata_test(owner, *ordinal) {
+                    Some(reference) => match self.settled_filter_reference(reference) {
+                        Ok(target) => self.symbol_id(target).map_or(
+                            crate::ViewFilterTarget::Unsupported,
+                            crate::ViewFilterTarget::Resolved,
+                        ),
+                        Err(obstacle) => unsettled_filter_target(obstacle),
+                    },
+                    None => crate::ViewFilterTarget::Unsupported,
+                })
+            }
+            FilterPredicate::Compare(op, left, right) => Published::Compare(
+                match op {
+                    FilterCompareOp::Eq => crate::ViewFilterComparison::Eq,
+                    FilterCompareOp::Ne => crate::ViewFilterComparison::Ne,
+                    FilterCompareOp::Lt => crate::ViewFilterComparison::Lt,
+                    FilterCompareOp::Le => crate::ViewFilterComparison::Le,
+                    FilterCompareOp::Gt => crate::ViewFilterComparison::Gt,
+                    FilterCompareOp::Ge => crate::ViewFilterComparison::Ge,
+                },
+                self.view_filter_operand(owner, left),
+                self.view_filter_operand(owner, right),
+            ),
+            FilterPredicate::Truthy(operand) => {
+                Published::Truthy(self.view_filter_operand(owner, operand))
+            }
+            FilterPredicate::Not(operand) => Published::Not(boxed(operand)),
+            FilterPredicate::And(left, right) => Published::And(boxed(left), boxed(right)),
+            FilterPredicate::Or(left, right) => Published::Or(boxed(left), boxed(right)),
+            FilterPredicate::Unsupported => Published::Unsupported,
+        }
+    }
+
+    fn view_filter_operand(
+        &self,
+        owner: DeclarationId,
+        operand: &FilterOperand,
+    ) -> crate::ViewFilterOperand {
+        use crate::ViewFilterOperand as Published;
+        let element = |id: DeclarationId| self.symbol_id(id);
+        match self.filter_operand(owner, operand) {
+            Ok(SettledFilterOperand::Value(value)) => match value {
+                FilterValue::Boolean(value) => Published::Boolean(value),
+                FilterValue::Integer(value) => Published::Integer(value),
+                FilterValue::Real(value) => Published::Real(value),
+                FilterValue::String(value) => Published::String(value),
+                FilterValue::Element(target) => element(target).map_or(
+                    Published::Unsettled(crate::ViewFilterTarget::Unsupported),
+                    Published::Element,
+                ),
+                FilterValue::Absent => Published::Unsettled(crate::ViewFilterTarget::Unsupported),
+            },
+            Ok(SettledFilterOperand::MetadataFeature { metadata, feature }) => {
+                match (element(metadata), element(feature)) {
+                    (Some(metadata), Some(feature)) => {
+                        Published::MetadataFeature { metadata, feature }
+                    }
+                    _ => Published::Unsettled(crate::ViewFilterTarget::Unsupported),
+                }
+            }
+            Err(obstacle) => Published::Unsettled(unsettled_filter_target(obstacle)),
+        }
+    }
+
+    /// What a filter operand denotes, independent of any candidate.
+    ///
+    /// A name settles through the one reference the filter lowering recorded for it on `owner`.
+    /// When that names a feature of a metadata definition (`Safety::isMandatory`), or the member
+    /// access is rooted at a cast to one (`(as Safety).isMandatory`), the operand reads that
+    /// feature on the candidate's metadata (KerML 7.4.14); otherwise it stands for the element
+    /// it names (`StatusKind::tbc`).
+    pub(crate) fn filter_operand(
+        &self,
+        owner: DeclarationId,
+        operand: &FilterOperand,
+    ) -> Result<SettledFilterOperand, ViewSelectionObstacle> {
+        let (kind, span) = match operand {
+            FilterOperand::Boolean(value) => {
+                return Ok(SettledFilterOperand::Value(FilterValue::Boolean(*value)))
+            }
+            FilterOperand::Integer(value) => {
+                return Ok(SettledFilterOperand::Value(FilterValue::Integer(*value)))
+            }
+            FilterOperand::Real(value) => {
+                return Ok(SettledFilterOperand::Value(FilterValue::Real(*value)))
+            }
+            FilterOperand::String(value) => {
+                return Ok(SettledFilterOperand::Value(FilterValue::String(
+                    value.clone(),
+                )))
+            }
+            FilterOperand::Reference(kind, span) => (*kind, *span),
+        };
+        let Some(reference_id) = self
+            .outgoing_reference_ids(owner)
+            .iter()
+            .copied()
+            .find(|id| {
+                self.storage
+                    .references
+                    .get(id.index())
+                    .is_some_and(|reference| reference.kind == kind && reference.span == span)
+            })
+        else {
+            // The lowering reported this shape as unsupported and recorded no reference.
+            return Err(ViewSelectionObstacle::UnsupportedPredicate);
+        };
+        let target = self.settled_filter_reference(reference_id)?;
+        let cast = crate::resolve::root_narrowing(&self.storage.references[reference_id.index()])
+            .and_then(|narrowing| match narrowing.target {
+                crate::lower::facts::MemberAccessTarget::Reference(cast) => Some(cast),
+                crate::lower::facts::MemberAccessTarget::ExpressionResult(_) => None,
+            });
+        let metadata = match cast {
+            Some(cast) => Some(self.settled_filter_reference(cast)?),
+            None => self
+                .storage
+                .declaration(target)
+                .and_then(|declaration| declaration.owner),
+        }
+        .filter(|definition| self.is_metadata_definition(*definition));
+        Ok(match metadata {
+            Some(metadata) => SettledFilterOperand::MetadataFeature {
+                metadata,
+                feature: target,
+            },
+            None => SettledFilterOperand::Value(FilterValue::Element(target)),
+        })
+    }
+
+    fn settled_filter_reference(
+        &self,
+        reference: AuthoredReferenceId,
+    ) -> Result<DeclarationId, ViewSelectionObstacle> {
+        match self.resolution.outcome(reference) {
+            Some(ResolutionStatus::Resolved(target)) => Ok(target),
+            Some(ResolutionStatus::Ambiguous(range)) => {
+                let mut candidates = self
+                    .resolution
+                    .ambiguous_candidates(range)
+                    .iter()
+                    .filter_map(|id| self.symbol_id(*id))
+                    .collect::<Vec<_>>();
+                candidates.sort();
+                candidates.dedup();
+                Err(ViewSelectionObstacle::AmbiguousPredicate(
+                    candidates.into_boxed_slice(),
+                ))
+            }
+            Some(ResolutionStatus::Unsupported) => Err(ViewSelectionObstacle::UnsupportedPredicate),
+            _ => Err(ViewSelectionObstacle::UnresolvedPredicate),
+        }
+    }
+
+    fn is_metadata_definition(&self, declaration: DeclarationId) -> bool {
+        self.symbol_entry(declaration)
+            .is_some_and(|entry| entry.kind == ElementKind::MetadataDefinition)
+    }
+
+    /// The value a filter operand has for one candidate.
+    ///
+    /// A metadata feature is read on the candidate's first annotation whose definition is, or
+    /// specializes, the operand's metadata definition: the value of the annotation feature that
+    /// redefines it, else the definition's own default. A candidate without such an annotation
+    /// has no value ([`FilterValue::Absent`], the empty sequence a cast of it yields).
     fn filter_operand_value(
         &self,
         owner: DeclarationId,
         operand: &FilterOperand,
         candidate: DeclarationId,
-    ) -> FilterValue {
-        match operand {
-            FilterOperand::Boolean(value) => FilterValue::Boolean(*value),
-            FilterOperand::Integer(value) => FilterValue::Number(*value as f64),
-            FilterOperand::Real(value) => FilterValue::Number(*value),
-            FilterOperand::String(value) => FilterValue::String(value.to_string()),
-            FilterOperand::Path(segments, span) => {
-                let target = self.outgoing_reference_ids(owner).iter().find_map(|id| {
-                    let reference = self.storage.references.get(id.index())?;
-                    if reference.kind != ReferenceKind::ExpressionOperand || reference.span != *span
-                    {
-                        return None;
-                    }
-                    match self.resolution.outcome(*id) {
-                        Some(ResolutionStatus::Resolved(target)) => Some(target),
-                        _ => None,
-                    }
-                });
-                let Some(target) = target else {
-                    return FilterValue::Name(
-                        segments.last().map(|s| s.to_string()).unwrap_or_default(),
-                    );
-                };
-                let definition = self
-                    .storage
-                    .declaration(target)
-                    .and_then(|declaration| declaration.owner)
-                    .filter(|owner| {
-                        self.symbol_entry(*owner)
-                            .is_some_and(|entry| entry.kind == ElementKind::MetadataDefinition)
-                    });
-                let Some(definition) = definition else {
-                    return FilterValue::Element(target, self.filter_name(target));
-                };
-                let feature_name = self.filter_name(target);
-                for record in self
-                    .storage
-                    .metadata_annotations
-                    .iter()
-                    .filter(|record| record.annotated_element == candidate)
-                {
-                    let typed_by_definition =
-                        self.outgoing_reference_ids(record.annotation).iter().any(|id| {
-                            self.storage.references.get(id.index()).is_some_and(|reference| {
-                                reference.kind == ReferenceKind::MetadataAnnotation
-                            }) && matches!(
-                                self.resolution.outcome(*id),
-                                Some(ResolutionStatus::Resolved(found)) if found == definition
-                                    || self.types.supertypes(found).iter().any(|(general, _)| *general == definition)
-                            )
-                        });
-                    if !typed_by_definition {
-                        continue;
-                    }
-                    for child in self.child_declarations(record.annotation).iter().copied() {
-                        let redefines = self.outgoing_reference_ids(child).iter().any(|id| {
-                            self.storage
-                                .references
-                                .get(id.index())
-                                .is_some_and(|reference| {
-                                    reference.kind == ReferenceKind::Redefinition
-                                })
-                                && matches!(
-                                    self.resolution.outcome(*id),
-                                    Some(ResolutionStatus::Resolved(found)) if found == target
-                                )
-                        });
-                        let named =
-                            feature_name.is_some() && self.filter_name(child) == feature_name;
-                        if redefines || named {
-                            let value = self.filter_feature_value(child);
-                            if !matches!(value, FilterValue::Absent) {
-                                return value;
-                            }
-                        }
-                    }
-                    return self.filter_feature_value(target);
-                }
-                FilterValue::Absent
+    ) -> Result<FilterValue, ViewSelectionObstacle> {
+        let (metadata, feature) = match self.filter_operand(owner, operand)? {
+            SettledFilterOperand::Value(value) => return Ok(value),
+            SettledFilterOperand::MetadataFeature { metadata, feature } => (metadata, feature),
+        };
+        let Some(annotation) = self
+            .storage
+            .metadata_annotations
+            .iter()
+            .filter(|record| record.annotated_element == candidate)
+            .find(|record| {
+                self.outgoing_reference_ids(record.annotation).iter().any(|id| {
+                    self.storage
+                        .references
+                        .get(id.index())
+                        .is_some_and(|reference| reference.kind == ReferenceKind::MetadataAnnotation)
+                        && matches!(
+                            self.resolution.outcome(*id),
+                            Some(ResolutionStatus::Resolved(found)) if found == metadata
+                                || self.types.supertypes(found).iter().any(|(general, _)| *general == metadata)
+                        )
+                })
+            })
+        else {
+            return Ok(FilterValue::Absent);
+        };
+        let redefining = self
+            .child_declarations(annotation.annotation)
+            .iter()
+            .copied()
+            .find(|child| {
+                self.outgoing_reference_ids(*child).iter().any(|id| {
+                    self.storage
+                        .references
+                        .get(id.index())
+                        .is_some_and(|reference| reference.kind == ReferenceKind::Redefinition)
+                        && matches!(
+                            self.resolution.outcome(*id),
+                            Some(ResolutionStatus::Resolved(found)) if found == feature
+                        )
+                })
+            });
+        if let Some(value) = redefining.map(|child| self.filter_feature_value(child)) {
+            match value {
+                Ok(FilterValue::Absent) => {}
+                settled => return settled,
             }
         }
+        self.filter_feature_value(feature)
     }
 
-    fn filter_name(&self, id: DeclarationId) -> Option<String> {
-        self.symbol_entry(id)
-            .and_then(|entry| entry.name.as_deref().map(str::to_owned))
-    }
-
-    /// Local patch: the authored value of a feature, as a filter value.
-    fn filter_feature_value(&self, feature: DeclarationId) -> FilterValue {
+    /// The bound value of a feature as a filter value: a scalar its evaluation fact settled, or
+    /// the element a bare reference value names (`status = StatusKind::tbc`). A feature without
+    /// a value is [`FilterValue::Absent`]; any other value is an unsupported predicate input.
+    fn filter_feature_value(
+        &self,
+        feature: DeclarationId,
+    ) -> Result<FilterValue, ViewSelectionObstacle> {
         if let Some(fact) = self.evaluation_fact(feature) {
             if let EvaluationState::Literal(scalar) | EvaluationState::Evaluated(scalar) =
                 &fact.state
             {
-                match scalar {
-                    EvaluatedScalar::Boolean(value) => return FilterValue::Boolean(*value),
-                    EvaluatedScalar::Integer(value) => return FilterValue::Number(*value as f64),
-                    EvaluatedScalar::Real(value) => return FilterValue::Number(*value),
-                    EvaluatedScalar::String(value) => {
-                        return FilterValue::String(value.to_string())
+                return match scalar {
+                    EvaluatedScalar::Boolean(value) => Ok(FilterValue::Boolean(*value)),
+                    EvaluatedScalar::Integer(value) => Ok(FilterValue::Integer(*value)),
+                    EvaluatedScalar::Real(value) => Ok(FilterValue::Real(*value)),
+                    EvaluatedScalar::String(value) => Ok(FilterValue::String(value.clone())),
+                    EvaluatedScalar::Quantity { .. } => {
+                        Err(ViewSelectionObstacle::UnsupportedPredicate)
                     }
-                    _ => {}
-                }
+                };
             }
         }
         let Some(record) = self
@@ -546,22 +827,19 @@ impl<D> SemanticModel<D> {
             .iter()
             .find(|record| record.declaration == feature)
         else {
-            return FilterValue::Absent;
+            return Ok(FilterValue::Absent);
         };
-        let mut pending = vec![record.value];
-        let mut visited = std::collections::BTreeSet::new();
-        while let Some(expression) = pending.pop() {
-            if !visited.insert(expression) {
-                continue;
-            }
-            for id in self.outgoing_reference_ids(expression) {
-                if let Some(ResolutionStatus::Resolved(found)) = self.resolution.outcome(*id) {
-                    return FilterValue::Element(found, self.filter_name(found));
-                }
-            }
-            pending.extend(self.child_declarations(expression).iter().copied());
+        let plain_reference = self
+            .storage
+            .feature_reference_expressions
+            .iter()
+            .any(|expression| expression.expression == record.value);
+        match self.outgoing_reference_ids(record.value) {
+            [reference] if plain_reference => self
+                .settled_filter_reference(*reference)
+                .map(FilterValue::Element),
+            _ => Err(ViewSelectionObstacle::UnsupportedPredicate),
         }
-        FilterValue::Absent
     }
 
     /// Maps the standard SysML classification metadata to the element-kind vocabulary owned by
@@ -1247,49 +1525,78 @@ pub(crate) fn canonicalize(mut connected: Vec<ConnectedElement>) -> Box<[Connect
     connected.into_boxed_slice()
 }
 
-/// Local patch: the value of a view-filter operand for one candidate.
-#[derive(Debug, Clone)]
-enum FilterValue {
+fn unsettled_filter_target(obstacle: ViewSelectionObstacle) -> crate::ViewFilterTarget {
+    match obstacle {
+        ViewSelectionObstacle::UnresolvedPredicate => crate::ViewFilterTarget::Unresolved,
+        ViewSelectionObstacle::AmbiguousPredicate(candidates) => {
+            crate::ViewFilterTarget::Ambiguous(candidates)
+        }
+        ViewSelectionObstacle::UnsupportedPredicate => crate::ViewFilterTarget::Unsupported,
+    }
+}
+
+/// Where an effective view filter condition is written.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum ViewFilterSource {
+    /// In the view's own body.
+    Own,
+    /// In a view definition or view the view specializes.
+    Inherited,
+}
+
+/// A filter operand settled independently of any candidate.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) enum SettledFilterOperand {
+    Value(FilterValue),
+    /// A feature of `metadata`, read on each candidate's annotation of it.
+    MetadataFeature {
+        metadata: DeclarationId,
+        feature: DeclarationId,
+    },
+}
+
+/// The value of a view-filter operand for one candidate.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) enum FilterValue {
     Boolean(bool),
-    Number(f64),
-    String(String),
-    /// A model element, with its name.
-    Element(DeclarationId, Option<String>),
-    /// An unresolved name, by its last segment.
-    Name(String),
+    Integer(i64),
+    Real(f64),
+    String(Box<str>),
+    /// A model element, by identity.
+    Element(DeclarationId),
+    /// No value: the candidate has no annotation of the metadata definition, or the feature has
+    /// no value.
     Absent,
 }
 
+/// A view-filter comparison (KerML 8.4.4.9 `==`/`!=` and the `ScalarFunctions` order operators).
+///
+/// Equality is by value for scalars and by identity for elements; `!=` is the negation of `==`,
+/// so an absent value is unequal to every value. Order is defined between numbers and between
+/// strings; any other pairing, or an absent value, does not satisfy an order comparison.
 fn filter_compare(op: FilterCompareOp, left: &FilterValue, right: &FilterValue) -> bool {
     use std::cmp::Ordering;
-    let name = |value: &FilterValue| match value {
-        FilterValue::Element(_, name) => name.clone(),
-        FilterValue::Name(name) => Some(name.clone()),
+    let number = |value: &FilterValue| match value {
+        FilterValue::Integer(value) => Some(*value as f64),
+        FilterValue::Real(value) => Some(*value),
         _ => None,
     };
     let ordering = match (left, right) {
-        (FilterValue::Absent, _) | (_, FilterValue::Absent) => return false,
-        (FilterValue::Number(a), FilterValue::Number(b)) => a.partial_cmp(b),
-        (FilterValue::Boolean(a), FilterValue::Boolean(b)) => Some(a.cmp(b)),
+        (FilterValue::Absent, _) | (_, FilterValue::Absent) => None,
+        (FilterValue::Boolean(a), FilterValue::Boolean(b)) => (a == b).then_some(Ordering::Equal),
         (FilterValue::String(a), FilterValue::String(b)) => Some(a.cmp(b)),
-        (FilterValue::Element(a, _), FilterValue::Element(b, _)) if a == b => Some(Ordering::Equal),
-        _ => match (name(left), name(right)) {
-            (Some(a), Some(b)) if a == b => Some(Ordering::Equal),
-            (Some(_), Some(_)) => {
-                return op == FilterCompareOp::Ne;
-            }
-            _ => return op == FilterCompareOp::Ne,
+        (FilterValue::Element(a), FilterValue::Element(b)) => (a == b).then_some(Ordering::Equal),
+        _ => match (number(left), number(right)) {
+            (Some(a), Some(b)) => a.partial_cmp(&b),
+            _ => None,
         },
     };
-    let Some(ordering) = ordering else {
-        return false;
-    };
     match op {
-        FilterCompareOp::Eq => ordering == Ordering::Equal,
-        FilterCompareOp::Ne => ordering != Ordering::Equal,
-        FilterCompareOp::Lt => ordering == Ordering::Less,
-        FilterCompareOp::Le => ordering != Ordering::Greater,
-        FilterCompareOp::Gt => ordering == Ordering::Greater,
-        FilterCompareOp::Ge => ordering != Ordering::Less,
+        FilterCompareOp::Eq => ordering == Some(Ordering::Equal),
+        FilterCompareOp::Ne => ordering != Some(Ordering::Equal),
+        FilterCompareOp::Lt => ordering == Some(Ordering::Less),
+        FilterCompareOp::Le => matches!(ordering, Some(Ordering::Less | Ordering::Equal)),
+        FilterCompareOp::Gt => ordering == Some(Ordering::Greater),
+        FilterCompareOp::Ge => matches!(ordering, Some(Ordering::Greater | Ordering::Equal)),
     }
 }
