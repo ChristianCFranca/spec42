@@ -1,0 +1,126 @@
+// The Action Flow View module (src/kinds/action-flow.ts): notation of 8.2.3.16-8.2.3.17 on the
+// `action-flow-fulfilment` fixture (test/models/action-flow, clean in the OMG pilot) and on the
+// webshop checkout pipeline.
+import { describe, expect, it } from "vitest";
+import { buildScene, createDefaultRegistry, renderView, type PlacedNode } from "../src/index.ts";
+import { walkNodes, type Scene, type SceneNode, type TextLine } from "../src/scene.ts";
+import { fixture, measurer } from "./support.ts";
+
+const registry = createDefaultRegistry();
+const text = (line: TextLine) => line.map((part) => part.text).join("");
+
+function scene(name: string): Scene {
+  return buildScene(fixture(name), registry);
+}
+
+/** The scene node drawing the product node named `name` (the first one, depth first). */
+function byName(view: Scene, name: string, input = fixture("action-flow-fulfilment")): SceneNode {
+  const nodes = input.product.projection.nodes;
+  const found = [...walkNodes(view.nodes)].find((node) => node.ref?.node !== undefined && nodes[node.ref.node].name === name);
+  if (!found) throw new Error(`no scene node for ${name}`);
+  return found;
+}
+
+describe("action flow view", () => {
+  it("draws start, done and the control nodes with their own shapes", () => {
+    const view = scene("action-flow-fulfilment");
+    const input = fixture("action-flow-fulfilment");
+    const nodes = input.product.projection.nodes;
+    const shapeOf = (metaclassOrName: string) =>
+      [...walkNodes(view.nodes)]
+        .filter((node) => node.ref?.node !== undefined)
+        .filter((node) => nodes[node.ref!.node!].metaclass === metaclassOrName || nodes[node.ref!.node!].name === metaclassOrName)
+        .map((node) => node.shape);
+    expect(shapeOf("start")).toEqual(["af-start"]);
+    expect(shapeOf("done")).toEqual(["af-done"]);
+    expect(shapeOf("ForkNode")).toEqual(["af-bar"]);
+    expect(shapeOf("JoinNode")).toEqual(["af-bar"]);
+    expect(shapeOf("DecisionNode")).toEqual(["af-diamond"]);
+    expect(shapeOf("MergeNode")).toEqual(["af-diamond"]);
+    // Control nodes carry no visible text; a named one keeps its name for the hover title.
+    expect(byName(view, "route").header.map(text)).toEqual(["route"]);
+    expect(byName(view, "start").header).toEqual([]);
+  });
+
+  it("names each action node by what it is", () => {
+    const view = scene("action-flow-fulfilment");
+    expect(byName(view, "FulfilOrder").header.map(text)).toEqual(["«action def»", "FulfilOrder"]);
+    expect(byName(view, "check").header.map(text)).toEqual(["«action»", "check"]);
+    expect(byName(view, "express").header.map(text)).toEqual(["«perform action»", "express : Ship"]);
+    const accept = [...walkNodes(view.nodes)].find((node) => node.shape === "af-accept");
+    expect(accept?.header.map(text)).toEqual(["«accept action»", ": Order"]);
+  });
+
+  it("puts parameters on the action's border: in left, out right", () => {
+    const view = scene("action-flow-fulfilment");
+    const pins = (name: string) =>
+      byName(view, name)
+        .ports.filter((port) => port.shape === "af-pin")
+        .map((port) => [text(port.label ?? []), port.side]);
+    expect(pins("check")).toEqual([
+      ["approved : Order", "east"],
+      ["order : Order", "west"],
+    ]);
+    expect(pins("FulfilOrder")).toEqual([
+      ["invoice : Invoice", "east"],
+      ["order : Order", "west"],
+    ]);
+    // A parameter is a pin, not also a compartment line; other features stay in compartments.
+    const lines = byName(view, "FulfilOrder").compartments.flatMap((compartment) => compartment.lines.map(text));
+    expect(lines).toEqual(["isExpress : Boolean", "customer : Customer"]);
+  });
+
+  it("draws successions with guards, flows between pins and bindings", () => {
+    const view = scene("action-flow-fulfilment");
+    const count = (style: string) => view.edges.filter((edge) => edge.style === style).length;
+    expect(count("af-succession")).toBe(13);
+    expect(count("af-flow")).toBe(2);
+    expect(count("binding")).toBe(3);
+    const guards = view.edges.flatMap((edge) => edge.labels.map((label) => text(label.line)));
+    expect(guards.filter((label) => label !== "=").sort()).toEqual(["[isExpress]", "else"]);
+    const pinIds = new Set([...walkNodes(view.nodes)].flatMap((node) => node.ports.map((port) => port.id)));
+    for (const edge of view.edges.filter((edge) => edge.style === "af-flow" || edge.style === "binding")) {
+      expect(pinIds.has(edge.source) && pinIds.has(edge.target), edge.id).toBe(true);
+    }
+    // A succession between actions meets each at its control point, the same for every action.
+    const check = byName(view, "check");
+    const join = byName(view, "joinWork");
+    expect(view.edges.some((edge) => edge.style === "af-succession" && edge.source === `${check.id}:out` && edge.target === join.id)).toBe(true);
+  });
+
+  it("keeps the webshop pipeline's results as pins and its successions dashed and straight", async () => {
+    const input = fixture("webshop-checkout-pipeline");
+    const view = buildScene(input, registry);
+    expect(view.edges.map((edge) => edge.style)).toEqual(Array(4).fill("af-succession"));
+    const ports = byName(view, "validateCart", input).ports.map((port) => [port.shape, port.side, text(port.label ?? [])]);
+    expect(ports).toEqual([
+      ["af-control", "east", ""],
+      ["af-pin", "east", "cartValid : Boolean"],
+      ["af-control", "west", ""],
+    ]);
+    const { layout } = await renderView(input, { registry, measure: measurer, theme: "light" });
+    for (const edge of layout.edges) {
+      const ys = new Set(edge.points.map((point) => point.y));
+      expect(ys.size, edge.edge.id).toBe(1);
+    }
+  });
+
+  it("lays every pin on its action's border and changes only colours between themes", async () => {
+    const light = await renderView(fixture("action-flow-fulfilment"), { registry, measure: measurer, theme: "light" });
+    const dark = await renderView(fixture("action-flow-fulfilment"), { registry, measure: measurer, theme: "dark" });
+    const walk = (node: PlacedNode): PlacedNode[] => [node, ...node.children.flatMap(walk)];
+    const placed = light.layout.nodes.flatMap(walk);
+    expect(placed.flatMap((node) => node.ports).filter((port) => port.port.shape === "af-pin")).toHaveLength(8);
+    for (const owner of placed) {
+      for (const port of owner.ports) {
+        const cx = port.box.x + port.box.width / 2;
+        const cy = port.box.y + port.box.height / 2;
+        const onVertical = Math.min(Math.abs(cx - owner.box.x), Math.abs(cx - owner.box.x - owner.box.width)) <= port.box.width;
+        const onHorizontal = Math.min(Math.abs(cy - owner.box.y), Math.abs(cy - owner.box.y - owner.box.height)) <= port.box.height;
+        expect(onVertical || onHorizontal, port.port.id).toBe(true);
+      }
+    }
+    const strip = (svg: string) => svg.replace(/#[0-9A-Fa-f]{6}|rgba\([^)]*\)|data-theme="\w+"/g, "");
+    expect(strip(dark.svg)).toBe(strip(light.svg));
+  });
+});
