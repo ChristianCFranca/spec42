@@ -41,6 +41,7 @@ use crate::metadata_query::MetadataAnnotationValue;
 use crate::metadata_query::PublishedMetadataAnnotation;
 use crate::model::element_kind;
 use crate::model::render as writer;
+use crate::model::resolver::details::PredicateTruth;
 use crate::model::resolver::PublicationPhase;
 use crate::model::resolver::ResolvedSemanticModel;
 use crate::model::resolver::SemanticModel;
@@ -4473,9 +4474,105 @@ impl<D> SemanticModel<D> {
         self.resolved_outcome(values)
     }
 
+    /// The `expose` members a view owns, in declaration order.
+    pub(crate) fn view_exposures(&self, view: DeclarationId) -> Vec<DeclarationId> {
+        self.child_declarations(view)
+            .iter()
+            .copied()
+            .filter(|candidate| {
+                self.storage
+                    .declaration(*candidate)
+                    .is_some_and(|value| value.kind == DeclarationKind::Expose)
+            })
+            .collect()
+    }
+
+    /// What one `expose` names before any filter: its settled target and, for a resolved
+    /// target, the candidates it contributes (the target itself for a membership expose, the
+    /// target's visible members for `::*`, and everything below for `::**`).
+    ///
+    /// This is the one expansion every consumer uses: `view_exposed_elements`, the per-expose
+    /// groups of an `axesByExpose` matrix, and the published view specification.
+    pub(crate) fn exposure_members(&self, exposure: DeclarationId) -> ExposureMembers {
+        let references = self
+            .outgoing_reference_ids(exposure)
+            .iter()
+            .copied()
+            .filter(|reference| {
+                self.storage.references[reference.index()].kind == ReferenceKind::ViewExpose
+            })
+            .collect::<Vec<_>>();
+        let mut members = ExposureMembers {
+            target: ExposureTarget::Unsupported,
+            wildcard: false,
+            recursive: false,
+            filtered: false,
+            namespace: None,
+            candidates: std::collections::BTreeSet::new(),
+        };
+        let [reference_id] = references.as_slice() else {
+            return members;
+        };
+        let reference = &self.storage.references[reference_id.index()];
+        members.wildcard = reference.flags.wildcard;
+        members.recursive = reference.flags.recursive;
+        members.filtered = reference.flags.filtered;
+        members.target = match self.resolution.outcome(*reference_id) {
+            // Every Type is a Namespace, so `vehicle::*` on a part usage exposes its members
+            // just as `Catalog::*` does on a package. An alias target is not expanded here.
+            Some(ResolutionStatus::Resolved(target))
+                if self
+                    .storage
+                    .declaration(target)
+                    .is_none_or(|value| value.kind == DeclarationKind::Alias)
+                    && (reference.flags.wildcard || reference.flags.recursive) =>
+            {
+                ExposureTarget::Unsupported
+            }
+            Some(ResolutionStatus::Resolved(target)) => {
+                if reference.flags.wildcard {
+                    members.namespace = Some(target);
+                    self.collect_exposed_namespace_members(
+                        target,
+                        reference.flags.recursive,
+                        &mut members.candidates,
+                    );
+                } else {
+                    members.candidates.insert(target);
+                    if reference.flags.recursive {
+                        members.namespace = Some(target);
+                        self.collect_exposed_namespace_members(
+                            target,
+                            true,
+                            &mut members.candidates,
+                        );
+                    }
+                }
+                ExposureTarget::Resolved(target)
+            }
+            Some(ResolutionStatus::Ambiguous(range)) => ExposureTarget::Ambiguous(
+                range
+                    .slice(&self.resolution.ambiguous_candidates)
+                    .unwrap_or_default()
+                    .iter()
+                    .filter_map(|candidate| self.symbol_id(*candidate))
+                    .collect::<Vec<_>>()
+                    .into_boxed_slice(),
+            ),
+            Some(ResolutionStatus::Unresolved) => ExposureTarget::Unresolved,
+            Some(ResolutionStatus::Unsupported | ResolutionStatus::NonConverged) | None => {
+                ExposureTarget::Unsupported
+            }
+        };
+        members
+    }
+
     /// Projects `ViewUsage::exposedElement` from owned expose members and effective filters.
     /// Namespace exposes expand their importable members; the target namespace itself is not an
-    /// exposed element merely because it is the reference's resolution target.
+    /// exposed element merely because it is the reference's resolution target. A bracketed
+    /// filter on an expose (`expose X::**[@Safety]`) selects among that expose's candidates
+    /// before the view's own conditions apply; a candidate it cannot decide is left out and
+    /// reported as an obstacle, like one a view condition cannot decide.
     pub(crate) fn view_exposed_elements(
         &self,
         symbol: SymbolId,
@@ -4495,97 +4592,52 @@ impl<D> SemanticModel<D> {
         let mut candidates = std::collections::BTreeSet::new();
         let mut namespaces = std::collections::BTreeSet::new();
         let mut obstacles = std::collections::BTreeSet::new();
-        for exposure in self
-            .child_declarations(view)
-            .iter()
-            .copied()
-            .filter(|candidate| {
-                self.storage
-                    .declaration(*candidate)
-                    .is_some_and(|value| value.kind == DeclarationKind::Expose)
-            })
-        {
+        for exposure in self.view_exposures(view) {
             let Some(exposure_symbol) = self.symbol_id(exposure) else {
                 return self.query_outcome(QueryAnswer::Unsupported);
             };
-            let references = self
-                .outgoing_reference_ids(exposure)
-                .iter()
-                .copied()
-                .filter(|reference| {
-                    self.storage.references[reference.index()].kind == ReferenceKind::ViewExpose
-                })
-                .collect::<Vec<_>>();
-            let [reference_id] = references.as_slice() else {
-                obstacles.insert(ViewExposureObstacle::ExposureUnsupported {
-                    exposure: exposure_symbol,
-                });
-                continue;
-            };
-            let reference = &self.storage.references[reference_id.index()];
-            // Local patch: a bracketed expose filter is applied below, per exposure.
-            let mut exposure_candidates = std::collections::BTreeSet::new();
-            let candidates_before = std::mem::take(&mut candidates);
-            match self.resolution.outcome(*reference_id) {
-                // Every Type is a Namespace, so `vehicle::*` on a part usage exposes its members
-                // just as `Catalog::*` does on a package. An alias target is not expanded here.
-                Some(ResolutionStatus::Resolved(target))
-                    if self
-                        .storage
-                        .declaration(target)
-                        .is_none_or(|value| value.kind == DeclarationKind::Alias)
-                        && (reference.flags.wildcard || reference.flags.recursive) =>
-                {
-                    obstacles.insert(ViewExposureObstacle::ExposureUnsupported {
-                        exposure: exposure_symbol,
-                    });
-                }
-                Some(ResolutionStatus::Resolved(target)) if reference.flags.wildcard => {
-                    namespaces.extend(self.symbol_id(target));
-                    self.collect_exposed_namespace_members(
-                        target,
-                        reference.flags.recursive,
-                        &mut candidates,
-                    );
-                }
-                Some(ResolutionStatus::Resolved(target)) => {
-                    candidates.insert(target);
-                    if reference.flags.recursive {
-                        namespaces.extend(self.symbol_id(target));
-                        self.collect_exposed_namespace_members(target, true, &mut candidates);
-                    }
-                }
-                Some(ResolutionStatus::Ambiguous(range)) => {
-                    let values = range
-                        .slice(&self.resolution.ambiguous_candidates)
-                        .unwrap_or_default()
-                        .iter()
-                        .filter_map(|candidate| self.symbol_id(*candidate))
-                        .collect::<Vec<_>>()
-                        .into_boxed_slice();
+            let members = self.exposure_members(exposure);
+            match members.target {
+                ExposureTarget::Resolved(_) => {}
+                ExposureTarget::Ambiguous(candidates) => {
                     obstacles.insert(ViewExposureObstacle::ExposureAmbiguous {
                         exposure: exposure_symbol,
-                        candidates: values,
+                        candidates,
                     });
                 }
-                Some(ResolutionStatus::Unresolved) => {
+                ExposureTarget::Unresolved => {
                     obstacles.insert(ViewExposureObstacle::ExposureUnresolved {
                         exposure: exposure_symbol,
                     });
                 }
-                Some(ResolutionStatus::Unsupported | ResolutionStatus::NonConverged) | None => {
+                ExposureTarget::Unsupported => {
                     obstacles.insert(ViewExposureObstacle::ExposureUnsupported {
                         exposure: exposure_symbol,
                     });
                 }
             }
-            exposure_candidates.append(&mut candidates);
-            if reference.flags.filtered {
-                exposure_candidates
-                    .retain(|candidate| self.expose_filters_accept(exposure, *candidate));
+            namespaces.extend(members.namespace.and_then(|target| self.symbol_id(target)));
+            for candidate in members.candidates {
+                if !members.filtered {
+                    candidates.insert(candidate);
+                    continue;
+                }
+                match self.expose_filter_truth(exposure, candidate) {
+                    PredicateTruth::True => {
+                        candidates.insert(candidate);
+                    }
+                    PredicateTruth::False => {}
+                    PredicateTruth::Indeterminate(selection_obstacles) => {
+                        if let Some(candidate_symbol) = self.symbol_id(candidate) {
+                            obstacles.extend(
+                                selection_obstacles
+                                    .into_iter()
+                                    .map(|obstacle| exposure_obstacle(candidate_symbol, obstacle)),
+                            );
+                        }
+                    }
+                }
             }
-            candidates = candidates_before;
-            candidates.append(&mut exposure_candidates);
         }
 
         let mut elements = Vec::new();
@@ -4598,26 +4650,12 @@ impl<D> SemanticModel<D> {
                     ViewSelectionOutcome::Included => elements.push(candidate_symbol),
                     ViewSelectionOutcome::Excluded => {}
                     ViewSelectionOutcome::Indeterminate(selection_obstacles) => {
-                        for obstacle in selection_obstacles {
-                            obstacles.insert(match obstacle {
-                                ViewSelectionObstacle::UnresolvedPredicate => {
-                                    ViewExposureObstacle::FilterUnresolved {
-                                        candidate: candidate_symbol,
-                                    }
-                                }
-                                ViewSelectionObstacle::AmbiguousPredicate(predicates) => {
-                                    ViewExposureObstacle::FilterAmbiguous {
-                                        candidate: candidate_symbol,
-                                        predicates,
-                                    }
-                                }
-                                ViewSelectionObstacle::UnsupportedPredicate => {
-                                    ViewExposureObstacle::FilterUnsupported {
-                                        candidate: candidate_symbol,
-                                    }
-                                }
-                            });
-                        }
+                        obstacles.extend(
+                            selection_obstacles
+                                .into_vec()
+                                .into_iter()
+                                .map(|obstacle| exposure_obstacle(candidate_symbol, obstacle)),
+                        );
                     }
                 },
                 QueryAnswer::Unresolved => {
@@ -4646,8 +4684,9 @@ impl<D> SemanticModel<D> {
         })
     }
 
-    /// Local patch: the elements each `expose` of `symbol` names, before filters, one set per
-    /// expose in declaration order. Used by the `axesByExpose` matrix rendering.
+    /// The elements each `expose` of `symbol` selects, after its own bracketed filter and before
+    /// the view's conditions, one set per expose in declaration order. The `axesByExpose`
+    /// matrix rendering takes its rows from the first set and its columns from the second.
     pub(crate) fn view_exposure_groups(
         &self,
         symbol: SymbolId,
@@ -4655,60 +4694,24 @@ impl<D> SemanticModel<D> {
         let Ok(view) = self.single_declaration::<()>(symbol) else {
             return Vec::new();
         };
-        let mut groups = Vec::new();
-        for exposure in self
-            .child_declarations(view)
-            .iter()
-            .copied()
-            .filter(|candidate| {
-                self.storage
-                    .declaration(*candidate)
-                    .is_some_and(|value| value.kind == DeclarationKind::Expose)
-            })
-        {
-            let mut candidates = std::collections::BTreeSet::new();
-            let references = self
-                .outgoing_reference_ids(exposure)
-                .iter()
-                .copied()
-                .filter(|reference| {
-                    self.storage.references[reference.index()].kind == ReferenceKind::ViewExpose
-                })
-                .collect::<Vec<_>>();
-            if let [reference_id] = references.as_slice() {
-                let reference = &self.storage.references[reference_id.index()];
-                if let Some(ResolutionStatus::Resolved(target)) =
-                    self.resolution.outcome(*reference_id)
-                {
-                    if reference.flags.wildcard {
-                        self.collect_exposed_namespace_members(
-                            target,
-                            reference.flags.recursive,
-                            &mut candidates,
-                        );
-                    } else {
-                        candidates.insert(target);
-                        if reference.flags.recursive {
-                            self.collect_exposed_namespace_members(target, true, &mut candidates);
-                        }
-                    }
-                }
-            }
-            if references.len() == 1
-                && self.storage.references[references[0].index()]
-                    .flags
-                    .filtered
-            {
-                candidates.retain(|candidate| self.expose_filters_accept(exposure, *candidate));
-            }
-            groups.push(
-                candidates
+        self.view_exposures(view)
+            .into_iter()
+            .map(|exposure| {
+                let members = self.exposure_members(exposure);
+                members
+                    .candidates
                     .into_iter()
+                    .filter(|candidate| {
+                        !members.filtered
+                            || matches!(
+                                self.expose_filter_truth(exposure, *candidate),
+                                PredicateTruth::True
+                            )
+                    })
                     .filter_map(|candidate| self.symbol_id(candidate))
-                    .collect(),
-            );
-        }
-        groups
+                    .collect()
+            })
+            .collect()
     }
 
     /// The visible members of a Namespace: its public owned members (an unauthored visibility is
@@ -6714,6 +6717,43 @@ fn published_guard(guard: crate::diagram_query::DiagramSuccessionGuard) -> Publi
     match guard {
         Guard::Condition(text) => PublishedGuard::Condition(text),
         Guard::Else => PublishedGuard::Else,
+    }
+}
+
+/// What one `expose` names before any filter; see `SemanticModel::exposure_members`.
+pub(crate) struct ExposureMembers {
+    pub(crate) target: ExposureTarget,
+    pub(crate) wildcard: bool,
+    pub(crate) recursive: bool,
+    /// The expose carries a bracketed filter condition.
+    pub(crate) filtered: bool,
+    /// The namespace whose members a `::*` or `::**` expose contributes.
+    pub(crate) namespace: Option<DeclarationId>,
+    pub(crate) candidates: std::collections::BTreeSet<DeclarationId>,
+}
+
+/// The settled target of one `expose`.
+pub(crate) enum ExposureTarget {
+    Resolved(DeclarationId),
+    Ambiguous(Box<[SymbolId]>),
+    Unresolved,
+    Unsupported,
+}
+
+fn exposure_obstacle(candidate: SymbolId, obstacle: ViewSelectionObstacle) -> ViewExposureObstacle {
+    match obstacle {
+        ViewSelectionObstacle::UnresolvedPredicate => {
+            ViewExposureObstacle::FilterUnresolved { candidate }
+        }
+        ViewSelectionObstacle::AmbiguousPredicate(predicates) => {
+            ViewExposureObstacle::FilterAmbiguous {
+                candidate,
+                predicates,
+            }
+        }
+        ViewSelectionObstacle::UnsupportedPredicate => {
+            ViewExposureObstacle::FilterUnsupported { candidate }
+        }
     }
 }
 
