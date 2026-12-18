@@ -1,0 +1,121 @@
+# Fork-only workflow: differential conformance against the OMG pilot implementation.
+# See conformance/README.md. Upstream CI (ci.yml) keeps running unchanged next to this.
+name: Conformance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly: proves the committed oracle is still reproducible from the pinned pilot.
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  spec42-vs-oracle:
+    name: Conformance ratchet
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - uses: ./.github/actions/prepare-rust-ci
+
+      - name: Restore conformance inputs
+        uses: actions/cache@v5
+        with:
+          path: |
+            .cache/conformance/pilot-repo
+          key: conformance-inputs-${{ hashFiles('conformance/sources.json') }}
+
+      - name: Fetch pinned pilot corpora
+        run: python3 conformance/conformance.py fetch --corpora-only
+
+      - name: Build Spec42 (release)
+        run: cargo build --release --locked -p server
+
+      - name: Run Spec42 on the suites
+        run: python3 conformance/conformance.py run
+
+      - name: Compare with the pilot oracle
+        run: |
+          python3 conformance/conformance.py compare
+          cat target/conformance/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ratchet - no divergence outside the baseline
+        run: python3 conformance/conformance.py check
+
+      - name: Guard - the baseline must not grow
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          ALLOW: ${{ contains(github.event.pull_request.labels.*.name, 'conformance-regression-accepted') }}
+        run: |
+          mkdir -p target/conformance/base-baseline
+          for f in $(git ls-tree --name-only "$BASE_SHA" conformance/baseline/ 2>/dev/null); do
+            git show "$BASE_SHA:$f" > "target/conformance/base-baseline/$(basename "$f")"
+          done
+          extra=()
+          if [ "$ALLOW" = "true" ]; then extra=(--allow-regression); fi
+          python3 conformance/conformance.py guard target/conformance/base-baseline conformance/baseline "${extra[@]}"
+
+      - name: Upload conformance report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: conformance-report
+          path: |
+            target/conformance/report.json
+            target/conformance/report.md
+            target/conformance/spec42/
+
+  oracle-reproducible:
+    name: Pilot oracle is reproducible
+    if: github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Detect oracle input changes
+        id: changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          if git diff --quiet "$BASE_SHA" HEAD -- conformance/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-java@v5
+        if: github.event_name != 'pull_request' || steps.changes.outputs.changed == 'true'
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Restore pilot download
+        if: github.event_name != 'pull_request' || steps.changes.outputs.changed == 'true'
+        uses: actions/cache@v5
+        with:
+          # The pilot (EPL-2.0) is downloaded from conda-forge at a pinned sha256 and cached;
+          # it is never committed to this repository.
+          path: |
+            .cache/conformance/pilot
+            .cache/conformance/pilot-repo
+          key: conformance-pilot-${{ hashFiles('conformance/sources.json') }}
+
+      - name: Regenerate the oracle and require no change
+        if: github.event_name != 'pull_request' || steps.changes.outputs.changed == 'true'
+        run: |
+          python3 conformance/conformance.py fetch
+          python3 conformance/conformance.py oracle --suite omg-corpus --suite xpect
+          git diff --exit-code -- conformance/oracle

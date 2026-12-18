@@ -1,0 +1,89 @@
+# Fork do Spec42 (ChristianCFranca/spec42)
+
+Fork de [elan8/spec42](https://github.com/elan8/spec42) (MIT) para uma ferramenta SysML v2 com
+camada de vistas própria e fiel à spec. O pilot da OMG entra só como oráculo de testes.
+Este arquivo é a porta de entrada do fork; o resto do repositório segue as regras do upstream
+(`AGENTS.md`, `design.md`, `DEVELOPMENT.md`).
+
+## Regra número 1
+
+**Nenhum PR aumenta divergência contra o pilot.** O workflow `Conformance` compara cada PR com a
+linha de base versionada em `conformance/baseline/` e falha se aparecer qualquer divergência nova.
+Detalhes em [`conformance/README.md`](conformance/README.md).
+
+## Branches e remotes
+
+| Nome | O que é |
+|---|---|
+| `origin` | `https://github.com/ChristianCFranca/spec42` (este fork) |
+| `upstream` | `https://github.com/elan8/spec42` |
+| `main` | branch de integração do fork: upstream + patches do fork + suíte de conformidade |
+
+Configurar uma vez:
+
+    git remote add upstream https://github.com/elan8/spec42.git
+    git fetch upstream
+
+## O que o fork tem a mais que o upstream
+
+Base: `upstream/main` 94f1738 (v0.65.1, 2026-12-14).
+
+1. Patches do Christian (antes distribuídos como diff, na extensão SysML Vistas 0.4–0.6):
+   - matrizes: renderings `labelsByName`/`labelsById`/`labelsByIdAndName` e `axesByExpose` na
+     biblioteca `Spec42ViewRenderings` (versão 1.0.1); `filter` e `expose X::**[...]` avaliam
+     valores de metadado (`==`, `!=`, `<`, `<=`, `>`, `>=`, `and`/`or`/`not`, feature booleana);
+   - compartimentos: todo elemento fechado lista membros em compartimentos (subject, actors,
+     stakeholders, allocations, use cases, views, metadata...);
+   - bindings: `bind` e feature value por referência desenhados como linha com `=`
+     (8.2.3.13/8.2.3.17), também na action flow.
+2. `conformance/`: suíte diferencial contra o pilot 0.64.0 e o ratchet no CI.
+3. `.github/workflows/conformance.yml`.
+
+Arquivos do upstream tocados pelos patches (onde o sync pode conflitar): `diagram_draw`
+(action_flow, behavior_common, catalog, ibd_edges, layout, ortho_route, prepare, sysml_node),
+`diagram_product`, `generator_api/model.rs`, `generator_protocol`, `sysml_contract/diagram.rs`,
+`sysml_query/resolved_slice.rs` e, no núcleo, `sysml_resolution` (`diagram_query.rs`,
+`evaluate/classify.rs`, `lower/{constraints,facts,mod}.rs`, `check/expression.rs`,
+`index/elements.rs`, `model/{query/mod,render}.rs`, `model/resolver/details.rs`, `lib.rs`), mais
+`config/libraries/renderings.json` e `libraries/diagram-renderings/`.
+
+## Sincronizar com o upstream
+
+`main` é compartilhado por várias frentes em paralelo, então o sync é por **merge** num branch
+próprio, nunca por rebase de `main` (rebase reescreveria commits em que outros PRs se apoiam).
+
+    git fetch upstream origin
+    git switch -c sync/upstream-AAAA-MM-DD origin/main
+    git merge --no-ff upstream/main
+    # resolver conflitos; os prováveis estão na lista acima
+    bash scripts/fetch-stdlib-bundle.sh && bash scripts/fetch-kpar-libraries-bundle.sh
+    cargo build --release -p server
+    python3 conformance/conformance.py run && python3 conformance/conformance.py compare
+    python3 conformance/conformance.py check
+    git push -u origin sync/upstream-AAAA-MM-DD    # e abrir PR para main
+
+Se o upstream melhorar algo, o `check` avisa as divergências que sumiram: rode
+`conformance.py baseline` e faça commit da linha de base nova no mesmo PR. Se o upstream piorar
+algo, o PR de sync é o único que pode levar o rótulo `conformance-regression-accepted`, e a
+descrição precisa listar cada divergência nova e o plano para ela.
+
+Frequência sugerida: a cada release do upstream ou a cada duas semanas. O upstream faz ~250
+commits por mês; quanto mais tempo sem sync, maior o conflito.
+
+## Como trabalhar no fork
+
+- Um PR por frente da Fase 1 (veja [`planning/FORK_PHASE_1.md`](planning/FORK_PHASE_1.md)),
+  sempre contra `main` deste fork, nunca contra o upstream.
+- Antes do PR: `scripts/minici.sh` (regra do upstream) e a sequência `run`/`compare`/`check`.
+- Uma melhoria só conta depois de gravada: rode `baseline` e faça commit de
+  `conformance/baseline/*.json` no mesmo PR. Se dois PRs mexerem na linha de base, o segundo
+  regenera a dele depois do merge do primeiro (não edite o JSON à mão).
+- Mudança que o upstream aceitaria (correção de núcleo pequena e geral) também vira PR/issue no
+  `elan8/spec42`, para diminuir a distância do fork.
+- Commits com efeito visível levam o trailer `Changelog:` (regra do `AGENTS.md`).
+
+## Licenças
+
+Spec42 e parser: MIT (manter o aviso de copyright). elkrs: Apache-2.0. Biblioteca padrão
+embutida: LGPL-3.0. Pilot: EPL-2.0, só baixado e executado como oráculo, nunca versionado nem
+traduzido para Rust.
