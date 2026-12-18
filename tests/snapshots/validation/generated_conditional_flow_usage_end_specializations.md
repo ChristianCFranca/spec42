@@ -32,6 +32,24 @@ package FlowUsageEndSpecializations {
 (fixture-diagnostics
   (document "memory://snapshot/generated_conditional_flow_usage_end_specializations.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 4 8) (end 4 35))
+      )
+      (diagnostic
+        (severity warning)
+        (code "flow_end_not_identified")
+        (source "semantic")
+        (range (start 4 18) (end 4 24))
+      )
+      (diagnostic
+        (severity warning)
+        (code "flow_end_not_identified")
+        (source "semantic")
+        (range (start 4 28) (end 4 34))
+      )
     )
   )
 )

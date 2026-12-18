@@ -329,7 +329,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.declaration_diagnostic(
                 connector,
                 DiagnosticCode::ConnectorRelatedFeaturesInsufficient,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         }
 

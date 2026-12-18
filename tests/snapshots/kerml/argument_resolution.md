@@ -28,12 +28,6 @@ package ArgumentResolutionBug {
 (fixture-diagnostics
   (document "memory://snapshot/argument_resolution.md"
     (diagnostics
-      (diagnostic
-        (severity warning)
-        (code "unresolved_reference")
-        (source "semantic")
-        (range (start 14 18) (end 14 21))
-      )
     )
   )
 )
@@ -73,7 +67,7 @@ package ArgumentResolutionBug {
       (outcome (status resolved) (target (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::C::b")))))
     (reference (id (source (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind class-def) (name "C")) (anonymous (kind kerml-connector) (ordinal 0)) (named (kind kerml-feature) (name "a"))))) (kind connectorEnd) (ordinal 0))
       (authored-target "a::x")
-      (outcome (status unresolved)))
+      (outcome (status resolved) (target (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::A::x")))))
     (reference (id (source (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::C::a"))) (kind featureTyping) (ordinal 0))
       (authored-target "A")
       (outcome (status resolved) (target (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::A")))))
@@ -86,6 +80,7 @@ package ArgumentResolutionBug {
     (relationship (kind expressionOperand) (source (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind kerml-behavior) (name "B")) (anonymous (kind kerml-feature) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0))))) (target (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::A::x"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind kerml-behavior) (name "B")) (anonymous (kind kerml-feature) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0))))) (kind expressionOperand) (ordinal 0)))
     (relationship (kind invocationCallee) (source (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind kerml-behavior) (name "B")) (anonymous (kind kerml-feature) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0))))) (target (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::A"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind kerml-behavior) (name "B")) (anonymous (kind kerml-feature) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0))))) (kind invocationCallee) (ordinal 0)))
     (relationship (kind connectorEnd) (source (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind class-def) (name "C")) (anonymous (kind kerml-connector) (ordinal 0))))) (target (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::C::b"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind class-def) (name "C")) (anonymous (kind kerml-connector) (ordinal 0))))) (kind connectorEnd) (ordinal 0)))
+    (relationship (kind connectorEnd) (source (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind class-def) (name "C")) (anonymous (kind kerml-connector) (ordinal 0)) (named (kind kerml-feature) (name "a"))))) (target (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::A::x"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind class-def) (name "C")) (anonymous (kind kerml-connector) (ordinal 0)) (named (kind kerml-feature) (name "a"))))) (kind connectorEnd) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::C::a"))) (target (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::A"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::C::a"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::C::b"))) (target (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::B"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::C::b"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::A::x"))) (target (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::A"))) (provenance implied))
@@ -173,7 +168,7 @@ package ArgumentResolutionBug {
 # CONNECTIONS
 ~~~sexpr
 (connections
-  (connector (id (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind class-def) (name "C")) (anonymous (kind kerml-connector) (ordinal 0))))) (kind connection) (end (name (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind class-def) (name "C")) (anonymous (kind kerml-connector) (ordinal 0)) (named (kind kerml-feature) (name "a"))))) (feature-chain (root (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind class-def) (name "C")) (anonymous (kind kerml-connector) (ordinal 0)) (named (kind kerml-feature) (name "a"))))) (terminal unresolved) (path (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind class-def) (name "C")) (anonymous (kind kerml-connector) (ordinal 0)) (named (kind kerml-feature) (name "a")))) unresolved) "a::x")) (end bare (feature (resolved (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::C::b"))))))
+  (connector (id (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind class-def) (name "C")) (anonymous (kind kerml-connector) (ordinal 0))))) (kind connection) (end (name (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind class-def) (name "C")) (anonymous (kind kerml-connector) (ordinal 0)) (named (kind kerml-feature) (name "a"))))) (feature-chain (root (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::C::a"))) (terminal (resolved (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::A::x")))) (path (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::C::a")) (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::A::x"))) "a::x")) (end bare (feature (resolved (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::C::b"))))))
 )
 ~~~
 # NAVIGATION
@@ -201,7 +196,7 @@ package ArgumentResolutionBug {
   )
   (query (document "memory://snapshot/argument_resolution.md") (range (start 14 18) (end 14 21)) (probe (position 14 18))
     (reference (id (source (node (document "memory://snapshot/argument_resolution.md") (path (named (kind package) (name "ArgumentResolutionBug")) (named (kind class-def) (name "C")) (anonymous (kind kerml-connector) (ordinal 0)) (named (kind kerml-feature) (name "a"))))) (kind connectorEnd) (ordinal 0) (authored-target "a::x")
-      (outcome (status unresolved)))
+      (outcome (status resolved) (target (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::A::x")))))
     )
   )
   (query (document "memory://snapshot/argument_resolution.md") (range (start 11 14) (end 11 15)) (probe (position 11 14))

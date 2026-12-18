@@ -69,6 +69,8 @@ impl<D> SemanticModel<D> {
         document: DocumentIdx,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
+        let variant_members =
+            crate::resolve::usage_composition::variant_member_flags(&self.storage)?;
         for (index, reference) in self.storage.references.iter().enumerate() {
             if !END_REFERENCE_KINDS.contains(&reference.kind) {
                 continue;
@@ -131,6 +133,23 @@ impl<D> SemanticModel<D> {
                 || self.types.featuring_types(related).is_empty()
             {
                 // A feature with no featuring type is featured within anything.
+                continue;
+            }
+            if variant_members
+                .get(related.index())
+                .copied()
+                .unwrap_or(false)
+                && crate::resolve::usage_composition::expected_featuring_type(
+                    &self.storage,
+                    &variant_members,
+                    related,
+                )
+                .is_none()
+            {
+                // A variant of a variation definition, such as an enumerated value `E::e1`, is
+                // owned through a VariantMembership rather than a FeatureMembership, so the
+                // Pilot gives it no featuring type and it is accessible from anywhere. The
+                // implied TypeFeaturing the model records for it is not consulted here.
                 continue;
             }
             match self.can_access(&end_featuring, related) {
@@ -203,6 +222,9 @@ impl<D> SemanticModel<D> {
         if reference.chaining_feature_ends.len() < 2 {
             return self.settled_target(id);
         }
+        // A chain that does not resolve as a whole names no feature; its root alone is no
+        // evidence about the relatedFeature the author meant.
+        self.settled_target(id)?;
         let path = self.resolution.member_access_paths.get(&id)?;
         let first = *reference.chaining_feature_ends.first()?;
         match path.get(first as usize)? {

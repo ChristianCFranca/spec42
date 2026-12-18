@@ -1017,8 +1017,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "connector_related_features_insufficient",
-        severity: "warning",
-        meaning: "A concrete KerML connector relates fewer than two features through its ends' reference subsettings (KerML validateConnectorRelatedFeatures).",
+        severity: "error",
+        meaning: "A concrete connector, connection, interface or flow relates fewer than two features through its ends (KerML validateConnectorRelatedFeatures).",
         typical_fix: "Give the connector at least two ends that reference features, e.g. `end feature e ::> a;`, or mark it `abstract`.",
         editor_quick_fixes: None,
     },

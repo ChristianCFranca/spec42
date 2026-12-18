@@ -85,6 +85,24 @@ package Kernel {
 (fixture-diagnostics
   (document "memory://snapshot/kerml_kernel_feature_expression_derived_facts.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 26 8) (end 26 43))
+      )
+      (diagnostic
+        (severity warning)
+        (code "flow_end_not_identified")
+        (source "semantic")
+        (range (start 26 27) (end 26 33))
+      )
+      (diagnostic
+        (severity warning)
+        (code "flow_end_not_identified")
+        (source "semantic")
+        (range (start 26 37) (end 26 42))
+      )
     )
   )
 )

@@ -38,6 +38,12 @@ const CONNECTION_END_REFERENCE_KINDS: &[ReferenceKind] = &[
     ReferenceKind::References,
 ];
 
+/// The references a connection usage names its bare or dotted ends with (`connect a to b.c`).
+const CONNECTION_USAGE_END_REFERENCE_KINDS: &[ReferenceKind] = &[
+    ReferenceKind::ConnectorEnd,
+    ReferenceKind::MemberAccessOperand,
+];
+
 impl<D> SemanticModel<D> {
     /// Appends the SysML connection-end diagnostics for `declared`.
     pub(crate) fn collect_connection_end_rules(
@@ -186,9 +192,11 @@ impl<D> SemanticModel<D> {
         if facts.modifiers.effectively_abstract(kind) || self.contains_recovery(usage)? {
             return Ok(());
         }
-        // Every authored end reference, bare or on a declared end, and whether each settled.
+        // Every authored end reference, bare or on a declared end, and whether each settled. A
+        // `References` reference on the usage itself is its own reference subsetting
+        // (`connection c references base;`), not an end.
         let mut ends: Vec<Option<bool>> = self
-            .authored_references(usage, CONNECTION_END_REFERENCE_KINDS)
+            .authored_references(usage, CONNECTION_USAGE_END_REFERENCE_KINDS)
             .into_iter()
             .map(|(reference, _)| Some(self.settled_target(reference).is_some()))
             .collect();
