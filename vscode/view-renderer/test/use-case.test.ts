@@ -81,7 +81,8 @@ describe("use case notation", () => {
 
   it("keeps an included use case's subject and actors in its compartments", () => {
     const pay = nodeNamed("pay", "use-case-rental", "rent");
-    expect(pay.compartments.map((compartment) => compartment.title)).toEqual(["subject", "actors", "actors"]);
+    // The inherited actor (provider) is shown on PayRental, which the view draws (General View rule).
+    expect(pay.compartments.map((compartment) => compartment.title)).toEqual(["subject", "actors"]);
     const input = fixture("use-case-rental");
     const nodes = input.product.projection.nodes;
     const drawn = new Set([...walkNodes(scene("use-case-rental").nodes)].map((node) => node.ref?.node));

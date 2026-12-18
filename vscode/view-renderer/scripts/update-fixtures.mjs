@@ -22,6 +22,8 @@ const FIXTURES = [
   ["filters-mandatory", "vscode/view-renderer/test/models/filters", "Filters::mandatory"],
   ["filters-unknown", "vscode/view-renderer/test/models/filters", "Filters::unknown"],
   ["kettle-requirements", "vscode/view-renderer/test/models/requirements", "KettleRequirements::requirements"],
+  ["general-structure", "vscode/view-renderer/test/models/general", "General::structure"],
+  ["general-packages", "vscode/view-renderer/test/models/general", "General::fleet"],
 ];
 
 const repositoryUri = pathToFileURL(root).href;

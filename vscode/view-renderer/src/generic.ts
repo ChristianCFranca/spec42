@@ -268,14 +268,20 @@ export function genericContent(context: BuildContext, options: GenericOptions): 
     if (decorated) sceneEdges.push(decorated);
   });
 
-  // An exposed relationship element (a connection, a derivation) that is drawn as an edge is not
-  // also drawn as a box, as for nested ones above. Without a drawn edge it keeps its box.
-  const drawnAsEdge = new Set(sceneEdges.map((edge) => edge.ref?.node).filter((origin) => origin !== undefined && edgeElements.has(origin)));
-  const asBoxes = sceneNodes.filter((node) => !drawnAsEdge.has(node.ref?.node as number));
-  const removed = new Set(
-    [...walkNodes(sceneNodes.filter((node) => !asBoxes.includes(node)))].flatMap((node) => [node.id, ...node.ports.map((port) => port.id)]),
-  );
-  const edgesKept = sceneEdges.filter((edge) => !removed.has(edge.source) && !removed.has(edge.target));
+  return withoutBoxesDrawnAsEdges({ nodes: sceneNodes, edges: sceneEdges, layoutOptions: {}, notices: [] }, edgeElements);
+}
 
-  return { nodes: asBoxes, edges: edgesKept, layoutOptions: {}, notices: [] };
+/**
+ * An exposed relationship element (a connection, a derivation) that is drawn as an edge is not
+ * also drawn as a box, as for nested ones. Without a drawn edge it keeps its box.
+ * `edgeElements` is `edgeElementNodes` of the product's edges.
+ */
+export function withoutBoxesDrawnAsEdges(content: SceneContent, edgeElements: ReadonlySet<number>): SceneContent {
+  const drawnAsEdge = new Set(content.edges.map((edge) => edge.ref?.node).filter((origin) => origin !== undefined && edgeElements.has(origin)));
+  const kept = content.nodes.filter((node) => node.ref?.node === undefined || !drawnAsEdge.has(node.ref.node));
+  if (kept.length === content.nodes.length) return content;
+  const removed = new Set(
+    [...walkNodes(content.nodes.filter((node) => !kept.includes(node)))].flatMap((node) => [node.id, ...node.ports.map((port) => port.id)]),
+  );
+  return { ...content, nodes: kept, edges: content.edges.filter((edge) => !removed.has(edge.source) && !removed.has(edge.target)) };
 }
