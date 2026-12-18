@@ -11,6 +11,13 @@ on:
     # Weekly: proves the committed oracle is still reproducible from the pinned pilot.
     - cron: "17 4 * * 1"
 
+# Fork: a new push to a PR cancels that PR's older Conformance run, so runners only work on the
+# latest commit. Runs on main, schedules and manual runs each get their own group, so they are
+# never cancelled or queued behind each other.
+concurrency:
+  group: conformance-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
