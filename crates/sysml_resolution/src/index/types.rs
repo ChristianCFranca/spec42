@@ -458,6 +458,7 @@ impl TypeIndex {
         let mut direct_types = Vec::new();
         let mut direct_featuring = Vec::new();
         let mut chaining = Vec::new();
+        let mut first_chaining = Vec::new();
         let mut supertypes = Vec::new();
         let mut ordered_edges = Vec::new();
         let mut subtypes = Vec::new();
@@ -476,7 +477,7 @@ impl TypeIndex {
             if kind == ReferenceKind::TypeFeaturing {
                 direct_featuring.push((source, (target, provenance)));
             }
-            if kind == ReferenceKind::FeatureChaining {
+            if kind == ReferenceKind::FeatureChaining && provenance == FactProvenance::Implied {
                 chaining.push((source, (target, provenance)));
             }
         };
@@ -492,6 +493,24 @@ impl TypeIndex {
                     FactProvenance::Authored,
                 );
             }
+            // `chains things.that` is one dotted reference whose outcome is its last hop. KerML
+            // derives a chained Feature's featuring types from its *first* chainingFeature, which
+            // is the hop `member_access_paths` recorded at the end of the first chaining feature.
+            if reference.kind == ReferenceKind::FeatureChaining {
+                let first = if reference.flags.dotted && reference.chaining_feature_ends.len() > 1 {
+                    resolution.member_access_paths.get(&id).and_then(|path| {
+                        reference
+                            .chaining_feature_ends
+                            .first()
+                            .and_then(|end| path.get(*end as usize).copied())
+                    })
+                } else {
+                    resolution.outcome(id)
+                };
+                if let Some(ResolutionStatus::Resolved(first)) = first {
+                    first_chaining.push((reference.source, (first, FactProvenance::Authored)));
+                }
+            }
         }
         for relationship in resolution.implied_relationships.iter() {
             edge(
@@ -504,6 +523,7 @@ impl TypeIndex {
 
         let direct_types = Rows::build(count, direct_types)?;
         let direct_featuring = Rows::build(count, direct_featuring)?;
+        chaining.extend(first_chaining);
         let chaining = Rows::build(count, chaining)?;
         let supertypes = Rows::build(count, supertypes)?;
         let ordered_generals =
