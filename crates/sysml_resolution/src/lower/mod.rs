@@ -1359,6 +1359,17 @@ impl SemanticModelBuilder {
                     [only] => collect(&only.expression, chain, casts, operator_base),
                     _ => false,
                 },
+                // `(as Safety).isMandatory`: a cast whose operand is omitted is a cast of `self`
+                // (KerML 8.2.5.8.2, `SelfReferenceExpression`), so it can only root a chain. The
+                // first member is then looked up in the cast type, as for `(x as T).f`.
+                Expression::TypeCheck {
+                    kind: TypeCheckKind::As,
+                    operand: None,
+                    type_name,
+                } if chain.is_empty() && operator_base.is_none() => {
+                    casts.push((0, *type_name));
+                    true
+                }
                 Expression::TypeCheck {
                     kind,
                     operand: Some(operand),

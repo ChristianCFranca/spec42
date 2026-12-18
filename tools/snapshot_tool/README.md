@@ -410,6 +410,25 @@ may be any Namespace, so `expose vehicle::*` on a part usage exposes its feature
 member. Inherited memberships are not expanded. Results are deduplicated and ordered by canonical
 symbol identity before the view's effective filter conditions are applied.
 
+`view-filter-operand` reads the typed view specification (`InspectionQueries::view_specification`)
+that feeds the same derivation: each expose with its target and pre-filter members, and every
+filter condition that applies, with its origin (`view`, `inherited` from a view definition or
+specialized view, or `expose` for a bracketed condition). A `resolved` assertion requires a
+condition of that origin to read `feature` of metadata definition `metadata` on each candidate,
+whether written `(as Safety).isMandatory` or `Safety::isMandatory`; `absent` requires that none
+does; `unresolved`, without `metadata` and `feature`, requires a name in those conditions that did
+not settle:
+
+```sexpr
+(view-filter-operand
+  (rule_id "sysml-2.0:8.3.26.11:deriveViewUsageExposedElement")
+  (source "Model::open")
+  (origin expose)
+  (metadata "Model::StatusInfo")
+  (feature "Model::StatusInfo::status")
+  (outcome resolved))
+```
+
 `outcome` is one of `resolved`, `unresolved`, `ambiguous`, `unsupported`, `absent`, or
 `incomplete`; no outcome is inferred from diagnostic text. A typed blocker whose diagnostic or
 semantic expectation starts passing is `stale` and fails, requiring `blocked_by` and eventually

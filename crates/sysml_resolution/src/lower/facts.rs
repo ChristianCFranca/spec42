@@ -1452,9 +1452,11 @@ pub(crate) enum FilterOperand {
     Integer(i64),
     Real(f64),
     String(Box<str>),
-    /// A qualified name or feature chain, by its decoded segments and the span of the
-    /// expression-operand reference lowered for it.
-    Path(Box<[Box<str>]>, Span),
+    /// A name, feature chain or member access, by the kind and span of the one reference the
+    /// filter lowering records for it on the condition's owner: `ExpressionOperand` for a
+    /// qualified name or `::`/`.` chain written as one reference, `MemberAccessOperand` for a
+    /// member access whose root is not a plain name, such as `(as Safety).isMandatory`.
+    Reference(ReferenceKind, Span),
 }
 
 /// One authored invocation, paired with the callee reference that names what it invokes.
