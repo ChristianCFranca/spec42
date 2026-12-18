@@ -1240,9 +1240,12 @@ fn metadata_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<AttributeB
             return Ok((next, node_from_to(start, next, elem)));
         }
     }
+    // `metadata M;` is the `MetadataUsage` spelling of an `AnnotatingElement`, a
+    // `DefinitionElement` every definition body admits (MetadataTest.sysml `metadata def M {
+    // metadata M; }`), so this body takes the `metadata`-keyword arm too.
     let (input, elem) = alt((
         map(
-            crate::parser::body::annotating_member,
+            crate::parser::body::attribute_annotating_member,
             AttributeBodyElement::Annotating,
         ),
         map(attribute_def, AttributeBodyElement::AttributeDef),
