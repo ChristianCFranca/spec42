@@ -1,0 +1,1538 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     8,
+     17,
+     8,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     9,
+     16,
+     9,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     9,
+     23,
+     9,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     10,
+     14,
+     10,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     10,
+     22,
+     10,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     17,
+     17,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     16,
+     18,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     23,
+     18,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     14,
+     19,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     22,
+     19,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     14,
+     20,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     25,
+     20,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     16,
+     24,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     23,
+     24,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     14,
+     25,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     22,
+     25,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     13,
+     33,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     23,
+     33,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     36,
+     13,
+     36,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     36,
+     20,
+     36,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     16,
+     37,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     25,
+     38,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     31,
+     38,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     39,
+     20,
+     39,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     12,
+     40,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     22,
+     40,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     16,
+     42,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     9,
+     45,
+     15
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::Dock"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::PayRental"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::PayRental::dock"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::PayRental::provider"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::PayRental::rider"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::PaymentProvider"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::ReleaseBike"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::ReleaseBike::dock"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::ReleaseBike::rider"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::RentBike"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::RentBike::dock"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::RentBike::rider"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::Rider"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::release"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::rent"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::rent::dock"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::rent::pay"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::rent::pay::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::rent::pay::dock"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::rental"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 24,
+    "ownerQualifiedName": "BikeRental::rent::pay",
+    "metaclass": "PartUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "case-subject",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 48
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "case-actor",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "case-actor",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "typing",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "typing",
+    "ordinal": 56
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "case-actor",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "typing",
+    "ordinal": 51
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "case-subject",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 30
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "case-actor",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 33
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "case-subject",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "typing",
+    "ordinal": 39
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "case-actor",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "case-actor",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "typing",
+    "ordinal": 23
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "typing",
+    "ordinal": 42
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "typing",
+    "ordinal": 28
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "include-use-case",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "include-use-case",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "includeUseCase",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "typing",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "typing",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "case-subject",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "typing",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "typing",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "case-actor",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "redefinition",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "redefinition",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 18,
+    "relationshipKind": "case-subject",
+    "ordinal": 8
+   }
+  ],
+  "selectedView": {
+   "reference": 19,
+   "kind": "general-view",
+   "name": "rental",
+   "source": 27
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    3,
+    7,
+    14
+   ],
+   "nodes": [
+    {
+     "reference": 9,
+     "presentationKey": "p:caee588e5dab406534852d20055078b1ac1be96745c70a6d57975728e226258c",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "RentBike",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        2
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "The rider rides away on an unlocked bike, and the rental is\ncharged to the rider's account when the bike is returned to\nany dock of the network."
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:f5db700ce1574b304c9fa8621c8106e3e8869553cf9787401c064537d0b051e9",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "rider",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 12,
+        "label": "Rider"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:0d8bc8375a818b45e77449e3a38f252c6af4ba5e289821db096e7fe0c299fac7",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "dock",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Dock"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:c09f7f6711e3c3a62732e74ca3307a53ad2d3b8d101383455232da1414bdd2bc",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "PayRental",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 5,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "direct",
+       "members": [
+        4,
+        5
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "The rental is paid."
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:0981b75dec9b305f025f1aee091cf84237d832125807d143213af6c8246319ff",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "rider",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 12,
+        "label": "Rider"
+       }
+      ]
+     },
+     "owner": 3,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:a38c1a1fa0d513fba2b1df5df1eda8f42e912d1e98283a378fbeca6204ca48c4",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "provider",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 5,
+        "label": "PaymentProvider"
+       }
+      ]
+     },
+     "owner": 3,
+     "source": 10,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:4b1d73eb8817d5b292472b3ba39fd5fa95fba2fc39af98310d1d9b88dfb372ad",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "dock",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Dock"
+       }
+      ]
+     },
+     "owner": 3,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:df7291fdde843195034537cd4784bf0df5898adaf38346e6a941e1b7020bec82",
+     "metaclass": "UseCaseUsage",
+     "notationRole": "usage",
+     "name": "rent",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 9,
+        "label": "RentBike"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 18,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        9
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "inherited",
+       "members": [
+        8
+       ]
+      },
+      {
+       "kind": "use-cases",
+       "provenance": "direct",
+       "members": [
+        10
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:5587801b2c8b9f58e464bf50cd21edd7d4d3323361af1d1416da7413ee4beb80",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "rider",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 12,
+        "label": "Rider"
+       }
+      ]
+     },
+     "owner": 7,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 15,
+     "presentationKey": "p:b5c2cc6dce861e9e89f8b55af543cf04d20980c2b0fb05d400b1f24f6a140ea1",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "dock",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 20,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:fc312d0956cb362c27e836f98b7925469e26414982b0a219bcdbc5c1f999e78d",
+     "metaclass": "UseCaseUsage",
+     "notationRole": "usage",
+     "name": "pay",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "PayRental"
+       }
+      ]
+     },
+     "owner": 7,
+     "source": 21,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        13
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "direct",
+       "members": [
+        12
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "inherited",
+       "members": [
+        11
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:96416ac336f18ad8bd2f771f58ae894af96030af8961632671c2f24801a70719",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "provider",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 5,
+        "label": "PaymentProvider"
+       }
+      ]
+     },
+     "owner": 10,
+     "source": 10,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 20,
+     "presentationKey": "p:34677aa88eeb8767147c8a89f6736f7d0c6d92dd3dc1d06b9e841c5d1c944778",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "rider",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 10,
+     "source": 24,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:4e10903161801700bfbaed54168998eed6d5028175b76b23ce14288a1befb82b",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "dock",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 10,
+     "source": 23,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:a8c01c044fec867807434a2d1454d6ff11759ef20b96e6351b629c63e6a35378",
+     "metaclass": "UseCaseUsage",
+     "notationRole": "usage",
+     "name": "release",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 6,
+        "label": "ReleaseBike"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 16,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "inherited",
+       "members": [
+        16
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "inherited",
+       "members": [
+        15
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:e430979de7966b14477d50550a50fcd74821d2faa639f45c0b6acca6b6b679ab",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "rider",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 12,
+        "label": "Rider"
+       }
+      ]
+     },
+     "owner": 14,
+     "source": 14,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:fe050917ddf99e5a0a92d605e1569091aea165b64c50aef33254def418582a34",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "dock",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Dock"
+       }
+      ]
+     },
+     "owner": 14,
+     "source": 12,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 43,
+     "source": 7,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 0
+     },
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 42,
+     "source": 7,
+     "kind": "includeUseCase",
+     "target": {
+      "status": "resolved",
+      "node": 14
+     },
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 47,
+     "source": 10,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 50,
+     "source": 12,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "node": 4
+     },
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 25,
+     "source": 11,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 5
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 37,
+     "source": 8,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 12
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 39,
+     "source": 14,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 6
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 30,
+     "source": 16,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 32,
+     "source": 15,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 12
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 34,
+     "source": 2,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 38,
+     "source": 1,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 12
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 22,
+     "source": 6,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 28,
+     "source": 4,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 12
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 26,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 5
+     },
+     "provenance": "authored",
+     "navigation": 11
+    }
+   ],
+   "edges": [
+    {
+     "reference": 40,
+     "source": 7,
+     "target": 14,
+     "origin": 7,
+     "kind": "include-use-case",
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 44,
+     "source": 7,
+     "target": 0,
+     "origin": 7,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 45,
+     "source": 9,
+     "target": 7,
+     "origin": 9,
+     "kind": "case-subject",
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 41,
+     "source": 7,
+     "target": 10,
+     "origin": 10,
+     "kind": "include-use-case",
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 46,
+     "source": 10,
+     "target": 3,
+     "origin": 10,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 48,
+     "source": 12,
+     "target": 10,
+     "origin": 12,
+     "kind": "case-actor",
+     "provenance": "authored",
+     "navigation": 24
+    },
+    {
+     "reference": 49,
+     "source": 12,
+     "target": 4,
+     "origin": 12,
+     "kind": "redefinition",
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 23,
+     "source": 11,
+     "target": 10,
+     "origin": 11,
+     "kind": "case-actor",
+     "provenance": "implied",
+     "navigation": 10
+    },
+    {
+     "reference": 51,
+     "source": 13,
+     "target": 10,
+     "origin": 13,
+     "kind": "case-subject",
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 35,
+     "source": 8,
+     "target": 7,
+     "origin": 8,
+     "kind": "case-actor",
+     "provenance": "implied",
+     "navigation": 3
+    },
+    {
+     "reference": 29,
+     "source": 16,
+     "target": 14,
+     "origin": 16,
+     "kind": "case-subject",
+     "provenance": "implied",
+     "navigation": 12
+    },
+    {
+     "reference": 31,
+     "source": 15,
+     "target": 14,
+     "origin": 15,
+     "kind": "case-actor",
+     "provenance": "implied",
+     "navigation": 14
+    },
+    {
+     "reference": 33,
+     "source": 2,
+     "target": 0,
+     "origin": 2,
+     "kind": "case-subject",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 36,
+     "source": 1,
+     "target": 0,
+     "origin": 1,
+     "kind": "case-actor",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 21,
+     "source": 6,
+     "target": 3,
+     "origin": 6,
+     "kind": "case-subject",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 27,
+     "source": 4,
+     "target": 3,
+     "origin": 4,
+     "kind": "case-actor",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 24,
+     "source": 5,
+     "target": 3,
+     "origin": 5,
+     "kind": "case-actor",
+     "provenance": "authored",
+     "navigation": 10
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     3,
+     7,
+     14
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "rental",
+   "shortName": null,
+   "qualifiedName": "BikeRental::rental",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+    "range": [
+     45,
+     9,
+     45,
+     15
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "RentBike",
+      "shortName": null,
+      "qualifiedName": "BikeRental::RentBike",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "range": [
+        8,
+        17,
+        8,
+        25
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "PayRental",
+      "shortName": null,
+      "qualifiedName": "BikeRental::PayRental",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "range": [
+        17,
+        17,
+        17,
+        26
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "rent",
+      "shortName": null,
+      "qualifiedName": "BikeRental::rent",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "range": [
+        36,
+        13,
+        36,
+        17
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "release",
+      "shortName": null,
+      "qualifiedName": "BikeRental::release",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "range": [
+        33,
+        13,
+        33,
+        20
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 4,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 4
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

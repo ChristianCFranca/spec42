@@ -37,7 +37,16 @@ export interface ElementNotation {
   id: string;
   appliesTo(node: ProductNode, context: BuildContext): boolean;
   decorate(draft: SceneNode, node: ProductNode, index: number, context: BuildContext): SceneNode;
+  /**
+   * Where a member is drawn relative to its owner's box. `beside` draws it as a box of its own
+   * next to its owner, at the owner's level (the shorthand notations that link a parameter to
+   * its node, such as the actors and subject of a use case, 8.2.3.25), instead of nesting it or
+   * listing it in a compartment. Absent or `undefined`: the view kind's depth policy decides.
+   */
+  placement?(node: ProductNode, index: number, context: BuildContext): ElementPlacement | undefined;
 }
+
+export type ElementPlacement = "beside";
 
 /**
  * Decides how one product edge is drawn: its painter style and labels, or `null` to leave it
