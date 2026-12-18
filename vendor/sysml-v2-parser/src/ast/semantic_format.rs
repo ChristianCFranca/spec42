@@ -2185,7 +2185,10 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
     }
 
     fn write_first_statement(&mut self, statement: &super::FirstStmt) -> io::Result<()> {
-        self.writer.write_str("(first (source ")?;
+        self.writer.write_str("(first ")?;
+        // Written only when authored, so existing statements keep their projection.
+        self.write_authored_visibility(&statement.membership)?;
+        self.writer.write_str("(source ")?;
         self.write_expression(&statement.first)?;
         self.writer.write_str(") (target ")?;
         if let Some(target) = &statement.then {
@@ -2205,7 +2208,9 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         &mut self,
         succession: &super::GuardedSuccession,
     ) -> io::Result<()> {
-        self.writer.write_str("(guarded-succession (succession ")?;
+        self.writer.write_str("(guarded-succession ")?;
+        self.write_authored_visibility(&succession.membership)?;
+        self.writer.write_str("(succession ")?;
         if let Some(succession_declaration) = &succession.succession {
             let declaration = &succession_declaration.declaration.value;
             self.writer.write_str("(keyword ")?;
@@ -5883,6 +5888,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 multiplicity,
                 multiplicity_modifiers,
                 references,
+                value,
                 part,
                 body,
                 ..
@@ -5897,6 +5903,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         multiplicity,
                         multiplicity_modifiers,
                         references,
+                        value,
                     )),
                     Some(part),
                     body,
@@ -5916,6 +5923,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 multiplicity,
                 multiplicity_modifiers,
                 references,
+                value,
                 body,
                 ..
             } => {
@@ -5929,6 +5937,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         multiplicity,
                         multiplicity_modifiers,
                         references,
+                        value,
                     )),
                     None,
                     body,
@@ -5937,8 +5946,15 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         };
         self.writer.write_str(") ")?;
         self.write_occurrence_usage_prefix(prefix)?;
-        if let Some((name, short_name, interface_type, multiplicity, modifiers, references)) =
-            declaration
+        if let Some((
+            name,
+            short_name,
+            interface_type,
+            multiplicity,
+            modifiers,
+            references,
+            value,
+        )) = declaration
         {
             self.writer.write_str(" (name ")?;
             self.write_optional_name(name)?;
@@ -5956,6 +5972,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             if !references.is_empty() {
                 self.writer.write_char(' ')?;
                 self.write_single_target_subsettings("references", references)?;
+            }
+            // Written only when present, so interfaces without a value keep their projection.
+            if let Some(value) = value {
+                self.writer.write_str(" (value ")?;
+                self.write_feature_value(&value.value)?;
+                self.writer.write_char(')')?;
             }
         }
         self.writer.write_str(" (part ")?;
@@ -7548,6 +7570,20 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             self.write_extension_keywords(&actor.extension_keywords)?;
         }
         self.writer.write_char(')')?;
+        Ok(())
+    }
+
+    /// `(visibility <kind> <span>) ` for an authored `MemberPrefix`, nothing otherwise.
+    fn write_authored_visibility(&mut self, membership: &super::Membership) -> io::Result<()> {
+        if let Some(visibility) = membership.visibility {
+            write!(
+                self.writer,
+                "(visibility {} ",
+                visibility_name(Some(visibility))
+            )?;
+            write_span(self.writer, &membership.span)?;
+            self.writer.write_str(") ")?;
+        }
         Ok(())
     }
 

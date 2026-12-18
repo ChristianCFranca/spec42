@@ -2328,6 +2328,9 @@ pub enum InterfaceUsage {
         subsets: Option<Node<SubsettingRelationship>>,
         redefines: Option<Node<SubsettingRelationship>>,
         references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
+        /// `InterfaceUsageDeclaration`'s `ValuePart?` before `connect`. Boxed like
+        /// `multiplicity`.
+        value: Option<Box<Node<crate::ast::FeatureValue>>>,
         part: Node<InterfacePart>,
         /// The `InterfaceBody`, delimiters included. Was a `ConnectBody` marker beside a separate
         /// element list -- one body fact in two fields, with no span for either brace.
@@ -2369,6 +2372,9 @@ pub enum InterfaceUsage {
         subsets: Option<Node<SubsettingRelationship>>,
         redefines: Option<Node<SubsettingRelationship>>,
         references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
+        /// `InterfaceUsageDeclaration`'s `ValuePart?`, e.g. `abstract interface i = i1;`
+        /// (InterfaceTest.sysml).
+        value: Option<Box<Node<crate::ast::FeatureValue>>>,
         /// See [`InterfaceUsage::TypedConnect`]'s body.
         body: Body<InterfaceUsageBodyElement>,
     },

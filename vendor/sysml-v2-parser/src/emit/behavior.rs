@@ -1579,6 +1579,7 @@ pub(crate) fn emit_first_stmt(
     path: &str,
     first: &crate::ast::FirstStmt,
 ) -> Result<(), EmitError> {
+    emit_visibility(w, first.membership.visibility);
     if first.succession_name.is_some()
         || first.succession_short_name.is_some()
         || first.succession_type.is_some()
@@ -1629,6 +1630,7 @@ pub(crate) fn emit_guarded_succession(
     path: &str,
     succession: &crate::ast::GuardedSuccession,
 ) -> Result<(), EmitError> {
+    emit_visibility(w, succession.membership.visibility);
     if let Some(declaration) = &succession.succession {
         w.push_str("succession");
         let declaration = &declaration.declaration.value;

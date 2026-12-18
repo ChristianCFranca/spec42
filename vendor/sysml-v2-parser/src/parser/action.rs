@@ -1351,6 +1351,14 @@ fn succession_prefix(input: Input<'_>) -> IResult<Input<'_>, SuccessionPrefix> {
     ))
 }
 
+/// Skip an optional `MemberPrefix` visibility keyword for a lookahead; the production itself
+/// parses it with [`crate::parser::lex::visibility_prefix`].
+fn after_member_visibility(input: Input<'_>) -> Input<'_> {
+    crate::parser::lex::visibility_prefix(input)
+        .and_then(|(rest, _)| ws_and_notes(rest))
+        .map_or(input, |(rest, _)| rest)
+}
+
 /// `GuardedSuccession` is action-body-only and must not be folded into [`FirstStmt`]: its source
 /// is a `FeatureChainMember`, its target is a `TransitionSuccessionMember`, and it owns a required
 /// `if` guard plus a regular `DefinitionBody` (SysML BNF 1180-1185; Pilot 1719-1725).
@@ -1359,6 +1367,7 @@ pub(crate) fn guarded_succession(input: Input<'_>) -> IResult<Input<'_>, Node<Gu
     // leading words follows the trivia, before entering an arena transaction.
     {
         let (cursor, _) = ws_and_notes(input)?;
+        let cursor = after_member_visibility(cursor);
         if !(starts_with_keyword(cursor.fragment(), b"first")
             || starts_with_keyword(cursor.fragment(), b"succession"))
         {
@@ -1373,6 +1382,8 @@ pub(crate) fn guarded_succession(input: Input<'_>) -> IResult<Input<'_>, Node<Gu
 
 fn guarded_succession_inner(input: Input<'_>) -> IResult<Input<'_>, Node<GuardedSuccession>> {
     let start = input;
+    let (input, _) = ws_and_notes(input)?;
+    let (input, (visibility_span, visibility)) = crate::parser::lex::visibility_prefix(input)?;
     let (input, _) = ws_and_notes(input)?;
     let (input, succession) = if starts_with_keyword(input.fragment(), b"succession") {
         let (input, (keyword_span, _)) = with_span(tag(&b"succession"[..])).parse(input)?;
@@ -1417,6 +1428,7 @@ fn guarded_succession_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Guarded
             start,
             input,
             GuardedSuccession {
+                membership: crate::ast::Membership::feature(visibility, visibility_span),
                 succession,
                 first,
                 if_span,
@@ -1435,6 +1447,7 @@ pub(crate) fn first_stmt(input: Input<'_>) -> IResult<Input<'_>, Node<FirstStmt>
     // leading words follows the trivia, before entering an arena transaction.
     {
         let (cursor, _) = crate::parser::lex::ws_and_notes(input)?;
+        let cursor = after_member_visibility(cursor);
         if !(starts_with_keyword(cursor.fragment(), b"first")
             || starts_with_keyword(cursor.fragment(), b"succession"))
         {
@@ -1449,6 +1462,8 @@ pub(crate) fn first_stmt(input: Input<'_>) -> IResult<Input<'_>, Node<FirstStmt>
 
 fn first_stmt_inner(input: Input<'_>) -> IResult<Input<'_>, Node<FirstStmt>> {
     let start = input;
+    let (input, _) = ws_and_notes(input)?;
+    let (input, (visibility_span, visibility)) = crate::parser::lex::visibility_prefix(input)?;
     let (input, _) = ws_and_notes(input)?;
     let (input, succession) = opt(succession_prefix).parse(input)?;
     let (succession_short_name, succession_name, succession_type, succession_multiplicity) =
@@ -1480,6 +1495,7 @@ fn first_stmt_inner(input: Input<'_>) -> IResult<Input<'_>, Node<FirstStmt>> {
             start,
             input,
             FirstStmt {
+                membership: crate::ast::Membership::feature(visibility, visibility_span),
                 succession_name,
                 succession_short_name,
                 succession_type,

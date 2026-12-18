@@ -1192,6 +1192,7 @@ pub(crate) fn emit_interface_usage(
             subsets,
             redefines,
             references,
+            value,
             part,
             body,
         } => {
@@ -1218,6 +1219,9 @@ pub(crate) fn emit_interface_usage(
             emit_single_target_subsettings(w, crate::ast::SubsettingKind::References, references)?;
             if let Some(redefines) = redefines {
                 emit_subsetting_clause(w, &redefines.value)?;
+            }
+            if let Some(value) = value {
+                super::expr::emit_feature_value(w, value)?;
             }
             w.push_char(' ');
             w.push_str("connect ");
@@ -1253,6 +1257,7 @@ pub(crate) fn emit_interface_usage(
             subsets,
             redefines,
             references,
+            value,
             body,
         } => {
             emit_occurrence_usage_prefix(w, path, prefix)?;
@@ -1278,6 +1283,9 @@ pub(crate) fn emit_interface_usage(
             emit_single_target_subsettings(w, crate::ast::SubsettingKind::References, references)?;
             if let Some(redefines) = redefines {
                 emit_subsetting_clause(w, &redefines.value)?;
+            }
+            if let Some(value) = value {
+                super::expr::emit_feature_value(w, value)?;
             }
             if name.is_none()
                 && interface_type.is_none()

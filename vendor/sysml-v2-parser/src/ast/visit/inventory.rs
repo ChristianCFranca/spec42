@@ -4925,7 +4925,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
-                InterfaceUsage::TypedConnect { prefix, name, short_name, interface_type, multiplicity, multiplicity_modifiers, subsets, redefines, references, part, body } => {
+                InterfaceUsage::TypedConnect { prefix, name, short_name, interface_type, multiplicity, multiplicity_modifiers, subsets, redefines, references, value, part, body } => {
                     visitor.visit_occurrence_usage_prefix(prefix);
                     if let Some(inner) = short_name {
                         visitor.visit_declaration_name(inner);
@@ -4948,6 +4948,9 @@ macro_rules! ast_traversal {
                     }
                     if let Some(inner) = redefines {
                         visitor.visit_subsetting_relationship(inner);
+                    }
+                    if let Some(inner) = value {
+                        visitor.visit_feature_value(inner);
                     }
                     visitor.visit_interface_part(part);
                     walk_interface_usage_body(visitor, body);
@@ -4963,7 +4966,7 @@ macro_rules! ast_traversal {
                     visitor.visit_interface_part(part);
                     walk_interface_usage_body(visitor, body);
                 }
-                InterfaceUsage::Declaration { prefix, name, short_name, interface_type, multiplicity, multiplicity_modifiers, subsets, redefines, references, body } => {
+                InterfaceUsage::Declaration { prefix, name, short_name, interface_type, multiplicity, multiplicity_modifiers, subsets, redefines, references, value, body } => {
                     visitor.visit_occurrence_usage_prefix(prefix);
                     if let Some(inner) = short_name {
                         visitor.visit_declaration_name(inner);
@@ -4986,6 +4989,9 @@ macro_rules! ast_traversal {
                     }
                     if let Some(inner) = redefines {
                         visitor.visit_subsetting_relationship(inner);
+                    }
+                    if let Some(inner) = value {
+                        visitor.visit_feature_value(inner);
                     }
                     walk_interface_usage_body(visitor, body);
                 }
@@ -5920,7 +5926,8 @@ macro_rules! ast_traversal {
         pub fn walk_guarded_succession<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<GuardedSuccession>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let GuardedSuccession { succession, first, if_span, guard, then_span, target, body } = &$($mutability)? node.value;
+            let GuardedSuccession { membership, succession, first, if_span, guard, then_span, target, body } = &$($mutability)? node.value;
+            visitor.visit_membership(membership);
             if let Some(declaration) = succession {
                 visitor.visit_span(&$($mutability)? declaration.keyword_span);
                 visitor.visit_usage_declaration(&$($mutability)? declaration.declaration);
@@ -5937,7 +5944,8 @@ macro_rules! ast_traversal {
         pub fn walk_first_stmt<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<FirstStmt>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let FirstStmt { succession_name, succession_short_name, succession_type, succession_multiplicity, first, first_multiplicity, then, then_multiplicity, body } = &$($mutability)? node.value;
+            let FirstStmt { membership, succession_name, succession_short_name, succession_type, succession_multiplicity, first, first_multiplicity, then, then_multiplicity, body } = &$($mutability)? node.value;
+            visitor.visit_membership(membership);
             if let Some(inner) = succession_short_name {
                 visitor.visit_declaration_name(inner);
             }

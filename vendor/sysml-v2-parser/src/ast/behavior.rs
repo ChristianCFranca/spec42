@@ -729,6 +729,10 @@ pub struct FlowUsage {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct FirstStmt {
+    /// `MemberPrefix` visibility, e.g. `private first A3;` (DecisionTest.sysml). Recorded with
+    /// [`MembershipKind::FeatureMembership`](crate::ast::MembershipKind); the initial-node
+    /// marker's plain `Membership` has no distinct kind yet.
+    pub membership: crate::ast::Membership,
     /// Name of the succession itself, e.g. `succession s first a then b;`. `None` when the
     /// bare `first ... then ...` form is used (no `succession` keyword) or the `succession`
     /// prefix is unnamed.
@@ -771,6 +775,9 @@ pub struct GuardedSuccessionDeclaration {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct GuardedSuccession {
+    /// `GuardedSuccessionMember : FeatureMembership = MemberPrefix GuardedSuccession`, e.g.
+    /// `public succession S first A1 if x == 0 then A2;` (DecisionTest.sysml).
+    pub membership: crate::ast::Membership,
     pub succession: Option<GuardedSuccessionDeclaration>,
     pub first: QualifiedReferenceId,
     pub if_span: Span,

@@ -1058,6 +1058,10 @@ fn interface_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InterfaceU
                         nom::combinator::peek(alt((
                             tag(&b";"[..]),
                             tag(&b"{"[..]),
+                            // `ValuePart`: `interface i = i1;` (InterfaceTest.sysml).
+                            tag(&b"="[..]),
+                            tag(&b":="[..]),
+                            tag(&b"default"[..]),
                             tag(&b":>>"[..]),
                             tag(&b":>"[..]),
                             tag(&b"subsets"[..]),
@@ -1099,6 +1103,18 @@ fn interface_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InterfaceU
     let subsets = spec.subsets.map(|(target, _)| target);
     let redefines = spec.redefines;
     let references = spec.references;
+    // `InterfaceUsageDeclaration = UsageDeclaration ValuePart? ( 'connect' InterfacePart )?`:
+    // only a declared usage has a `ValuePart`.
+    let (input, value) = if declared {
+        opt(preceded(
+            ws_and_notes,
+            crate::parser::feature_value::feature_value_part,
+        ))
+        .parse(input)?
+    } else {
+        (input, None)
+    };
+    let value = value.map(Box::new);
     let (input, _) = ws_and_notes(input)?;
     if input.fragment().starts_with(b"connect") {
         let (input, _) = tag(&b"connect"[..]).parse(input)?;
@@ -1120,6 +1136,7 @@ fn interface_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InterfaceU
                     subsets,
                     redefines,
                     references,
+                    value,
                     part,
                     body,
                 },
@@ -1165,6 +1182,7 @@ fn interface_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InterfaceU
                 subsets,
                 redefines,
                 references,
+                value,
                 body,
             },
         ),
