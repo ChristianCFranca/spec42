@@ -198,7 +198,13 @@ export function buildActionFlow(context: BuildContext): SceneContent {
 
   const controlNode = (index: number, role: ControlRole): SceneNode => {
     const node = nodes[index];
-    drawn.set(index, nodeId(index));
+    const id = nodeId(index);
+    drawn.set(index, id);
+    // Successions meet a round or diamond control node at its centre line, so a decision or
+    // merge sits level with the control row of the actions around it. Fork and join bars take
+    // their edges along their length instead.
+    const centred = role !== "fork" && role !== "join";
+    if (centred) controlled.add(id);
     return {
       id: nodeId(index),
       shape: CONTROL_SHAPES[role],
@@ -206,7 +212,12 @@ export function buildActionFlow(context: BuildContext): SceneContent {
       header: node.name && role !== "start" && role !== "done" ? [[run(node.name, "name")]] : [],
       compartments: [],
       children: [],
-      ports: [],
+      ports: centred
+        ? [
+            { id: controlPort(id, "in"), shape: "af-control", side: "west", ratio: { x: 0, y: 0.5 } },
+            { id: controlPort(id, "out"), shape: "af-control", side: "east", ratio: { x: 1, y: 0.5 } },
+          ]
+        : [],
       ref: { node: index },
     };
   };
@@ -244,10 +255,32 @@ export function buildActionFlow(context: BuildContext): SceneContent {
         draft.children.push(box(child));
       }
     }
-    if (isAction) {
-      // Successions enter and leave an action at one point near the top of its left and right
-      // sides, whatever parameters it has, so a chain of actions lines up straight. ELK orders a
-      // side's ports clockwise: the east side top to bottom, the west side bottom to top.
+    if (isAction && draft.children.length === 0) {
+      // The action's height is cut into equal rows, enough for its fuller side (and at least
+      // its own text). Successions enter and leave in the middle of the top row, so a chain of
+      // actions and control nodes lines up straight whatever parameters each has; the in and
+      // out parameters take the rows below, in model order. Inout parameters sit on top.
+      const west = draft.ports.filter((port) => port.side === "west");
+      const east = draft.ports.filter((port) => port.side === "east");
+      const north = draft.ports.filter((port) => port.side === "north");
+      const rows = 1 + Math.max(west.length, east.length);
+      const rowY = (row: number) => (row + 0.5) / rows;
+      west.forEach((port, row) => (port.ratio = { x: 0, y: rowY(row + 1) }));
+      east.forEach((port, row) => (port.ratio = { x: 1, y: rowY(row + 1) }));
+      north.forEach((port, column) => (port.ratio = { x: (column + 1) / (north.length + 1), y: 0 }));
+      draft.ports = [
+        { id: controlPort(draft.id, "out"), shape: "af-control", side: "east", ratio: { x: 1, y: rowY(0) } },
+        ...north,
+        ...east,
+        ...[...west].reverse(),
+        { id: controlPort(draft.id, "in"), shape: "af-control", side: "west", ratio: { x: 0, y: rowY(0) } },
+      ];
+      draft.minHeight = rows * TOKENS.actionFlow.portRow;
+      controlled.add(draft.id);
+    } else if (isAction) {
+      // An action drawn with its own flow inside grows with its content (ELK cannot keep port
+      // ratios on it): successions meet it near the top of its sides, parameters follow in
+      // order. ELK orders a side's ports clockwise: east top to bottom, west bottom to top.
       const bySide = (side: Side) => draft.ports.filter((port) => port.side === side);
       draft.ports = [
         { id: controlPort(draft.id, "out"), shape: "af-control", side: "east" },

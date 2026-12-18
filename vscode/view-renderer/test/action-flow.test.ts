@@ -123,4 +123,31 @@ describe("action flow view", () => {
     const strip = (svg: string) => svg.replace(/#[0-9A-Fa-f]{6}|rgba\([^)]*\)|data-theme="\w+"/g, "");
     expect(strip(dark.svg)).toBe(strip(light.svg));
   });
+
+  it("cuts an action into equal rows: successions in the top row, parameters below", async () => {
+    const input = fixture("action-flow-fulfilment");
+    const { layout } = await renderView(input, { registry, measure: measurer, theme: "light" });
+    const walk = (node: PlacedNode): PlacedNode[] => [node, ...node.children.flatMap(walk)];
+    const placed = layout.nodes.flatMap(walk);
+    const names = input.product.projection.nodes;
+    const named = (name: string) => placed.find((node) => node.node.ref?.node !== undefined && names[node.node.ref.node].name === name)!;
+    const centreY = (box: { y: number; height: number }) => box.y + box.height / 2;
+    // `check` has one in and one out parameter: two rows; `notify` has none: one row.
+    for (const [name, rows] of [["check", 2], ["bill", 2], ["express", 2], ["notify", 1]] as const) {
+      const action = named(name);
+      const row = action.box.height / rows;
+      expect(action.box.height, name).toBeGreaterThanOrEqual(rows * 34);
+      for (const port of action.ports) {
+        const expected = port.port.shape === "af-control" ? 0.5 : 1.5;
+        expect(centreY(port.box) - action.box.y, port.port.id).toBeCloseTo(expected * row, 0);
+      }
+    }
+    // Decisions, merges and done meet successions at their centre: the chain after `route`
+    // runs level with the actions' control rows.
+    const route = named("route");
+    const express = named("express");
+    const controlY = (node: PlacedNode) => centreY(node.ports.find((port) => port.port.id.endsWith(":in"))!.box);
+    expect(centreY(route.box)).toBeCloseTo(controlY(express), 0);
+    for (const name of ["rejoin", "notify", "done"]) expect(controlY(named(name)), name).toBeCloseTo(controlY(express), 0);
+  });
 });

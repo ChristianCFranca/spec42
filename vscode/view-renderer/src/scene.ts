@@ -36,6 +36,14 @@ export interface ScenePort {
   conjugated?: boolean;
   label?: TextLine;
   ref?: SceneRef;
+  /**
+   * Where the port's centre sits on its node, as fractions of the node's width and height
+   * (`{ x: 0, y: 0.5 }`: the middle of the west side). Ports with a ratio are placed there and
+   * the node is laid out with `elk.portConstraints` FIXED_RATIO, so they keep their place when
+   * the node grows. Either every port of a node has a ratio or none does. Only a node without
+   * children can place ports this way (an elkjs limit); a node with children ignores ratios.
+   */
+  ratio?: { x: number; y: number };
 }
 
 export interface SceneNode {
@@ -51,6 +59,8 @@ export interface SceneNode {
   ref?: SceneRef;
   /** Extra ELK options for this node (for example a fixed port order). */
   layoutOptions?: Record<string, string>;
+  /** At least this tall, beyond what its shape measures (rows of ports, for instance). */
+  minHeight?: number;
 }
 
 export interface SceneEdgeLabel {

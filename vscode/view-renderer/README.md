@@ -59,6 +59,10 @@ The contracts, all in `src/registry.ts`:
 - `ElementNotation.placement`: `beside` draws a member as a box of its own next to its owner
   (at the owner's level) instead of nesting it or listing it in a compartment, for shorthand
   notations that link a member to its owner with an edge (a use case's actors and subject).
+- `ScenePort.ratio` and `SceneNode.minHeight`: a leaf node can pin its ports at fractions of its
+  size (ELK `FIXED_RATIO`, kept when the node grows) and ask for a height its shape does not
+  measure, as the action flow's equal port rows do. elkjs cannot keep ratios on a node with
+  children, so such a node ignores them.
 - `EdgeNotation.appliesTo/decorate`: picks an edge's style and labels, or returns `null` to leave
   a relationship out of the drawing when a node already shows it.
 - `ShapePainter { id, measure, paint }`, `PortPainter`, `EdgePainter`: SVG for one shape id,
