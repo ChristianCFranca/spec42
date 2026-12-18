@@ -141,10 +141,10 @@ package Kinds {
         )
       )
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (range (start 23 27) (end 23 34))
+        (range (start 23 8) (end 23 35))
         (related-information
           (related
             (uri "memory://snapshot/kind_compatibility.md")
@@ -153,10 +153,10 @@ package Kinds {
         )
       )
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (range (start 29 24) (end 29 31))
+        (range (start 29 4) (end 29 32))
         (related-information
           (related
             (uri "memory://snapshot/kind_compatibility.md")

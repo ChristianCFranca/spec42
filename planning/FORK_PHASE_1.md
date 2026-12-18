@@ -12,7 +12,7 @@ snapshots com cláusula da spec) e, quando forem gerais, viram PR também no `el
 
 | Frente | Divergências-alvo | Onde mexe |
 |---|---|---|
-| V1. Tipo do uso | FN/SEV `validate*UsageType_` (part, item, occurrence, requirement, use case, calc, case, analysis, port, state, enum, constraint, interface, connection): 25 FN no Xpect, mais SEV do mesmo grupo | checagens de tipo em `sysml_resolution/src/check` |
+| V1. Tipo do uso | Restam 3 FN `validate*UsageType_` no Xpect que dependem de outras frentes: tipagem múltipla que o parser perde em `occurrence x : A, B` e `assert constraint c : A, B` (V3) e `include b.uc1` (alvo de include); os SEV restantes do grupo são nomes que não resolvem (`A::a`, V4) e `PathExpressions` | parser (`sysml-v2-parser`) e lowering |
 | V2. Acessibilidade e pontas | FN `validateSubsettingFeaturingTypes`, `validateConnectorTypeFeaturing` (14), pontas de connection/flow/interface (fim que não é uso ou porta, mais de dois fins, flow sem ponto: 10) | checagens de features e conectores |
 | V3. Parser e membros não modelados | FP_ERROR de recuperação em arquivos válidos (6 no corpus, 15 no Xpect: `port` em interface usage, `assume`, corpo de use case, decisão) e FP_WARNING `unsupported_*_member` (37 no corpus) | parser (repo `sysml-v2-parser`) e lowering |
 | V4. Resolução de nomes | FP_WARNING `unresolved_reference`/`unresolved_type_reference` (177 no corpus, 12 no Xpect) e SEV `Linking` (22 no Xpect) | resolução de cadeias de features por herança/redefinição |

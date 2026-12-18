@@ -253,6 +253,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "invalid_usage_type",
+        severity: "error",
+        meaning: "A usage's types are not of the metaclass its kind requires (an attribute by data types, an occurrence, item or part by classes, a port by port definitions, an action or state by behaviors, ...), or it has more than the one type a requirement, constraint, calculation, case, view, viewpoint, rendering, enumeration or metadata usage admits. Types inherited through subsetting and redefinition count.",
+        typical_fix: "Type the usage by one definition of its own kind, or change the usage keyword to match the definition. Check what the features it subsets or redefines are typed by.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "incompatible_specializes_kind",
         severity: "warning",
         meaning: "A definition or KerML classifier specializes one of an incompatible kind: a SysML definition of an unrelated family, or a KerML metaclass the classifier rules forbid (a data type specializing a class or association, a class specializing a data type or, unless it is one, an association, a structure specializing a behavior, or a behavior specializing a structure).",

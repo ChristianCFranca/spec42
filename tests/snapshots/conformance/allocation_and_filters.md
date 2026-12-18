@@ -31,6 +31,18 @@ package BooleanFilter {
   (document "memory://snapshot/allocation_and_filters.md"
     (diagnostics
       (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 9 8) (end 9 34))
+        (related-information
+          (related
+            (uri "memory://snapshot/allocation_and_filters.md")
+            (range (start 1 4) (end 1 20))
+          )
+        )
+      )
+      (diagnostic
         (severity warning)
         (code "invalid_import_filter")
         (source "semantic")

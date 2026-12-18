@@ -29,6 +29,22 @@ package Garage {
 (fixture-diagnostics
   (document "memory://snapshot/model.sysml"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 8 4) (end 10 5))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml.library/standard_view_definitions.md")
+            (range (start 6 4) (end 21 5))
+          )
+          (related
+            (uri "memory://snapshot/sysml.library/standard_view_definitions.md")
+            (range (start 23 4) (end 30 5))
+          )
+        )
+      )
     )
   )
 )

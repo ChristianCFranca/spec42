@@ -8,3 +8,4 @@ pub(crate) mod features;
 pub(crate) mod host;
 pub(crate) mod owners;
 pub(crate) mod structural;
+pub(crate) mod usage_types;

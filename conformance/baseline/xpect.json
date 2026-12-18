@@ -3,39 +3,29 @@
   "FN": {
    "A parallel state cannot have successions or transitions.": 2,
    "At most one individual definition is allowed.": 1,
-   "Invalid Constraint Usage - invalid type": 2,
+   "Invalid Constraint Usage - invalid type": 1,
    "Linking": 2,
    "Syntax": 1,
    "invalidateMetadataFeatureBody": 1,
-   "validateAnalysisCaseUsageType_": 2,
-   "validateAttributeUsageEnumerationType_": 2,
-   "validateCalculationUsageType_": 2,
    "validateCaseDefinitionOnlyOneObjective": 1,
    "validateCaseUsageOnlyOneObjective": 2,
    "validateCaseUsageSubjectParameterPosition": 1,
-   "validateCaseUsageType_": 1,
    "validateConnectionDefinitionEndsAreUsages_": 1,
-   "validateConnectionUsageType_": 1,
    "validateConnectorRelatedFeatures": 2,
    "validateConnectorTypeFeaturing": 2,
    "validateDefinitionVariationMembership": 1,
    "validateDefinitionVariationSpecialization": 1,
-   "validateEnumerationUsageType_": 2,
    "validateFlowDefinitionConnectionEnds": 1,
    "validateFlowDefinitionEndsAreUsages_": 1,
    "validateFlowEndSubsetting": 2,
    "validateInterfaceDefinitionEnd_": 1,
    "validateInterfaceUsageEnd_": 1,
-   "validateInterfaceUsageType_": 1,
-   "validateOccurrenceUsageType_": 5,
-   "validatePortUsageType_": 1,
+   "validateOccurrenceUsageType_": 1,
    "validateRequirementDefinitionSubjectParameterPosition": 1,
    "validateRequirementUsageSubjectParameterPosition": 1,
-   "validateRequirementUsageType_": 3,
-   "validateStateUsageType_": 1,
    "validateSubsettingFeaturingTypes": 12,
    "validateTransitionUsageTriggerActions": 1,
-   "validateUseCaseUsageType_": 3
+   "validateUseCaseUsageType_": 1
   },
   "FP_ERROR": {
    "missing_semicolon": 2,
@@ -70,48 +60,41 @@
    "Linking": 22,
    "Must be owned by an occurrence definition or usage.": 2,
    "invalidateMetadataFeatureBody": 2,
-   "validateActionUsageType_": 2,
-   "validateAnalysisCaseUsageType_": 1,
    "validateAssignmentActionUsageReferentIsTimeVarying": 1,
-   "validateAttributeUsageType_": 5,
-   "validateCalculationUsageType_": 2,
+   "validateAttributeUsageType_": 2,
+   "validateCalculationUsageType_": 1,
    "validateCaseDefinitionOnlyOneObjective": 1,
    "validateCaseDefinitionOnlyOneSubject": 1,
    "validateCaseDefinitionSubjectParameterPosition": 1,
    "validateCaseUsageOnlyOneObjective": 1,
    "validateCaseUsageOnlyOneSubject": 1,
    "validateCaseUsageSubjectParameterPosition": 1,
-   "validateCaseUsageType_": 1,
    "validateElementFilterMembershipIsBoolean": 1,
    "validateElementFilterMembershipIsModelLevelEvaluable": 2,
    "validateEventOccurrenceUsageReferent": 1,
    "validateExhibitStateUsageReference": 1,
    "validateExpressionResultParameterMembership": 1,
    "validateFlowDefinitionConnectionEnds": 1,
-   "validateFlowUsageType_": 1,
    "validateFunctionResultParameterMembership": 1,
    "validateIncludeUseCaseUsageReference": 1,
    "validateMetadataFeatureAnnotatedElement": 1,
    "validateMetadataFeatureMetadataNotAbstract": 3,
    "validateOccurrenceUsageIndividualUsage": 1,
-   "validateOccurrenceUsageType_": 11,
+   "validateOccurrenceUsageType_": 6,
    "validatePerformActionUsageReference": 1,
    "validatePortDefinitionOwnedUsagesNotComposite": 1,
    "validatePortUsageNestedUsagesNotComposite": 1,
-   "validatePortUsageType_": 2,
    "validateRedefinitionDirectionConformance": 2,
    "validateRequirementDefinitionOnlyOneSubject": 1,
    "validateRequirementUsageOnlyOneSubject": 1,
-   "validateRequirementUsageType_": 2,
+   "validateRequirementUsageType_": 1,
    "validateRequirementVerificationMembershipOwningType": 4,
    "validateStateDefinitionSubactionKind": 3,
    "validateStateUsageSubactionKind": 6,
-   "validateStateUsageType_": 3,
    "validateSubsettingUniquenessConformance": 2,
    "validateUsageType_": 2,
    "validateUsageVariationMembership": 1,
    "validateUsageVariationSpecialization": 1,
-   "validateUseCaseUsageType_": 1,
    "validateVariationMembershipOwningNamespace": 3,
    "validateViewDefinitionOnlyOnvViewRendering": 1,
    "validateViewUsageOnlyOneRendering": 2
@@ -175,20 +158,6 @@
    "message": "Must be an accessible feature (use dot notation for nesting)"
   },
   {
-   "code": "validateCalculationUsageType_",
-   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
-   "kind": "FN",
-   "line": 44,
-   "message": "A calculation must be typed by one calculation definition."
-  },
-  {
-   "code": "validateCalculationUsageType_",
-   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
-   "kind": "FN",
-   "line": 64,
-   "message": "A calculation must be typed by one calculation definition."
-  },
-  {
    "code": "validateCaseUsageOnlyOneObjective",
    "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
    "kind": "FN",
@@ -217,41 +186,6 @@
    "message": "Subject must be first parameter."
   },
   {
-   "code": "validateCaseUsageType_",
-   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 60,
-   "message": "A case must be typed by one case definition."
-  },
-  {
-   "code": "validateAnalysisCaseUsageType_",
-   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 70,
-   "message": "An analysis case must be typed by one analysis case definition."
-  },
-  {
-   "code": "validateAnalysisCaseUsageType_",
-   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 72,
-   "message": "An analysis case must be typed by one analysis case definition."
-  },
-  {
-   "code": "validateUseCaseUsageType_",
-   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 82,
-   "message": "A use case must be typed by one use case definition."
-  },
-  {
-   "code": "validateUseCaseUsageType_",
-   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 84,
-   "message": "A use case must be typed by one use case definition."
-  },
-  {
    "code": "validateUseCaseUsageType_",
    "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
    "kind": "FN",
@@ -264,13 +198,6 @@
    "kind": "FN",
    "line": 33,
    "message": "A connection definition end must be a usage."
-  },
-  {
-   "code": "validateConnectionUsageType_",
-   "file": "validation/invalid/ConnectionUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 58,
-   "message": "A connection must be typed by connection definitions."
   },
   {
    "code": "validateSubsettingFeaturingTypes",
@@ -304,43 +231,8 @@
    "code": "Invalid Constraint Usage - invalid type",
    "file": "validation/invalid/ConstraintUsage_Invalid.sysml.xt",
    "kind": "FN",
-   "line": 42,
-   "message": "A constraint must be typed by one constraint definition."
-  },
-  {
-   "code": "Invalid Constraint Usage - invalid type",
-   "file": "validation/invalid/ConstraintUsage_Invalid.sysml.xt",
-   "kind": "FN",
    "line": 44,
    "message": "A constraint must be typed by one constraint definition."
-  },
-  {
-   "code": "validateAttributeUsageEnumerationType_",
-   "file": "validation/invalid/EnumerationUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 42,
-   "message": "An enumeration attribute cannot have more than one type."
-  },
-  {
-   "code": "validateAttributeUsageEnumerationType_",
-   "file": "validation/invalid/EnumerationUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 44,
-   "message": "An enumeration attribute cannot have more than one type."
-  },
-  {
-   "code": "validateEnumerationUsageType_",
-   "file": "validation/invalid/EnumerationUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 48,
-   "message": "An enumeration must be typed by one enumeration definition."
-  },
-  {
-   "code": "validateEnumerationUsageType_",
-   "file": "validation/invalid/EnumerationUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 50,
-   "message": "An enumeration must be typed by one enumeration definition."
   },
   {
    "code": "validateConnectorTypeFeaturing",
@@ -392,25 +284,11 @@
    "message": "An interface definition end must be a port."
   },
   {
-   "code": "validateInterfaceUsageType_",
-   "file": "validation/invalid/InterfaceUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 71,
-   "message": "An interface must be typed by interface definitions."
-  },
-  {
    "code": "validateInterfaceUsageEnd_",
    "file": "validation/invalid/InterfaceUsage_Invalid.sysml.xt",
    "kind": "FN",
    "line": 79,
    "message": "An interface end must be a port."
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 42,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
   },
   {
    "code": "invalidateMetadataFeatureBody",
@@ -423,36 +301,8 @@
    "code": "validateOccurrenceUsageType_",
    "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
    "kind": "FN",
-   "line": 42,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
-   "kind": "FN",
    "line": 48,
    "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 63,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 42,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
-   "code": "validatePortUsageType_",
-   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 57,
-   "message": "A port must be typed by port definitions."
   },
   {
    "code": "validateConnectorRelatedFeatures",
@@ -509,34 +359,6 @@
    "kind": "FN",
    "line": 80,
    "message": "Subject must be first parameter."
-  },
-  {
-   "code": "validateRequirementUsageType_",
-   "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 65,
-   "message": "A requirement must be typed by one requirement definition."
-  },
-  {
-   "code": "validateRequirementUsageType_",
-   "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 69,
-   "message": "A requirement must be typed by one requirement definition."
-  },
-  {
-   "code": "validateRequirementUsageType_",
-   "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 71,
-   "message": "A requirement must be typed by one requirement definition."
-  },
-  {
-   "code": "validateStateUsageType_",
-   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 95,
-   "message": "A state must be typed by state definitions."
   },
   {
    "code": "A parallel state cannot have successions or transitions.",
@@ -1106,20 +928,6 @@
    "message": "Couldn't resolve reference to Namespace 'Vehicle'."
   },
   {
-   "code": "validateActionUsageType_",
-   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 45,
-   "message": "An action must be typed by action definitions."
-  },
-  {
-   "code": "validateActionUsageType_",
-   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 52,
-   "message": "An action must be typed by action definitions."
-  },
-  {
    "code": "validatePerformActionUsageReference",
    "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
    "kind": "SEV",
@@ -1137,13 +945,6 @@
    "code": "validateAttributeUsageType_",
    "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
    "kind": "SEV",
-   "line": 45,
-   "message": "An attribute must be typed by attribute definitions."
-  },
-  {
-   "code": "validateAttributeUsageType_",
-   "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
-   "kind": "SEV",
    "line": 48,
    "message": "An attribute must be typed by attribute definitions."
   },
@@ -1151,29 +952,8 @@
    "code": "validateAttributeUsageType_",
    "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
    "kind": "SEV",
-   "line": 50,
-   "message": "An attribute must be typed by attribute definitions."
-  },
-  {
-   "code": "validateAttributeUsageType_",
-   "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
-   "kind": "SEV",
    "line": 53,
    "message": "An attribute must be typed by attribute definitions."
-  },
-  {
-   "code": "validateAttributeUsageType_",
-   "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 55,
-   "message": "An attribute must be typed by attribute definitions."
-  },
-  {
-   "code": "validateCalculationUsageType_",
-   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
-   "kind": "SEV",
-   "line": 53,
-   "message": "A calculation must be typed by one calculation definition."
   },
   {
    "code": "validateCalculationUsageType_",
@@ -1239,27 +1019,6 @@
    "message": "Subject must be first parameter."
   },
   {
-   "code": "validateCaseUsageType_",
-   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 67,
-   "message": "A case must be typed by one case definition."
-  },
-  {
-   "code": "validateAnalysisCaseUsageType_",
-   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 79,
-   "message": "An analysis case must be typed by one analysis case definition."
-  },
-  {
-   "code": "validateUseCaseUsageType_",
-   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 91,
-   "message": "A use case must be typed by one use case definition."
-  },
-  {
    "code": "validateIncludeUseCaseUsageReference",
    "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
    "kind": "SEV",
@@ -1274,25 +1033,11 @@
    "message": "A flow definition can have at most two ends."
   },
   {
-   "code": "validateFlowUsageType_",
-   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 72,
-   "message": "A flow usage must be typed by flow definitions."
-  },
-  {
    "code": "validateOccurrenceUsageIndividualUsage",
    "file": "validation/invalid/IndividualUsage_Invalid.sysml.xt",
    "kind": "SEV",
    "line": 50,
    "message": "An individual must be typed by one individual definition."
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 55,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
   },
   {
    "code": "validateOccurrenceUsageType_",
@@ -1306,13 +1051,6 @@
    "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
    "kind": "SEV",
    "line": 60,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 63,
    "message": "An occurrence, item or part must be typed by occurrence definitions."
   },
   {
@@ -1365,25 +1103,11 @@
    "message": "Must have a concrete type"
   },
   {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 45,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
    "code": "validateEventOccurrenceUsageReferent",
    "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
    "kind": "SEV",
    "line": 56,
    "message": "Must reference an occurrence."
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 55,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
   },
   {
    "code": "validateOccurrenceUsageType_",
@@ -1400,32 +1124,11 @@
    "message": "An occurrence, item or part must be typed by occurrence definitions."
   },
   {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 63,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
    "code": "validatePortDefinitionOwnedUsagesNotComposite",
    "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
    "kind": "SEV",
    "line": 36,
    "message": "Owned usages of a port definition (other than ports) must be referential."
-  },
-  {
-   "code": "validatePortUsageType_",
-   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 42,
-   "message": "A port must be typed by port definitions."
-  },
-  {
-   "code": "validatePortUsageType_",
-   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 45,
-   "message": "A port must be typed by port definitions."
   },
   {
    "code": "validatePortUsageNestedUsagesNotComposite",
@@ -1475,13 +1178,6 @@
    "kind": "SEV",
    "line": 66,
    "message": "Only one subject is allowed."
-  },
-  {
-   "code": "validateRequirementUsageType_",
-   "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 76,
-   "message": "A requirement must be typed by one requirement definition."
   },
   {
    "code": "validateRequirementUsageType_",
@@ -1561,20 +1257,6 @@
    "message": "A state may have at most one do action."
   },
   {
-   "code": "validateStateUsageType_",
-   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 52,
-   "message": "A state must be typed by state definitions."
-  },
-  {
-   "code": "validateStateUsageType_",
-   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 55,
-   "message": "A state must be typed by state definitions."
-  },
-  {
    "code": "validateStateUsageSubactionKind",
    "file": "validation/invalid/StateUsage_invalid.sysml.xt",
    "kind": "SEV",
@@ -1594,13 +1276,6 @@
    "kind": "SEV",
    "line": 70,
    "message": "A state may have at most one exit action."
-  },
-  {
-   "code": "validateStateUsageType_",
-   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 78,
-   "message": "A state must be typed by state definitions."
   },
   {
    "code": "validateExhibitStateUsageReference",
@@ -1710,16 +1385,16 @@
  ],
  "suite": "xpect",
  "summary": {
-  "FN": 65,
+  "FN": 42,
   "FP_ERROR": 18,
   "FP_WARNING": 34,
-  "SEV": 110,
-  "caught": 189,
-  "caught_as_error": 79,
+  "SEV": 89,
+  "caught": 212,
+  "caught_as_error": 123,
   "files": 128,
   "fp_error_files": 13,
   "pilot_error_files": 45,
   "pilot_errors": 254,
-  "silent_files": 7
+  "silent_files": 6
  }
 }

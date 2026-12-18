@@ -37,8 +37,8 @@ Spec42 para FP).
 | Suíte | Erros do pilot | Pegos (como erro) | FN | SEV | FP erro | FP warning | Arquivos calados | Exercícios |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | omg-corpus | 0 | 0 | 0 | 0 | 13 | 260 | 0 | |
-| xpect | 254 | 189 (79) | 65 | 110 | 18 | 34 | 7 | |
-| guide | 32 | 27 (13) | 5 | 14 | 0 | 9 | 2 | 7/9 |
+| xpect | 254 | 212 (123) | 42 | 89 | 18 | 34 | 6 | |
+| guide | 32 | 28 (14) | 4 | 14 | 0 | 9 | 2 | 7/9 |
 | awos | 0 | 0 | 0 | 0 | 0 | 7 | 0 | |
 
 O `main` do upstream (94f1738) sem os patches dá 259 FP warning no corpus, 5 no guia e 0 no
