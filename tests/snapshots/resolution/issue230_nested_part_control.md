@@ -20,10 +20,10 @@ package P { attribute def Show { part 'frame' : Frame; attribute def Frame; } }
   (document "memory://snapshot/issue230_nested_part_control.md"
     (diagnostics
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (range (start 0 48) (end 0 53))
+        (range (start 0 33) (end 0 54))
         (related-information
           (related
             (uri "memory://snapshot/issue230_nested_part_control.md")

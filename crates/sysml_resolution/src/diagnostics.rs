@@ -415,6 +415,11 @@ semantic_diagnostic_codes! {
     /// A usage is typed by a definition of an incompatible metaclass family, or by a usage.
     IncompatibleTypeKind => "incompatible_type_kind",
         "This usage is typed by a definition of an incompatible kind.";
+    /// A usage's types are not of the metaclass its own metaclass's definition property admits
+    /// (`AttributeUsage::attributeDefinition : DataType`, `PortUsage::portDefinition :
+    /// PortDefinition`, ...), or it has more types than a `[0..1]` definition property admits.
+    InvalidUsageType => "invalid_usage_type",
+        "This usage's types are not of the kind or number its metaclass requires.";
     /// A definition specializes a definition of an incompatible metaclass family, or a classifier
     /// violates KerML `validate{DataType,Class,Structure,Behavior}Specialization`.
     IncompatibleSpecializationKind => "incompatible_specializes_kind",

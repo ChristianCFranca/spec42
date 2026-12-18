@@ -58,8 +58,8 @@ cada ocorrência no corpus antes.
 | Suíte | Erros do pilot | Pegos (como erro) | FN | SEV | FP erro | FP warning | Próprias (OWN) | Arquivos calados | Exercícios |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | omg-corpus | 0 | 0 | 0 | 0 | 3 | 80 | 12 | 0 | |
-| xpect | 254 | 191 (79) | 63 | 112 | 5 | 20 | 1 | 8 | |
-| guide | 32 | 27 (13) | 5 | 14 | 0 | 2 | 1 | 2 | 7/9 |
+| xpect | 254 | 214 (123) | 40 | 91 | 5 | 20 | 1 | 7 | |
+| guide | 32 | 28 (14) | 4 | 14 | 0 | 2 | 1 | 2 | 7/9 |
 | awos | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
 
 O `main` do upstream (94f1738) sem os patches dá 259 FP warning no corpus. A diferença para

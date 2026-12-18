@@ -53,6 +53,22 @@ package NestedViewCoverage {
   (document "memory://snapshot/view_nested_view_usages.md"
     (diagnostics
       (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 31 8) (end 31 47))
+        (related-information
+          (related
+            (uri "memory://snapshot/view_nested_view_usages.md")
+            (range (start 6 4) (end 10 5))
+          )
+          (related
+            (uri "memory://snapshot/view_nested_view_usages.md")
+            (range (start 29 4) (end 29 22))
+          )
+        )
+      )
+      (diagnostic
         (severity warning)
         (code "cross_subsetting_crossing_feature_invalid")
         (source "semantic")
