@@ -222,12 +222,14 @@ fn test_import_filter_package() {
         _ => panic!("expected Import"),
     };
     let ImportShape::Filter {
+        wildcard_suffix,
         recursive_suffix,
         members,
     } = &imp.target.shape
     else {
         panic!("expected filter import, got {:?}", imp.target.shape);
     };
+    assert!(wildcard_suffix.is_none());
     assert!(recursive_suffix.is_none());
     assert_eq!(members.len(), 2, "two filter members [ 1 ] [ 2 + 3 ]");
     assert_eq!(

@@ -154,8 +154,11 @@ pub enum ImportShape {
         /// Present exactly when `recursive_suffix` is present.
         combined_recursive_suffix_span: Option<Span>,
     },
-    /// A filter package, with its filter expressions retained as typed AST nodes.
+    /// A filter package, with its filter expressions retained as typed AST nodes. Its import
+    /// declaration is a membership (`X[f]`, `X::**[f]`) or a namespace (`X::*[f]`,
+    /// `X::*::**[f]`); `wildcard_suffix` is the `::*` of the namespace forms.
     Filter {
+        wildcard_suffix: Option<ImportSuffixSpans>,
         recursive_suffix: Option<ImportSuffixSpans>,
         members: Vec<Node<FilterPackageMember>>,
     },
@@ -324,6 +327,7 @@ impl ImportTarget {
                 }
             }
             ImportShape::Filter {
+                wildcard_suffix,
                 recursive_suffix,
                 members,
             } => {
@@ -334,13 +338,25 @@ impl ImportTarget {
                 }
                 let mut previous_end = reference_end;
                 let mut previous_role = "reference";
+                if let Some(suffix) = wildcard_suffix {
+                    validate_suffix(source, suffix, "*", "wildcard suffix")?;
+                    validate_trivia_order(
+                        source,
+                        previous_end,
+                        suffix.span.offset,
+                        previous_role,
+                        "wildcard suffix",
+                    )?;
+                    previous_end = span_end(&suffix.span, "wildcard suffix")?;
+                    previous_role = "wildcard suffix";
+                }
                 if let Some(suffix) = recursive_suffix {
                     validate_suffix(source, suffix, "**", "recursive suffix")?;
                     validate_trivia_order(
                         source,
-                        reference_end,
+                        previous_end,
                         suffix.span.offset,
-                        "reference",
+                        previous_role,
                         "recursive suffix",
                     )?;
                     previous_end = span_end(&suffix.span, "recursive suffix")?;

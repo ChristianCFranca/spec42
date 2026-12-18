@@ -1065,15 +1065,49 @@ mod expose_diagnostic_tests {
         let expose = expose_of(&result.document);
         match &expose.target.shape {
             ImportShape::Filter {
+                wildcard_suffix,
                 recursive_suffix,
                 members,
             } => {
+                assert!(wildcard_suffix.is_none());
                 assert!(recursive_suffix.is_none());
                 assert_eq!(members.len(), 2);
             }
             other => panic!("expected filter shape, got {other:?}"),
         }
         assert!(expose.body.braced_elements().is_some());
+    }
+
+    #[test]
+    fn expose_namespace_filter_keeps_the_wildcard() {
+        for (source, recursive) in [
+            (
+                "package Views { view v { expose vehicle::*[@Safety]; } }",
+                false,
+            ),
+            (
+                "package Views { view v { expose vehicle::*::**[@Safety][x]; } }",
+                true,
+            ),
+        ] {
+            let result = parse_with_diagnostics(source);
+            assert!(
+                result.is_ok(),
+                "expected parse of {source}, got {:?}",
+                result.errors
+            );
+            match &expose_of(&result.document).target.shape {
+                ImportShape::Filter {
+                    wildcard_suffix: Some(_),
+                    recursive_suffix,
+                    members,
+                } => {
+                    assert_eq!(recursive_suffix.is_some(), recursive, "{source}");
+                    assert!(!members.is_empty());
+                }
+                other => panic!("expected namespace filter shape for {source}, got {other:?}"),
+            }
+        }
     }
 
     #[test]

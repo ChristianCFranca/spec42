@@ -709,10 +709,16 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 self.writer.write_str("))")?;
             }
             ImportShape::Filter {
+                wildcard_suffix,
                 recursive_suffix,
                 members,
             } => {
                 self.writer.write_str("(filter ")?;
+                // Written only when authored, so membership filters keep their established form.
+                if let Some(suffix) = wildcard_suffix {
+                    self.write_import_suffix("wildcard-suffix", suffix)?;
+                    self.writer.write_char(' ')?;
+                }
                 self.write_optional_import_suffix("recursive-suffix", recursive_suffix.as_ref())?;
                 self.writer.write_str(" (members")?;
                 for member in members {

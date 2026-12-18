@@ -74,6 +74,7 @@ pub(crate) fn import_shape(input: Input<'_>) -> IResult<Input<'_>, ImportShape> 
                 input,
                 match members {
                     Some(members) => ImportShape::Filter {
+                        wildcard_suffix: None,
                         recursive_suffix: Some(recursive_suffix),
                         members,
                     },
@@ -91,6 +92,19 @@ pub(crate) fn import_shape(input: Input<'_>) -> IResult<Input<'_>, ImportShape> 
             let combined_recursive_suffix_span = recursive_suffix
                 .as_ref()
                 .map(|_| span_from_to(suffix_start, input));
+            // `FilterPackage : ImportDeclaration FilterPackageMember+` admits a namespace import
+            // declaration too: `X::*[@Safety]`, `X::*::**[@Safety]`.
+            let (input, members) = opt(filter_package_members).parse(input)?;
+            if let Some(members) = members {
+                return Ok((
+                    input,
+                    ImportShape::Filter {
+                        wildcard_suffix: Some(wildcard_suffix),
+                        recursive_suffix,
+                        members,
+                    },
+                ));
+            }
             return Ok((
                 input,
                 ImportShape::Namespace {
@@ -110,6 +124,7 @@ pub(crate) fn import_shape(input: Input<'_>) -> IResult<Input<'_>, ImportShape> 
         return Ok((
             input,
             ImportShape::Filter {
+                wildcard_suffix: None,
                 recursive_suffix: None,
                 members,
             },
@@ -280,6 +295,7 @@ pub(crate) fn import_target_end(shape: &crate::ast::ImportShape, reference_end: 
             })
             .unwrap_or_else(|| span_end(&wildcard_suffix.span)),
         ImportShape::Filter {
+            wildcard_suffix,
             recursive_suffix,
             members,
         } => members
@@ -288,6 +304,7 @@ pub(crate) fn import_target_end(shape: &crate::ast::ImportShape, reference_end: 
             .or_else(|| {
                 recursive_suffix
                     .as_ref()
+                    .or(wildcard_suffix.as_ref())
                     .map(|suffix| span_end(&suffix.span))
             })
             .unwrap_or(reference_end),
@@ -437,9 +454,11 @@ mod membership_tests {
         assert!(rest.fragment().is_empty());
         match node.value.target.shape {
             ImportShape::Filter {
+                wildcard_suffix,
                 recursive_suffix,
                 members,
             } => {
+                assert!(wildcard_suffix.is_none());
                 assert!(recursive_suffix.is_none());
                 assert_eq!(members.len(), 2);
                 assert_eq!(

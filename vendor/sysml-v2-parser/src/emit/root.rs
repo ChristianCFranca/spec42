@@ -415,9 +415,13 @@ pub(crate) fn emit_import_target(
             }
         }
         ImportShape::Filter {
+            wildcard_suffix,
             recursive_suffix,
             members,
         } => {
+            if wildcard_suffix.is_some() {
+                w.push_str("::*");
+            }
             if recursive_suffix.is_some() {
                 w.push_str("::**");
             }

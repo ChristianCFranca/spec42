@@ -2058,7 +2058,10 @@ macro_rules! ast_traversal {
                         visitor.visit_span(inner);
                     }
                 }
-                ImportShape::Filter { recursive_suffix, members } => {
+                ImportShape::Filter { wildcard_suffix, recursive_suffix, members } => {
+                    if let Some(inner) = wildcard_suffix {
+                        visitor.visit_import_suffix_spans(inner);
+                    }
                     if let Some(inner) = recursive_suffix {
                         visitor.visit_import_suffix_spans(inner);
                     }
