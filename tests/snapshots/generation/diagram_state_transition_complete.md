@@ -1296,6 +1296,7 @@ package StateExample {
           "id": "transition-0",
           "label": null,
           "navigation": 2,
+          "origin": 9,
           "provenance": "authored",
           "source": 1,
           "target": 2,
@@ -1313,6 +1314,7 @@ package StateExample {
           "id": "transition-1",
           "label": "finish",
           "navigation": 6,
+          "origin": 2,
           "provenance": "implied",
           "source": 2,
           "target": 0,
@@ -1332,19 +1334,22 @@ package StateExample {
           "id": "state-0",
           "kind": "final",
           "label": "done",
-          "navigation": 10
+          "navigation": 10,
+          "node": 1
         },
         {
           "id": "state-1",
           "kind": "initial",
           "label": "",
-          "navigation": 1
+          "navigation": 1,
+          "node": 9
         },
         {
           "id": "state-2",
           "kind": "state",
           "label": "idle",
-          "navigation": 3
+          "navigation": 3,
+          "node": 10
         }
       ]
     }

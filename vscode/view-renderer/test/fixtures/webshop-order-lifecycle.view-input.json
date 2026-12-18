@@ -3583,43 +3583,50 @@
       "id": "state-0",
       "label": "",
       "kind": "initial",
-      "navigation": 3
+      "navigation": 3,
+      "node": 43
      },
      {
       "id": "state-1",
       "label": "paymentPending",
       "kind": "state",
-      "navigation": 7
+      "navigation": 7,
+      "node": 45
      },
      {
       "id": "state-2",
       "label": "paid",
       "kind": "state",
-      "navigation": 9
+      "navigation": 9,
+      "node": 46
      },
      {
       "id": "state-3",
       "label": "failed",
       "kind": "state",
-      "navigation": 15
+      "navigation": 15,
+      "node": 47
      },
      {
       "id": "state-4",
       "label": "created",
       "kind": "state",
-      "navigation": 5
+      "navigation": 5,
+      "node": 48
      },
      {
       "id": "state-5",
       "label": "completed",
       "kind": "state",
-      "navigation": 13
+      "navigation": 13,
+      "node": 49
      },
      {
       "id": "state-6",
       "label": "fulfilled",
       "kind": "state",
-      "navigation": 11
+      "navigation": 11,
+      "node": 50
      }
     ],
     "transitions": [
@@ -3638,7 +3645,8 @@
        "status": "absent"
       },
       "provenance": "authored",
-      "navigation": 4
+      "navigation": 4,
+      "origin": 43
      },
      {
       "id": "transition-1",
@@ -3661,7 +3669,8 @@
        "status": "absent"
       },
       "provenance": "implied",
-      "navigation": 24
+      "navigation": 24,
+      "origin": 36
      },
      {
       "id": "transition-2",
@@ -3684,7 +3693,8 @@
        "status": "absent"
       },
       "provenance": "implied",
-      "navigation": 39
+      "navigation": 39,
+      "origin": 1
      },
      {
       "id": "transition-3",
@@ -3707,7 +3717,8 @@
        "status": "absent"
       },
       "provenance": "implied",
-      "navigation": 34
+      "navigation": 34,
+      "origin": 8
      },
      {
       "id": "transition-4",
@@ -3730,7 +3741,8 @@
        "status": "absent"
       },
       "provenance": "implied",
-      "navigation": 29
+      "navigation": 29,
+      "origin": 15
      },
      {
       "id": "transition-5",
@@ -3753,7 +3765,8 @@
        "status": "absent"
       },
       "provenance": "implied",
-      "navigation": 44
+      "navigation": 44,
+      "origin": 22
      },
      {
       "id": "transition-6",
@@ -3776,7 +3789,8 @@
        "status": "absent"
       },
       "provenance": "implied",
-      "navigation": 19
+      "navigation": 19,
+      "origin": 29
      }
     ]
    }

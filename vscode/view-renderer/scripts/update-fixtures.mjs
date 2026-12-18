@@ -26,6 +26,7 @@ const FIXTURES = [
   ["general-structure", "vscode/view-renderer/test/models/general", "General::structure"],
   ["general-packages", "vscode/view-renderer/test/models/general", "General::fleet"],
   ["solar-pump-station", "vscode/view-renderer/test/models/interconnection", "SolarPump::stationView"],
+  ["states-washer-cycle", "vscode/view-renderer/test/models/states", "States::washerCycle"],
 ];
 
 const repositoryUri = pathToFileURL(root).href;

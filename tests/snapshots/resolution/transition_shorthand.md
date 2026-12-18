@@ -2495,6 +2495,7 @@ package Shorthand {
           "id": "transition-0",
           "label": null,
           "navigation": 7,
+          "origin": 1,
           "provenance": "implied",
           "source": 1,
           "target": 2,
@@ -2518,6 +2519,7 @@ package Shorthand {
           "id": "transition-1",
           "label": null,
           "navigation": 10,
+          "origin": 8,
           "provenance": "implied",
           "source": 1,
           "target": 3,
@@ -2541,6 +2543,7 @@ package Shorthand {
           "id": "transition-2",
           "label": null,
           "navigation": 14,
+          "origin": 15,
           "provenance": "implied",
           "source": 2,
           "target": 3,
@@ -2564,6 +2567,7 @@ package Shorthand {
           "id": "transition-3",
           "label": null,
           "navigation": 3,
+          "origin": 22,
           "provenance": "authored",
           "source": 0,
           "target": 1,
@@ -2577,25 +2581,29 @@ package Shorthand {
           "id": "state-0",
           "kind": "initial",
           "label": "",
-          "navigation": 2
+          "navigation": 2,
+          "node": 22
         },
         {
           "id": "state-1",
           "kind": "state",
           "label": "a",
-          "navigation": 4
+          "navigation": 4,
+          "node": 24
         },
         {
           "id": "state-2",
           "kind": "state",
           "label": "b",
-          "navigation": 11
+          "navigation": 11,
+          "node": 25
         },
         {
           "id": "state-3",
           "kind": "state",
           "label": "c",
-          "navigation": 15
+          "navigation": 15,
+          "node": 26
         }
       ]
     }
