@@ -133,9 +133,33 @@ impl SemanticModelBuilder {
         if let Some(feature_value) = &node.value.value {
             self.record_feature_value(document, declaration, feature_value)?;
         }
-        if let Some(relationship) = &node.value.redefines {
+        // Every `FeatureSpecializationPart` clause the parser keeps for a subject is a
+        // specialization of the subject parameter (SysML 8.2.2.21 `SubjectUsage` is a
+        // `ReferenceUsage` with the ordinary `UsageDeclaration`). Dropping `:>`, `::>`, `crosses`
+        // or `intersects` hides the subject's general features from inherited-member lookup, so
+        // `subject :>> vehicle :> vehicle_compact; ... vehicle.efficiency` did not resolve.
+        for relationship in [
+            node.value.subsets.as_ref(),
+            node.value.redefines.as_ref(),
+            node.value.intersects.as_ref(),
+        ]
+        .into_iter()
+        .flatten()
+        {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
+        self.lower_single_target_subsettings(
+            document,
+            declaration,
+            ReferenceKind::References,
+            &node.value.references,
+        )?;
+        self.lower_single_target_subsettings(
+            document,
+            declaration,
+            ReferenceKind::Crosses,
+            &node.value.crosses,
+        )?;
         Ok(())
     }
 

@@ -58,10 +58,6 @@ package P {
             (uri "memory://snapshot/parser_284_state_action_declaration_forms.md")
             (range (start 6 8) (end 6 24))
           )
-          (related
-            (uri "memory://snapshot/parser_284_state_action_declaration_forms.md")
-            (range (start 7 8) (end 7 31))
-          )
         )
       )
       (diagnostic
@@ -196,10 +192,6 @@ package P {
           (related
             (uri "memory://snapshot/parser_284_state_action_declaration_forms.md")
             (range (start 6 8) (end 6 24))
-          )
-          (related
-            (uri "memory://snapshot/parser_284_state_action_declaration_forms.md")
-            (range (start 7 8) (end 7 31))
           )
         )
       )
@@ -345,7 +337,7 @@ package P {
       (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (qualified-name "P::A")))))
     (reference (id (source (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (path (named (kind package) (name "P")) (named (kind part-def) (name "Q")) (anonymous (kind perform-action) (ordinal 1))))) (kind subsetting) (ordinal 0))
       (authored-target "ops")
-      (outcome (status ambiguous) (candidates (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (qualified-name "P::Q::ops")) (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (path (named (kind package) (name "P")) (named (kind part-def) (name "Q")) (anonymous (kind perform-action) (ordinal 0)))) (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (path (named (kind package) (name "P")) (named (kind part-def) (name "Q")) (anonymous (kind perform-action) (ordinal 1)))))))
+      (outcome (status ambiguous) (candidates (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (qualified-name "P::Q::ops")) (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (path (named (kind package) (name "P")) (named (kind part-def) (name "Q")) (anonymous (kind perform-action) (ordinal 0)))))))
     (reference (id (source (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (path (named (kind package) (name "P")) (named (kind part-def) (name "Q")) (anonymous (kind perform-action) (ordinal 0))))) (kind referenceSubsetting) (ordinal 0))
       (authored-target "ops")
       (outcome (status resolved) (target (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (qualified-name "P::Q::ops")))))
@@ -542,7 +534,7 @@ package P {
   )
   (query (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (range (start 7 23) (end 7 26)) (probe (position 7 23))
     (reference (id (source (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (path (named (kind package) (name "P")) (named (kind part-def) (name "Q")) (anonymous (kind perform-action) (ordinal 1))))) (kind subsetting) (ordinal 0) (authored-target "ops")
-      (outcome (status ambiguous) (candidates (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (qualified-name "P::Q::ops")) (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (path (named (kind package) (name "P")) (named (kind part-def) (name "Q")) (anonymous (kind perform-action) (ordinal 0)))) (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (path (named (kind package) (name "P")) (named (kind part-def) (name "Q")) (anonymous (kind perform-action) (ordinal 1)))))))
+      (outcome (status ambiguous) (candidates (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (qualified-name "P::Q::ops")) (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (path (named (kind package) (name "P")) (named (kind part-def) (name "Q")) (anonymous (kind perform-action) (ordinal 0)))))))
     )
   )
   (query (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (range (start 6 16) (end 6 19)) (probe (position 6 16))

@@ -14,7 +14,7 @@
    "unexpected_keyword_in_scope": 1
   },
   "FP_WARNING": {
-   "analysis_evaluation_unresolved": 4,
+   "analysis_evaluation_unresolved": 1,
    "attribute_value_type_mismatch": 1,
    "connection_context_invalid": 4,
    "connection_endpoint_not_port": 1,
@@ -29,8 +29,8 @@
    "redefinition_direction_mismatch": 8,
    "subsetting_target_not_accessible": 4,
    "succession_endpoint_invalid": 3,
-   "unresolved_reference": 144,
-   "unresolved_type_reference": 33,
+   "unresolved_reference": 60,
+   "unresolved_type_reference": 1,
    "unsupported_action_definition_member": 2,
    "unsupported_action_usage_member": 2,
    "unsupported_attribute_member": 8,
@@ -267,39 +267,11 @@
    "message": "Connected elements must be ports, or a pair of structural parts."
   },
   {
-   "code": "unresolved_reference",
-   "file": "examples/Flashlight Example/Flashlight Example.sysml",
-   "kind": "FP_WARNING",
-   "line": 18,
-   "message": "Reference 'onOffCmd' does not resolve."
-  },
-  {
    "code": "perform_target_invalid_kind",
    "file": "examples/Flashlight Example/Flashlight Example.sysml",
    "kind": "FP_WARNING",
    "line": 23,
    "message": "Performed behavior 'onOffCmdFlow' does not resolve to an action."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Flashlight Example/Flashlight Example.sysml",
-   "kind": "FP_WARNING",
-   "line": 30,
-   "message": "Reference 'onOffCmd' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Flashlight Example/Flashlight Example.sysml",
-   "kind": "FP_WARNING",
-   "line": 31,
-   "message": "Reference 'light' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Flashlight Example/Flashlight Example.sysml",
-   "kind": "FP_WARNING",
-   "line": 40,
-   "message": "Reference 'light' does not resolve."
   },
   {
    "code": "unresolved_reference",
@@ -505,13 +477,6 @@
    "message": "Performed behavior 'u' does not resolve to an action."
   },
   {
-   "code": "unresolved_reference",
-   "file": "examples/Simple Tests/VariabilityTest.sysml",
-   "kind": "FP_WARNING",
-   "line": 21,
-   "message": "Reference 'v::q' does not resolve."
-  },
-  {
    "code": "unsupported_action_definition_member",
    "file": "examples/Simple Tests/VariabilityTest.sysml",
    "kind": "FP_WARNING",
@@ -554,419 +519,6 @@
    "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/CartSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 35,
-   "message": "Type 'CartInput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/CartSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 36,
-   "message": "Type 'CartOutput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/CartSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 37,
-   "message": "Type 'CartState' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/CartSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 40,
-   "message": "Type 'CartInput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/CartSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 41,
-   "message": "Type 'CartState' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/CartSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 42,
-   "message": "Reference 'input.force' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/CartSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 45,
-   "message": "Type 'CartState' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/CartSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 46,
-   "message": "Reference 'stateSpace.velocity' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/CartSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 55,
-   "message": "Type 'PusherOutput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 165,
-   "message": "Type 'VehicleInput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 166,
-   "message": "Type 'VehicleOutput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 167,
-   "message": "Type 'VehicleState' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 176,
-   "message": "Type 'BatteryInput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 177,
-   "message": "Type 'BatteryOutput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 178,
-   "message": "Type 'BatteryState' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 189,
-   "message": "Type 'MotorInput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 190,
-   "message": "Type 'MotorOutput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 191,
-   "message": "Type 'MotorState' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 201,
-   "message": "Type 'TireInput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 202,
-   "message": "Type 'TireOutput' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 238,
-   "message": "Reference 'vehicle.vehicleBehavior.output.distance' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 249,
-   "message": "Reference 'vehicle.efficiency' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 260,
-   "message": "Reference 'vehicle.battery.batteryBehavior.output.voltage' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 261,
-   "message": "Reference 'vehicle.vehicleBehavior.output.velocity' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 293,
-   "message": "Reference 'vehicle.vehicleBehavior.output.distance' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 304,
-   "message": "Reference 'vehicle.efficiency' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 315,
-   "message": "Reference 'vehicle.battery.batteryBehavior.output.voltage' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample.sysml",
-   "kind": "FP_WARNING",
-   "line": 316,
-   "message": "Reference 'vehicle.vehicleBehavior.output.velocity' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 178,
-   "message": "Type 'VehicleInput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 179,
-   "message": "Type 'VehicleOutput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 180,
-   "message": "Type 'VehicleState' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 189,
-   "message": "Type 'BatteryInput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 190,
-   "message": "Type 'BatteryOutput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 191,
-   "message": "Type 'BatteryState' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 195,
-   "message": "Reference 'battery.batteryBehavior.output.voltage' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 195,
-   "message": "Reference 'motor.motorBehavior.input.voltage' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 196,
-   "message": "Reference 'battery.batteryBehavior.input.current' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 196,
-   "message": "Reference 'motor.motorBehavior.output.current' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 203,
-   "message": "Type 'MotorInput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 204,
-   "message": "Type 'MotorOutput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 205,
-   "message": "Type 'MotorState' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 209,
-   "message": "Reference 'motor.motorBehavior.output.torque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 209,
-   "message": "Reference 'tire.tireBehavior.input.torque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 210,
-   "message": "Reference 'tire.tireBehavior.input.accel' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 210,
-   "message": "Reference 'vehicleBehavior.output.accel' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 216,
-   "message": "Type 'TireInput' does not resolve."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 217,
-   "message": "Type 'TireOutput' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 221,
-   "message": "Reference 'motor.motorBehavior.input.friction' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 221,
-   "message": "Reference 'tire.tireBehavior.output.outTorque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 222,
-   "message": "Reference 'tire.tireBehavior.output.force' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 222,
-   "message": "Reference 'vehicleBehavior.input.force' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 253,
-   "message": "Reference 'vehicle.vehicleBehavior.output.distance' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 264,
-   "message": "Reference 'vehicle.efficiency' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 275,
-   "message": "Reference 'vehicle.battery.batteryBehavior.output.voltage' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 276,
-   "message": "Reference 'vehicle.vehicleBehavior.output.velocity' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 308,
-   "message": "Reference 'vehicle.vehicleBehavior.output.distance' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 319,
-   "message": "Reference 'vehicle.efficiency' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 330,
-   "message": "Reference 'vehicle.battery.batteryBehavior.output.voltage' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 331,
-   "message": "Reference 'vehicle.vehicleBehavior.output.velocity' does not resolve."
-  },
-  {
    "code": "recovery_cascade_suppressed",
    "file": "examples/State Space Representation Examples/EVSample1.sysml",
    "kind": "FP_WARNING",
@@ -978,7 +530,7 @@
    "file": "examples/Timeslice and Snapshot Examples/TimeVaryingAttribute.sysml",
    "kind": "FP_WARNING",
    "line": 41,
-   "message": "The value has type ScalarValues::Real, which is not proven to conform to ScalarValues::Integer, as the receiving feature expects."
+   "message": "The value has type ScalarValues::Real, which is not proven to conform to ScalarValues::Integer, as feature 'pwrLevel' expects."
   },
   {
    "code": "unsupported_attribute_member",
@@ -1044,90 +596,6 @@
    "message": "Reference 'cylinder::diameter::diameterLarge' does not resolve."
   },
   {
-   "code": "analysis_evaluation_unresolved",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 107,
-   "message": "Analysis expression on '<anonymous>' could not be evaluated: unresolved-operand."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 108,
-   "message": "Reference 'transmission::manualTransmission' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 108,
-   "message": "Reference engine::'4cylEngine' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 109,
-   "message": "Reference 'transmission::automaticTransmission' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 109,
-   "message": "Reference engine::'6cylEngine' does not resolve."
-  },
-  {
-   "code": "analysis_evaluation_unresolved",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 137,
-   "message": "Analysis expression on '<anonymous>' could not be evaluated: unresolved-operand."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 138,
-   "message": "Reference 'generateTorque::generateTorque4Cyl' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 139,
-   "message": "Reference 'amplifyTorque::amplifyTorqueManual' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 141,
-   "message": "Reference 'generateTorque::generateTorque6Cyl' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 142,
-   "message": "Reference 'amplifyTorque::amplifyTorqueAutomatic' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 155,
-   "message": "Reference engine::'4cylEngine' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Variability Examples/VehicleVariabilityModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 156,
-   "message": "Reference 'transmission::manualTransmission' does not resolve."
-  },
-  {
    "code": "succession_endpoint_invalid",
    "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
    "kind": "FP_WARNING",
@@ -1161,34 +629,6 @@
    "kind": "FP_WARNING",
    "line": 522,
    "message": "Reference 'trigger1.ignitionCmd' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 544,
-   "message": "Reference 'driver.turnVehicleOn' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 544,
-   "message": "Reference 'vehicle.trigger1' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 545,
-   "message": "Reference 'driver.trigger2' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 545,
-   "message": "Reference 'vehicle.sendStatus' does not resolve."
   },
   {
    "code": "subsetting_target_not_accessible",
@@ -1273,34 +713,6 @@
    "kind": "FP_WARNING",
    "line": 759,
    "message": "Reference 'trigger1.ignitionCmd' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 781,
-   "message": "Reference 'driver.turnVehicleOn' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 781,
-   "message": "Reference 'vehicle.trigger1' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 782,
-   "message": "Reference 'driver.trigger2' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 782,
-   "message": "Reference 'vehicle.sendStatus' does not resolve."
   },
   {
    "code": "unresolved_reference",
@@ -1492,55 +904,6 @@
    "message": "Performed behavior 'vehicleMassTest' does not resolve to an action."
   },
   {
-   "code": "unresolved_reference",
-   "file": "training/34. Verification/Verification Case Usage Example.sysml",
-   "kind": "FP_WARNING",
-   "line": 20,
-   "message": "Feature 'testVehicle' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/34. Verification/Verification Case Usage Example.sysml",
-   "kind": "FP_WARNING",
-   "line": 23,
-   "message": "Reference 'testVehicle.mass' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/34. Verification/Verification Case Usage Example.sysml",
-   "kind": "FP_WARNING",
-   "line": 25,
-   "message": "Feature 'massMeasured' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/36. Variability/Variation Configuration.sysml",
-   "kind": "FP_WARNING",
-   "line": 5,
-   "message": "Reference engine::'4cylEngine' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/36. Variability/Variation Configuration.sysml",
-   "kind": "FP_WARNING",
-   "line": 6,
-   "message": "Reference 'transmission::manualTransmission' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/36. Variability/Variation Configuration.sysml",
-   "kind": "FP_WARNING",
-   "line": 10,
-   "message": "Reference engine::'6cylEngine' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/36. Variability/Variation Configuration.sysml",
-   "kind": "FP_WARNING",
-   "line": 11,
-   "message": "Reference 'transmission::manualTransmission' does not resolve."
-  },
-  {
    "code": "unsupported_attribute_member",
    "file": "training/36. Variability/Variation Definitions.sysml",
    "kind": "FP_WARNING",
@@ -1553,55 +916,6 @@
    "kind": "FP_WARNING",
    "line": 27,
    "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "analysis_evaluation_unresolved",
-   "file": "training/36. Variability/Variation Usages.sysml",
-   "kind": "FP_WARNING",
-   "line": 17,
-   "message": "Analysis expression on '<anonymous>' could not be evaluated: unresolved-operand."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/36. Variability/Variation Usages.sysml",
-   "kind": "FP_WARNING",
-   "line": 18,
-   "message": "Reference engine::'4cylEngine' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/36. Variability/Variation Usages.sysml",
-   "kind": "FP_WARNING",
-   "line": 19,
-   "message": "Reference 'transmission::manualTransmission' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/36. Variability/Variation Usages.sysml",
-   "kind": "FP_WARNING",
-   "line": 20,
-   "message": "Reference engine::'6cylEngine' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/36. Variability/Variation Usages.sysml",
-   "kind": "FP_WARNING",
-   "line": 21,
-   "message": "Reference 'transmission::automaticTransmission' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/38. Allocation/Allocation Usage Example.sysml",
-   "kind": "FP_WARNING",
-   "line": 30,
-   "message": "Reference 'powerTrain.engine.generateTorque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/38. Allocation/Allocation Usage Example.sysml",
-   "kind": "FP_WARNING",
-   "line": 30,
-   "message": "Reference 'torqueGenerator.generateTorque' does not resolve."
   },
   {
    "code": "unsupported_action_usage_member",
@@ -1684,41 +998,6 @@
    "code": "unresolved_reference",
    "file": "validation/04-Functional Allocation/4a-Functional Allocation.sysml",
    "kind": "FP_WARNING",
-   "line": 47,
-   "message": "Reference 'engineTorque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/04-Functional Allocation/4a-Functional Allocation.sysml",
-   "kind": "FP_WARNING",
-   "line": 61,
-   "message": "Reference 'engineTorque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/04-Functional Allocation/4a-Functional Allocation.sysml",
-   "kind": "FP_WARNING",
-   "line": 62,
-   "message": "Reference 'transmissionTorque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/04-Functional Allocation/4a-Functional Allocation.sysml",
-   "kind": "FP_WARNING",
-   "line": 76,
-   "message": "Reference 'transmissionTorque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/04-Functional Allocation/4a-Functional Allocation.sysml",
-   "kind": "FP_WARNING",
-   "line": 77,
-   "message": "Reference 'driveshaftTorque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/04-Functional Allocation/4a-Functional Allocation.sysml",
-   "kind": "FP_WARNING",
    "line": 91,
    "message": "Reference 'driveshaftTorque' does not resolve."
   },
@@ -1728,13 +1007,6 @@
    "kind": "FP_WARNING",
    "line": 210,
    "message": "Reference 'fuelCmd' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/07-Variant Configuration/7b-Variant Configurations.sysml",
-   "kind": "FP_WARNING",
-   "line": 95,
-   "message": "Reference 'engineRqtChoice::highPerformanceRequirement' does not resolve."
   },
   {
    "code": "unresolved_reference",
@@ -1751,27 +1023,6 @@
    "message": "Performed behavior 'vehicleMassTest' does not resolve to an action."
   },
   {
-   "code": "unresolved_reference",
-   "file": "validation/09-Verification/9-Verification-simplified.sysml",
-   "kind": "FP_WARNING",
-   "line": 89,
-   "message": "Feature 'testVehicle' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/09-Verification/9-Verification-simplified.sysml",
-   "kind": "FP_WARNING",
-   "line": 92,
-   "message": "Reference 'testVehicle.mass' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/09-Verification/9-Verification-simplified.sysml",
-   "kind": "FP_WARNING",
-   "line": 94,
-   "message": "Feature 'massMeasured' does not resolve."
-  },
-  {
    "code": "unsupported_package_member",
    "file": "validation/11-View and Viewpoint/11b-Safety and Security Feature Views.sysml",
    "kind": "FP_WARNING",
@@ -1784,27 +1035,6 @@
    "kind": "FP_WARNING",
    "line": 61,
    "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/12-Dependency Relationships/12b-Allocation-1.sysml",
-   "kind": "FP_WARNING",
-   "line": 54,
-   "message": "Reference 'powerTrain.engine.generateTorque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/12-Dependency Relationships/12b-Allocation.sysml",
-   "kind": "FP_WARNING",
-   "line": 24,
-   "message": "Reference 'powerTrain.engine.generateTorque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/12-Dependency Relationships/12b-Allocation.sysml",
-   "kind": "FP_WARNING",
-   "line": 24,
-   "message": "Reference 'torqueGenerator.generateTorque' does not resolve."
   },
   {
    "code": "unsupported_package_member",
@@ -1884,69 +1114,6 @@
    "message": "Connected elements must be ports, or a pair of structural parts."
   },
   {
-   "code": "unresolved_reference",
-   "file": "validation/15-Properties-Values-Expressions/15_13-Discretely Sampled Function Value.sysml",
-   "kind": "FP_WARNING",
-   "line": 68,
-   "message": "Feature 'domainValue' does not resolve in 'sample1'."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/15-Properties-Values-Expressions/15_13-Discretely Sampled Function Value.sysml",
-   "kind": "FP_WARNING",
-   "line": 68,
-   "message": "Feature 'rangeValue' does not resolve in 'sample1'."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "validation/15-Properties-Values-Expressions/15_13-Discretely Sampled Function Value.sysml",
-   "kind": "FP_WARNING",
-   "line": 68,
-   "message": "Type 'AscentSample' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/15-Properties-Values-Expressions/15_13-Discretely Sampled Function Value.sysml",
-   "kind": "FP_WARNING",
-   "line": 70,
-   "message": "Feature 'domainValue' does not resolve in 'sample2'."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/15-Properties-Values-Expressions/15_13-Discretely Sampled Function Value.sysml",
-   "kind": "FP_WARNING",
-   "line": 70,
-   "message": "Feature 'rangeValue' does not resolve in 'sample2'."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "validation/15-Properties-Values-Expressions/15_13-Discretely Sampled Function Value.sysml",
-   "kind": "FP_WARNING",
-   "line": 70,
-   "message": "Type 'AscentSample' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/15-Properties-Values-Expressions/15_13-Discretely Sampled Function Value.sysml",
-   "kind": "FP_WARNING",
-   "line": 72,
-   "message": "Feature 'domainValue' does not resolve in 'sample3'."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/15-Properties-Values-Expressions/15_13-Discretely Sampled Function Value.sysml",
-   "kind": "FP_WARNING",
-   "line": 72,
-   "message": "Feature 'rangeValue' does not resolve in 'sample3'."
-  },
-  {
-   "code": "unresolved_type_reference",
-   "file": "validation/15-Properties-Values-Expressions/15_13-Discretely Sampled Function Value.sysml",
-   "kind": "FP_WARNING",
-   "line": 72,
-   "message": "Type 'AscentSample' does not resolve."
-  },
-  {
    "code": "unsupported_use_case_definition_member",
    "file": "validation/18-Use Case/18-Use Case.sysml",
    "kind": "FP_WARNING",
@@ -1965,7 +1132,7 @@
  "summary": {
   "FN": 0,
   "FP_ERROR": 13,
-  "FP_WARNING": 260,
+  "FP_WARNING": 141,
   "SEV": 0,
   "caught": 0,
   "caught_as_error": 0,

@@ -55,7 +55,7 @@
    "invalid_binary_connection_like_end_count": 1,
    "perform_target_invalid_kind": 1,
    "transition_guard_non_boolean": 1,
-   "unresolved_reference": 12,
+   "unresolved_reference": 10,
    "unsupported_action_definition_member": 2,
    "unsupported_action_usage_member": 1,
    "unsupported_attribute_member": 3,
@@ -784,13 +784,6 @@
    "message": "Performed behavior 'u' does not resolve to an action."
   },
   {
-   "code": "unresolved_reference",
-   "file": "simpletests/VariabilityTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 69,
-   "message": "Reference 'v::q' does not resolve."
-  },
-  {
    "code": "unsupported_action_definition_member",
    "file": "simpletests/VariabilityTest.sysml.xt",
    "kind": "FP_WARNING",
@@ -831,13 +824,6 @@
    "kind": "FP_WARNING",
    "line": 98,
    "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/invalid/FeaturePath_Invalid.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 58,
-   "message": "Feature 'a' does not resolve in 'c'."
   },
   {
    "code": "invalid_binary_connection_like_end_count",
@@ -1712,7 +1698,7 @@
  "summary": {
   "FN": 65,
   "FP_ERROR": 18,
-  "FP_WARNING": 34,
+  "FP_WARNING": 32,
   "SEV": 110,
   "caught": 189,
   "caught_as_error": 79,
@@ -1720,6 +1706,6 @@
   "fp_error_files": 13,
   "pilot_error_files": 45,
   "pilot_errors": 254,
-  "silent_files": 7
+  "silent_files": 8
  }
 }

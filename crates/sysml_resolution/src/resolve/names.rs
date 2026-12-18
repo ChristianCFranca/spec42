@@ -313,6 +313,11 @@ pub(crate) fn name_entry_sort_key((key, candidate): &(NameKey, DeclarationId)) -
 pub(crate) struct InheritedNameIndex {
     representative: Box<[Option<DeclarationId>]>,
     names: NameIndex,
+    /// Inherited result parameters a child's own result redefines (see
+    /// [`ResultParameterScope`]). They are not inherited memberships, but the Redefinition that
+    /// names one (`return :>> result;`) is scoped from the general Types' memberships, where they
+    /// are visible.
+    redefined_results: NameIndex,
 }
 
 impl InheritedNameIndex {
@@ -320,7 +325,22 @@ impl InheritedNameIndex {
         Ok(Self {
             representative: Box::default(),
             names: NameIndex::build(Vec::new())?,
+            redefined_results: NameIndex::build(Vec::new())?,
         })
+    }
+
+    /// The inherited result parameters `owner`'s own result redefines, named `name`.
+    pub(crate) fn redefined_result_candidates(
+        &self,
+        owner: Option<DeclarationId>,
+        name: NameId,
+    ) -> &[DeclarationId] {
+        match self.representative(owner) {
+            Some(representative) => self
+                .redefined_results
+                .candidates(Some(representative), name),
+            None => &[],
+        }
     }
 
     fn representative(&self, owner: Option<DeclarationId>) -> Option<DeclarationId> {
@@ -360,8 +380,84 @@ pub(crate) fn build_inherited_name_index(
     declarations: &[Declaration],
     direct_names: &NameIndex,
     ancestor_closures: &[Box<[DeclarationId]>],
+    results: Option<&ResultParameterScope>,
 ) -> Result<InheritedNameIndex, ResolutionError> {
-    build_inherited_name_index_for_scopes(declarations, direct_names, ancestor_closures, None)
+    build_inherited_name_index_for_scopes(
+        declarations,
+        direct_names,
+        ancestor_closures,
+        None,
+        results,
+    )
+}
+
+/// The result parameters of Functions and Expressions, for inherited-member scope.
+///
+/// KerML `checkFeatureResultRedefinition` (8.3.3.3.4): the result a Function or Expression owns
+/// redefines the result of each of its supertypes, and inherited memberships exclude redefined
+/// features. So a calculation that declares its own `return` does not inherit its definition's
+/// result parameter by name: `calc def C { return T; } calc c : C { return r : T; }` types `r`
+/// by the outer `T`, not by `C`'s result.
+#[derive(Debug, Clone, Default)]
+pub(crate) struct ResultParameterScope {
+    owns_result: Vec<bool>,
+    is_result: Vec<bool>,
+}
+
+impl ResultParameterScope {
+    pub(crate) fn new(
+        declarations: &[Declaration],
+        owned: &crate::resolve::inherited_members::OwnedMembers,
+    ) -> Self {
+        let mut scope = Self {
+            owns_result: vec![false; declarations.len()],
+            is_result: vec![false; declarations.len()],
+        };
+        let function_or_expression = |id: DeclarationId| {
+            declarations.get(id.index()).is_some_and(|declaration| {
+                crate::resolve::result_parameters::is_function_or_expression(declaration.kind)
+            })
+        };
+        let owners = owned
+            .iter()
+            .map(|(owner, _)| owner)
+            .chain(owned.owners_with_several())
+            .collect::<Vec<_>>();
+        for owner in owners {
+            if function_or_expression(owner) {
+                if let Some(slot) = scope.owns_result.get_mut(owner.index()) {
+                    *slot = true;
+                }
+            }
+        }
+        for (owner, result) in owned.iter() {
+            if function_or_expression(owner) {
+                if let Some(slot) = scope.is_result.get_mut(result.index()) {
+                    *slot = true;
+                }
+            }
+        }
+        scope
+    }
+
+    fn excludes(&self, child: DeclarationId, candidate: DeclarationId) -> bool {
+        self.owns_result
+            .get(child.index())
+            .copied()
+            .unwrap_or(false)
+            && self
+                .is_result
+                .get(candidate.index())
+                .copied()
+                .unwrap_or(false)
+    }
+
+    fn owns_result(&self, child: DeclarationId) -> bool {
+        self.owns_result
+            .get(child.index())
+            .copied()
+            .unwrap_or(false)
+    }
 }
 
 pub(crate) fn build_inherited_name_index_for_scopes(
@@ -369,6 +465,7 @@ pub(crate) fn build_inherited_name_index_for_scopes(
     direct_names: &NameIndex,
     ancestor_closures: &[Box<[DeclarationId]>],
     scope_filter: Option<&std::collections::BTreeSet<DeclarationId>>,
+    results: Option<&ResultParameterScope>,
 ) -> Result<InheritedNameIndex, ResolutionError> {
     // The visible inherited members of a child are a function of its ancestor closure alone: the
     // candidates come from `direct_names` of the closure's members, and shadowing compares only
@@ -377,8 +474,11 @@ pub(crate) fn build_inherited_name_index_for_scopes(
     // specialize the same library types) therefore share one entry set, materialized once under
     // the lowest-indexed such child as its representative.
     let mut representative = vec![None; ancestor_closures.len()];
-    let mut representatives: HashMap<&[DeclarationId], DeclarationId> = HashMap::new();
+    // A child that owns a result parameter sees a different entry set than one with the same
+    // closure that does not, so that fact is part of the sharing key.
+    let mut representatives: HashMap<(&[DeclarationId], bool), DeclarationId> = HashMap::new();
     let mut entries = Vec::new();
+    let mut redefined_results = Vec::new();
     for (index, ancestors) in ancestor_closures.iter().enumerate() {
         if ancestors.is_empty() {
             continue;
@@ -387,7 +487,8 @@ pub(crate) fn build_inherited_name_index_for_scopes(
         if scope_filter.is_some_and(|filter| !filter.contains(&child)) {
             continue;
         }
-        match representatives.entry(&ancestors[..]) {
+        let owns_result = results.is_some_and(|results| results.owns_result(child));
+        match representatives.entry((&ancestors[..], owns_result)) {
             std::collections::hash_map::Entry::Occupied(shared) => {
                 representative[index] = Some(*shared.get());
                 continue;
@@ -443,7 +544,15 @@ pub(crate) fn build_inherited_name_index_for_scopes(
                         _ => false,
                     }
                 });
-            if !shadowed_by_more_specific_owner {
+            if shadowed_by_more_specific_owner {
+                continue;
+            }
+            let redefined = entry_key.owner.is_some_and(|child| {
+                results.is_some_and(|results| results.excludes(child, candidate))
+            });
+            if redefined {
+                redefined_results.push((entry_key, candidate));
+            } else {
                 visible.push((entry_key, candidate));
             }
         }
@@ -452,6 +561,7 @@ pub(crate) fn build_inherited_name_index_for_scopes(
     Ok(InheritedNameIndex {
         representative: representative.into_boxed_slice(),
         names: NameIndex::build(visible)?,
+        redefined_results: NameIndex::build(redefined_results)?,
     })
 }
 
@@ -1022,9 +1132,15 @@ pub(crate) fn lookup_lexical_into(
                 return Ok(());
             }
         }
-        if let Some(inherited) = indexes.inherited_names {
+        if let Some(inherited_index) = indexes.inherited_names {
             record_lookup(work)?;
-            let mut inherited = inherited.candidates(owner, name);
+            let mut inherited = inherited_index.candidates(owner, name);
+            if inherited.is_empty()
+                && is_first_scope
+                && first_scope == FirstScopePolicy::InheritedOnly
+            {
+                inherited = inherited_index.redefined_result_candidates(owner, name);
+            }
             if excludes_anonymous_performs && visible(inherited, &mut filtered) {
                 inherited = &filtered;
             }

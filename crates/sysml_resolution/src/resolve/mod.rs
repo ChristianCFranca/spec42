@@ -46,6 +46,7 @@ use crate::resolve::names::InheritedNameIndex;
 use crate::resolve::names::LookupTarget;
 use crate::resolve::names::MembershipIndex;
 use crate::resolve::names::NameIndex;
+use crate::resolve::names::ResultParameterScope;
 use crate::resolve::results::EffectiveNameFacts;
 use crate::resolve::results::EffectiveNameOutcome;
 use crate::resolve::results::EffectiveNameProvenance;
@@ -256,6 +257,17 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
     } = starting_state;
     let membership_records = memberships;
     let memberships = MembershipIndex::build(declarations, memberships)?;
+    let result_scope = match declaration_facts {
+        Some(facts) => Some(ResultParameterScope::new(
+            declarations,
+            &crate::resolve::result_parameters::owned_result_parameters_in(
+                declarations,
+                facts,
+                membership_records,
+            )?,
+        )),
+        None => None,
+    };
     let mut outcomes = vec![ResolutionStatus::Unsupported; references.len()];
     let mut member_access_paths: std::collections::BTreeMap<
         AuthoredReferenceId,
@@ -277,7 +289,13 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
         // fixed point, so stale effective names cannot escape this pass as settled facts.
         names.to_vec()
     } else {
-        derive_effective_names(declarations, declaration_facts, references, &outcomes)?
+        derive_effective_names(
+            declarations,
+            declaration_facts,
+            membership_records,
+            references,
+            &outcomes,
+        )?
     };
     let mut direct_names = build_direct_name_index(
         declarations,
@@ -582,6 +600,38 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             .then_some(index)
         })
         .collect();
+    // A dotted specialization target (`part w :> small.vehicle;`, `perform a.b { ... }`) is a
+    // feature chain whose final feature becomes a general of the source, exactly like an undotted
+    // `:>`. Its hops are walked like member access, but the inherited members it contributes must
+    // be visible to everything nested in the source, so it also joins the relationship fixed
+    // point below rather than settling only after that scope is final.
+    let dotted_specialization_slots: Vec<usize> = member_access_slots
+        .iter()
+        .copied()
+        .filter(|index| {
+            let reference = &references[*index];
+            reference.flags().dotted
+                && root_narrowing(reference).is_none()
+                && matches!(
+                    reference.kind(),
+                    ReferenceKind::Subsetting
+                        | ReferenceKind::References
+                        | ReferenceKind::Crosses
+                        | ReferenceKind::Redefinition
+                        | ReferenceKind::SatisfySource
+                )
+        })
+        .collect();
+    // A satisfy usage's satisfied requirement is its `OwnedReferenceSubsetting` (SysML
+    // `SatisfyRequirementUsage`), so the requirement's members are inherited by the satisfy usage
+    // and `satisfy R by x { requirement r :>> r { attribute :>> massActual = ...; } }` redefines
+    // them. An undotted target joins the relationship fixed point for the same reason a dotted
+    // one does.
+    let satisfied_requirement_slots: Vec<usize> = state_binding_slots
+        .iter()
+        .copied()
+        .filter(|index| references[*index].kind() == ReferenceKind::SatisfySource)
+        .collect();
     let mut work = ResolutionWork {
         direct_index_entries: u64::try_from(direct_names.candidates.len())
             .map_err(|_| ResolutionError::Capacity)?,
@@ -736,8 +786,12 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             &outcomes,
             provisional_relationships,
         )?;
-        inherited_names =
-            build_inherited_name_index(declarations, &direct_names, &inheritance_closures)?;
+        inherited_names = build_inherited_name_index(
+            declarations,
+            &direct_names,
+            &inheritance_closures,
+            result_scope.as_ref(),
+        )?;
 
         for index in typing_slots.iter().copied() {
             work.downstream_evaluations = work
@@ -855,7 +909,18 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             .ok_or(ResolutionError::Capacity)?;
         let mut relationships_converged = false;
         let mut relationship_scopes = std::collections::BTreeSet::new();
-        for index in subsetting_slots.iter().chain(&redefinition_slots) {
+        // FeatureTyping joins this fixed point too. KerML 8.3.3.1 draws a Feature's inherited
+        // memberships from all of its general Types, its types included, so `part cart : Cart {
+        // attribute i : CartInput; }` names `Cart::CartInput` from inside `cart`. The pass above
+        // only sees Subclassification ancestry; a typing nested in a typed, subsetting or
+        // redefining Feature needs that Feature's settled generals, which this loop derives.
+        for index in subsetting_slots
+            .iter()
+            .chain(&redefinition_slots)
+            .chain(&typing_slots)
+            .chain(&dotted_specialization_slots)
+            .chain(&satisfied_requirement_slots)
+        {
             let mut owner = declarations
                 .get(references[*index].source().index())
                 .ok_or(ResolutionError::InvalidStorage)?
@@ -899,7 +964,13 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
         // pass. The final publication index is still rebuilt without a filter after the
         // relationships converge.
         let mut relationship_intermediate_names = std::collections::BTreeSet::new();
-        for index in subsetting_slots.iter().chain(&redefinition_slots) {
+        for index in subsetting_slots
+            .iter()
+            .chain(&redefinition_slots)
+            .chain(&typing_slots)
+            .chain(&dotted_specialization_slots)
+            .chain(&satisfied_requirement_slots)
+        {
             let (segments, _) = paths
                 .get(references[*index].path())
                 .ok_or(ResolutionError::InvalidStorage)?;
@@ -911,7 +982,8 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     .copied(),
             );
         }
-        let mut effective_scope_candidates = std::collections::BTreeSet::new();
+        let mut effective_scope_candidates =
+            variant_reference_members(declarations, membership_records)?;
         for reference in references.iter().filter(|reference| {
             reference.kind() == ReferenceKind::Redefinition
                 || (reference.kind() == ReferenceKind::References
@@ -962,6 +1034,9 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .iter()
                 .chain(&redefinition_slots)
                 .chain(&alias_slots)
+                .chain(&typing_slots)
+                .chain(&dotted_specialization_slots)
+                .chain(&satisfied_requirement_slots)
                 .filter_map(|index| match outcomes[*index] {
                     ResolutionStatus::Resolved(target) => Some((
                         references[*index].source(),
@@ -1047,6 +1122,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 &direct_names,
                 &specialization_closures,
                 Some(&relationship_scopes),
+                result_scope.as_ref(),
             )?;
             settled_specialization_closures = Some(specialization_closures);
             aliases_require_full_resolution = false;
@@ -1090,7 +1166,13 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 }
             }
 
-            for index in subsetting_slots.iter().chain(&redefinition_slots).copied() {
+            for index in subsetting_slots
+                .iter()
+                .chain(&redefinition_slots)
+                .chain(&typing_slots)
+                .chain(&satisfied_requirement_slots)
+                .copied()
+            {
                 work.downstream_evaluations = work
                     .downstream_evaluations
                     .checked_add(1)
@@ -1100,11 +1182,50 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     outcomes[index] = ResolutionStatus::NonConverged;
                     continue;
                 }
+                let domain = if matches!(
+                    reference.kind(),
+                    ReferenceKind::FeatureTyping | ReferenceKind::TypeFeaturing
+                ) {
+                    DeclarationDomain::Type
+                } else {
+                    DeclarationDomain::Any
+                };
                 outcomes[index] = resolve_reference(
                     declarations,
                     paths,
                     reference,
-                    DeclarationDomain::Any,
+                    domain,
+                    ResolutionIndexes {
+                        direct_names: &direct_names,
+                        exported_names: &exported_names,
+                        memberships: Some(&memberships),
+                        effective_imports: Some(&effective_imports),
+                        exported_imports: Some(&exported_imports),
+                        inherited_names: Some(&inherited_names),
+                    },
+                    ResolutionScratch {
+                        ambiguous_candidates: &mut ambiguous_candidates,
+                        candidates: &mut candidates,
+                        next_candidates: &mut next_candidates,
+                        work: &mut work,
+                    },
+                )?;
+            }
+            for index in dotted_specialization_slots.iter().copied() {
+                work.downstream_evaluations = work
+                    .downstream_evaluations
+                    .checked_add(1)
+                    .ok_or(ResolutionError::Capacity)?;
+                let reference = &references[index];
+                if owner_chain_is_cyclic(declarations, reference.source(), &cyclic_ancestry)? {
+                    outcomes[index] = ResolutionStatus::NonConverged;
+                    continue;
+                }
+                outcomes[index] = resolve_member_access_reference(
+                    declarations,
+                    paths,
+                    reference,
+                    &outcomes,
                     ResolutionIndexes {
                         direct_names: &direct_names,
                         exported_names: &exported_names,
@@ -1125,6 +1246,9 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .iter()
                 .chain(&redefinition_slots)
                 .chain(&alias_slots)
+                .chain(&typing_slots)
+                .chain(&dotted_specialization_slots)
+                .chain(&satisfied_requirement_slots)
                 .filter_map(|index| match outcomes[*index] {
                     ResolutionStatus::Resolved(target) => Some((
                         references[*index].source(),
@@ -1140,8 +1264,13 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             // indexes and give relationships another pass; otherwise both fact families have
             // reached the same fixed point.
             if current == previous {
-                let next_effective_names =
-                    derive_effective_names(declarations, declaration_facts, references, &outcomes)?;
+                let next_effective_names = derive_effective_names(
+                    declarations,
+                    declaration_facts,
+                    membership_records,
+                    references,
+                    &outcomes,
+                )?;
                 if next_effective_names == effective_names {
                     relationships_converged = true;
                     break;
@@ -1169,6 +1298,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             for index in subsetting_slots
                 .iter()
                 .chain(&redefinition_slots)
+                .chain(&typing_slots)
                 .chain(&type_relationship_slots)
                 .chain(&member_access_slots)
                 .copied()
@@ -1184,8 +1314,12 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             let specialization_closures = settled_specialization_closures
                 .as_deref()
                 .ok_or(ResolutionError::InvalidStorage)?;
-            inherited_names =
-                build_inherited_name_index(declarations, &direct_names, specialization_closures)?;
+            inherited_names = build_inherited_name_index(
+                declarations,
+                &direct_names,
+                specialization_closures,
+                result_scope.as_ref(),
+            )?;
             // Non-ancestry type relationships use ordinary KerML local resolution. A Feature is a
             // Type, so operands of `unions`, `intersects`, `differences`, `disjoint from`, and
             // conjugation may be memberships inherited by the relationship owner's scope.
@@ -1480,9 +1614,35 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
 /// `performedAction` is another action (`perform Pkg::a;`) is named by that action, and only
 /// otherwise by its first Redefinition. That is what lets `perform action :>> a { ... }` in a
 /// specializing part find the inherited, anonymous `perform Pkg::a;`.
+/// The anonymous ReferenceUsages a `variant <feature>;` member introduces (SysML
+/// `VariantReference`): owned through a VariantMembership and naming no element of their own.
+/// Only these take their name from the feature they reference; a typed variant such as
+/// `variant part p : P;` is named by its own declaration.
+fn variant_reference_members(
+    declarations: &[Declaration],
+    membership_records: &[MembershipRecord],
+) -> Result<std::collections::BTreeSet<DeclarationId>, ResolutionError> {
+    let mut members = std::collections::BTreeSet::new();
+    for record in membership_records {
+        if record.role != Some(MembershipRole::Variant) {
+            continue;
+        }
+        let declaration = declarations
+            .get(record.member.index())
+            .ok_or(ResolutionError::InvalidStorage)?;
+        if declaration.kind == DeclarationKind::ReferenceUsage
+            && declaration.name == crate::lower::facts::DeclaredName::Absent
+        {
+            members.insert(record.member);
+        }
+    }
+    Ok(members)
+}
+
 fn derive_effective_names<R: ResolutionReferenceFact>(
     declarations: &[Declaration],
     declaration_facts: Option<&[DeclarationFacts]>,
+    membership_records: &[MembershipRecord],
     references: &[R],
     outcomes: &[ResolutionStatus],
 ) -> Result<Vec<EffectiveNameFacts>, ResolutionError> {
@@ -1505,10 +1665,20 @@ fn derive_effective_names<R: ResolutionReferenceFact>(
     let mut provenance = vec![EffectiveNameProvenance::FirstRedefinition; declarations.len()];
     let mut first_redefinition = vec![None; declarations.len()];
     let mut performed_action = vec![None; declarations.len()];
+    let mut variant_reference = vec![None; declarations.len()];
+    let variant_members = variant_reference_members(declarations, membership_records)?;
     for (reference_index, reference) in references.iter().enumerate() {
         let source = reference.source().index();
         let slot = match reference.kind() {
             ReferenceKind::Redefinition => first_redefinition.get_mut(source),
+            // SysML 8.3.6.? `Usage::namingFeature`: a variant's naming feature is the
+            // referencedFeature of its ownedReferenceSubsetting, so `variant manualTransmission;`
+            // is named `manualTransmission` and `transmission::manualTransmission` reaches it.
+            ReferenceKind::Subsetting | ReferenceKind::References
+                if variant_members.contains(&reference.source()) =>
+            {
+                variant_reference.get_mut(source)
+            }
             ReferenceKind::References
                 if declarations
                     .get(source)
@@ -1565,16 +1735,21 @@ fn derive_effective_names<R: ResolutionReferenceFact>(
             queue.push_back(index);
             continue;
         }
-        let (naming_reference, naming_provenance) = match performed_action[index] {
-            Some(reference_index) => (
-                Some(reference_index),
-                EffectiveNameProvenance::PerformedAction,
-            ),
-            None => (
-                first_redefinition[index],
-                EffectiveNameProvenance::FirstRedefinition,
-            ),
-        };
+        let (naming_reference, naming_provenance) =
+            match (performed_action[index], variant_reference[index]) {
+                (Some(reference_index), _) => (
+                    Some(reference_index),
+                    EffectiveNameProvenance::PerformedAction,
+                ),
+                (None, Some(reference_index)) => (
+                    Some(reference_index),
+                    EffectiveNameProvenance::VariantReference,
+                ),
+                (None, None) => (
+                    first_redefinition[index],
+                    EffectiveNameProvenance::FirstRedefinition,
+                ),
+            };
         provenance[index] = naming_provenance;
         let Some(reference_index) = naming_reference else {
             settled[index] = true;
@@ -1723,6 +1898,7 @@ fn build_specialization_ancestor_closures<R: ResolutionReferenceFact>(
                     | ReferenceKind::Crosses
                     | ReferenceKind::MetadataAnnotation
                     | ReferenceKind::Conjugation
+                    | ReferenceKind::SatisfySource
             )
         },
     )
@@ -2488,7 +2664,17 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
     // shorthand, so two of them resolve to each other and the self-loop becomes a two-cycle. That
     // is a lowering defect -- an unnamed member must not acquire a declared name -- and it is
     // recorded in planning/UPSTREAM_PARSER_GAPS.md rather than compensated for here.
-    let excluded = (reference.kind() == ReferenceKind::Redefinition).then(|| reference.source());
+    //
+    // An anonymous feature's Subsetting or ReferenceSubsetting is excluded the same way: such a
+    // feature is only ever findable by name through the naming feature that this very reference
+    // supplies (a `variant manualTransmission;` member is named `manualTransmission`, SysML
+    // `Usage::namingFeature`), so finding itself would make its name depend on itself.
+    let excluded = (reference.kind() == ReferenceKind::Redefinition
+        || (matches!(
+            reference.kind(),
+            ReferenceKind::Subsetting | ReferenceKind::References
+        ) && source.name == crate::lower::facts::DeclaredName::Absent))
+        .then(|| reference.source());
     let inherited_redefinition_scope = reference.kind() == ReferenceKind::Redefinition
         && source.owner.is_some_and(|owner| {
             declarations.get(owner.index()).is_some_and(|declaration| {
