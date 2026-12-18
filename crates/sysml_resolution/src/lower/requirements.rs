@@ -65,6 +65,9 @@ impl SemanticModelBuilder {
             crate::MembershipRole::ReturnParameter,
             node.span,
         )?;
+        if let Some(value) = &node.value.value {
+            self.record_feature_value(document, declaration, value)?;
+        }
         if let ReturnRefBody::Brace { elements, .. } = &node.value.body.value {
             for element in elements {
                 match &element.value {

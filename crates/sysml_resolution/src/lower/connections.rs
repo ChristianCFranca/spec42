@@ -81,12 +81,12 @@ impl SemanticModelBuilder {
                         self.push_recovery(document, error.span);
                     }
                     PortDefBodyElement::VariantUsage(node) => {
-                        // New upstream member kind: kept visible as unsupported rather than dropped.
-                        self.push_unsupported(
+                        self.lower_variant_usage(
                             document,
+                            declaration,
                             UnsupportedFamily::PortDefinitionMember,
-                            node.span,
-                        );
+                            node,
+                        )?;
                     }
                     PortDefBodyElement::AttributeDef(attribute) => {
                         self.lower_attribute_def(document, Some(declaration), attribute)?;
@@ -238,12 +238,12 @@ impl SemanticModelBuilder {
                         self.lower_occurrence_usage(document, Some(declaration), node)?;
                     }
                     PortBodyElement::VariantUsage(node) => {
-                        // New upstream member kind: kept visible as unsupported rather than dropped.
-                        self.push_unsupported(
+                        self.lower_variant_usage(
                             document,
+                            declaration,
                             UnsupportedFamily::PortUsageMember,
-                            node.span,
-                        );
+                            node,
+                        )?;
                     }
                     PortBodyElement::AttributeUsage(attribute) => {
                         self.lower_attribute_usage(document, Some(declaration), attribute)?;

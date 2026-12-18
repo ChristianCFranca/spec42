@@ -187,12 +187,12 @@ impl SemanticModelBuilder {
                 );
             }
             ActionDefBodyElement::VariantUsage(node) => {
-                // New upstream member kind: kept visible as unsupported rather than dropped.
-                self.push_unsupported(
+                self.lower_variant_usage(
                     document,
+                    owner,
                     UnsupportedFamily::ActionDefinitionMember,
-                    node.span,
-                );
+                    node,
+                )?;
             }
             ActionDefBodyElement::ActionUsage(action_usage) => {
                 self.lower_action_usage(document, Some(owner), action_usage)?;

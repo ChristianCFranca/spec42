@@ -1177,8 +1177,7 @@ impl SemanticModelBuilder {
                 )?;
             }
             AttributeBodyElement::VariantUsage(node) => {
-                // New upstream member kind: kept visible as unsupported rather than dropped.
-                self.push_unsupported(document, UnsupportedFamily::AttributeMember, node.span);
+                self.lower_variant_usage(document, owner, UnsupportedFamily::AttributeMember, node)?;
             }
             AttributeBodyElement::Annotating(member) => {
                 self.lower_annotating_member(
