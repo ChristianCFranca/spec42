@@ -143,18 +143,6 @@ jobs:
             package_dir: linux-x64
             archive_ext: tar.gz
             binary_ext: ""
-          - runner: macos-15-intel
-            os_name: darwin
-            target: x86_64-apple-darwin
-            package_dir: darwin-x64
-            archive_ext: tar.gz
-            binary_ext: ""
-          - runner: macos-15-intel
-            os_name: darwin
-            target: aarch64-apple-darwin
-            package_dir: darwin-arm64
-            archive_ext: tar.gz
-            binary_ext: ""
           - runner: windows-latest
             os_name: win32
             target: x86_64-pc-windows-msvc
@@ -322,10 +310,8 @@ jobs:
         run: |
           VERSION="${{ steps.version.outputs.version }}"
           BIN="${{ env.BINARY_NAME }}"
-          mkdir -p vscode/server/linux-x64 vscode/server/darwin-x64 vscode/server/darwin-arm64 vscode/server/win32-x64
+          mkdir -p vscode/server/linux-x64 vscode/server/win32-x64
           tar -xzf "artifacts/server/server-linux-x64/${BIN}-${VERSION}-linux-x64.tar.gz" -C vscode/server/linux-x64 "$BIN"
-          tar -xzf "artifacts/server/server-darwin-x64/${BIN}-${VERSION}-darwin-x64.tar.gz" -C vscode/server/darwin-x64 "$BIN"
-          tar -xzf "artifacts/server/server-darwin-arm64/${BIN}-${VERSION}-darwin-arm64.tar.gz" -C vscode/server/darwin-arm64 "$BIN"
           unzip -o -j "artifacts/server/server-win32-x64/${BIN}-${VERSION}-win32-x64.zip" "${BIN}.exe" -d vscode/server/win32-x64
 
       - name: Setup Node.js
