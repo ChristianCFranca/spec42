@@ -181,7 +181,11 @@ pub use type_query::{
     TypeReference,
 };
 pub use verification::{RequirementVerification, VerificationOutcome, VerificationRequirement};
-pub use view_query::{ViewExposedElements, ViewExposureObstacle};
+pub use view_query::{
+    ViewExposedElements, ViewExposure, ViewExposureObstacle, ViewExposureTarget,
+    ViewFilterComparison, ViewFilterCondition, ViewFilterOperand, ViewFilterPredicate,
+    ViewFilterSource, ViewFilterTarget, ViewSpecification,
+};
 
 use model::resolver::ResolvedSemanticModel;
 use pipeline::schedule::BuildSchedule;
@@ -1505,7 +1509,13 @@ impl PublishedResolution {
         self.model.view_exposed_elements(view)
     }
 
-    /// Local patch: the elements each `expose` of a view names, before filters, in order.
+    /// The exposes and filter conditions a view usage specifies; see [`ViewSpecification`].
+    pub fn view_specification(&self, view: SymbolId) -> QueryOutcome<ViewSpecification> {
+        self.model.view_specification(view)
+    }
+
+    /// The elements each `expose` of a view selects with its own bracketed filter, before the
+    /// view's conditions, in declaration order.
     pub fn view_exposure_groups(
         &self,
         view: SymbolId,

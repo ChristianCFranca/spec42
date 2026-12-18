@@ -30,7 +30,6 @@
    "unsupported_filtered_import": 6,
    "unsupported_interface_definition_member": 2,
    "unsupported_occurrence_definition_member": 2,
-   "unsupported_package_member": 5,
    "unsupported_part_definition_member": 1,
    "unsupported_part_usage_member": 3,
    "unsupported_port_usage_member": 2,
@@ -1246,13 +1245,6 @@
    "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
-   "code": "unsupported_package_member",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1539,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
    "code": "unresolved_reference",
    "file": "examples/Vehicle Example/VehicleUsages.sysml",
    "kind": "FP_WARNING",
@@ -1442,13 +1434,6 @@
    "message": "Feature 'uri' does not resolve."
   },
   {
-   "code": "unsupported_package_member",
-   "file": "training/40. Filtering/Filtering Example-1.sysml",
-   "kind": "FP_WARNING",
-   "line": 35,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
    "code": "unsupported_filtered_import",
    "file": "training/40. Filtering/Filtering Example-2.sysml",
    "kind": "FP_WARNING",
@@ -1575,20 +1560,6 @@
    "message": "Feature 'massMeasured' does not resolve."
   },
   {
-   "code": "unsupported_package_member",
-   "file": "validation/11-View and Viewpoint/11b-Safety and Security Feature Views.sysml",
-   "kind": "FP_WARNING",
-   "line": 57,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_package_member",
-   "file": "validation/11-View and Viewpoint/11b-Safety and Security Feature Views.sysml",
-   "kind": "FP_WARNING",
-   "line": 61,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
    "code": "unresolved_reference",
    "file": "validation/12-Dependency Relationships/12b-Allocation-1.sysml",
    "kind": "FP_WARNING",
@@ -1608,13 +1579,6 @@
    "kind": "FP_WARNING",
    "line": 24,
    "message": "Reference 'torqueGenerator.generateTorque' does not resolve."
-  },
-  {
-   "code": "unsupported_package_member",
-   "file": "validation/13-Model Containment/13b-Safety and Security Features Element Group-1.sysml",
-   "kind": "FP_WARNING",
-   "line": 54,
-   "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
    "code": "unsupported_filtered_import",
@@ -1854,7 +1818,7 @@
  "summary": {
   "FN": 0,
   "FP_ERROR": 8,
-  "FP_WARNING": 237,
+  "FP_WARNING": 232,
   "OWN": 12,
   "SEV": 0,
   "caught": 0,

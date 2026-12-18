@@ -57,16 +57,16 @@ cada ocorrência no corpus antes.
 
 | Suíte | Erros do pilot | Pegos (como erro) | FN | SEV | FP erro | FP warning | Próprias (OWN) | Arquivos calados | Exercícios |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| omg-corpus | 0 | 0 | 0 | 0 | 8 | 237 | 12 | 0 | |
+| omg-corpus | 0 | 0 | 0 | 0 | 8 | 232 | 12 | 0 | |
 | xpect | 254 | 189 (79) | 65 | 110 | 18 | 32 | 1 | 7 | |
-| guide | 32 | 27 (13) | 5 | 14 | 0 | 8 | 1 | 2 | 7/9 |
-| awos | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | |
+| guide | 32 | 27 (13) | 5 | 14 | 0 | 2 | 1 | 2 | 7/9 |
+| awos | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
 
-O `main` do upstream (94f1738) sem os patches dá 259 FP warning no corpus, 5 no guia e 0 no
-AWOS (antes das regras próprias). Os 12 a mais vêm do patch de filtros por valor: ele passou a baixar a condição de
-`expose X::**[...]`, e formas que ele não modela, como `(as StatusInfo).status`, caem no aviso
-existente `unsupported_package_member`. Fica registrado aqui e é a primeira coisa que a frente de
-vistas deve zerar.
+O `main` do upstream (94f1738) sem os patches dá 259 FP warning no corpus. A diferença para
+menos vem de `(as M).f` em condições de `filter` e de `expose X::**[...]`, que o núcleo do fork
+passou a resolver (o membro é procurado em `M`) em vez de cair em `unsupported_package_member`,
+e das regras da frente V6 alinhadas com o pilot (redefinição de ator, subject e stakeholder,
+direção em porta conjugada, `perform` de case, state e calc).
 
 ## Uso
 
