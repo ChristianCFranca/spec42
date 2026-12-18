@@ -47,6 +47,22 @@ package Conn {
     (diagnostics
       (diagnostic
         (severity warning)
+        (code "flow_direction_incompatible")
+        (source "semantic")
+        (range (start 20 8) (end 20 32))
+        (related-information
+          (related
+            (uri "memory://snapshot/connections_flows.md")
+            (range (start 11 8) (end 11 30))
+          )
+          (related
+            (uri "memory://snapshot/connections_flows.md")
+            (range (start 14 8) (end 14 29))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 21 16) (end 21 22))

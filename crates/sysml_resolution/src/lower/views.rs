@@ -126,21 +126,21 @@ impl SemanticModelBuilder {
                     ViewDefBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
                     }
+                    // An alias in a view body may name an element that only the view's
+                    // `expose` makes visible (ViewTest.sysml `alias vp1 for p1;`). Expose
+                    // visibility is the B0 front, so the alias stays unsupported until then.
                     ViewDefBodyElement::AliasDef(node) => {
-                        // New upstream member kind: kept visible as unsupported rather than dropped.
                         self.push_unsupported(
                             document,
                             UnsupportedFamily::ViewDefinitionMember,
                             node.span,
                         );
                     }
+                    // A nested `RenderingUsage` is an ordinary member of a view body
+                    // (ViewTest.sysml `rendering r2;`); the view's own rendering stays the
+                    // `render` membership.
                     ViewDefBodyElement::RenderingUsage(node) => {
-                        // New upstream member kind: kept visible as unsupported rather than dropped.
-                        self.push_unsupported(
-                            document,
-                            UnsupportedFamily::ViewDefinitionMember,
-                            node.span,
-                        );
+                        self.lower_rendering_usage(document, Some(declaration), node)?;
                     }
                     ViewDefBodyElement::MetadataKeywordUsage(_) => self.push_unsupported(
                         document,
@@ -346,21 +346,21 @@ impl SemanticModelBuilder {
                     ViewBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
                     }
+                    // An alias in a view body may name an element that only the view's
+                    // `expose` makes visible (ViewTest.sysml `alias vp1 for p1;`). Expose
+                    // visibility is the B0 front, so the alias stays unsupported until then.
                     ViewBodyElement::AliasDef(node) => {
-                        // New upstream member kind: kept visible as unsupported rather than dropped.
                         self.push_unsupported(
                             document,
                             UnsupportedFamily::ViewDefinitionMember,
                             node.span,
                         );
                     }
+                    // A nested `RenderingUsage` is an ordinary member of a view body
+                    // (ViewTest.sysml `rendering r2;`); the view's own rendering stays the
+                    // `render` membership.
                     ViewBodyElement::RenderingUsage(node) => {
-                        // New upstream member kind: kept visible as unsupported rather than dropped.
-                        self.push_unsupported(
-                            document,
-                            UnsupportedFamily::ViewDefinitionMember,
-                            node.span,
-                        );
+                        self.lower_rendering_usage(document, Some(declaration), node)?;
                     }
                     ViewBodyElement::Annotating(member) => {
                         self.lower_annotating_member(

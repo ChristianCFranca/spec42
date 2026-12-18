@@ -38,8 +38,11 @@ const EXPECTED_DOCUMENT_COUNT: usize = 94;
 // KerML ends of `Transfers::Transfer` without redefining them as usages, which the Pilot's
 // `validateFlowDefinitionEndsAreUsages` rejects. Later library releases (the one the Pilot
 // 0.64.0 ships) add `end occurrence source/target` to `Message`; drop this entry on that bump.
+//
+// SI::MagneticDipoleMomentUnit names a unit that two `*` imports supply; the pilot accepts it,
+// so the ambiguity is guidance (ambiguous_imported_name), not an error.
 const EXPECTED_DIAGNOSTICS: &[(&str, usize)] = &[
-    ("ambiguous_reference", 2),
+    ("ambiguous_imported_name", 2),
     ("attribute_value_type_mismatch", 8),
     ("flow_definition_end_not_usage", 1),
 ];
@@ -207,13 +210,13 @@ fn bundled_standard_library_diagnostic_inventory_is_ratcheted() {
 
         assert_eq!(
             report.summary.error_count,
-            3,
+            1,
             "bundled standard-library errors changed:\n  {}",
             offenders.join("\n  ")
         );
         assert_eq!(
             report.summary.warning_count,
-            8,
+            10,
             "bundled standard-library warnings changed:\n  {}",
             offenders.join("\n  ")
         );

@@ -38,6 +38,20 @@ Base: `upstream/main` 94f1738 (v0.65.1, 2026-12-14).
      (8.2.3.13/8.2.3.17), também na action flow.
 2. `conformance/`: suíte diferencial contra o pilot 0.64.0 e o ratchet no CI.
 3. `.github/workflows/conformance.yml`.
+4. CI e release sem macOS: o job `Generator policy` roda só em `windows-latest` (o Linux já é
+   coberto pelos outros jobs) e o `Release` não gera mais os binários `darwin-x64` e
+   `darwin-arm64` nem os empacota no VSIX. Motivo: ninguém no fork usa Mac, e os runners macOS
+   ficavam presos na fila e eram cancelados, travando PRs em paralelo. No sync com o upstream,
+   manter essas remoções em `ci.yml` e `release.yml` (conflito provável nessas linhas).
+5. CI mais enxuto para os PRs em paralelo (a conta grátis do GitHub roda até 20 jobs ao mesmo
+   tempo, e cada push de PR dispara 17):
+   - `CI` e `Conformance` têm `concurrency`: um push novo num PR cancela a execução anterior do
+     mesmo PR. Execuções em `main`, agendadas e manuais nunca são canceladas.
+   - o job `Zed extension build` saiu do `ci.yml` (o fork é só para VS Code). O `release.yml`
+     ainda empacota a extensão Zed; tirar de lá também se o fork passar a publicar releases.
+   No sync com o upstream, manter as duas mudanças.
+6. `vendor/sysml-v2-parser`: o parser vendorizado, com as correções do fork (seção
+   "Parser vendorizado" abaixo).
 
 Arquivos do upstream tocados pelos patches (onde o sync pode conflitar): `diagram_draw`
 (action_flow, behavior_common, catalog, ibd_edges, layout, ortho_route, prepare, sysml_node),
@@ -46,6 +60,55 @@ Arquivos do upstream tocados pelos patches (onde o sync pode conflitar): `diagra
 `evaluate/classify.rs`, `lower/{constraints,facts,mod}.rs`, `check/expression.rs`,
 `index/elements.rs`, `model/{query/mod,render}.rs`, `model/resolver/details.rs`, `lib.rs`), mais
 `config/libraries/renderings.json` e `libraries/diagram-renderings/`.
+
+Arquivos do upstream tocados pela vendorização do parser: `Cargo.toml` (dependência por `path` e
+`exclude`), `Cargo.lock`, `fuzz/Cargo.lock`, `.cargo/config.toml`, `deny.toml`,
+`crates/source_identity/tests/parser_authority.rs`, `scripts/generate-textual-syntax-inventory.mjs`
+e `scripts/minici.sh` (testes do parser na suíte `tests-workspace`) e `.github/workflows/ci.yml`
+(baixa a BNF da release OMG que esses testes leem).
+
+## Parser vendorizado
+
+O Spec42 depende do parser [elan8/sysml-v2-parser](https://github.com/elan8/sysml-v2-parser)
+(MIT), um repositório separado. O fork copia o parser para `vendor/sysml-v2-parser` e o
+`Cargo.toml` da raiz depende dele por `path`. Assim uma correção de parser e o lowering que a usa
+entram no mesmo PR e o CI público continua funcionando sem um segundo repositório.
+
+- `vendor/upstream.toml` guarda a revisão do upstream de onde a cópia saiu. A árvore vendorizada é
+  essa revisão mais os commits do fork: `git log -- vendor/sysml-v2-parser` lista os dois.
+- O parser fica fora do workspace (`exclude`), com o próprio `Cargo.lock` e as regras do
+  `AGENTS.md` dele (match exaustivo, snapshot por mudança de comportamento, trailer `Breaking:`
+  quando a AST muda).
+- Testes do parser, rodados também por `scripts/minici.sh tests-workspace`:
+
+      cd vendor/sysml-v2-parser
+      bash scripts/fetch-sysml-v2-release.sh   # uma vez: BNF da release OMG fixada
+      cargo test
+      cargo snapshot check      # fixtures em tests/snapshots/
+
+- Fixture nova: escreva `tests/snapshots/sysml/<nome>.md` com `# META` e `# SOURCE`, rode
+  `cargo snapshot update --fixture tests/snapshots/sysml/<nome>.md` e revise o resultado.
+
+Sincronizar o parser com o upstream (quando o upstream do Spec42 subir a versão do parser, ou
+quando o parser corrigir algo que o fork precisa):
+
+    git clone https://github.com/elan8/sysml-v2-parser /tmp/parser && cd /tmp/parser
+    BASE=$(sed -n 's/^rev = "\(.*\)"/\1/p' <fork>/vendor/upstream.toml)
+    git switch -c fork-sync $BASE
+    # reaplicar os commits do fork por cima da base antiga; IMPORT é o último commit que
+    # trocou a árvore inteira (importação ou sync anterior)
+    IMPORT=$(git -C <fork> log -1 --format=%H -- vendor/upstream.toml)
+    git -C <fork> format-patch --relative=vendor/sysml-v2-parser -o /tmp/fork-patches \
+        $IMPORT..origin/main -- vendor/sysml-v2-parser
+    git am /tmp/fork-patches/*.patch
+    git rebase <nova rev do upstream>      # resolver conflitos aqui, com os testes do parser
+    # copiar a árvore nova para o fork (sem .git, .github e planning)
+    rsync -a --delete --exclude .git --exclude .github --exclude planning ./ <fork>/vendor/sysml-v2-parser/
+    # no fork: atualizar rev em vendor/upstream.toml, `cargo update -p sysml-v2-parser`,
+    # compilar, rodar os testes do parser, minici e conformance; um PR só
+
+Correção de parser que o upstream aceitaria vira PR no `elan8/sysml-v2-parser` também; quando ela
+voltar numa revisão nova, o sync acima a absorve sem conflito.
 
 ## Sincronizar com o upstream
 

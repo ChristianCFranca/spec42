@@ -41,8 +41,8 @@ package Bindings {
   (document "memory://snapshot/bindings.sysml"
     (diagnostics
       (diagnostic
-        (severity error)
-        (code "ambiguous_reference")
+        (severity warning)
+        (code "ambiguous_imported_name")
         (source "semantic")
         (range (start 5 51) (end 5 60))
         (related-information
@@ -75,8 +75,8 @@ package Bindings {
         (range (start 12 28) (end 12 35))
       )
       (diagnostic
-        (severity error)
-        (code "ambiguous_reference")
+        (severity warning)
+        (code "ambiguous_imported_name")
         (source "semantic")
         (range (start 13 28) (end 13 37))
         (related-information

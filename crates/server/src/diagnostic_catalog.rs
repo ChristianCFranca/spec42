@@ -246,10 +246,24 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "ambiguous_imported_name",
+        severity: "warning",
+        meaning: "Modeling guidance: a simple name is supplied by the imports of one scope from several namespaces (`import A::*; import B::*;`), so it identifies none of them. The OMG pilot silently takes the first import; Spec42 keeps the reference ambiguous and says why.",
+        typical_fix: "Qualify the name (`A::M`), import the member instead of the whole namespace, or remove one of the imports.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "incompatible_type_kind",
         severity: "warning",
         meaning: "A usage is typed by a definition of an incompatible kind, or by another usage.",
         typical_fix: "Use a compatible definition kind for the usage (for example part def for part). To build on another usage, specialize it with ':>' instead of typing by it.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
+        code: "invalid_usage_type",
+        severity: "error",
+        meaning: "A usage's types are not of the metaclass its kind requires (an attribute by data types, an occurrence, item or part by classes, a port by port definitions, an action or state by behaviors, ...), or it has more than the one type a requirement, constraint, calculation, case, view, viewpoint, rendering, enumeration or metadata usage admits. Types inherited through subsetting and redefinition count.",
+        typical_fix: "Type the usage by one definition of its own kind, or change the usage keyword to match the definition. Check what the features it subsets or redefines are typed by.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
@@ -813,6 +827,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "package_shadows_library",
+        severity: "warning",
+        meaning: "Modeling guidance: a workspace package has the name of a standard library package (for example `Quantities` or `ISQ`), so the library package is hidden wherever the workspace one is visible and names such as `ISQ::MassValue` stop resolving (KerML 8.2.3.5).",
+        typical_fix: "Rename the workspace package.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "connection_endpoint_not_port",
         severity: "warning",
         meaning: "A connection endpoint is not a port-like feature.",
@@ -831,6 +852,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         severity: "warning",
         meaning: "Connected port features have incompatible flow directions.",
         typical_fix: "Align in/out directions or use conjugated port pairing.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
+        code: "flow_item_type_incompatible",
+        severity: "warning",
+        meaning: "Modeling guidance: a flow's payload type (`flow of T ...`) neither specializes nor generalizes the type of the item feature at one of its ends. SysML has no validation constraint for it, because item definitions are not disjoint by default, but the flow then carries something the port does not declare.",
+        typical_fix: "Use the end's item type or a specialization of it in `of`, or drop `of` and let the port declare the type.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
@@ -1316,11 +1344,14 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
 
 /// Diagnostics that reflect modeling/tooling guidance rather than normative SysML constraints.
 const MODELING_GUIDANCE_CODES: &[&str] = &[
+    "ambiguous_imported_name",
     "duplicate_root_package",
+    "flow_item_type_incompatible",
     "missing_final_state",
     "missing_initial_state",
     "missing_library_context",
     "multiple_final_states",
+    "package_shadows_library",
     "untyped_part_usage",
 ];
 

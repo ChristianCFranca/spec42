@@ -62,6 +62,10 @@ pub(crate) const RELATED_TARGET: &str = "Target resolved here.";
 pub(crate) const RELATED_INHERITED: &str = "Inherited member this feature overrides.";
 /// The note attached to the other end of a connection-like relationship.
 pub(crate) const RELATED_OTHER_END: &str = "Other end declared here.";
+/// The note attached to a flow end whose item type a payload does not match.
+pub(crate) const RELATED_FLOW_END: &str = "Item at this flow end declared here.";
+/// The note attached to the standard library package a workspace package hides.
+pub(crate) const RELATED_HIDDEN_LIBRARY_PACKAGE: &str = "Standard library package hidden here.";
 
 /// The SysML v2 standard view definitions (§9.2.20 Table 34).
 ///
@@ -576,6 +580,87 @@ impl<D> SemanticModel<D> {
         Ok(duplicates)
     }
 
+    /// Workspace packages named like a root package of the admitted standard library, each with
+    /// the library package it hides.
+    ///
+    /// A nested package hides the library one for every lookup inside its owner (KerML 8.2.3.5.3:
+    /// an owned member shadows anything an outer scope or the global namespace supplies), and a
+    /// root package competes with it in the global namespace. Either way `ISQ::MassValue` written
+    /// next to it stops naming the library. Library documents are never reported, and neither is
+    /// a package whose name no workspace reference starts with.
+    pub(crate) fn packages_shadowing_library(
+        &self,
+    ) -> Result<BTreeMap<DeclarationId, DeclarationId>, ResolutionError> {
+        let role = |declaration: &crate::lower::facts::Declaration| {
+            self.storage
+                .documents
+                .get(declaration.document.index())
+                .map(|document| document.role)
+                .ok_or(ResolutionError::InvalidStorage)
+        };
+        let is_package = |declaration: &crate::lower::facts::Declaration| {
+            crate::model::element_kind::element_kind(declaration.kind)
+                .conforms_to(sysml_contract::ElementKind::Package)
+        };
+        let mut library_roots = BTreeMap::new();
+        for (index, declaration) in self.storage.declarations.iter().enumerate() {
+            if declaration.owner.is_some()
+                || !is_package(declaration)
+                || role(declaration)? != source_identity::SourceRole::StandardLibrary
+            {
+                continue;
+            }
+            if let Some(name) = declaration.name.resolved() {
+                let id = DeclarationId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
+                library_roots.entry(name).or_insert(id);
+            }
+        }
+        let mut shadowing = BTreeMap::new();
+        if library_roots.is_empty() {
+            return Ok(shadowing);
+        }
+        // Only a name the workspace writes as the first segment of a reference (`ISQ::MassValue`,
+        // `import Views::*;`) can be misread; a package named `Requirements` that nothing
+        // reaches through that name hides nothing anyone asks for.
+        let mut written_roots = BTreeSet::new();
+        for reference in self.storage.references.iter() {
+            let in_workspace = self
+                .storage
+                .declaration(reference.source)
+                .map(role)
+                .transpose()?
+                == Some(source_identity::SourceRole::Workspace);
+            if !in_workspace {
+                continue;
+            }
+            if let Some(first) = self
+                .storage
+                .paths
+                .get(reference.path)
+                .and_then(|(segments, _)| segments.first().copied())
+            {
+                written_roots.insert(first);
+            }
+        }
+        for (index, declaration) in self.storage.declarations.iter().enumerate() {
+            if !is_package(declaration)
+                || role(declaration)? != source_identity::SourceRole::Workspace
+            {
+                continue;
+            }
+            if let Some(library) = declaration
+                .name
+                .resolved()
+                .filter(|name| written_roots.contains(name))
+                .and_then(|name| library_roots.get(&name))
+            {
+                let id = DeclarationId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
+                shadowing.insert(id, *library);
+            }
+        }
+        Ok(shadowing)
+    }
+
     /// The first pair of same-named members whose kinds must be distinguishable.
     pub(crate) fn first_collision(
         &self,
@@ -730,6 +815,96 @@ impl<D> SemanticModel<D> {
 
         self.collect_interface_ends(declared, diagnostics)?;
         self.collect_binding_connectors(declared, diagnostics)?;
+        self.collect_flow_payloads(declared, diagnostics)?;
+        Ok(())
+    }
+
+    /// Reports a flow whose `of` payload type is unrelated to the type of an item at its ends.
+    ///
+    /// Modeling guidance, not a SysML constraint: the payload only subsets the source's output
+    /// (`Transfers::sourceOutput`), and item definitions are not disjoint by default, so the OMG
+    /// pilot accepts `flow of Water from tank.fuelOut.fuel to ...` when `fuel : Fuel`. A payload
+    /// is reported when it neither specializes nor generalizes some settled type of the end.
+    /// Only item, attribute and parameter ends are compared: a port, a part or an event occurrence
+    /// at an end names where the payload goes, not what it is.
+    pub(crate) fn collect_flow_payloads(
+        &self,
+        declared: &[DeclarationId],
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        for id in declared.iter().copied() {
+            if !matches!(
+                self.kind_of(id),
+                Some(DeclarationKind::Flow) | Some(DeclarationKind::SuccessionFlow)
+            ) {
+                continue;
+            }
+            for (payload_reference_id, payload_reference) in
+                self.authored_references(id, &[ReferenceKind::FlowPayloadType])
+            {
+                let Some(payload) = self.settled_target(payload_reference_id) else {
+                    continue;
+                };
+                let mut unrelated_ends = Vec::new();
+                for end in self
+                    .settled_targets(id, &[ReferenceKind::FlowSource, ReferenceKind::FlowTarget])
+                {
+                    // An item or value end holds the payload. A message between parts or event
+                    // occurrences (`message m of Publish from a.sent to b.received;`) names who
+                    // sends and receives it, and their types say nothing about what it carries.
+                    let item_like = matches!(
+                        self.declaration_family(end),
+                        Some((Family::Item | Family::Attribute | Family::Enumeration, _))
+                    ) || self.kind_of(end) == Some(DeclarationKind::ParameterUsage);
+                    if !item_like {
+                        continue;
+                    }
+                    let end_types = self.types.effective_types(end);
+                    if end_types.is_empty() {
+                        continue;
+                    }
+                    // Every type of the end constrains what it holds, so the payload must be
+                    // comparable with each of them; the implicit library base types (`Item`)
+                    // are comparable with any item payload and never decide this alone.
+                    let related = end_types.iter().all(|(end_type, _)| {
+                        let conforms = |specific: DeclarationId, general: DeclarationId| {
+                            !matches!(
+                                self.conformance(
+                                    specific,
+                                    general,
+                                    SpecializationScope::AnySpecialization,
+                                ),
+                                Conformance::DoesNotConform
+                            )
+                        };
+                        conforms(payload, *end_type) || conforms(*end_type, payload)
+                    });
+                    if !related && !unrelated_ends.contains(&end) {
+                        unrelated_ends.push(end);
+                    }
+                }
+                let Some(first) = unrelated_ends.first().copied() else {
+                    continue;
+                };
+                let mut diagnostic = self.reference_message_diagnostic(
+                    payload_reference,
+                    DiagnosticCode::FlowItemTypeIncompatible,
+                    DiagnosticSeverity::Warning,
+                    format!(
+                        "Flow payload '{}' is unrelated to the type of '{}' at this flow's end.",
+                        self.display_name(payload),
+                        self.display_name(first)
+                    ),
+                    None,
+                )?;
+                diagnostic.related = unrelated_ends
+                    .iter()
+                    .map(|end| self.related_declaration(*end, RELATED_FLOW_END))
+                    .collect::<Result<Vec<_>, _>>()?
+                    .into_boxed_slice();
+                diagnostics.push(diagnostic);
+            }
+        }
         Ok(())
     }
 
@@ -910,21 +1085,26 @@ impl<D> SemanticModel<D> {
     /// other, conjugated, offers it as `out x`. Two ends of comparable types with the *same*
     /// conjugation therefore mirror each other, and nothing flows.
     ///
-    /// Decided from the conjugation flag on each end's authored typing and the directions its type
-    /// declares, both settled facts. A type that declares no directed feature carries no direction
-    /// to mirror, so the question does not arise; the legacy check answered it from the spelling of
-    /// the authored type reference instead.
+    /// Decided from [`Self::port_feature_direction`]: the directions each end and its definitions
+    /// declare, reversed where the end sees a definition through a conjugated typing, whether
+    /// authored or inherited. A port that declares no directed feature carries no direction to
+    /// mirror, so the question does not arise.
     pub(crate) fn ports_mirror_direction(&self, left: DeclarationId, right: DeclarationId) -> bool {
         if self.types_are_unrelated(left, right) {
             return false;
         }
-        if self.port_is_conjugated(left) != self.port_is_conjugated(right) {
-            return false;
-        }
-        self.types
-            .effective_types(left)
-            .iter()
-            .any(|(target, _)| self.declares_a_directed_feature(*target))
+        // Compare what each end actually lets flow, after its own conjugation: two related port
+        // definitions may still declare opposite directions (`HandPort :> DriverCmdPort` with
+        // `out` items against an `in` command port), and a port with both directions can always
+        // exchange something. Only two ends that both flow purely in, or purely out, mirror.
+        matches!(
+            (
+                self.port_feature_direction(left),
+                self.port_feature_direction(right),
+            ),
+            (Some(ParameterDirection::In), Some(ParameterDirection::In))
+                | (Some(ParameterDirection::Out), Some(ParameterDirection::Out))
+        )
     }
 
     /// Whether a port's authored typing conjugates the definition it names (`port p : ~PD;`).
@@ -932,6 +1112,34 @@ impl<D> SemanticModel<D> {
         self.authored_references(port, &[ReferenceKind::FeatureTyping])
             .iter()
             .any(|(_, reference)| reference.flags.conjugated)
+    }
+
+    /// Whether `feature` is typed by `definition` through a conjugated typing (`~PD`).
+    ///
+    /// The typing may be authored on the feature itself or inherited from the feature that
+    /// authored it (`port :>> p { ... }` keeps `p : ~PD`): the effective-type row names which
+    /// declaration authored each typing, and the conjugation is that authored reference's flag.
+    pub(crate) fn typed_through_conjugation(
+        &self,
+        feature: DeclarationId,
+        definition: DeclarationId,
+    ) -> bool {
+        self.types
+            .effective_types(feature)
+            .iter()
+            .filter(|(target, _)| *target == definition)
+            .any(|(_, source)| {
+                let origin = match source {
+                    crate::index::types::EffectiveTypeSource::Direct => feature,
+                    crate::index::types::EffectiveTypeSource::Inherited(from) => *from,
+                };
+                self.authored_references(origin, &[ReferenceKind::FeatureTyping])
+                    .iter()
+                    .any(|(reference_id, reference)| {
+                        reference.flags.conjugated
+                            && self.settled_target(*reference_id) == Some(definition)
+                    })
+            })
     }
 
     /// The direction the directed features of a port give it as a whole: `in` when they all
@@ -947,9 +1155,9 @@ impl<D> SemanticModel<D> {
                 .filter_map(|child| self.storage.declaration_facts(*child)?.direction)
                 .collect::<Vec<_>>()
         };
-        let conjugated = self.port_is_conjugated(port);
         let mut found = directions(port);
         for (definition, _) in self.types.effective_types(port) {
+            let conjugated = self.typed_through_conjugation(port, *definition);
             found.extend(directions(*definition).into_iter().map(|direction| {
                 match (conjugated, direction) {
                     (true, ParameterDirection::In) => ParameterDirection::Out,
@@ -966,15 +1174,6 @@ impl<D> SemanticModel<D> {
             (false, true) => Some(ParameterDirection::Out),
             (false, false) => None,
         }
-    }
-
-    /// Whether a type declares at least one member with an authored direction.
-    pub(crate) fn declares_a_directed_feature(&self, type_id: DeclarationId) -> bool {
-        self.child_declarations(type_id).iter().any(|child| {
-            self.storage
-                .declaration_facts(*child)
-                .is_some_and(|facts| facts.direction.is_some())
-        })
     }
 
     /// Whether two features both have effective types and no pair of them is comparable.
@@ -1028,7 +1227,16 @@ impl<D> SemanticModel<D> {
                         // recording it, so an action parameter and a value parameter reach
                         // semantics as the same `ParameterUsage` (planning/UPSTREAM_PARSER_GAPS.md,
                         // gap 82). Reporting it would name a defect the author did not write.
+                        // SysML 8.3.17.14 `validatePerformActionUsageReference` asks for an
+                        // ActionUsage. States, calculations, cases, use cases, analyses,
+                        // verifications and flows all are ActionUsages, so the family hierarchy
+                        // answers it rather than a list of action kinds.
                         if is_action_kind(target_kind)
+                            || crate::model::metaclass::classify(target_kind).is_some_and(
+                                |(family, _)| {
+                                    crate::model::metaclass::descends_from(family, Family::Action)
+                                },
+                            )
                             || target_kind == DeclarationKind::ParameterUsage
                         {
                             continue;
@@ -2030,7 +2238,11 @@ impl<D> SemanticModel<D> {
         // default means, so it is not a silent override.
         // KerML 8.4.4.5 specifies implicit redefinition for the parameters of a specializing
         // behavior, so a specializing function restating `in v : T` or `return u : T = ...` is
-        // the authored way to give a body, not a silent override.
+        // the authored way to give a body, not a silent override. Subject, actor and stakeholder
+        // members are parameters too: SubjectMembership, ActorMembership and
+        // StakeholderMembership all specialize ParameterMembership (SysML 8.3.21.2, 8.3.21.11,
+        // 8.3.21.12), so `actor driver = ...;` inside a specializing case binds the inherited
+        // actor parameter the way `in v = ...;` binds an inherited input.
         let is_parameter = self
             .storage
             .declaration_facts(source)
@@ -2038,7 +2250,11 @@ impl<D> SemanticModel<D> {
         if is_parameter
             || matches!(
                 declaration.kind,
-                DeclarationKind::ParameterUsage | DeclarationKind::SubjectUsage
+                DeclarationKind::ParameterUsage
+                    | DeclarationKind::SubjectUsage
+                    | DeclarationKind::CaseActor
+                    | DeclarationKind::RequirementActor
+                    | DeclarationKind::StakeholderUsage
             )
         {
             return Ok(None);

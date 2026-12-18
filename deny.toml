@@ -24,8 +24,9 @@ wildcards = "allow"
 # plain data. A crate without this dependency cannot hold, walk, cache, or serialize a parser tree.
 #
 # The guard test is NOT redundant with this and must stay:
-#   * it checks manifest *shape* -- that the pin is a bare 40-hex git rev with no
-#     `version`/`branch`/`tag`/`path`, and that the authority inherits it with `workspace = true`;
+#   * it checks manifest *shape* -- that the pin is the fork's vendored path
+#     (`vendor/sysml-v2-parser`, see FORK.md) with no `version`/`git`/`rev`/`package`, and that the
+#     authority inherits it with `workspace = true`;
 #   * it covers `fuzz/Cargo.toml` and `fuzz/Cargo.lock`, a nested workspace this file's graph
 #     does not reach;
 #   * it rejects reintroducing a repository-local parser facade, which is a path dependency on a

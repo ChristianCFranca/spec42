@@ -148,6 +148,7 @@ impl<D> SemanticModel<D> {
         self.collect_implied_conformance(document, diagnostics)?;
         self.collect_type_relationship_cardinality(declared, diagnostics)?;
         self.collect_specialization_cycles(declared, diagnostics)?;
+        self.collect_usage_types(declared, diagnostics)?;
         Ok(())
     }
 
@@ -530,6 +531,18 @@ impl<D> SemanticModel<D> {
                 ),
                 Some((target, RELATED_DECLARED)),
             )?,
+            // The usage's own metaclass rule already reports this type as an error; the family
+            // warning for the same typing would state the same cause twice.
+            KindViolation::Family(_)
+                if reference.kind == ReferenceKind::FeatureTyping
+                    && matches!(
+                        self.usage_type_violation(reference.source)?,
+                        Some(crate::check::usage_types::UsageTypeViolation::WrongKind(_, wrong))
+                            if wrong.contains(&target)
+                    ) =>
+            {
+                return Ok(());
+            }
             KindViolation::Family(code) => self.reference_diagnostic(
                 reference,
                 code,

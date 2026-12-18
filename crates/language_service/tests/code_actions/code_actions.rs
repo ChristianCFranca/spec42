@@ -219,7 +219,7 @@ fn a_qualified_reference_gets_no_fix() {
 #[test]
 fn an_ambiguous_name_is_qualified_by_each_candidate() {
     let source = "package A { part def Thing; }\npackage B { part def Thing; }\npackage Use {\n    private import A::*;\n    private import B::*;\n    part usage : Thing;\n}\n";
-    let fixes = reference_fixes(&[(PATH, source)], DiagnosticCode::AmbiguousReference);
+    let fixes = reference_fixes(&[(PATH, source)], DiagnosticCode::AmbiguousImportedName);
     assert_eq!(
         titles(&fixes),
         [
@@ -229,7 +229,7 @@ fn an_ambiguous_name_is_qualified_by_each_candidate() {
     );
     for fix in &fixes {
         let fixed = apply(source, fix);
-        assert!(!codes(&[(PATH, &fixed)]).contains(&DiagnosticCode::AmbiguousReference));
+        assert!(!codes(&[(PATH, &fixed)]).contains(&DiagnosticCode::AmbiguousImportedName));
     }
 }
 

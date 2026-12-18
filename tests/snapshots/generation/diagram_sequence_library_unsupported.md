@@ -61,7 +61,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness unsupported-syntax) (has-evaluation false) (source-digest "blake3:1026857998391471fd4d8be65a9c97ea376325226fad87b449f48250579cfbd1") (admitted (standard-library 1)))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:1026857998391471fd4d8be65a9c97ea376325226fad87b449f48250579cfbd1") (admitted (standard-library 1)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Model::selected"))) (kind view) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "StandardViewDefinitions::SequenceView")))))
@@ -139,15 +139,6 @@ package Model {
       ]
     },
     {
-      "document": 0,
-      "range": [
-        7,
-        38,
-        7,
-        63
-      ]
-    },
-    {
       "document": 1,
       "range": [
         1,
@@ -173,22 +164,11 @@ package Model {
     "reference": 0,
     "kind": "sequence-view",
     "name": "selected",
-    "source": 2
+    "source": 1
   },
   "completeness": {
-    "status": "incomplete",
-    "reasons": [
-      {
-        "code": "unsupported-syntax",
-        "diagnostics": [
-          {
-            "code": "unsupported_attribute_member",
-            "message": "This member is parsed but not modelled by the semantic publication.",
-            "source": 1
-          }
-        ]
-      }
-    ]
+    "status": "complete",
+    "reasons": []
   },
   "projection": {
     "edges": [],
