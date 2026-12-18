@@ -26,6 +26,12 @@ package TypedFeatureScope {
 (fixture-diagnostics
   (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 8 4) (end 13 5))
+      )
     )
   )
 )

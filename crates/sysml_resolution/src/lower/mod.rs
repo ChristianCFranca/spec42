@@ -1504,6 +1504,10 @@ impl SemanticModelBuilder {
         let parsed = Arc::clone(&self.documents[document.index()].parsed);
         let mut segments = std::mem::take(&mut self.path_scratch);
         segments.clear();
+        // The last path segment of each KerML chaining feature, as `chaining_feature_ends` states
+        // it for a dotted reference: every chain entry is one `.`-separated hop, and a `.` inside
+        // an entry ends a hop too, while `::` qualifies within one.
+        let mut chaining_feature_ends = Vec::new();
         let path = (|| {
             for local in chain {
                 let reference = parsed
@@ -1513,10 +1517,23 @@ impl SemanticModelBuilder {
                     .try_reserve(reference.segments.len())
                     .map_err(|_| ConstructionError::Capacity)?;
                 for index in 0..reference.segments.len() {
+                    if index > 0
+                        && reference.segments[index].separator_before
+                            == Some(ReferenceSeparator::Dot)
+                    {
+                        chaining_feature_ends.push(
+                            u32::try_from(segments.len() - 1)
+                                .map_err(|_| ConstructionError::Capacity)?,
+                        );
+                    }
                     let decoded = reference
                         .segment_decoded_text(index)
                         .ok_or(ConstructionError::InvalidParserReference)?;
                     segments.push(self.intern_name(decoded.as_ref())?);
+                }
+                if let Some(last) = segments.len().checked_sub(1) {
+                    chaining_feature_ends
+                        .push(u32::try_from(last).map_err(|_| ConstructionError::Capacity)?);
                 }
             }
             self.paths.push(&segments, false)
@@ -1547,7 +1564,7 @@ impl SemanticModelBuilder {
             import: None,
             flags: RelationshipFlags::default(),
             member_access_narrowings: Box::default(),
-            chaining_feature_ends: Box::default(),
+            chaining_feature_ends: chaining_feature_ends.into_boxed_slice(),
             span,
         });
         Ok(id)

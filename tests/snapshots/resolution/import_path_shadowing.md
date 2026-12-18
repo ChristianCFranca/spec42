@@ -25,6 +25,18 @@ probe model.sysml 4 18 imports=B fix-imports
   (document "memory://snapshot/model.sysml"
     (diagnostics
       (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 4 4) (end 4 20))
+        (related-information
+          (related
+            (uri "memory://snapshot/model.sysml")
+            (range (start 1 0) (end 1 28))
+          )
+        )
+      )
+      (diagnostic
         (severity warning)
         (code "unresolved_type_reference")
         (source "semantic")

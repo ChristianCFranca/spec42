@@ -93,10 +93,10 @@ part def Vehicle {
         (range (start 13 27) (end 13 34))
       )
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (range (start 15 17) (end 15 22))
+        (range (start 15 4) (end 15 23))
         (related-information
           (related
             (uri "memory://snapshot/coverage_sysml_usages.md")
@@ -105,10 +105,10 @@ part def Vehicle {
         )
       )
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (range (start 21 16) (end 21 24))
+        (range (start 21 4) (end 21 25))
         (related-information
           (related
             (uri "memory://snapshot/coverage_sysml_usages.md")

@@ -16,7 +16,9 @@ type=file
 package Calcs {
     metadata def Tag;
     calc def C1;
-    calc def C2;
+    // C2 specializes C1, so `both` has the one calculation definition C2 (KerML Feature::type
+    // drops the redundant C1) and stays valid while still authoring two typings.
+    calc def C2 :> C1;
     individual calc def Run;
 
     calc top : C1;
@@ -54,11 +56,11 @@ package Calcs {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ea72ebb49363bd219d766158eee0a9c0ec3badea4ef39c6b88cd5e03b50f9980"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8dcb46ee63d65bc70d06cf76a9b0dcc8dd842681190e463f74cb61f0e455afde"))
   (declarations
     (declaration (id (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1"))) (kind calc-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C2"))) (kind calc-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C2"))) (kind calc-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "C1")))))
     (declaration (id (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner"))) (kind part-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::both"))) (kind calc) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "C1")) (featureTyping (reference "C2")))))
     (declaration (id (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::frozen"))) (kind calc) (membership (kind feature) (visibility default)) (facts (portion snapshot)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Run")))))
@@ -75,6 +77,9 @@ package Calcs {
     (declaration (id (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::top"))) (kind calc) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "C1")))))
   )
   (references
+    (reference (id (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C2"))) (kind specialization) (ordinal 0))
+      (authored-target "C1")
+      (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1")))))
     (reference (id (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::both"))) (kind featureTyping) (ordinal 0))
       (authored-target "C1")
       (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1")))))
@@ -107,6 +112,7 @@ package Calcs {
       (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1")))))
   )
   (relationships
+    (relationship (kind specialization) (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C2"))) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C2"))) (kind specialization) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::both"))) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::both"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::both"))) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C2"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::both"))) (kind featureTyping) (ordinal 1)))
     (relationship (kind typing) (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::frozen"))) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Run"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::frozen"))) (kind featureTyping) (ordinal 0)))
@@ -133,6 +139,7 @@ package Calcs {
 ~~~sexpr
 (types
     (declaration (id (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1")))
+      (subtype (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C2")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::both")) (scopes any))
       (subtype (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::input")) (scopes any))
       (subtype (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::referenced")) (scopes any))
@@ -140,6 +147,7 @@ package Calcs {
       (subtype (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::top")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C2")))
+      (supertype (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::both")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::both")))
@@ -205,52 +213,57 @@ package Calcs {
 # NAVIGATION
 ~~~sexpr
 (navigation
-  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 9 20) (end 9 22)) (probe (position 9 20))
+  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 5 19) (end 5 21)) (probe (position 5 19))
+    (reference (id (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C2"))) (kind specialization) (ordinal 0) (authored-target "C1")
+      (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1")))))
+    )
+  )
+  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 11 20) (end 11 22)) (probe (position 11 20))
     (reference (id (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::both"))) (kind featureTyping) (ordinal 0) (authored-target "C1")
       (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1")))))
     )
   )
-  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 9 24) (end 9 26)) (probe (position 9 24))
+  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 11 24) (end 11 26)) (probe (position 11 24))
     (reference (id (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::both"))) (kind featureTyping) (ordinal 1) (authored-target "C2")
       (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C2")))))
     )
   )
-  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 11 31) (end 11 34)) (probe (position 11 31))
+  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 13 31) (end 13 34)) (probe (position 13 31))
     (reference (id (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::frozen"))) (kind featureTyping) (ordinal 0) (authored-target "Run")
       (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Run")))))
     )
   )
-  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 13 24) (end 13 26)) (probe (position 13 24))
+  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 15 24) (end 15 26)) (probe (position 15 24))
     (reference (id (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::input"))) (kind featureTyping) (ordinal 0) (authored-target "C1")
       (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1")))))
     )
   )
-  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 15 9) (end 15 12)) (probe (position 15 9))
+  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 17 9) (end 17 12)) (probe (position 17 9))
     (reference (id (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (path (named (kind package) (name "Calcs")) (named (kind part-def) (name "Owner")) (named (kind attribute) (name "marked")) (anonymous (kind metadata) (ordinal 0))))) (kind metadataAnnotation) (ordinal 0) (authored-target "Tag")
       (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Tag")))))
     )
   )
-  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 12 30) (end 12 32)) (probe (position 12 30))
+  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 14 30) (end 14 32)) (probe (position 14 30))
     (reference (id (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::referenced"))) (kind featureTyping) (ordinal 0) (authored-target "C1")
       (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1")))))
     )
   )
-  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 10 30) (end 10 33)) (probe (position 10 30))
+  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 12 30) (end 12 33)) (probe (position 12 30))
     (reference (id (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::run"))) (kind featureTyping) (ordinal 0) (authored-target "Run")
       (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Run")))))
     )
   )
-  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 14 27) (end 14 29)) (probe (position 14 27))
+  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 16 27) (end 16 29)) (probe (position 16 27))
     (reference (id (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Owner::tagged"))) (kind featureTyping) (ordinal 0) (authored-target "C1")
       (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1")))))
     )
   )
-  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 14 9) (end 14 12)) (probe (position 14 9))
+  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 16 9) (end 16 12)) (probe (position 16 9))
     (reference (id (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (path (named (kind package) (name "Calcs")) (named (kind part-def) (name "Owner")) (named (kind calc) (name "tagged")) (anonymous (kind metadata) (ordinal 0))))) (kind metadataAnnotation) (ordinal 0) (authored-target "Tag")
       (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::Tag")))))
     )
   )
-  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 6 15) (end 6 17)) (probe (position 6 15))
+  (query (document "memory://snapshot/calc_usage_prefix_and_typings.md") (range (start 8 15) (end 8 17)) (probe (position 8 15))
     (reference (id (source (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::top"))) (kind featureTyping) (ordinal 0) (authored-target "C1")
       (outcome (status resolved) (target (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1")))))
     )

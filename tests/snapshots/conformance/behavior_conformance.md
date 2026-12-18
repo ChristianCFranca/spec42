@@ -63,6 +63,18 @@ package Behavior {
   (document "memory://snapshot/behavior_conformance.md"
     (diagnostics
       (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 9 8) (end 9 41))
+        (related-information
+          (related
+            (uri "memory://snapshot/behavior_conformance.md")
+            (range (start 2 4) (end 2 23))
+          )
+        )
+      )
+      (diagnostic
         (severity warning)
         (code "perform_target_invalid_kind")
         (source "semantic")
@@ -123,6 +135,18 @@ package Behavior {
 (fixture-diagnostics
   (document "memory://snapshot/behavior_conformance.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 9 8) (end 9 41))
+        (related-information
+          (related
+            (uri "memory://snapshot/behavior_conformance.md")
+            (range (start 2 4) (end 2 23))
+          )
+        )
+      )
       (diagnostic
         (severity warning)
         (code "perform_target_invalid_kind")

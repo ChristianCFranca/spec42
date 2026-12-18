@@ -1779,6 +1779,7 @@ standard library package ControlFunctions {
       (supertype (node (document "memory://snapshot/control_functions.md") (qualified-name "ControlFunctions::.::chain")) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/control_functions.md") (qualified-name "ControlFunctions::.::chain")))
+      (featured-by (node (document "memory://snapshot/control_functions.md") (qualified-name "ControlFunctions::.")))
       (subtype (node (document "memory://snapshot/control_functions.md") (path (named (kind library-package) (name "ControlFunctions")) (named (kind kerml-function) (name ".")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/control_functions.md") (qualified-name "ControlFunctions::.::source")))

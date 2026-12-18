@@ -32,10 +32,10 @@ package Typing {
   (document "memory://snapshot/usage_definition_typing.md"
     (diagnostics
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (range (start 8 22) (end 8 28))
+        (range (start 8 8) (end 8 29))
         (related-information
           (related
             (uri "memory://snapshot/usage_definition_typing.md")
@@ -44,10 +44,10 @@ package Typing {
         )
       )
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (range (start 9 17) (end 9 23))
+        (range (start 9 8) (end 9 24))
         (related-information
           (related
             (uri "memory://snapshot/usage_definition_typing.md")
@@ -56,10 +56,10 @@ package Typing {
         )
       )
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (range (start 10 17) (end 10 21))
+        (range (start 10 8) (end 10 22))
         (related-information
           (related
             (uri "memory://snapshot/usage_definition_typing.md")
@@ -80,10 +80,10 @@ package Typing {
         )
       )
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (range (start 12 19) (end 12 25))
+        (range (start 12 8) (end 12 26))
         (related-information
           (related
             (uri "memory://snapshot/usage_definition_typing.md")

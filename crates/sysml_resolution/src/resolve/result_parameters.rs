@@ -41,13 +41,27 @@ pub(crate) fn is_function_or_expression(kind: DeclarationKind) -> bool {
 pub(crate) fn owned_result_parameters(
     storage: &SemanticModelStorage,
 ) -> Result<OwnedMembers, ResolutionError> {
-    let mut owned = OwnedMembers::new(storage.declarations.len());
-    for membership in storage.memberships.iter() {
-        let declaration = storage
-            .declaration(membership.member)
+    owned_result_parameters_in(
+        &storage.declarations,
+        &storage.declaration_facts,
+        &storage.memberships,
+    )
+}
+
+/// [`owned_result_parameters`] over the lowered tables themselves, for the name-resolution phase,
+/// which runs before a storage publication exists.
+pub(crate) fn owned_result_parameters_in(
+    declarations: &[crate::lower::facts::Declaration],
+    declaration_facts: &[crate::lower::facts::DeclarationFacts],
+    memberships: &[crate::lower::facts::MembershipRecord],
+) -> Result<OwnedMembers, ResolutionError> {
+    let mut owned = OwnedMembers::new(declarations.len());
+    for membership in memberships.iter() {
+        let declaration = declarations
+            .get(membership.member.index())
             .ok_or(ResolutionError::InvalidStorage)?;
-        let facts = storage
-            .declaration_facts(membership.member)
+        let facts = declaration_facts
+            .get(membership.member.index())
             .ok_or(ResolutionError::InvalidStorage)?;
         let role = membership
             .role
@@ -59,7 +73,7 @@ pub(crate) fn owned_result_parameters(
             owned.insert(owner, membership.member)?;
         }
     }
-    for (index, facts) in storage.declaration_facts.iter().enumerate() {
+    for (index, facts) in declaration_facts.iter().enumerate() {
         if let Some(result) = facts.expression_result {
             let expression =
                 DeclarationId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
