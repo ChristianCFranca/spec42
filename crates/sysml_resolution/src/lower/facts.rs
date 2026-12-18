@@ -451,6 +451,9 @@ pub(crate) struct DeclarationFacts {
     /// This UseCaseUsage is declared inline by `include use case`, so it is an
     /// IncludeUseCaseUsage that includes itself.
     pub(crate) is_included_use_case: bool,
+    /// This FlowUsage is declared with `message`: its ends are the event occurrences of a
+    /// SysML `MessageEvent`, not KerML FlowEnds, so the flow-end rules do not apply to them.
+    pub(crate) is_message: bool,
     /// This annotating element is the owned annotating element of an Annotation owned by a
     /// relationship body (KerML `RelationshipBody`, `ownedRelationship += OwnedAnnotation`),
     /// not an owned member of a namespace.

@@ -411,7 +411,7 @@ impl<D> SemanticModel<D> {
 
     /// A diagnostic placed on one owned end: its declaration, or for a bare end the reference
     /// that represents it.
-    fn end_diagnostic(
+    pub(crate) fn end_diagnostic(
         &self,
         end: OwnedEndFeature,
         code: DiagnosticCode,

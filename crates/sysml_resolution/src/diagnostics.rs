@@ -598,6 +598,22 @@ semantic_diagnostic_codes! {
     /// not featured within every featuring type of the connector.
     ConnectorEndOutsideContext => "connector_end_outside_context",
         "A connected feature must be featured within the connector's context; use dot notation from that context.";
+    /// The Pilot's `validateFlowEndSubsetting`: a flow end names its feature with dot notation
+    /// (`part.port`), whose prefix the FlowEnd subsets; a bare name leaves nothing to subset.
+    FlowEndNotIdentified => "flow_end_not_identified",
+        "Cannot identify the flow end; use dot notation to name the feature that flows, such as `part.port`.";
+    /// SysML `validateConnectionDefinitionEndsAreUsages_`.
+    ConnectionDefinitionEndNotUsage => "connection_definition_end_not_usage",
+        "A connection definition end must be a usage; redefine inherited KerML ends with usages.";
+    /// SysML `validateFlowDefinitionEndsAreUsages_`.
+    FlowDefinitionEndNotUsage => "flow_definition_end_not_usage",
+        "A flow definition end must be a usage; redefine inherited KerML ends with usages.";
+    /// SysML `validateInterfaceDefinitionEnd_`.
+    InterfaceDefinitionEndNotPort => "interface_definition_end_not_port",
+        "An interface definition end must be a port.";
+    /// SysML `validateInterfaceUsageEnd_`.
+    InterfaceUsageEndNotPort => "interface_usage_end_not_port",
+        "An interface end must be a port.";
     /// KerML 8.3.3.1.10 `validateType{Unioning,Intersecting,Differencing}TypesNotSelf`.
     TypeRelationshipOperandIsSelf => "type_relationship_operand_is_self",
         "A type cannot be an operand of its own union, intersection or difference.";

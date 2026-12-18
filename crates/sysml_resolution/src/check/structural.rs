@@ -557,6 +557,7 @@ impl<D> SemanticModel<D> {
         self.collect_control_node_succession_rules(document, diagnostics)?;
         self.collect_end_feature_rules(declared, diagnostics)?;
         self.collect_connector_end_access_rules(document, diagnostics)?;
+        self.collect_connection_end_rules(declared, diagnostics)?;
         self.collect_feature_rules(document, declared, diagnostics)?;
         Ok(())
     }
@@ -688,11 +689,31 @@ impl<D> SemanticModel<D> {
                 )?);
             }
             if requires_exactly_two_ends(declaration.kind) && ends > 2 {
-                diagnostics.push(self.declaration_diagnostic(
-                    id,
-                    DiagnosticCode::InvalidBinaryConnectionLikeEndCount,
-                    DiagnosticSeverity::Warning,
-                )?);
+                // SysML 8.3.?? `validateFlowDefinitionConnectionEnds`: a flow definition has at
+                // most two ends. As the Pilot does, the error is placed on each owned end past
+                // the second, or on the definition when the excess ends are inherited. An
+                // allocation definition's limit is this tool's own rule and stays a warning.
+                let owned = self.storage.owned_end_features(id);
+                if declaration.kind == DeclarationKind::FlowDefinition && owned.len() > 2 {
+                    for record in &owned[2..] {
+                        let mut diagnostic = self.end_diagnostic(
+                            record.end,
+                            DiagnosticCode::InvalidBinaryConnectionLikeEndCount,
+                        )?;
+                        diagnostic.severity = DiagnosticSeverity::Error;
+                        diagnostics.push(diagnostic);
+                    }
+                } else {
+                    diagnostics.push(self.declaration_diagnostic(
+                        id,
+                        DiagnosticCode::InvalidBinaryConnectionLikeEndCount,
+                        if declaration.kind == DeclarationKind::FlowDefinition {
+                            DiagnosticSeverity::Error
+                        } else {
+                            DiagnosticSeverity::Warning
+                        },
+                    )?);
+                }
             }
         }
         Ok(())
@@ -838,10 +859,13 @@ impl<D> SemanticModel<D> {
             // A dotted target (`subsets a.b`) subsets the implicit feature chain, whose featuring
             // types are its first chaining feature's; the settled target is only the chain's last
             // feature, so it is not the subsetted feature this rule compares.
+            // A connector end's reference subsetting is judged, chain or not, by the connector-end
+            // rule ([`crate::check::access`]).
             if matches!(
                 reference.kind,
                 ReferenceKind::Subsetting | ReferenceKind::References
             ) && !reference.flags.dotted
+                && !self.is_connector_end_feature(reference.source)
                 && self.subsetting_target_not_accessible(reference.source, target)
             {
                 diagnostics.push(self.reference_diagnostic(

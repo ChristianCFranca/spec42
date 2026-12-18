@@ -24,6 +24,7 @@ use crate::lower::facts::AuthoredReference;
 use crate::model::resolver::SemanticModel;
 use crate::model::AuthoredReferenceId;
 use crate::model::DeclarationId;
+use crate::model::DeclarationKind;
 use crate::model::DocumentIdx;
 use crate::model::ReferenceKind;
 use crate::resolve::implied::is_owning_type_kind;
@@ -36,6 +37,18 @@ use crate::DiagnosticSeverity;
 /// The reference kinds a connector end states its connected feature with: `connect`/`interface`
 /// ends and `end ::> x` members (`ConnectorEnd`, or `MemberAccessOperand` for a dotted
 /// `connect`), `bind`, `flow` and `allocate` operands.
+/// How a flow states one of its ends.
+enum FlowEndForm {
+    /// Not a `from`/`to` end of a SysML flow.
+    NotFlow,
+    /// A `message` end.
+    Message,
+    /// `from a.b`: the FlowEnd subsets the chain prefix and its flow feature redefines the rest.
+    Dotted,
+    /// `from b`: there is no prefix for the FlowEnd to subset.
+    Bare,
+}
+
 const END_REFERENCE_KINDS: &[ReferenceKind] = &[
     ReferenceKind::ConnectorEnd,
     ReferenceKind::MemberAccessOperand,
@@ -45,6 +58,8 @@ const END_REFERENCE_KINDS: &[ReferenceKind] = &[
     ReferenceKind::FlowTarget,
     ReferenceKind::AllocateSource,
     ReferenceKind::AllocateTarget,
+    // A keyworded end (`end part ::> x`). Only read on an end feature owned by a connector.
+    ReferenceKind::References,
 ];
 
 impl<D> SemanticModel<D> {
@@ -68,32 +83,45 @@ impl<D> SemanticModel<D> {
             // The connector, and the featuring types of the end feature that reference-subsets
             // the connected feature: a declared end (`end e ::> x`) is its own feature; a bare
             // end's implicit end feature is owned, and so featured, by the connector.
-            let owner_is_connector = source
-                .owner
-                .and_then(|owner| self.storage.declaration(owner))
-                .is_some_and(|owner| is_connector(owner.kind));
-            let (connector, end_featuring) =
-                if owner_is_connector && self.is_end_feature(reference.source) {
-                    if !self.featuring_row_is_known(reference.source) {
-                        continue;
-                    }
-                    let Some(owner) = source.owner else {
-                        continue;
-                    };
-                    let featuring = self
-                        .types
-                        .featuring_types(reference.source)
-                        .iter()
-                        .map(|(featuring, _)| *featuring)
-                        .collect::<Vec<_>>();
-                    (owner, featuring)
-                } else if is_connector(source.kind) {
-                    (reference.source, vec![reference.source])
-                } else {
+            let (connector, end_featuring) = if self.is_connector_end_feature(reference.source) {
+                if !self.featuring_row_is_known(reference.source) {
+                    continue;
+                }
+                let Some(owner) = source.owner else {
                     continue;
                 };
+                let featuring = self
+                    .types
+                    .featuring_types(reference.source)
+                    .iter()
+                    .map(|(featuring, _)| *featuring)
+                    .collect::<Vec<_>>();
+                (owner, featuring)
+            } else if is_connector(source.kind) && reference.kind != ReferenceKind::References {
+                (reference.source, vec![reference.source])
+            } else {
+                continue;
+            };
             let id =
                 AuthoredReferenceId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
+            match self.flow_end_form(connector, reference) {
+                FlowEndForm::NotFlow => {}
+                // A message's ends are the event occurrences of a MessageEvent, which reference
+                // the occurrence they stand for without subsetting it: neither rule applies.
+                FlowEndForm::Message => continue,
+                FlowEndForm::Dotted => {}
+                // A bare flow end leaves the FlowEnd nothing to subset, so the end is not
+                // identified at all; that is the diagnostic, not its accessibility.
+                FlowEndForm::Bare => {
+                    diagnostics.push(self.reference_diagnostic(
+                        reference,
+                        DiagnosticCode::FlowEndNotIdentified,
+                        DiagnosticSeverity::Error,
+                        None,
+                    )?);
+                    continue;
+                }
+            }
             let Some(related) = self.connector_end_operand(id, reference) else {
                 continue;
             };
@@ -124,6 +152,38 @@ impl<D> SemanticModel<D> {
             }
         }
         Ok(())
+    }
+
+    /// How one end reference of `connector` names a flow end.
+    fn flow_end_form(
+        &self,
+        connector: DeclarationId,
+        reference: &AuthoredReference,
+    ) -> FlowEndForm {
+        let is_flow = matches!(
+            self.kind_of(connector),
+            Some(DeclarationKind::Flow | DeclarationKind::SuccessionFlow)
+        );
+        if !is_flow
+            || !matches!(
+                reference.kind,
+                ReferenceKind::FlowSource | ReferenceKind::FlowTarget
+            )
+        {
+            return FlowEndForm::NotFlow;
+        }
+        if self
+            .storage
+            .declaration_facts(connector)
+            .is_some_and(|facts| facts.is_message)
+        {
+            return FlowEndForm::Message;
+        }
+        if reference.chaining_feature_ends.len() < 2 {
+            FlowEndForm::Bare
+        } else {
+            FlowEndForm::Dotted
+        }
     }
 
     /// The feature whose featuring types decide the accessibility of one connector end: the
@@ -251,5 +311,15 @@ impl<D> SemanticModel<D> {
                         Some(ResolutionStatus::Resolved(_))
                     )
                 })
+    }
+
+    /// Whether `feature` is an end feature owned by a connector (`end e ::> x;` in a connection).
+    pub(crate) fn is_connector_end_feature(&self, feature: DeclarationId) -> bool {
+        self.storage
+            .declaration(feature)
+            .and_then(|declaration| declaration.owner)
+            .and_then(|owner| self.storage.declaration(owner))
+            .is_some_and(|owner| is_connector(owner.kind))
+            && self.is_end_feature(feature)
     }
 }
