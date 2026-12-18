@@ -1,0 +1,1758 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///spec42/examples/webshop/WebShopArchitecture.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///spec42/examples/webshop/WebShopRequirements.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     31,
+     9,
+     31,
+     21
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     3,
+     20,
+     3,
+     38
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     4,
+     16,
+     4,
+     31
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     4,
+     34,
+     4,
+     49
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     5,
+     8,
+     5,
+     81
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     6,
+     8,
+     6,
+     88
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     6,
+     29,
+     6,
+     86
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     9,
+     20,
+     9,
+     43
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     10,
+     16,
+     10,
+     26
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     10,
+     29,
+     10,
+     39
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     11,
+     8,
+     11,
+     94
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     12,
+     8,
+     12,
+     90
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     12,
+     29,
+     12,
+     88
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     15,
+     20,
+     15,
+     41
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     16,
+     16,
+     16,
+     31
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     16,
+     34,
+     16,
+     49
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     17,
+     8,
+     17,
+     92
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     18,
+     8,
+     18,
+     100
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     18,
+     29,
+     18,
+     98
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     21,
+     20,
+     21,
+     38
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     22,
+     16,
+     22,
+     33
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     22,
+     36,
+     22,
+     53
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     23,
+     8,
+     23,
+     82
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     24,
+     8,
+     24,
+     85
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     24,
+     29,
+     24,
+     83
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     27,
+     20,
+     27,
+     39
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     28,
+     16,
+     28,
+     26
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     28,
+     29,
+     28,
+     39
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     29,
+     8,
+     29,
+     99
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     30,
+     8,
+     30,
+     99
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     30,
+     29,
+     30,
+     97
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WebShopViews::requirements"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::ApiGateway"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::CheckoutService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::OrdersEventsTopic"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "WebShopArchitecture::PaymentsService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::CheckoutAvailabilityReq"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::CheckoutAvailabilityReq::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::CheckoutAvailabilityReq::apiGateway"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::CheckoutLatencyReq"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::CheckoutLatencyReq::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::CheckoutLatencyReq::checkoutService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::EventDurabilityReq"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::EventDurabilityReq::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::EventDurabilityReq::ordersEventsTopic"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::PaymentReliabilityReq"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::PaymentReliabilityReq::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::PaymentReliabilityReq::paymentsService"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::SecurityBoundaryReq"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::SecurityBoundaryReq::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "WebShopRequirements::SecurityBoundaryReq::apiGateway"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 11,
+    "ownerQualifiedName": "WebShopRequirements::CheckoutAvailabilityReq",
+    "metaclass": "ConstraintUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 10,
+    "ownerQualifiedName": "WebShopRequirements::CheckoutAvailabilityReq",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 12,
+    "ownerQualifiedName": "WebShopRequirements::CheckoutAvailabilityReq::",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 5,
+    "ownerQualifiedName": "WebShopRequirements::CheckoutLatencyReq",
+    "metaclass": "ConstraintUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 4,
+    "ownerQualifiedName": "WebShopRequirements::CheckoutLatencyReq",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 6,
+    "ownerQualifiedName": "WebShopRequirements::CheckoutLatencyReq::",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 23,
+    "ownerQualifiedName": "WebShopRequirements::EventDurabilityReq",
+    "metaclass": "ConstraintUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 22,
+    "ownerQualifiedName": "WebShopRequirements::EventDurabilityReq",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 24,
+    "ownerQualifiedName": "WebShopRequirements::EventDurabilityReq::",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 17,
+    "ownerQualifiedName": "WebShopRequirements::PaymentReliabilityReq",
+    "metaclass": "ConstraintUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 16,
+    "ownerQualifiedName": "WebShopRequirements::PaymentReliabilityReq",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 18,
+    "ownerQualifiedName": "WebShopRequirements::PaymentReliabilityReq::",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 29,
+    "ownerQualifiedName": "WebShopRequirements::SecurityBoundaryReq",
+    "metaclass": "ConstraintUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 28,
+    "ownerQualifiedName": "WebShopRequirements::SecurityBoundaryReq",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 30,
+    "ownerQualifiedName": "WebShopRequirements::SecurityBoundaryReq::",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "containment",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 32
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "containment",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "typing",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "containment",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "typing",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "containment",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "containment",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "containment",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "typing",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "containment",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "containment",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 18,
+    "relationshipKind": "containment",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "typing",
+    "ordinal": 18
+   }
+  ],
+  "selectedView": {
+   "reference": 0,
+   "kind": "general-view",
+   "name": "requirements",
+   "source": 0
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    5,
+    10,
+    15,
+    20
+   ],
+   "nodes": [
+    {
+     "reference": 8,
+     "presentationKey": "p:7c1b41c8963460883cf6fc32cede6cbccaa8c292e00ab7ea131459c6c5ddb1bb",
+     "metaclass": "RequirementDefinition",
+     "notationRole": "definition",
+     "name": "CheckoutLatencyReq",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 1,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        4
+       ]
+      },
+      {
+       "kind": "constraints",
+       "provenance": "direct",
+       "members": [
+        2
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 24,
+     "presentationKey": "p:7da6541af91eb46f2ddca7b9c1122f675981070584363eaf3947804b247d87a1",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 23,
+     "presentationKey": "p:7b9128267868d800de371b3369c291d3dfb0ce96d55d86064b9c2edbccbfbdd1",
+     "metaclass": "ConstraintUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 5,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        3
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 25,
+     "presentationKey": "p:57f1bb736f450a8615ca56e1304394cf732bcd29befd8d235a5b15a2ee5cb22f",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:db28467f271addeb43da2a7e4f04bf2bd9ec0c617e34af102c06f5122fcbf135",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "checkoutService",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 2,
+        "label": "CheckoutService"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:9a17c3fd220ba5a182df19e0ed7a287671219a791cd5afa0a53d64ea9cf5b8af",
+     "metaclass": "RequirementDefinition",
+     "notationRole": "definition",
+     "name": "EventDurabilityReq",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 19,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        9
+       ]
+      },
+      {
+       "kind": "constraints",
+       "provenance": "direct",
+       "members": [
+        7
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 27,
+     "presentationKey": "p:c89b50f9f7a163bbe81204c6787f7949b1d8578788ae2cd9332a2afcddab21f3",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 5,
+     "source": 22,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 26,
+     "presentationKey": "p:4a0a83761f3dfb63e6e7ccba33e95e515fd0ffeaf1f2c322280748b2c36505d1",
+     "metaclass": "ConstraintUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 5,
+     "source": 23,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        8
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 28,
+     "presentationKey": "p:be5b2c080ea4386915a5fe35a84933fb838d2c72848c8d99a4f72f11bae45e12",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 24,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:6df06f328127b1f161c01e427e7afb38ec3315f91c125a885fdcd0e232690857",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "ordersEventsTopic",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 3,
+        "label": "OrdersEventsTopic"
+       }
+      ]
+     },
+     "owner": 5,
+     "source": 20,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 17,
+     "presentationKey": "p:c207718fc8b081ca0496290b3478f0757fc57c2a87083b75335584fbf42ec347",
+     "metaclass": "RequirementDefinition",
+     "notationRole": "definition",
+     "name": "SecurityBoundaryReq",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 25,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        14
+       ]
+      },
+      {
+       "kind": "constraints",
+       "provenance": "direct",
+       "members": [
+        12
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        11
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 33,
+     "presentationKey": "p:4b616be3df39ec0ecadde0159dda48bc003fab31adb905d0f3383f4915579760",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 10,
+     "source": 28,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 32,
+     "presentationKey": "p:979619b060873be5f2b8eaf3f838e0f064d174316e1c71c2c969bd4bbc9eb453",
+     "metaclass": "ConstraintUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 10,
+     "source": 29,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        13
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 34,
+     "presentationKey": "p:50c239d701d7121ce232dfdb69e08e725fa0ffdcab66b670598f9ee881a077f4",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 12,
+     "source": 30,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 19,
+     "presentationKey": "p:c89ad14d91fff2359b7679eb6ad84b15a3faa0b0a9018d44e38482b1b498110d",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "apiGateway",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "ApiGateway"
+       }
+      ]
+     },
+     "owner": 10,
+     "source": 26,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:ee56eab8fe29141ce1be1b74b2e176258e1351fa738d9ae148cd09bd4acae106",
+     "metaclass": "RequirementDefinition",
+     "notationRole": "definition",
+     "name": "PaymentReliabilityReq",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 13,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        19
+       ]
+      },
+      {
+       "kind": "constraints",
+       "provenance": "direct",
+       "members": [
+        17
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        16
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 30,
+     "presentationKey": "p:ffeb44478d441dbac6181250afa907d356118d42d499360a893e1101d9b2d823",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 15,
+     "source": 16,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 29,
+     "presentationKey": "p:a8f39e329e6f485816ed802c1110cebc6c44c8f35308c017b0c9e02579507393",
+     "metaclass": "ConstraintUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 15,
+     "source": 17,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        18
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 31,
+     "presentationKey": "p:3d68406d3c2dab6c09d45e7620667f3eaa4211a3121f5b05a76c2e605737a42e",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 18,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:def896cdf5141295e9204ace7f11000e0cfe4471353695a5649d21326b60650f",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "paymentsService",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 4,
+        "label": "PaymentsService"
+       }
+      ]
+     },
+     "owner": 15,
+     "source": 14,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:31a2e37286c98b5137b1e005eefd524eb2ab3c570558b46be08cd486d222f021",
+     "metaclass": "RequirementDefinition",
+     "notationRole": "definition",
+     "name": "CheckoutAvailabilityReq",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 7,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        24
+       ]
+      },
+      {
+       "kind": "constraints",
+       "provenance": "direct",
+       "members": [
+        22
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        21
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 21,
+     "presentationKey": "p:0d22753e4e4113bb43595e2477c6ecde4f1550e91e603aad897360db495a8924",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 20,
+     "source": 10,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 20,
+     "presentationKey": "p:887f4baa9b599a84e53f48441142bae4ab503c8f51ab6a13c7894e3b8a4c8051",
+     "metaclass": "ConstraintUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 20,
+     "source": 11,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        23
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 22,
+     "presentationKey": "p:e2f5c8602e8dce84719d254f13f02ce95ed94ad308158db861bcefa0082e81af",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 22,
+     "source": 12,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:2806687317bd360a8f991193125894de1fe16390bdb1ed0f3d8c81f0f44360ac",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "apiGateway",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "ApiGateway"
+       }
+      ]
+     },
+     "owner": 20,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 44,
+     "source": 4,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 2
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 49,
+     "source": 9,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 59,
+     "source": 14,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 54,
+     "source": 19,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 39,
+     "source": 24,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 9
+    }
+   ],
+   "edges": [
+    {
+     "reference": 40,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 41,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 43,
+     "source": 2,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 42,
+     "source": 0,
+     "target": 4,
+     "origin": 4,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 45,
+     "source": 5,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 46,
+     "source": 5,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 48,
+     "source": 7,
+     "target": 8,
+     "origin": 8,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 24
+    },
+    {
+     "reference": 47,
+     "source": 5,
+     "target": 9,
+     "origin": 9,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 55,
+     "source": 10,
+     "target": 11,
+     "origin": 11,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 28
+    },
+    {
+     "reference": 56,
+     "source": 10,
+     "target": 12,
+     "origin": 12,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 58,
+     "source": 12,
+     "target": 13,
+     "origin": 13,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 30
+    },
+    {
+     "reference": 57,
+     "source": 10,
+     "target": 14,
+     "origin": 14,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 50,
+     "source": 15,
+     "target": 16,
+     "origin": 16,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 51,
+     "source": 15,
+     "target": 17,
+     "origin": 17,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 53,
+     "source": 17,
+     "target": 18,
+     "origin": 18,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 52,
+     "source": 15,
+     "target": 19,
+     "origin": 19,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 35,
+     "source": 20,
+     "target": 21,
+     "origin": 21,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 36,
+     "source": 20,
+     "target": 22,
+     "origin": 22,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 38,
+     "source": 22,
+     "target": 23,
+     "origin": 23,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 37,
+     "source": 20,
+     "target": 24,
+     "origin": 24,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 8
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     5,
+     10,
+     15,
+     20
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "requirements",
+   "shortName": null,
+   "qualifiedName": "WebShopViews::requirements",
+   "source": {
+    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "range": [
+     31,
+     9,
+     31,
+     21
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "CheckoutLatencyReq",
+      "shortName": null,
+      "qualifiedName": "WebShopRequirements::CheckoutLatencyReq",
+      "source": {
+       "uri": "file:///spec42/examples/webshop/WebShopRequirements.sysml",
+       "range": [
+        3,
+        20,
+        3,
+        38
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "CheckoutAvailabilityReq",
+      "shortName": null,
+      "qualifiedName": "WebShopRequirements::CheckoutAvailabilityReq",
+      "source": {
+       "uri": "file:///spec42/examples/webshop/WebShopRequirements.sysml",
+       "range": [
+        9,
+        20,
+        9,
+        43
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "PaymentReliabilityReq",
+      "shortName": null,
+      "qualifiedName": "WebShopRequirements::PaymentReliabilityReq",
+      "source": {
+       "uri": "file:///spec42/examples/webshop/WebShopRequirements.sysml",
+       "range": [
+        15,
+        20,
+        15,
+        41
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "EventDurabilityReq",
+      "shortName": null,
+      "qualifiedName": "WebShopRequirements::EventDurabilityReq",
+      "source": {
+       "uri": "file:///spec42/examples/webshop/WebShopRequirements.sysml",
+       "range": [
+        21,
+        20,
+        21,
+        38
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "SecurityBoundaryReq",
+      "shortName": null,
+      "qualifiedName": "WebShopRequirements::SecurityBoundaryReq",
+      "source": {
+       "uri": "file:///spec42/examples/webshop/WebShopRequirements.sysml",
+       "range": [
+        27,
+        20,
+        27,
+        39
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 5,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 5
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

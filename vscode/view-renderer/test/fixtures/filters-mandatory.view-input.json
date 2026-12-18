@@ -1,0 +1,290 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     10,
+     13,
+     10,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     10,
+     24,
+     10,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     9,
+     19,
+     18
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Filters::Parts::seatBelt"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Filters::Seat"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Filters::mandatory"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "typing",
+    "ordinal": 0
+   }
+  ],
+  "selectedView": {
+   "reference": 2,
+   "kind": "general-view",
+   "name": "mandatory",
+   "source": 2
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 0,
+     "presentationKey": "p:1c14b3d61dff77f5cca3c0dc4da58e9fa93b8b6d619bcd1573263987ee55b452",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "seatBelt",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "Seat"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 3,
+     "source": 0,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 1
+    }
+   ],
+   "edges": [],
+   "metadata": {
+    "roots": [
+     0
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "mandatory",
+   "shortName": null,
+   "qualifiedName": "Filters::mandatory",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+    "range": [
+     19,
+     9,
+     19,
+     18
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "SafetyView",
+    "shortName": null,
+    "qualifiedName": "Filters::SafetyView",
+    "source": {
+     "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+     "range": [
+      15,
+      13,
+      15,
+      23
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Parts",
+      "shortName": null,
+      "qualifiedName": "Filters::Parts",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+       "range": [
+        9,
+        12,
+        9,
+        17
+       ]
+      }
+     }
+    },
+    "wildcard": true,
+    "recursive": false,
+    "candidates": 3,
+    "selected": 3,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [
+   {
+    "owner": {
+     "name": "mandatory",
+     "shortName": null,
+     "qualifiedName": "Filters::mandatory",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+      "range": [
+       19,
+       9,
+       19,
+       18
+      ]
+     }
+    },
+    "origin": "view",
+    "predicate": {
+     "kind": "truthy",
+     "operand": {
+      "kind": "metadata-feature",
+      "metadata": {
+       "name": "Safety",
+       "shortName": null,
+       "qualifiedName": "Filters::Safety",
+       "source": {
+        "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+        "range": [
+         4,
+         17,
+         4,
+         23
+        ]
+       }
+      },
+      "feature": {
+       "name": "isMandatory",
+       "shortName": null,
+       "qualifiedName": "Filters::Safety::isMandatory",
+       "source": {
+        "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+        "range": [
+         4,
+         36,
+         4,
+         47
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "owner": {
+     "name": "SafetyView",
+     "shortName": null,
+     "qualifiedName": "Filters::SafetyView",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+      "range": [
+       15,
+       13,
+       15,
+       23
+      ]
+     }
+    },
+    "origin": "inherited",
+    "predicate": {
+     "kind": "metadata",
+     "target": {
+      "status": "resolved",
+      "element": {
+       "name": "Safety",
+       "shortName": null,
+       "qualifiedName": "Filters::Safety",
+       "source": {
+        "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+        "range": [
+         4,
+         17,
+         4,
+         23
+        ]
+       }
+      }
+     }
+    }
+   }
+  ],
+  "selection": {
+   "candidates": 3,
+   "excluded": 2,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

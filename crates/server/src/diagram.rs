@@ -118,6 +118,9 @@ pub fn run_diagram(cli: &Cli, args: &DiagramArgs) -> Result<ExitCode, String> {
                 match args.format {
                     DiagramFormat::Json => product,
                     DiagramFormat::Svg => render_nested_svg(&product, args.depth)?,
+                    DiagramFormat::ViewInput => {
+                        view_input(&publication, &model, &summary.handle, &product)?
+                    }
                 }
             }
         }
@@ -128,6 +131,39 @@ pub fn run_diagram(cli: &Cli, args: &DiagramArgs) -> Result<ExitCode, String> {
         None => print!("{output}"),
     }
     Ok(ExitCode::SUCCESS)
+}
+
+/// The fork view renderer's input: the diagram product and, for an authored view, its
+/// specification document. A default view has no view usage, so no specification.
+fn view_input(
+    publication: &sysml_query::resolved_slice::PublishedModel,
+    model: &GeneratorModelView,
+    handle: &str,
+    product: &str,
+) -> Result<String, String> {
+    let product: serde_json::Value =
+        serde_json::from_str(product).map_err(|error| format!("invalid product: {error}"))?;
+    let view = model
+        .diagram_view_identity(handle)
+        .map_err(|error| format!("the view could not be identified: {error}"))?;
+    let (specification, error) = match view.map(|view| views::view_specification(publication, view))
+    {
+        Some(Ok(document)) => (
+            serde_json::to_value(document).expect("the view specification serializes"),
+            serde_json::Value::Null,
+        ),
+        Some(Err(error)) => (
+            serde_json::Value::Null,
+            serde_json::Value::String(error.to_string()),
+        ),
+        None => (serde_json::Value::Null, serde_json::Value::Null),
+    };
+    let input = serde_json::json!({
+        "product": product,
+        "specification": specification,
+        "specificationError": error,
+    });
+    Ok(serde_json::to_string_pretty(&input).expect("serde_json writes the view input") + "\n")
 }
 
 /// Where a diagram product's bytes go. Sizes are of compact JSON, the form the language server
@@ -274,7 +310,7 @@ fn list_views(
 ) -> Result<String, String> {
     let names: Vec<Option<String>> = views.iter().map(qualified_name).collect();
     match format {
-        DiagramFormat::Json => {
+        DiagramFormat::Json | DiagramFormat::ViewInput => {
             let listing: Vec<ViewListing> = views
                 .iter()
                 .zip(&names)

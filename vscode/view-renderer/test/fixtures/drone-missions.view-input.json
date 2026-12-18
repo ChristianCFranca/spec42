@@ -1,0 +1,1881 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///spec42/examples/drone/SurveillanceDroneStructure.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///spec42/examples/drone/Views.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     72,
+     14,
+     72,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     10,
+     73,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     18,
+     73,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     74,
+     8,
+     74,
+     13
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     74,
+     16,
+     74,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     75,
+     2,
+     75,
+     64
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     79,
+     14,
+     79,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     80,
+     10,
+     80,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     80,
+     18,
+     80,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     81,
+     8,
+     81,
+     13
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     81,
+     16,
+     81,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     82,
+     2,
+     82,
+     85
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     86,
+     14,
+     86,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     87,
+     10,
+     87,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     87,
+     18,
+     87,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     88,
+     8,
+     88,
+     13
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     88,
+     16,
+     88,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     89,
+     2,
+     89,
+     74
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     93,
+     14,
+     93,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     94,
+     10,
+     94,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     94,
+     18,
+     94,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     95,
+     8,
+     95,
+     13
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     95,
+     16,
+     95,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     96,
+     2,
+     96,
+     75
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     100,
+     14,
+     100,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     101,
+     10,
+     101,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     101,
+     18,
+     101,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     102,
+     8,
+     102,
+     13
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     102,
+     16,
+     102,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     103,
+     2,
+     103,
+     71
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     107,
+     14,
+     107,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     108,
+     10,
+     108,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     108,
+     18,
+     108,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     109,
+     8,
+     109,
+     13
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     109,
+     16,
+     109,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     110,
+     2,
+     110,
+     74
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     21,
+     6,
+     21,
+     14
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::FollowTarget"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::FollowTarget::drone"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::FollowTarget::pilot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::Inspection"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::Inspection::drone"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::Inspection::pilot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::Operator"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::PatrolOverwatch"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::PatrolOverwatch::drone"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::PatrolOverwatch::pilot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::PointOfInterestOrbit"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::PointOfInterestOrbit::drone"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::PointOfInterestOrbit::pilot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::ReturnToLaunchLanding"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::ReturnToLaunchLanding::drone"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::ReturnToLaunchLanding::pilot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::Search"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::Search::drone"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "SurveillanceDroneRequirements::Search::pilot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "SurveillanceDroneStructure::SurveillanceQuadrotorDrone"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "DroneViews::missions"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 17,
+    "ownerQualifiedName": "SurveillanceDroneRequirements::FollowTarget",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 23,
+    "ownerQualifiedName": "SurveillanceDroneRequirements::Inspection",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 5,
+    "ownerQualifiedName": "SurveillanceDroneRequirements::PatrolOverwatch",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 11,
+    "ownerQualifiedName": "SurveillanceDroneRequirements::PointOfInterestOrbit",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 35,
+    "ownerQualifiedName": "SurveillanceDroneRequirements::ReturnToLaunchLanding",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 29,
+    "ownerQualifiedName": "SurveillanceDroneRequirements::Search",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "case-subject",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "typing",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "case-actor",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "containment",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "case-subject",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "typing",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "case-actor",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "containment",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "case-subject",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 28
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "case-actor",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "typing",
+    "ordinal": 31
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "case-subject",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "typing",
+    "ordinal": 37
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "case-actor",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "typing",
+    "ordinal": 40
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "containment",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "case-subject",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "typing",
+    "ordinal": 46
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "case-actor",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "typing",
+    "ordinal": 49
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "case-subject",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "typing",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 18,
+    "relationshipKind": "case-actor",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 18,
+    "relationshipKind": "typing",
+    "ordinal": 4
+   }
+  ],
+  "selectedView": {
+   "reference": 20,
+   "kind": "general-view",
+   "name": "missions",
+   "source": 36
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20
+   ],
+   "nodes": [
+    {
+     "reference": 3,
+     "presentationKey": "p:3fdf47094288f64773d8aa76cf60ba41a20acc20e07591e8fd4791ab904ccd3c",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "Inspection",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 18,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        3
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        2
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "Capture high-resolution stills and video for inspection."
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:5f27eb7b517b42ccbef018752a31ccd3dbd0b784b07a9cc41adc1c0557fa7350",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "pilot",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 6,
+        "label": "Operator"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 21,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 22,
+     "presentationKey": "p:caa74883f72879366bd93ddc2b2d77876fbd93d71d10f12e0dcff4b31f862cd5",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 23,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:286bfa6f10ba2dd6ad70f167633ab0f732a71da795009c3111dfa893f32fe0f0",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "drone",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 19,
+        "label": "SurveillanceQuadrotorDrone"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 19,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 0,
+     "presentationKey": "p:05ef2e148c07205fa1fbdb13c9ea9cfb1b78a8f094acf0858d408eda9e1f1489",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "FollowTarget",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 12,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        7
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "direct",
+       "members": [
+        5
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "Keep target in frame while flying safely."
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:f08daf0586abc52270c6a815672f4b13f7e023e2ca8e3c1e0c376ef82a8feb89",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "pilot",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 6,
+        "label": "Operator"
+       }
+      ]
+     },
+     "owner": 4,
+     "source": 15,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 21,
+     "presentationKey": "p:5c2c325ecd03aafc99bebd6e986400b459a1a12b60728f79ab5085000f4025d2",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 4,
+     "source": 17,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:a9cd577ae70d314bb47615e618a1a36c4c22171cf49b282699ac8e7f8da89a54",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "drone",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 19,
+        "label": "SurveillanceQuadrotorDrone"
+       }
+      ]
+     },
+     "owner": 4,
+     "source": 13,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:4c8dd1d2c323ba1c0844849704c838d409fb1ddf11c9aa9222e10c767aff26fa",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "PatrolOverwatch",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        11
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "direct",
+       "members": [
+        9
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        10
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "Provide continuous video of route to GCS."
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:e838c1bdf1bfd401d1641dd98f7365a4b4ae0e3b202c2650509e8fdc438550be",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "pilot",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 6,
+        "label": "Operator"
+       }
+      ]
+     },
+     "owner": 8,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 23,
+     "presentationKey": "p:6279ed6c6acec067cfec167942b27a9665600f5f07bc185cc18742d3b5178d38",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 8,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:6bced1cffbeae061c49964c0ceb53800f3e7494eb28aad1b614eb9f8dbe415c5",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "drone",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 19,
+        "label": "SurveillanceQuadrotorDrone"
+       }
+      ]
+     },
+     "owner": 8,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:8508d6fe66d3fb4abc72063c4646130352e064c09f52e7976f8faa0740fd3b02",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "PointOfInterestOrbit",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 6,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        15
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "direct",
+       "members": [
+        13
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        14
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "Maintain orbit around POI with camera on target."
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:d986108a20df79b60f05b98792f1a9193307ee9208d94d305aaf609db1ee40fb",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "pilot",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 6,
+        "label": "Operator"
+       }
+      ]
+     },
+     "owner": 12,
+     "source": 9,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 24,
+     "presentationKey": "p:840fd076b35ef49752322ac25a2b81d9c1caf6e7e177baa3735a7897305c5333",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 12,
+     "source": 11,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:c302347dfc63db83a84c60db9edc1ea7451f3e54d267d7c37baecce5f6bba88e",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "drone",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 19,
+        "label": "SurveillanceQuadrotorDrone"
+       }
+      ]
+     },
+     "owner": 12,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:fecaa8c87dbf32cf405e5a747afbf9f6bef88bba57428d5e6f56bb7f7ba4f88b",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "ReturnToLaunchLanding",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 30,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        19
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "direct",
+       "members": [
+        17
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        18
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "Return to launch point and land safely."
+    },
+    {
+     "reference": 15,
+     "presentationKey": "p:e0b2a8536ad637fa34e9b4566368d08f31cf93acc8e3dcd658612ae421daee3a",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "pilot",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 6,
+        "label": "Operator"
+       }
+      ]
+     },
+     "owner": 16,
+     "source": 33,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 25,
+     "presentationKey": "p:b1aee9c4a3ad3f3ed9e90bb47ed9f4cbe15c5784b97af7922e94d899d5889e53",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 16,
+     "source": 35,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:6f135718e589693576b13d048548d9c4cd04119acb86853432fc7b011fbcd656",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "drone",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 19,
+        "label": "SurveillanceQuadrotorDrone"
+       }
+      ]
+     },
+     "owner": 16,
+     "source": 31,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:d51c24b71e4f3eb2351eae2c3898026f7e8955eea5e7b7dfa300eef66c8a87b6",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "Search",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 24,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        23
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "direct",
+       "members": [
+        21
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        22
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "Locate targets using thermal and visible imagery."
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:42f25ef1f4ee049d9a96e915589f3e2e33c8aefdeae8266b061d02bbbb1e201b",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "pilot",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 6,
+        "label": "Operator"
+       }
+      ]
+     },
+     "owner": 20,
+     "source": 27,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 26,
+     "presentationKey": "p:77132da0ff1ec03458e8ca59e7c9a47e3d28a8f3587b0849a6a2f2fd268d245c",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 20,
+     "source": 29,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 17,
+     "presentationKey": "p:d84c48807af51614f4862349e229895401fbd3c0da21b7fbf9c9bee88f2e8eb1",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "drone",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 19,
+        "label": "SurveillanceQuadrotorDrone"
+       }
+      ]
+     },
+     "owner": 20,
+     "source": 25,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 54,
+     "source": 23,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 19
+     },
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 56,
+     "source": 21,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 6
+     },
+     "provenance": "authored",
+     "navigation": 28
+    },
+    {
+     "reference": 34,
+     "source": 3,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 19
+     },
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 36,
+     "source": 1,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 6
+     },
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 29,
+     "source": 7,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 19
+     },
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 31,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 6
+     },
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 39,
+     "source": 11,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 19
+     },
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 41,
+     "source": 9,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 6
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 44,
+     "source": 15,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 19
+     },
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 46,
+     "source": 13,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 6
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 49,
+     "source": 19,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 19
+     },
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 51,
+     "source": 17,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 6
+     },
+     "provenance": "authored",
+     "navigation": 34
+    }
+   ],
+   "edges": [
+    {
+     "reference": 52,
+     "source": 20,
+     "target": 22,
+     "origin": 22,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 53,
+     "source": 23,
+     "target": 20,
+     "origin": 23,
+     "kind": "case-subject",
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 55,
+     "source": 21,
+     "target": 20,
+     "origin": 21,
+     "kind": "case-actor",
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 32,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 33,
+     "source": 3,
+     "target": 0,
+     "origin": 3,
+     "kind": "case-subject",
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 35,
+     "source": 1,
+     "target": 0,
+     "origin": 1,
+     "kind": "case-actor",
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 27,
+     "source": 4,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 28,
+     "source": 7,
+     "target": 4,
+     "origin": 7,
+     "kind": "case-subject",
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 30,
+     "source": 5,
+     "target": 4,
+     "origin": 5,
+     "kind": "case-actor",
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 37,
+     "source": 8,
+     "target": 10,
+     "origin": 10,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 38,
+     "source": 11,
+     "target": 8,
+     "origin": 11,
+     "kind": "case-subject",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 40,
+     "source": 9,
+     "target": 8,
+     "origin": 9,
+     "kind": "case-actor",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 42,
+     "source": 12,
+     "target": 14,
+     "origin": 14,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 43,
+     "source": 15,
+     "target": 12,
+     "origin": 15,
+     "kind": "case-subject",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 45,
+     "source": 13,
+     "target": 12,
+     "origin": 13,
+     "kind": "case-actor",
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 47,
+     "source": 16,
+     "target": 18,
+     "origin": 18,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 35
+    },
+    {
+     "reference": 48,
+     "source": 19,
+     "target": 16,
+     "origin": 19,
+     "kind": "case-subject",
+     "provenance": "authored",
+     "navigation": 31
+    },
+    {
+     "reference": 50,
+     "source": 17,
+     "target": 16,
+     "origin": 17,
+     "kind": "case-actor",
+     "provenance": "authored",
+     "navigation": 33
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     4,
+     8,
+     12,
+     16,
+     20
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "missions",
+   "shortName": null,
+   "qualifiedName": "DroneViews::missions",
+   "source": {
+    "uri": "file:///spec42/examples/drone/Views.sysml",
+    "range": [
+     21,
+     6,
+     21,
+     14
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "PatrolOverwatch",
+      "shortName": null,
+      "qualifiedName": "SurveillanceDroneRequirements::PatrolOverwatch",
+      "source": {
+       "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+       "range": [
+        72,
+        14,
+        72,
+        29
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "PointOfInterestOrbit",
+      "shortName": null,
+      "qualifiedName": "SurveillanceDroneRequirements::PointOfInterestOrbit",
+      "source": {
+       "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+       "range": [
+        79,
+        14,
+        79,
+        34
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "FollowTarget",
+      "shortName": null,
+      "qualifiedName": "SurveillanceDroneRequirements::FollowTarget",
+      "source": {
+       "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+       "range": [
+        86,
+        14,
+        86,
+        26
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Inspection",
+      "shortName": null,
+      "qualifiedName": "SurveillanceDroneRequirements::Inspection",
+      "source": {
+       "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+       "range": [
+        93,
+        14,
+        93,
+        24
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Search",
+      "shortName": null,
+      "qualifiedName": "SurveillanceDroneRequirements::Search",
+      "source": {
+       "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+       "range": [
+        100,
+        14,
+        100,
+        20
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "ReturnToLaunchLanding",
+      "shortName": null,
+      "qualifiedName": "SurveillanceDroneRequirements::ReturnToLaunchLanding",
+      "source": {
+       "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+       "range": [
+        107,
+        14,
+        107,
+        35
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 6,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 6
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

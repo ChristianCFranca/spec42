@@ -239,6 +239,7 @@ are hosts. No grey or green edge reaches yellow.
 | `lsp_server` | editor host: session, LSP handlers, host adapters; owns no validation pipeline and no batch entry point | consumers above, not `workspace` |
 | `server` | CLI, MCP, and LSP binary; validation through `workspace`, `lsp_server` is a launch edge only | consumers above |
 | `generator_api`, `generator_host`, `generator_conformance` | sandboxed generators over typed model queries | `sysml_query`, `language_service` for source formatting |
+| `views` | the fork's view specification document: a view's exposes, filters, rendering and selection counts, labelled from the canonical view queries for the fork's view renderer; evaluates nothing | `sysml_query` |
 
 ## Hosts
 

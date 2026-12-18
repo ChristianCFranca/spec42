@@ -1,0 +1,16 @@
+/* The fork's view panel chrome. The drawing itself carries its colours from the design tokens;
+   the chrome follows the editor's theme variables. */
+html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+body { display: flex; flex-direction: column; font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); color: var(--vscode-foreground); background: var(--vscode-editor-background); }
+.fv-toolbar { display: flex; gap: 6px; align-items: center; padding: 6px 8px; border-bottom: 1px solid var(--vscode-panel-border, transparent); }
+.fv-toolbar select { min-width: 14em; max-width: 50%; background: var(--vscode-dropdown-background); color: var(--vscode-dropdown-foreground); border: 1px solid var(--vscode-dropdown-border, transparent); padding: 2px 4px; }
+.fv-toolbar button { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border: none; padding: 3px 10px; cursor: pointer; }
+.fv-toolbar button:hover { background: var(--vscode-button-secondaryHoverBackground); }
+.fv-spacer { flex: 1; }
+.fv-status { padding: 6px 10px; color: var(--vscode-descriptionForeground); }
+.fv-status.fv-busy::before { content: "⟳ "; }
+.fv-canvas { position: relative; flex: 1; overflow: hidden; cursor: grab; outline: none; }
+.fv-canvas:active { cursor: grabbing; }
+.fv-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.fv-stage svg { display: block; }
+.fv-stage [data-node] { cursor: pointer; }

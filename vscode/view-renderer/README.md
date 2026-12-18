@@ -1,0 +1,102 @@
+# view-renderer
+
+The fork's view renderer. It draws one SysML v2 view from two server outputs and nothing else:
+
+- the **diagram product** of the view (`spec42/diagramPresentation`, or `spec42 diagram --format json`):
+  the canonical projection of the exposed elements, with typing, compartments, edges and sources;
+- the **view specification** (`spec42/viewSpecification`, crate `views`): what the view usage
+  exposes, filters and renders, and what the filters excluded or could not decide.
+
+`spec42 diagram <path> --view <Pkg::view> --format view-input` writes both as one file.
+
+The renderer lays out and paints. It never evaluates a filter, resolves a name or decides
+membership: the product and the specification are already the semantic answer (`AGENTS.md`,
+"Rendering and presentation ... must not rediscover model semantics"). When a module needs a fact
+the product does not carry, extend the product (or the `views` crate) and its contract instead.
+
+## Pipeline
+
+```
+ViewInput ─► buildScene ─► Scene ─► layoutScene (elkjs) ─► PlacedScene ─► paintScene ─► SVG
+            kind module +           text measured with                    shape, port and
+            notations + frame       the embedded fonts                    edge painters + tokens
+```
+
+| File | Owns |
+|---|---|
+| `src/input.ts` | `ViewInput`, schema checks, `nodeSource` for navigation |
+| `src/scene.ts` | the scene: nodes (header, compartments, children, ports), edges, frame |
+| `src/registry.ts` | **the extension points** (below) |
+| `src/generic.ts` | the generic scene every kind starts from: roots, nesting to a depth, ports, compartments, edges re-attached to the nearest drawn owner |
+| `src/frame.ts` | the `«view»` frame: title, `expose`/`filter`/`render` lines, selection summary, warnings |
+| `src/layout/elk.ts` | ELK options and the conversion to absolute geometry |
+| `src/paint/*` | SVG painters: core shapes, ports, edge styles, the frame |
+| `src/tokens.json` | design tokens: fonts, text roles, spacing, strokes, light and dark palettes |
+| `src/core.ts` | core module: generic kinds and the default edge notation |
+| `src/modules.ts` | `createDefaultRegistry()`: core first, then the six diagram modules |
+
+## Extension points for the diagram work streams
+
+Each work stream owns one file and registers a `RendererModule`. Nothing outside your file
+switches on your view kind or metaclass, so streams do not conflict.
+
+| Work stream | File | Registers |
+|---|---|---|
+| R1 General View | `src/kinds/general.ts` | `kinds` for `general-view` |
+| R2 Interconnection View (IBD) | `src/kinds/interconnection.ts` | `kinds` for `interconnection-view`, port painters |
+| R3 Action Flow View | `src/kinds/action-flow.ts` | `kinds` for `action-flow-view`, control-node shapes |
+| R4 State Transition View | `src/kinds/state-transition.ts` | `kinds` for `state-transition-view`, pseudostate shapes |
+| R5 Use cases | `src/notations/use-case.ts` | `elements`/`edges`/`shapes` for use case, actor, subject, include |
+| R6 Requirements | `src/notations/requirement.ts` | `elements`/`edges`/`shapes` for requirement, concern, satisfy/verify/derive |
+
+The contracts, all in `src/registry.ts`:
+
+- `ViewKindModule.build(context) → SceneContent`: the nodes and edges of one view kind. Start
+  from `genericContent(context, options)` and change what your notation needs.
+- `ElementNotation.appliesTo/decorate`: rewrites the drafted `SceneNode` of a product node (shape
+  id, header lines, compartments). Later registrations are asked first, so a notation module
+  overrides the core in every view kind that draws that element.
+- `EdgeNotation.appliesTo/decorate`: picks an edge's style and labels, or returns `null` to leave
+  a relationship out of the drawing when a node already shows it.
+- `ShapePainter { id, measure, paint }`, `PortPainter`, `EdgePainter`: SVG for one shape id,
+  port shape or edge style. `measure` returns the header extent and child inset; `paint` gets the
+  placed geometry and the theme. Use `nodeGroup` (it sets `data-node`, which the editor uses to
+  open the declaration) and the helpers in `src/paint/svg.ts`.
+
+Rules:
+
+- Colours, fonts and sizes come from `tokens.json`. Add a token (to both themes; a test checks
+  that they have the same keys) rather than a literal in a painter.
+- Text is measured with `context.measure`; never estimate widths from character counts.
+- Keep the output deterministic: no `Math.random`, dates or iteration over unordered sets.
+- Cite the SysML v2 clause (8.2.3.x, 9.2.20.x) for each notation you add, in the module header.
+- Do not copy code, CSS or icons from other SysML tools.
+
+## Tests, fixtures and goldens
+
+```
+npm ci
+npm run typecheck        # renderer, tests and the VS Code webview
+npm test                 # determinism, geometry invariants, theme parity, golden SVGs
+npm run update-goldens   # after an intended visual change; review every changed SVG
+npm run update-fixtures  # after a product or specification change (needs target/debug/spec42)
+npm run render -- test/fixtures/webshop-connections.view-input.json --theme dark -o out.svg
+```
+
+Fixtures are `spec42 diagram --format view-input` outputs of `examples/` models and of
+`test/models/`, with machine paths replaced by `file:///spec42/...` and `file:///stdlib/...`.
+Add a fixture for each case your module handles (`scripts/update-fixtures.mjs`, `FIXTURES`), and
+its golden. In CI a missing golden fails the run.
+
+## Editor
+
+`vscode/src/forkView/` hosts the renderer in a webview (command **Spec42: Open View (Fork
+Renderer)**). The extension host asks the server for the product and the specification; the
+webview lays out, paints, follows the editor's light or dark theme, opens a declaration on click
+and exports a self-contained SVG with the fonts embedded. `npm run build:fork-view-webview` in
+`vscode/` bundles it into `media/fork-view/` with the font and library licenses.
+
+## Licenses of bundled dependencies
+
+elkjs (EPL-2.0 OR GPL-3.0-or-later), opentype.js (MIT), IBM Plex fonts (SIL Open Font License
+1.1). The webview build copies their license texts next to the bundle.

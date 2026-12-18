@@ -25,6 +25,12 @@ const requiredEntries = new Set([
   "extension/media/pdfjs/pdf.min.mjs",
   "extension/media/pdfjs/pdf.worker.min.mjs",
   "extension/media/pdfjs/preview.mjs",
+  "extension/media/fork-view/fork-view.js",
+  "extension/media/fork-view/fork-view.css",
+  "extension/media/fork-view/fonts/ibm-plex-sans-latin-400-normal.woff",
+  "extension/media/fork-view/fonts/ibm-plex-sans-latin-400-normal.woff2",
+  "extension/media/fork-view/licenses/elkjs-LICENSE.md",
+  "extension/media/fork-view/licenses/ibm-plex-sans-LICENSE",
 ]);
 
 yauzl.open(vsixPath, { lazyEntries: true }, (openError, archive) => {

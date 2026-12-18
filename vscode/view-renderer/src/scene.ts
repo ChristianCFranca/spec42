@@ -1,0 +1,106 @@
+// The scene: what a view draws, before layout. A view-kind module builds it from the canonical
+// diagram product; the layout engine sizes and places it; painters draw it. The scene holds
+// presentation only (shapes, text runs, ports, edges) and references back into the product by
+// index for navigation. It is never a second source of model facts.
+import type { TextRole } from "./tokens.ts";
+import type { ViewKind } from "./input.ts";
+
+export interface TextRun {
+  text: string;
+  role: TextRole;
+}
+
+/** One line of text, drawn as consecutive runs. */
+export type TextLine = TextRun[];
+
+export interface SceneCompartment {
+  /** The compartment's name (`parts`, `attributes`...), drawn small above its lines. */
+  title?: string;
+  lines: TextLine[];
+}
+
+/** Which product element a scene item draws, for navigation and hit-testing. */
+export interface SceneRef {
+  node?: number;
+  edge?: number;
+}
+
+export type Side = "north" | "south" | "east" | "west";
+
+export interface ScenePort {
+  id: string;
+  /** A registered port painter id. */
+  shape: string;
+  side?: Side;
+  direction?: "in" | "out" | "inout";
+  conjugated?: boolean;
+  label?: TextLine;
+  ref?: SceneRef;
+}
+
+export interface SceneNode {
+  id: string;
+  /** A registered shape painter id (`usage`, `definition`, `package`...). */
+  shape: string;
+  /** Usually a keyword line («part def») and a name line (`name : Type`). */
+  header: TextLine[];
+  compartments: SceneCompartment[];
+  /** Nodes drawn inside this one. */
+  children: SceneNode[];
+  ports: ScenePort[];
+  ref?: SceneRef;
+  /** Extra ELK options for this node (for example a fixed port order). */
+  layoutOptions?: Record<string, string>;
+}
+
+export interface SceneEdgeLabel {
+  line: TextLine;
+  placement?: "center" | "head" | "tail";
+}
+
+export interface SceneEdge {
+  id: string;
+  /** A node or port id of this scene. */
+  source: string;
+  target: string;
+  /** A registered edge painter id (`connection`, `flow`, `succession`...). */
+  style: string;
+  labels: SceneEdgeLabel[];
+  ref?: SceneRef;
+}
+
+/** The «view» frame: its tab and the specification lines under it. */
+export interface SceneFrame {
+  title: TextLine;
+  /** `expose`, `filter`, `render` lines and the selection summary. */
+  specification: TextLine[];
+  /** Why the drawing may be partial. Empty when the product and the exposure are complete. */
+  warnings: TextLine[];
+}
+
+/** What a view-kind module contributes: the content inside the frame. */
+export interface SceneContent {
+  nodes: SceneNode[];
+  edges: SceneEdge[];
+  /** ELK options for the root graph, merged over the core defaults. */
+  layoutOptions: Record<string, string>;
+  /** Content the module could not draw, said in words. Drawn as frame warnings. */
+  notices: string[];
+}
+
+export interface Scene extends SceneContent {
+  kind: ViewKind;
+  frame: SceneFrame;
+}
+
+export function run(text: string, role: TextRole): TextRun {
+  return { text, role };
+}
+
+/** Every node of the scene, depth first in declaration order. */
+export function* walkNodes(nodes: readonly SceneNode[]): Generator<SceneNode> {
+  for (const node of nodes) {
+    yield node;
+    yield* walkNodes(node.children);
+  }
+}
