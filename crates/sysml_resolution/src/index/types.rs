@@ -864,6 +864,11 @@ impl TypeIndex {
         self.featuring.row(declaration)
     }
 
+    /// The resolved `Base::Anything`, or `None` when this publication has no single one.
+    pub(crate) fn anything(&self) -> Option<DeclarationId> {
+        self.anything
+    }
+
     pub(crate) fn featuring_requires_snapshots(&self, declaration: DeclarationId) -> bool {
         self.variable_featuring_requires_snapshots
             .get(declaration.index())

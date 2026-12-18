@@ -589,6 +589,20 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "connector_end_not_accessible",
+        severity: "error",
+        meaning: "A connector, binding, flow, interface or allocation end names a feature that is not featured within the connector or any of its enclosing features, typically a qualified name such as `A::x` or `y::z` that reaches into another type or a nested part (KerML validateSubsettingFeaturingTypes on the end's reference subsetting).",
+        typical_fix: "Reach the nested feature with dot notation from the connector's context, such as `y.z`, instead of a qualified name.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
+        code: "connector_end_outside_context",
+        severity: "error",
+        meaning: "A connected feature is accessible from an enclosing feature but is not featured within every featuring type of the connector itself, so the connector cannot relate it (KerML validateConnectorTypeFeaturing).",
+        typical_fix: "Move the connector to the context that features both ends, or reach the feature with dot notation from the connector's own context.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "type_relationship_operand_is_self",
         severity: "error",
         meaning: "A type names itself as an operand of its own `unions`, `intersects` or `differences` relationship (KerML validateTypeUnioningTypesNotSelf, validateTypeIntersectingTypesNotSelf, validateTypeDifferencingTypesNotSelf).",

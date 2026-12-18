@@ -3691,6 +3691,10 @@ pub(crate) fn synthesize_generated_library_redefinitions(
 /// `var` Features have a different normative target (the owning type's `snapshots` feature). That
 /// prerequisite is not lowered yet, so this function publishes no guessed edge; the type-featuring
 /// query reports the corresponding explicit unsupported outcome.
+///
+/// A variant (SysML 8.3.6.5 VariantMembership, including an enumeration's enumerated values) is
+/// owned through an OwningMembership that is not a FeatureMembership, so it has no owning Type and
+/// gets no edge: `E::e1` is not featured by `E`.
 pub(crate) fn synthesize_feature_membership_type_featurings(
     storage: &SemanticModelStorage,
     references: &[AuthoredReference],
@@ -3700,10 +3704,15 @@ pub(crate) fn synthesize_feature_membership_type_featurings(
         .filter(|reference| reference.kind == ReferenceKind::TypeFeaturing)
         .map(|reference| reference.source)
         .collect::<std::collections::BTreeSet<_>>();
+    let variant_members = crate::resolve::usage_composition::variant_member_flags(storage)?;
     let mut implied = Vec::new();
     for membership in storage.memberships.iter() {
         if membership.kind != MembershipKind::Feature
             || authored_sources.contains(&membership.member)
+            || variant_members
+                .get(membership.member.index())
+                .copied()
+                .unwrap_or(false)
         {
             continue;
         }

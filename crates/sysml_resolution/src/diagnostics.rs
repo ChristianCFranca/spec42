@@ -590,6 +590,14 @@ semantic_diagnostic_codes! {
     /// KerML 8.3.3.3.10 `validateSubsettingFeaturingTypes`.
     SubsettingTargetNotAccessible => "subsetting_target_not_accessible",
         "A subsetted feature must be accessible from the featuring types of the subsetting feature.";
+    /// KerML 8.3.3.3.10 `validateSubsettingFeaturingTypes` over a connector end's
+    /// ReferenceSubsetting: the connected feature is not accessible from the connector.
+    ConnectorEndNotAccessible => "connector_end_not_accessible",
+        "A connector end must be an accessible feature; use dot notation to reach a nested feature.";
+    /// KerML 8.3.4.5.3 `validateConnectorTypeFeaturing`: a connected feature is accessible but
+    /// not featured within every featuring type of the connector.
+    ConnectorEndOutsideContext => "connector_end_outside_context",
+        "A connected feature must be featured within the connector's context; use dot notation from that context.";
     /// KerML 8.3.3.1.10 `validateType{Unioning,Intersecting,Differencing}TypesNotSelf`.
     TypeRelationshipOperandIsSelf => "type_relationship_operand_is_self",
         "A type cannot be an operand of its own union, intersection or difference.";

@@ -285,7 +285,11 @@ impl<D> SemanticModel<D> {
     /// specializes its owning type. `None` when an input is not settled -- a featuring row that
     /// still needs the owner's `snapshots` feature, an undecidable compatibility, or an
     /// unresolved variability -- so the question stays unanswered rather than guessed.
-    fn is_featured_within(&self, feature: DeclarationId, ty: DeclarationId) -> Option<bool> {
+    pub(crate) fn is_featured_within(
+        &self,
+        feature: DeclarationId,
+        ty: DeclarationId,
+    ) -> Option<bool> {
         use crate::index::connector_context::is_compatible;
         use crate::index::types::ScopeBits;
         use crate::index::types::UsageTimeVariationOutcome;
