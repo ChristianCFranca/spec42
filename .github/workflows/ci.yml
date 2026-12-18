@@ -8,6 +8,13 @@ on:
     branches: [main, master]
   pull_request:
 
+# Fork: a new push to a PR cancels that PR's older CI run, so runners only work on the
+# latest commit. Runs on main, schedules and manual runs each get their own group, so they are
+# never cancelled or queued behind each other.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -591,29 +598,12 @@ jobs:
             vscode/test-output/**
             /tmp/spec42-vscode-test-exports/**
 
-  zed-extension:
-    name: Zed extension build
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          submodules: recursive
-
-      - name: Install Rust
-        run: rustup toolchain install && rustup target add wasm32-wasip2
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2
-
-      - name: cargo check (zed extension)
-        run: cargo check --manifest-path zed/Cargo.toml --target wasm32-wasip2 --release
-
   generator-policy-platforms:
     name: Generator policy (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6

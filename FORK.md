@@ -38,6 +38,18 @@ Base: `upstream/main` 94f1738 (v0.65.1, 2026-12-14).
      (8.2.3.13/8.2.3.17), também na action flow.
 2. `conformance/`: suíte diferencial contra o pilot 0.64.0 e o ratchet no CI.
 3. `.github/workflows/conformance.yml`.
+4. CI e release sem macOS: o job `Generator policy` roda só em `windows-latest` (o Linux já é
+   coberto pelos outros jobs) e o `Release` não gera mais os binários `darwin-x64` e
+   `darwin-arm64` nem os empacota no VSIX. Motivo: ninguém no fork usa Mac, e os runners macOS
+   ficavam presos na fila e eram cancelados, travando PRs em paralelo. No sync com o upstream,
+   manter essas remoções em `ci.yml` e `release.yml` (conflito provável nessas linhas).
+5. CI mais enxuto para os PRs em paralelo (a conta grátis do GitHub roda até 20 jobs ao mesmo
+   tempo, e cada push de PR dispara 17):
+   - `CI` e `Conformance` têm `concurrency`: um push novo num PR cancela a execução anterior do
+     mesmo PR. Execuções em `main`, agendadas e manuais nunca são canceladas.
+   - o job `Zed extension build` saiu do `ci.yml` (o fork é só para VS Code). O `release.yml`
+     ainda empacota a extensão Zed; tirar de lá também se o fork passar a publicar releases.
+   No sync com o upstream, manter as duas mudanças.
 
 Arquivos do upstream tocados pelos patches (onde o sync pode conflitar): `diagram_draw`
 (action_flow, behavior_common, catalog, ibd_edges, layout, ortho_route, prepare, sysml_node),
