@@ -48,7 +48,7 @@ cada ocorrência no corpus antes.
 | Código | Base |
 |---|---|
 | `ambiguous_imported_name` | dois `import X::*` trazem o mesmo nome; KerML 8.2.3.5.3 não escolhe, o pilot pega o primeiro calado |
-| `package_shadows_library` | package do usuário com nome de package raiz da biblioteca padrão, usado como primeiro segmento de alguma referência |
+| `package_shadows_library` | package do usuário com nome de package raiz da biblioteca padrão, quando uma referência que queria a biblioteca falha por causa dele (`ISQ::MassValue`, ou `MassValue` depois de `import ISQ::*`) |
 | `flow_item_type_incompatible` | `flow of T` com `T` sem relação com o tipo do item na ponta; a spec não tem regra porque item defs não são disjuntos |
 | `duplicate_root_package` | dois packages raiz com o mesmo nome no workspace (KerML 8.2.3.5.4) |
 | `incompatible_unit_dimension`, `incompatible_quantity_dimensions` | dimensão de unidade e de grandeza (ISO 80000 pela biblioteca de Quantities and Units) |
@@ -57,7 +57,7 @@ cada ocorrência no corpus antes.
 
 | Suíte | Erros do pilot | Pegos (como erro) | FN | SEV | FP erro | FP warning | Próprias (OWN) | Arquivos calados | Exercícios |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| omg-corpus | 0 | 0 | 0 | 0 | 3 | 80 | 12 | 0 | |
+| omg-corpus | 0 | 0 | 0 | 0 | 3 | 80 | 8 | 0 | |
 | xpect | 254 | 236 (146) | 18 | 90 | 5 | 19 | 1 | 0 | |
 | guide | 32 | 28 (14) | 4 | 14 | 0 | 2 | 1 | 2 | 7/9 |
 | awos | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |

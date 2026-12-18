@@ -67,18 +67,6 @@ package Filters {
 (fixture-diagnostics
   (document "memory://snapshot/sysml_view_namespace_filter_expose.md"
     (diagnostics
-      (diagnostic
-        (severity warning)
-        (code "package_shadows_library")
-        (source "semantic")
-        (range (start 2 4) (end 6 5))
-        (related-information
-          (related
-            (uri "memory://snapshot/sysml.library/parts.md")
-            (range (start 0 0) (end 80 1))
-          )
-        )
-      )
     )
   )
 )
