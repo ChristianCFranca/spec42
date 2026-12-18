@@ -19,6 +19,7 @@ const FIXTURES = [
   ["drone-missions", "examples/drone", "DroneViews::missions"],
   ["filters-mandatory", "vscode/view-renderer/test/models/filters", "Filters::mandatory"],
   ["filters-unknown", "vscode/view-renderer/test/models/filters", "Filters::unknown"],
+  ["kettle-requirements", "vscode/view-renderer/test/models/requirements", "KettleRequirements::requirements"],
 ];
 
 const repositoryUri = pathToFileURL(root).href;

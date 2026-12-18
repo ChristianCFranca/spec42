@@ -2,6 +2,7 @@
 import type { Compartment } from "./Compartment";
 import type { NodeTyping } from "./NodeTyping";
 import type { NotationRole } from "./NotationRole";
+import type { RequirementConstraintKind } from "./RequirementConstraintKind";
 
 export type DiagramNode = {
 /**
@@ -17,7 +18,30 @@ requiredConstraintText?: string,
  * A use case's objective for its `objective` compartment: the objective's documentation,
  * else its name.
  */
-objective?: string, typing: NodeTyping, owner: number | null, source: number, compartments: Array<Compartment>,
+objective?: string,
+/**
+ * The short name (`<'SYS-01'>`) drawn before the name; a requirement's ID (SysML 7.21.2).
+ */
+shortName?: string,
+/**
+ * On a requirement or a concern: the texts of its own `doc` comments, in authored order,
+ * for its `doc` compartment. Absent when it has none.
+ */
+documentation?: Array<string>,
+/**
+ * On a constraint a requirement owns as `assume` or `require`: which compartment it
+ * belongs to (`require constraints` or `assume constraints`, 8.2.3.21).
+ */
+requirementConstraintKind?: RequirementConstraintKind,
+/**
+ * The authored result expression of an anonymous assumed constraint.
+ */
+assumedConstraintText?: string,
+/**
+ * On a prefix metadata annotation (`#sysReq`): the keyword it adds to its owner's name
+ * compartment (`«#sysReq requirement»`).
+ */
+prefixKeyword?: string, typing: NodeTyping, owner: number | null, source: number, compartments: Array<Compartment>,
 /**
  * The authored multiplicity as written in a label (`"[6]"`, `"[0..*]"`), or `null` when none
  * was authored or a bound is an expression.

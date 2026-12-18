@@ -351,6 +351,7 @@ package PartsTable {
         "owner": null,
         "presentationKey": "p:4b0d75b2fbd02cce4b265739721ab31ee70af3415c6874628dba785ca3ddf9e6",
         "reference": 0,
+        "shortName": "P-01",
         "source": 0,
         "stateSubaction": null,
         "successionGuard": null,

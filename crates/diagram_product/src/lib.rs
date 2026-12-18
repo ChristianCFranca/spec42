@@ -553,6 +553,21 @@ impl NormalizedProduct {
         if let Some(text) = &value.objective_text {
             node["objective"] = json!(text);
         }
+        if let Some(short_name) = &value.short_name {
+            node["shortName"] = json!(short_name);
+        }
+        if !value.documentation.is_empty() {
+            node["documentation"] = json!(value.documentation);
+        }
+        if let Some(kind) = &value.requirement_constraint_kind {
+            node["requirementConstraintKind"] = json!(kind);
+        }
+        if let Some(text) = &value.assumed_constraint_text {
+            node["assumedConstraintText"] = json!(text);
+        }
+        if let Some(keyword) = &value.prefix_keyword {
+            node["prefixKeyword"] = json!(keyword);
+        }
         Ok(node)
     }
 
@@ -1335,6 +1350,7 @@ fn compartment_kind(value: model::DiagramCompartmentKind) -> &'static str {
         model::DiagramCompartmentKind::Subject => "subject",
         model::DiagramCompartmentKind::Actors => "actors",
         model::DiagramCompartmentKind::Stakeholders => "stakeholders",
+        model::DiagramCompartmentKind::Frames => "frames",
         model::DiagramCompartmentKind::Attributes => "attributes",
         model::DiagramCompartmentKind::Parts => "parts",
         model::DiagramCompartmentKind::Ports => "ports",
@@ -1457,6 +1473,11 @@ mod tests {
             conjugated: false,
             required_constraint_text: None,
             objective_text: None,
+            short_name: None,
+            documentation: Vec::new(),
+            requirement_constraint_kind: None,
+            assumed_constraint_text: None,
+            prefix_keyword: None,
             state_subaction: None,
             succession_guard: None,
             feature_direction: None,
@@ -1507,6 +1528,11 @@ mod tests {
             conjugated: false,
             required_constraint_text: None,
             objective_text: None,
+            short_name: None,
+            documentation: Vec::new(),
+            requirement_constraint_kind: None,
+            assumed_constraint_text: None,
+            prefix_keyword: None,
             state_subaction: None,
             succession_guard: None,
             feature_direction: None,
@@ -1591,6 +1617,11 @@ mod tests {
                 conjugated: false,
                 required_constraint_text: None,
                 objective_text: None,
+                short_name: None,
+                documentation: Vec::new(),
+                requirement_constraint_kind: None,
+                assumed_constraint_text: None,
+                prefix_keyword: None,
                 state_subaction: None,
                 succession_guard: None,
                 feature_direction: None,

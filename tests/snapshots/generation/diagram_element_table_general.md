@@ -623,6 +623,9 @@ package RequirementsTable {
         "compartments": [],
         "conjugated": false,
         "direction": null,
+        "documentation": [
+          "The controller shall measure temperature."
+        ],
         "featureDirection": null,
         "metaclass": "RequirementDefinition",
         "multiplicity": null,
@@ -631,6 +634,7 @@ package RequirementsTable {
         "owner": null,
         "presentationKey": "p:913a7c3a7ac2c95e0bc12eb7705d04e40b0c649b64b564f2c4bc224dc3346a83",
         "reference": 0,
+        "shortName": "REQ-01",
         "source": 0,
         "stateSubaction": null,
         "successionGuard": null,

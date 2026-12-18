@@ -289,6 +289,29 @@ pub struct DiagramNode {
     #[serde(default)]
     #[ts(optional)]
     pub objective: Option<String>,
+    /// The short name (`<'SYS-01'>`) drawn before the name; a requirement's ID (SysML 7.21.2).
+    #[serde(default)]
+    #[ts(optional)]
+    pub short_name: Option<String>,
+    /// On a requirement or a concern: the texts of its own `doc` comments, in authored order,
+    /// for its `doc` compartment. Absent when it has none.
+    #[serde(default)]
+    #[ts(optional)]
+    pub documentation: Option<Vec<String>>,
+    /// On a constraint a requirement owns as `assume` or `require`: which compartment it
+    /// belongs to (`require constraints` or `assume constraints`, 8.2.3.21).
+    #[serde(default)]
+    #[ts(optional)]
+    pub requirement_constraint_kind: Option<RequirementConstraintKind>,
+    /// The authored result expression of an anonymous assumed constraint.
+    #[serde(default)]
+    #[ts(optional)]
+    pub assumed_constraint_text: Option<String>,
+    /// On a prefix metadata annotation (`#sysReq`): the keyword it adds to its owner's name
+    /// compartment (`«#sysReq requirement»`).
+    #[serde(default)]
+    #[ts(optional)]
+    pub prefix_keyword: Option<String>,
     pub typing: NodeTyping,
     pub owner: Option<usize>,
     pub source: usize,
@@ -315,6 +338,14 @@ pub enum NotationRole {
     Namespace,
     Annotation,
     Unsupported,
+}
+
+/// The OMG `RequirementConstraintKind` of a constraint a requirement owns.
+#[derive(Deserialize, TS)]
+#[serde(rename_all = "kebab-case")]
+pub enum RequirementConstraintKind {
+    Assumption,
+    Requirement,
 }
 
 #[derive(Deserialize, TS)]
@@ -351,6 +382,7 @@ pub enum CompartmentKind {
     Subject,
     Actors,
     Stakeholders,
+    Frames,
     Attributes,
     Parts,
     Ports,

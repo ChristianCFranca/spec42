@@ -5,6 +5,8 @@ import { createDefaultRegistry, renderView, THEMES, TOKENS, type PlacedNode } fr
 import { fixture, fixtureNames, GOLDEN_DIR, measurer } from "./support.ts";
 
 const registry = createDefaultRegistry();
+/** Fixtures whose dark rendering is also pinned. */
+const DARK_GOLDENS = new Set(["webshop-connections", "kettle-requirements"]);
 const render = (name: string, theme: "light" | "dark") => renderView(fixture(name), { registry, measure: measurer, theme });
 
 const inside = (inner: { x: number; y: number; width: number; height: number }, outer: typeof inner, slack = 0.5) =>
@@ -71,7 +73,7 @@ describe("rendering", () => {
   it("matches the reviewed goldens", async () => {
     for (const name of fixtureNames()) {
       for (const theme of THEMES) {
-        if (theme === "dark" && name !== "webshop-connections") continue;
+        if (theme === "dark" && !DARK_GOLDENS.has(name)) continue;
         const { svg } = await render(name, theme);
         const golden = path.join(GOLDEN_DIR, `${name}.${theme}.svg`);
         if (process.env.UPDATE_GOLDENS === "1" || !existsSync(golden)) {

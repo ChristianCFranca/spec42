@@ -1577,6 +1577,7 @@ impl GeneratorModelView {
                             sysml_query::resolved_slice::DiagramCompartmentKind::Subject => DiagramCompartmentKind::Subject,
                             sysml_query::resolved_slice::DiagramCompartmentKind::Actors => DiagramCompartmentKind::Actors,
                             sysml_query::resolved_slice::DiagramCompartmentKind::Stakeholders => DiagramCompartmentKind::Stakeholders,
+                            sysml_query::resolved_slice::DiagramCompartmentKind::Frames => DiagramCompartmentKind::Frames,
                             sysml_query::resolved_slice::DiagramCompartmentKind::Allocations => DiagramCompartmentKind::Allocations,
                             sysml_query::resolved_slice::DiagramCompartmentKind::Cases => DiagramCompartmentKind::Cases,
                             sysml_query::resolved_slice::DiagramCompartmentKind::UseCases => DiagramCompartmentKind::UseCases,
@@ -1615,6 +1616,14 @@ impl GeneratorModelView {
                 conjugated: element.conjugated,
                 required_constraint_text: element.required_constraint_text.as_deref().map(str::to_owned),
                 objective_text: element.objective_text.as_deref().map(str::to_owned),
+                short_name: element.short_name.as_deref().map(str::to_owned),
+                documentation: element.documentation.iter().map(|text| text.to_string()).collect(),
+                requirement_constraint_kind: element.requirement_constraint_kind.map(|kind| match kind {
+                    sysml_query::resolved_slice::RequirementConstraintKind::Assumption => "assumption",
+                    sysml_query::resolved_slice::RequirementConstraintKind::Requirement => "requirement",
+                }.to_owned()),
+                assumed_constraint_text: element.assumed_constraint_text.as_deref().map(str::to_owned),
+                prefix_keyword: element.prefix_keyword.as_deref().map(str::to_owned),
                 state_subaction: element.state_subaction.map(|kind| match kind {
                     sysml_query::resolved_slice::StateSubactionKind::Entry => "entry",
                     sysml_query::resolved_slice::StateSubactionKind::Do => "do",
