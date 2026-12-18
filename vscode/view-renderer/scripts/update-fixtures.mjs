@@ -21,8 +21,11 @@ const FIXTURES = [
   ["use-case-service", "vscode/view-renderer/test/models/use-cases", "BikeRental::service"],
   ["filters-mandatory", "vscode/view-renderer/test/models/filters", "Filters::mandatory"],
   ["filters-unknown", "vscode/view-renderer/test/models/filters", "Filters::unknown"],
+  ["kettle-requirements", "vscode/view-renderer/test/models/requirements", "KettleRequirements::requirements"],
+  ["action-flow-fulfilment", "vscode/view-renderer/test/models/action-flow", "ActionFlow::fulfilment"],
   ["general-structure", "vscode/view-renderer/test/models/general", "General::structure"],
   ["general-packages", "vscode/view-renderer/test/models/general", "General::fleet"],
+  ["solar-pump-station", "vscode/view-renderer/test/models/interconnection", "SolarPump::stationView"],
   ["states-washer-cycle", "vscode/view-renderer/test/models/states", "States::washerCycle"],
 ];
 

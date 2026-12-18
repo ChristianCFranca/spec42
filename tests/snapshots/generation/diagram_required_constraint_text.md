@@ -859,6 +859,7 @@ package Checks {
         }
       },
       {
+        "assumedConstraintText": "measured >= 0",
         "compartments": [],
         "conjugated": false,
         "direction": null,
@@ -870,6 +871,7 @@ package Checks {
         "owner": 0,
         "presentationKey": "p:092aa20b5c630337ceca1e6ac27395af93ea5a3c94b08cc57c9ba6ae92106c4a",
         "reference": 6,
+        "requirementConstraintKind": "assumption",
         "source": 5,
         "stateSubaction": null,
         "successionGuard": null,
@@ -890,6 +892,7 @@ package Checks {
         "presentationKey": "p:086e45a0d73b77b690c97b6580dc087c54f364701fcf035d5acac15b72fad253",
         "reference": 5,
         "requiredConstraintText": "measured >= 4",
+        "requirementConstraintKind": "requirement",
         "source": 3,
         "stateSubaction": null,
         "successionGuard": null,
@@ -909,6 +912,7 @@ package Checks {
         "owner": 0,
         "presentationKey": "p:c98be2ad003dce69b66fbaad35bba139836c501d5382e5d37cd3278563b5edad",
         "reference": 2,
+        "requirementConstraintKind": "requirement",
         "source": 4,
         "stateSubaction": null,
         "successionGuard": null,

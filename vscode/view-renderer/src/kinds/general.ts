@@ -28,7 +28,7 @@
 //
 // Everything here is read from typed product facts: exposed roots, ownership, compartments,
 // notation roles, membership edges and relationship edges. Nothing is inferred from names.
-import { MEMBERSHIP_EDGE_KINDS, draftNode, edgeElementNodes, edgeId, memberLine, nodeId } from "../generic.ts";
+import { MEMBERSHIP_EDGE_KINDS, draftNode, edgeElementNodes, edgeId, memberLine, nodeId, withoutBoxesDrawnAsEdges } from "../generic.ts";
 import type { Point } from "../geometry.ts";
 import type { ProductEdge, ProductNode } from "../input.ts";
 import type { BuildContext, EdgeNotation, EdgePainter, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
@@ -246,7 +246,7 @@ export function generalContent(context: BuildContext): SceneContent {
   });
 
   const nested = sceneNodes.some((node) => node.children.length > 0);
-  return {
+  return withoutBoxesDrawnAsEdges({
     nodes: sceneNodes,
     edges: sceneEdges,
     layoutOptions: {
@@ -256,7 +256,7 @@ export function generalContent(context: BuildContext): SceneContent {
       "elk.hierarchyHandling": nested ? "INCLUDE_CHILDREN" : "SEPARATE_CHILDREN",
     },
     notices: [],
-  };
+  }, edgeElements);
 }
 
 /** The 8.2.3.6 glyph of each type relationship. */

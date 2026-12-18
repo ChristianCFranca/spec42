@@ -975,11 +975,9 @@ impl SemanticModelBuilder {
         } else {
             super::facts::DeclaredName::Absent
         };
-        let required_constraint_text = match &node.value.body {
+        let constraint_text = match &node.value.body {
             ConstraintDefBody::Brace { elements, .. }
-                if !node.value.is_assume
-                    && node.value.has_constraint_keyword
-                    && node.value.name.is_none() =>
+                if node.value.has_constraint_keyword && node.value.name.is_none() =>
             {
                 let mut expressions = elements.iter().filter_map(|element| match &element.value {
                     ConstraintDefBodyElement::Expression(expression) => Some(expression.span),
@@ -1011,7 +1009,7 @@ impl SemanticModelBuilder {
             // modifying the declaration; `is_assume` rides the declaration kind, because it is
             // what makes `RequirementConstraintMembership.kind` derivable.
             DeclarationFacts {
-                required_constraint_text,
+                constraint_text,
                 multiplicity: multiplicity_facts(node.value.multiplicity.as_ref()),
                 ..DeclarationFacts::none()
             },
