@@ -7357,7 +7357,7 @@ macro_rules! ast_traversal {
         pub fn walk_return_ref<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<ReturnRef>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let ReturnRef { name, short_name, multiplicity, body } = &$($mutability)? node.value;
+            let ReturnRef { name, short_name, multiplicity, value, body } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
             }
@@ -7366,6 +7366,9 @@ macro_rules! ast_traversal {
             }
             if let Some(inner) = multiplicity {
                 visitor.visit_multiplicity(inner);
+            }
+            if let Some(inner) = value {
+                visitor.visit_feature_value(inner);
             }
             visitor.visit_return_ref_body(body);
             visitor.leave_node(&$($mutability)? node.span);

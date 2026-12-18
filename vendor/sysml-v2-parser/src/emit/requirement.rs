@@ -934,6 +934,9 @@ fn emit_return_ref(
     if let Some(multiplicity) = &return_ref.multiplicity {
         emit_multiplicity(w, &multiplicity.value)?;
     }
+    if let Some(value) = &return_ref.value {
+        emit_feature_value(w, value)?;
+    }
     match &return_ref.body.value {
         ReturnRefBody::Semicolon { .. } => {
             w.push_char(';');

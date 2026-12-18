@@ -915,6 +915,9 @@ pub struct ReturnRef {
     /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
     pub short_name: Option<DeclarationName>,
     pub multiplicity: Option<Node<Multiplicity>>,
+    /// `ValuePart` of the `'ref' Usage` the return parameter is, e.g. `return ref result = v.m;`
+    /// (AnalysisTest.sysml).
+    pub value: Option<Node<FeatureValue>>,
     pub body: Node<ReturnRefBody>,
 }
 

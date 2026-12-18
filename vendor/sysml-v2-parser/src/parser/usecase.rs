@@ -443,6 +443,11 @@ fn return_ref_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnRef>> {
         },
     ) = crate::parser::lex::identification(input)?;
     let (input, mult) = opt(preceded(ws_and_notes, multiplicity_node)).parse(input)?;
+    let (input, value) = opt(preceded(
+        ws_and_notes,
+        crate::parser::feature_value::feature_value_part,
+    ))
+    .parse(input)?;
     let (input, _) = ws_and_notes(input)?;
     let (input, body) = return_ref_body(input)?;
     Ok((
@@ -454,6 +459,7 @@ fn return_ref_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnRef>> {
                 name: n,
                 short_name,
                 multiplicity: mult,
+                value,
                 body,
             },
         ),

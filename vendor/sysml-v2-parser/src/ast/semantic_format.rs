@@ -1332,6 +1332,11 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_optional_name(return_ref.value.name)?;
                             self.writer.write_str(") (short-name ")?;
                             self.write_optional_name(return_ref.value.short_name)?;
+                            // Written only when present, so existing projections are unchanged.
+                            if let Some(value) = &return_ref.value.value {
+                                self.writer.write_str(") (value ")?;
+                                self.write_feature_value(&value.value)?;
+                            }
                             self.writer.write_str(") (body-span ")?;
                             write_span(self.writer, &return_ref.value.body.span)?;
                             self.writer.write_str(") ")?;
