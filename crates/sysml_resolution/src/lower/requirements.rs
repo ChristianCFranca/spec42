@@ -22,9 +22,9 @@ use sysml_v2_parser::ast::{
     ActorUsage, AnalysisCaseDef, AnalysisCaseUsage as ParserAnalysisCaseUsage, CaseDef,
     CaseUsage as ParserCaseUsage, ConcernUsage as ParserConcernUsage, Expression, FrameMember,
     IncludeUseCase, MembershipKind as ParserMembershipKind, Node, PurposeMember,
-    QualifiedReferenceId, ReferenceSeparator, RequirementActorDecl, RequirementDef,
-    RequirementDefBody, RequirementDefBodyElement, RequirementUsage as ParserRequirementUsage,
-    ReturnRef, ReturnRefBody, ReturnRefBodyElement, SatisfiedRequirement, SatisfyRequirementUsage,
+    QualifiedReferenceId, RefRedefinition, ReferenceSeparator, RequirementDef, RequirementDefBody,
+    RequirementDefBodyElement, RequirementUsage as ParserRequirementUsage, ReturnRef,
+    ReturnRefBody, ReturnRefBodyElement, SatisfiedRequirement, SatisfyRequirementUsage,
     StakeholderMember, SubjectDecl, UseCaseDef, UseCaseDefBody, UseCaseDefBodyElement,
     UseCaseUsage as ParserUseCaseUsage, VerificationCaseDef,
     VerificationCaseUsage as ParserVerificationCaseUsage, VerifyRequirementMember, ViewpointDef,
@@ -32,6 +32,49 @@ use sysml_v2_parser::ast::{
 };
 
 impl SemanticModelBuilder {
+    /// Lowers a case-family `ref :>> target { ... }` (18-Use Case.sysml `ref :>> start { ... }`):
+    /// the anonymous `ReferenceUsage` it declares, its `Redefinition` of `target`, and its body
+    /// through the shared case-family walker.
+    pub(crate) fn lower_case_ref_redefinition(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        family: UnsupportedFamily,
+        node: &Node<RefRedefinition>,
+    ) -> Result<(), ConstructionError> {
+        let declaration = self.push_typed_declaration(
+            document,
+            Some(owner),
+            DeclarationKind::ReferenceUsage,
+            None,
+            node.span,
+            DeclarationFacts::none(),
+        )?;
+        self.push_membership(
+            declaration,
+            MembershipKind::Feature,
+            Visibility::Default,
+            node.span,
+        )?;
+        let target = node.value.target;
+        let span = self.documents[document.index()]
+            .parsed
+            .qualified_reference(target)
+            .ok_or(ConstructionError::InvalidParserReference)?
+            .metadata
+            .span;
+        self.push_reference(PendingReference {
+            source: declaration,
+            kind: ReferenceKind::Redefinition,
+            document,
+            local: target,
+            flags: RelationshipFlags::default(),
+            span,
+            import: None,
+        })?;
+        self.lower_case_family_def_body(document, declaration, &node.value.body.value, family)
+    }
+
     /// Lowers a case-family `return ref` as the referential result feature it declares.
     pub(crate) fn lower_return_ref(
         &mut self,
@@ -65,6 +108,9 @@ impl SemanticModelBuilder {
             crate::MembershipRole::ReturnParameter,
             node.span,
         )?;
+        if let Some(value) = &node.value.value {
+            self.record_feature_value(document, declaration, value)?;
+        }
         if let ReturnRefBody::Brace { elements, .. } = &node.value.body.value {
             for element in elements {
                 match &element.value {
@@ -269,65 +315,17 @@ impl SemanticModelBuilder {
         Ok(())
     }
 
-    /// Lowers a typed `actor` parameter declaration found in a requirement def body (BNF
-    /// `RequirementActorDecl`), mirroring `lower_subject_decl`'s shape (ownership, membership,
-    /// a `FeatureTyping` reference to the declared type), except `type_name` is unconditional here
-    /// (never optional, unlike `SubjectDecl::type_name`).
-    pub(crate) fn lower_requirement_actor_decl(
-        &mut self,
-        document: DocumentIdx,
-        owner: Option<DeclarationId>,
-        node: &Node<RequirementActorDecl>,
-    ) -> Result<(), ConstructionError> {
-        let name = self.intern_declaration_name(document, node.value.name)?;
-        let declaration = self.push_typed_declaration(
-            document,
-            owner,
-            DeclarationKind::RequirementActor,
-            name,
-            node.span,
-            DeclarationFacts {
-                multiplicity: multiplicity_facts(node.value.multiplicity.as_ref()),
-                ..DeclarationFacts::none()
-            },
-        )?;
-        self.push_membership(
-            declaration,
-            MembershipKind::Feature,
-            Visibility::Default,
-            node.span,
-        )?;
-        let type_name = node.value.type_name;
-        let span = self.documents[document.index()]
-            .parsed
-            .qualified_reference(type_name)
-            .ok_or(ConstructionError::InvalidParserReference)?
-            .metadata
-            .span;
-        self.push_reference(PendingReference {
-            source: declaration,
-            kind: ReferenceKind::FeatureTyping,
-            document,
-            local: type_name,
-            flags: RelationshipFlags::default(),
-            span,
-            import: None,
-        })?;
-        Ok(())
-    }
-
-    /// Lowers an `actor` member found in a use-case-family def/usage body (BNF `ActorUsage`,
-    /// e.g. `actor driver : Person;`, `actor passengers : Person[0..4];`), mirroring
-    /// `lower_requirement_actor_decl`'s shape (ownership, membership, a `FeatureTyping` reference
-    /// to the declared type) but reading visibility off `ActorUsage::membership` (kind
-    /// `ActorMembership`) instead. The bare untyped form (`actor environment;`) authors no type,
-    /// so it contributes the declaration and its membership and no typing reference. The optional
-    /// trailing multiplicity is not modeled as a distinct fact, mirroring `lower_subject_decl`'s
-    /// own out-of-scope multiplicity.
+    /// Lowers an `actor` member (BNF `ActorUsage`, e.g. `actor driver : Person;`, `actor
+    /// passengers : Person[0..4];`, `actor #B a;`) found in a use-case-family body (`kind`
+    /// `CaseActor`) or a requirement-family body (`kind` `RequirementActor`): ownership, the
+    /// `ActorMembership`'s visibility, a `FeatureTyping` reference to the declared type, and the
+    /// `#Tag` extension keywords. The bare untyped form (`actor environment;`) authors no type,
+    /// so it contributes the declaration and its membership and no typing reference.
     pub(crate) fn lower_actor_usage(
         &mut self,
         document: DocumentIdx,
         owner: DeclarationId,
+        kind: DeclarationKind,
         node: &Node<ActorUsage>,
     ) -> Result<(), ConstructionError> {
         let name = self.intern_declaration_name(document, node.value.name)?;
@@ -335,7 +333,7 @@ impl SemanticModelBuilder {
         let declaration = self.push_typed_declaration(
             document,
             Some(owner),
-            DeclarationKind::CaseActor,
+            kind,
             name,
             node.span,
             DeclarationFacts {
@@ -376,6 +374,7 @@ impl SemanticModelBuilder {
         if let Some(value) = &node.value.value {
             self.record_feature_value(document, declaration, value)?;
         }
+        self.lower_usage_extension_keywords(document, declaration, &node.value.extension_keywords)?;
         Ok(())
     }
 
@@ -1093,8 +1092,8 @@ impl SemanticModelBuilder {
             // than reported as an unsupported member, mirroring `Doc`/`TextualRep`'s inert
             // handling above.
             RequirementDefBodyElement::SubjectRef(_) => {}
-            RequirementDefBodyElement::RequirementActorDecl(actor) => {
-                self.lower_requirement_actor_decl(document, Some(owner), actor)?;
+            RequirementDefBodyElement::ActorUsage(actor) => {
+                self.lower_actor_usage(document, owner, DeclarationKind::RequirementActor, actor)?;
             }
             RequirementDefBodyElement::Stakeholder(stakeholder) => {
                 self.lower_stakeholder_member(document, Some(owner), stakeholder)?;
@@ -1550,6 +1549,7 @@ impl SemanticModelBuilder {
                 short_name,
                 modifiers: DeclarationModifiers {
                     is_abstract: node.value.is_abstract,
+                    variation: node.value.is_variation,
                     ..DeclarationModifiers::default()
                 },
                 multiplicity: multiplicity_facts(node.value.multiplicity.as_ref()),
@@ -1888,7 +1888,7 @@ impl SemanticModelBuilder {
                 // node with nothing to lower, recognized and silently ignored.
                 UseCaseDefBodyElement::SubjectRef(_) => {}
                 UseCaseDefBodyElement::ActorUsage(node) => {
-                    self.lower_actor_usage(document, owner, node)?;
+                    self.lower_actor_usage(document, owner, DeclarationKind::CaseActor, node)?;
                 }
                 // `objective { ... }`/`objective <name> [: Type] { ... }` wraps a fully typed
                 // `RequirementUsage` (`Objective::requirement`) -- lower it through the exact same
@@ -1955,8 +1955,10 @@ impl SemanticModelBuilder {
                 UseCaseDefBodyElement::DefaultReferenceUsage(node) => {
                     self.lower_default_reference_usage(document, Some(owner), unsupported, node)?;
                 }
-                UseCaseDefBodyElement::MetadataKeywordUsage(_)
-                | UseCaseDefBodyElement::RefRedefinition(_) => {
+                UseCaseDefBodyElement::RefRedefinition(node) => {
+                    self.lower_case_ref_redefinition(document, owner, unsupported, node)?;
+                }
+                UseCaseDefBodyElement::MetadataKeywordUsage(_) => {
                     self.push_unsupported(document, unsupported, element.span)
                 }
                 UseCaseDefBodyElement::ReturnRef(node) => {

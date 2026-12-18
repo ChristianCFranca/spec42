@@ -36,8 +36,8 @@ Spec42 para FP).
 
 | Suíte | Erros do pilot | Pegos (como erro) | FN | SEV | FP erro | FP warning | Arquivos calados | Exercícios |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| omg-corpus | 0 | 0 | 0 | 0 | 13 | 136 | 0 | |
-| xpect | 254 | 189 (79) | 65 | 110 | 18 | 32 | 8 | |
+| omg-corpus | 0 | 0 | 0 | 0 | 8 | 103 | 0 | |
+| xpect | 254 | 191 (79) | 63 | 112 | 5 | 22 | 8 | |
 | guide | 32 | 27 (13) | 5 | 14 | 0 | 3 | 2 | 7/9 |
 | awos | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
 

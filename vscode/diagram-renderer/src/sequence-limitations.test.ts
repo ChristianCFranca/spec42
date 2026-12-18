@@ -82,10 +82,10 @@ describe("canonical sequence limitation presentation", () => {
     send(fixture("diagram_sequence_unsupported_details"));
     await vi.waitFor(() => expect(document.querySelector("#limitations code")!.textContent).toBe("unsupported-syntax"));
     const diagnosticLink = document.querySelector<HTMLButtonElement>("#limitations li button")!;
-    expect(diagnosticLink.textContent).toContain("unsupported_attribute_member");
+    expect(diagnosticLink.textContent).toContain("unsupported_view_definition_member");
     diagnosticLink.click();
     expect(postMessage).toHaveBeenCalledWith({ type: "openSource", target: {
-      uri: "memory://snapshot/diagram_sequence_unsupported_details.md", startLine: 16, startCharacter: 38, endLine: 16, endCharacter: 63,
+      uri: "memory://snapshot/diagram_sequence_unsupported_details.md", startLine: 16, startCharacter: 23, endLine: 16, endCharacter: 47,
     } });
 
     document.querySelector<HTMLDetailsElement>("details")!.open = true;

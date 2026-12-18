@@ -81,12 +81,12 @@ impl SemanticModelBuilder {
                         self.push_recovery(document, error.span);
                     }
                     PortDefBodyElement::VariantUsage(node) => {
-                        // New upstream member kind: kept visible as unsupported rather than dropped.
-                        self.push_unsupported(
+                        self.lower_variant_usage(
                             document,
+                            declaration,
                             UnsupportedFamily::PortDefinitionMember,
-                            node.span,
-                        );
+                            node,
+                        )?;
                     }
                     PortDefBodyElement::AttributeDef(attribute) => {
                         self.lower_attribute_def(document, Some(declaration), attribute)?;
@@ -238,12 +238,12 @@ impl SemanticModelBuilder {
                         self.lower_occurrence_usage(document, Some(declaration), node)?;
                     }
                     PortBodyElement::VariantUsage(node) => {
-                        // New upstream member kind: kept visible as unsupported rather than dropped.
-                        self.push_unsupported(
+                        self.lower_variant_usage(
                             document,
+                            declaration,
                             UnsupportedFamily::PortUsageMember,
-                            node.span,
-                        );
+                            node,
+                        )?;
                     }
                     PortBodyElement::AttributeUsage(attribute) => {
                         self.lower_attribute_usage(document, Some(declaration), attribute)?;
@@ -891,13 +891,11 @@ impl SemanticModelBuilder {
                     InterfaceDefBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
                     }
+                    // An interface definition body is a `DefinitionBody`: a constraint usage is
+                    // an ordinary feature (SimpleVehicleModel `constraint {lugNutPort.threadDia
+                    // == shankPort.threadDia}`).
                     InterfaceDefBodyElement::ConstraintUsage(node) => {
-                        // New upstream member kind: kept visible as unsupported rather than dropped.
-                        self.push_unsupported(
-                            document,
-                            UnsupportedFamily::InterfaceDefinitionMember,
-                            node.span,
-                        );
+                        self.lower_constraint_usage(document, Some(declaration), node)?;
                     }
                     InterfaceDefBodyElement::MetadataKeywordUsage(_) => self.push_unsupported(
                         document,
@@ -1099,6 +1097,15 @@ impl SemanticModelBuilder {
             ReferenceKind::References,
             references,
         )?;
+        // `InterfaceUsageDeclaration`'s `ValuePart` (`abstract interface i = i1;`).
+        let value = match &node.value {
+            ParserInterfaceUsage::TypedConnect { value, .. }
+            | ParserInterfaceUsage::Declaration { value, .. } => value.as_deref(),
+            ParserInterfaceUsage::Connection { .. } => None,
+        };
+        if let Some(value) = value {
+            self.record_feature_value(document, declaration, value)?;
+        }
         if let Some(part) = ends {
             self.lower_interface_part(document, declaration, part)?;
         }

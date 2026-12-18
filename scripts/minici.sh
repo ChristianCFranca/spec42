@@ -132,6 +132,13 @@ if wants tests-workspace; then
   step "Core workspace tests"
   export RUST_MIN_STACK=16777216
   cargo test --workspace --exclude server --exclude lsp_server
+
+  # Fork: the vendored parser sits outside the workspace (FORK.md, "Parser vendorizado"). Its
+  # grammar tests read the pinned OMG release BNF, which is fetched explicitly, never here.
+  step "Vendored parser tests and snapshots"
+  require_path vendor/sysml-v2-parser/sysml-v2-release/bnf \
+    "bash vendor/sysml-v2-parser/scripts/fetch-sysml-v2-release.sh"
+  (cd vendor/sysml-v2-parser && cargo test && cargo snapshot check)
 fi
 
 if wants tests-lsp; then

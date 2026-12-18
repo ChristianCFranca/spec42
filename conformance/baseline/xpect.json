@@ -18,8 +18,6 @@
    "validateConnectionUsageType_": 1,
    "validateConnectorRelatedFeatures": 2,
    "validateConnectorTypeFeaturing": 2,
-   "validateDefinitionVariationMembership": 1,
-   "validateDefinitionVariationSpecialization": 1,
    "validateEnumerationUsageType_": 2,
    "validateFlowDefinitionConnectionEnds": 1,
    "validateFlowDefinitionEndsAreUsages_": 1,
@@ -38,15 +36,10 @@
    "validateUseCaseUsageType_": 3
   },
   "FP_ERROR": {
-   "missing_semicolon": 2,
+   "missing_semicolon": 1,
    "non_converged_resolution": 1,
-   "recovered_action_body_element": 1,
-   "recovered_package_body_element": 3,
-   "recovered_part_def_body_element": 1,
-   "recovered_requirement_body_element": 2,
-   "recovered_use_case_body_element": 1,
    "redefinition_multiplicity_widened": 1,
-   "unexpected_keyword_in_scope": 6
+   "unexpected_keyword_in_scope": 2
   },
   "FP_WARNING": {
    "attribute_value_type_mismatch": 1,
@@ -56,15 +49,10 @@
    "perform_target_invalid_kind": 1,
    "transition_guard_non_boolean": 1,
    "unresolved_reference": 10,
-   "unsupported_action_definition_member": 2,
    "unsupported_action_usage_member": 1,
-   "unsupported_attribute_member": 3,
-   "unsupported_filtered_import": 1,
-   "unsupported_part_definition_member": 1,
-   "unsupported_part_usage_member": 2,
-   "unsupported_port_usage_member": 2,
-   "unsupported_requirement_definition_member": 1,
-   "unsupported_view_definition_member": 3
+   "unsupported_filtered_import": 2,
+   "unsupported_part_usage_member": 1,
+   "unsupported_view_definition_member": 2
   },
   "SEV": {
    "Linking": 22,
@@ -82,6 +70,8 @@
    "validateCaseUsageOnlyOneSubject": 1,
    "validateCaseUsageSubjectParameterPosition": 1,
    "validateCaseUsageType_": 1,
+   "validateDefinitionVariationMembership": 1,
+   "validateDefinitionVariationSpecialization": 1,
    "validateElementFilterMembershipIsBoolean": 1,
    "validateElementFilterMembershipIsModelLevelEvaluable": 2,
    "validateEventOccurrenceUsageReferent": 1,
@@ -560,97 +550,6 @@
    "message": "A parallel state cannot have successions or transitions."
   },
   {
-   "code": "validateDefinitionVariationMembership",
-   "file": "validation/invalid/Variability_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 48,
-   "message": "An owned usage of a variation must be a variant."
-  },
-  {
-   "code": "validateDefinitionVariationSpecialization",
-   "file": "validation/invalid/Variability_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 52,
-   "message": "A variation must not specialize another variation."
-  },
-  {
-   "code": "recovered_use_case_body_element",
-   "file": "simpletests/AnalysisTest.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 74,
-   "message": "unexpected token in use case body"
-  },
-  {
-   "code": "unexpected_keyword_in_scope",
-   "file": "simpletests/ConjugationTest.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 60,
-   "message": "unexpected keyword `port` in interface usage body"
-  },
-  {
-   "code": "unexpected_keyword_in_scope",
-   "file": "simpletests/ConjugationTest.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 61,
-   "message": "unexpected keyword `port` in interface usage body"
-  },
-  {
-   "code": "missing_semicolon",
-   "file": "simpletests/DecisionTest.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 69,
-   "message": "missing semicolon before next declaration"
-  },
-  {
-   "code": "recovered_action_body_element",
-   "file": "simpletests/DecisionTest.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 72,
-   "message": "unexpected token in action body"
-  },
-  {
-   "code": "recovered_package_body_element",
-   "file": "simpletests/ElementFilter.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 79,
-   "message": "unexpected token in package body"
-  },
-  {
-   "code": "recovered_part_def_body_element",
-   "file": "simpletests/InterfaceTest.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 65,
-   "message": "unexpected token in part definition body"
-  },
-  {
-   "code": "unexpected_keyword_in_scope",
-   "file": "simpletests/MetadataTest.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 78,
-   "message": "unexpected keyword `metadata` in metadata body"
-  },
-  {
-   "code": "unexpected_keyword_in_scope",
-   "file": "simpletests/RequirementTest.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 88,
-   "message": "unexpected keyword `assume` in requirement body"
-  },
-  {
-   "code": "recovered_requirement_body_element",
-   "file": "simpletests/RequirementTest.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 89,
-   "message": "unexpected token in requirement body"
-  },
-  {
-   "code": "recovered_package_body_element",
-   "file": "simpletests/VariabilityTest.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 76,
-   "message": "unexpected token in package body"
-  },
-  {
    "code": "redefinition_multiplicity_widened",
    "file": "simpletests/ViewTest.sysml.xt",
    "kind": "FP_ERROR",
@@ -684,20 +583,6 @@
    "kind": "FP_ERROR",
    "line": 35,
    "message": "Resolution did not converge for reference 'B::a'."
-  },
-  {
-   "code": "recovered_requirement_body_element",
-   "file": "validation/valid/SemanticMetadata_valid.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 90,
-   "message": "unexpected token in requirement body"
-  },
-  {
-   "code": "recovered_package_body_element",
-   "file": "validation/valid/Variability.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 90,
-   "message": "unexpected token in package body"
   },
   {
    "code": "unresolved_reference",
@@ -752,6 +637,13 @@
    "code": "unsupported_filtered_import",
    "file": "simpletests/ElementFilter.sysml.xt",
    "kind": "FP_WARNING",
+   "line": 79,
+   "message": "Filtered import target 'vehicle1_c1::interior::*[@Security]' is parsed but not semantically supported."
+  },
+  {
+   "code": "unsupported_filtered_import",
+   "file": "simpletests/ElementFilter.sysml.xt",
+   "kind": "FP_WARNING",
    "line": 88,
    "message": "Filtered import target 'vehicle1_c1::**[@Safetyand(asPartInfo).isMandatory]' is parsed but not semantically supported."
   },
@@ -763,20 +655,6 @@
    "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
-   "code": "unsupported_part_definition_member",
-   "file": "simpletests/PartTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 52,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_part_usage_member",
-   "file": "simpletests/UseCaseTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 88,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
    "code": "perform_target_invalid_kind",
    "file": "simpletests/UseCaseTest.sysml.xt",
    "kind": "FP_WARNING",
@@ -784,32 +662,11 @@
    "message": "Performed behavior 'u' does not resolve to an action."
   },
   {
-   "code": "unsupported_action_definition_member",
-   "file": "simpletests/VariabilityTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 72,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_action_definition_member",
-   "file": "simpletests/VariabilityTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 73,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
    "code": "unresolved_reference",
    "file": "simpletests/ViewTest.sysml.xt",
    "kind": "FP_WARNING",
    "line": 71,
    "message": "Reference 's1' does not resolve."
-  },
-  {
-   "code": "unsupported_view_definition_member",
-   "file": "simpletests/ViewTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 94,
-   "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
    "code": "unsupported_view_definition_member",
@@ -847,13 +704,6 @@
    "message": "A transition guard must evaluate to a Boolean."
   },
   {
-   "code": "unsupported_attribute_member",
-   "file": "validation/invalid/Variability_invalid.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 46,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
    "code": "flow_direction_incompatible",
    "file": "validation/valid/InterfaceUsage.sysml.xt",
    "kind": "FP_WARNING",
@@ -887,41 +737,6 @@
    "kind": "FP_WARNING",
    "line": 78,
    "message": "Feature 'y' does not resolve in 'f1'."
-  },
-  {
-   "code": "unsupported_requirement_definition_member",
-   "file": "validation/valid/SemanticMetadata_valid.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 92,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_attribute_member",
-   "file": "validation/valid/Variability.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 55,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_attribute_member",
-   "file": "validation/valid/Variability.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 56,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_port_usage_member",
-   "file": "validation/valid/Variability.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 63,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_port_usage_member",
-   "file": "validation/valid/Variability.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 64,
-   "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
    "code": "Linking",
@@ -1596,6 +1411,20 @@
    "message": "Must reference a state."
   },
   {
+   "code": "validateDefinitionVariationMembership",
+   "file": "validation/invalid/Variability_invalid.sysml.xt",
+   "kind": "SEV",
+   "line": 48,
+   "message": "An owned usage of a variation must be a variant."
+  },
+  {
+   "code": "validateDefinitionVariationSpecialization",
+   "file": "validation/invalid/Variability_invalid.sysml.xt",
+   "kind": "SEV",
+   "line": 52,
+   "message": "A variation must not specialize another variation."
+  },
+  {
    "code": "validateVariationMembershipOwningNamespace",
    "file": "validation/invalid/Variability_invalid.sysml.xt",
    "kind": "SEV",
@@ -1696,14 +1525,14 @@
  ],
  "suite": "xpect",
  "summary": {
-  "FN": 65,
-  "FP_ERROR": 18,
-  "FP_WARNING": 32,
-  "SEV": 110,
-  "caught": 189,
+  "FN": 63,
+  "FP_ERROR": 5,
+  "FP_WARNING": 22,
+  "SEV": 112,
+  "caught": 191,
   "caught_as_error": 79,
   "files": 128,
-  "fp_error_files": 13,
+  "fp_error_files": 3,
   "pilot_error_files": 45,
   "pilot_errors": 254,
   "silent_files": 8
