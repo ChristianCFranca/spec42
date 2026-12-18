@@ -348,6 +348,9 @@ pub struct Compartment {
 #[derive(Deserialize, TS)]
 #[serde(rename_all = "kebab-case")]
 pub enum CompartmentKind {
+    Subject,
+    Actors,
+    Stakeholders,
     Attributes,
     Parts,
     Ports,
@@ -360,6 +363,16 @@ pub enum CompartmentKind {
     Connections,
     Interfaces,
     Occurrences,
+    Allocations,
+    Cases,
+    UseCases,
+    Analyses,
+    Verifications,
+    Views,
+    Viewpoints,
+    Renderings,
+    Metadata,
+    Members,
 }
 
 #[derive(Deserialize, TS)]

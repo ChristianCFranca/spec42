@@ -53,6 +53,11 @@ impl DiagramViewKind {
 /// Which compartment of a presented element a member appears in.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum DiagramCompartmentKind {
+    // Patch local: os parâmetros de um caso ou requisito (SysML v2, notação gráfica:
+    // subject-, actors- e stakeholders-compartment). Vêm antes dos outros na ordem do desenho.
+    Subject,
+    Actors,
+    Stakeholders,
     Attributes,
     Parts,
     Ports,
@@ -65,6 +70,17 @@ pub enum DiagramCompartmentKind {
     Connections,
     Interfaces,
     Occurrences,
+    // Patch local: o resto dos membros, para todo elemento ter compartimentos.
+    Allocations,
+    Cases,
+    UseCases,
+    Analyses,
+    Verifications,
+    Views,
+    Viewpoints,
+    Renderings,
+    Metadata,
+    Members,
 }
 
 /// Whether a compartment's members are declared on the element or inherited into it.

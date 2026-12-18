@@ -1,0 +1,2802 @@
+{
+ "diagnostics": [
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 42,
+   "message": "Couldn't resolve reference to Namespace 'Vehicle'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 44,
+   "message": "Couldn't resolve reference to Element 'cylinders'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 44,
+   "message": "Couldn't resolve reference to Element 'vehicle_1'.",
+   "severity": "error"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 44,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 46,
+   "message": "Couldn't resolve reference to Element 'mass'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 46,
+   "message": "Couldn't resolve reference to Element 'vehicle_1'.",
+   "severity": "error"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 46,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 48,
+   "message": "Couldn't resolve reference to Element 'mass'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 48,
+   "message": "Couldn't resolve reference to Element 'vehicle_1a'.",
+   "severity": "error"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 48,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 50,
+   "message": "Couldn't resolve reference to Element 'cylinders'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 50,
+   "message": "Couldn't resolve reference to Element 'vehicle_1'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 50,
+   "message": "Couldn't resolve reference to Element 'vehicle_1a'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 50,
+   "message": "Couldn't resolve reference to Type 'Vehicle'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 50,
+   "message": "Couldn't resolve reference to Type 'Vehicle'.",
+   "severity": "error"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 50,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 50,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 50,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 50,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 52,
+   "message": "Couldn't resolve reference to Element 'mass'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 52,
+   "message": "Couldn't resolve reference to Type 'Vehicle'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 52,
+   "message": "Couldn't resolve reference to Type 'Vehicle'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 52,
+   "message": "Couldn't resolve reference to Type 'Vehicle'.",
+   "severity": "error"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 52,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "expression/PathExpressions.sysml.xt",
+   "line": 52,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "linking/GlobalQualification.sysml.xt",
+   "line": 49,
+   "message": "Couldn't resolve reference to Feature 'Parts::parts'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 32,
+   "message": "Couldn't resolve reference to Namespace 'Vehicle'.",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 34,
+   "message": "For input string: \".\"",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 34,
+   "message": "For input string: \".\"",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 34,
+   "message": "no viable alternative at input '/'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 34,
+   "message": "no viable alternative at input '['",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 34,
+   "message": "no viable alternative at input ']'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 34,
+   "message": "no viable alternative at input 'v1_i'",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 34,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 34,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 34,
+   "message": "Duplicate of other owned member name",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 34,
+   "message": "Duplicate of other owned member name",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 34,
+   "message": "Duplicate of other owned member name",
+   "severity": "warning"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 36,
+   "message": "For input string: \".\"",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 36,
+   "message": "no viable alternative at input '['",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 36,
+   "message": "no viable alternative at input ']'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 36,
+   "message": "no viable alternative at input 'v2_r'",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 36,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 36,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 36,
+   "message": "Duplicate of other owned member name",
+   "severity": "warning"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 38,
+   "message": "For input string: \".\"",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 38,
+   "message": "For input string: \".\"",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 38,
+   "message": "missing '>' at ';'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 38,
+   "message": "no viable alternative at input '/'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 38,
+   "message": "no viable alternative at input '3'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 38,
+   "message": "no viable alternative at input '['",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 38,
+   "message": "no viable alternative at input 'v1_i'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 38,
+   "message": "no viable alternative at input '|'",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 38,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 38,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 38,
+   "message": "Duplicate of other owned member name",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 38,
+   "message": "Duplicate of other owned member name",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 38,
+   "message": "Duplicate of other owned member name",
+   "severity": "warning"
+  },
+  {
+   "code": "Linking",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 40,
+   "message": "Couldn't resolve reference to Element 'mass'.",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 40,
+   "message": "For input string: \".\"",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 40,
+   "message": "For input string: \".\"",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 40,
+   "message": "no viable alternative at input '/'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 40,
+   "message": "no viable alternative at input '>'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 40,
+   "message": "no viable alternative at input 'v1_i'",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 40,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 40,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 40,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 40,
+   "message": "Duplicate of other owned member name",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 40,
+   "message": "Duplicate of other owned member name",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOperatorExpressionQuantity",
+   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
+   "line": 40,
+   "message": "Should be a measurement reference (unit).",
+   "severity": "warning"
+  },
+  {
+   "code": "Linking",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 30,
+   "message": "Couldn't resolve reference to Namespace 'Vehicle'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 32,
+   "message": "Couldn't resolve reference to Element 'cylinders'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 32,
+   "message": "Couldn't resolve reference to Element 'vehicle_1'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 32,
+   "message": "Couldn't resolve reference to Type 'redefining'.",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 32,
+   "message": "For input string: \".\"",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 32,
+   "message": "no viable alternative at input '@'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 32,
+   "message": "no viable alternative at input 'v_redefining'",
+   "severity": "error"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 32,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 32,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 32,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 32,
+   "message": "Duplicate of other owned member name",
+   "severity": "warning"
+  },
+  {
+   "code": "Linking",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 34,
+   "message": "Couldn't resolve reference to Element 'Vehicle::cylinders'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 34,
+   "message": "Couldn't resolve reference to Type 'redefined'.",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 34,
+   "message": "For input string: \".\"",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 34,
+   "message": "no viable alternative at input '@'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 34,
+   "message": "no viable alternative at input 'v_redefined'",
+   "severity": "error"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 34,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 34,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "queryx/failing/QPE-Traversal.sysml.xt",
+   "line": 34,
+   "message": "Duplicate of other owned member name",
+   "severity": "warning"
+  },
+  {
+   "code": "Linking",
+   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
+   "line": 30,
+   "message": "Couldn't resolve reference to Namespace 'Vehicle'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
+   "line": 34,
+   "message": "Couldn't resolve reference to Element 'cylinders'.",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
+   "line": 34,
+   "message": "For input string: \".\"",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
+   "line": 34,
+   "message": "no viable alternative at input '/'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
+   "line": 34,
+   "message": "no viable alternative at input 'vw_single'",
+   "severity": "error"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
+   "line": 34,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
+   "line": 34,
+   "message": "Duplicate of other owned member name",
+   "severity": "warning"
+  },
+  {
+   "code": "Linking",
+   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
+   "line": 36,
+   "message": "Couldn't resolve reference to Element 'cylinders'.",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
+   "line": 36,
+   "message": "For input string: \".\"",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
+   "line": 36,
+   "message": "no viable alternative at input '/'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
+   "line": 36,
+   "message": "no viable alternative at input 'vw_recursive'",
+   "severity": "error"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
+   "line": 36,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
+   "line": 36,
+   "message": "Duplicate of other owned member name",
+   "severity": "warning"
+  },
+  {
+   "code": "validateActionUsageType_",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 45,
+   "message": "An action must be typed by action definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 45,
+   "message": "Duplicate of inherited member name 'done' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 45,
+   "message": "Duplicate of inherited member name 'self' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 45,
+   "message": "Duplicate of inherited member name 'start' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateActionUsageType_",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "An action must be typed by action definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "Duplicate of inherited member name 'done' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "Duplicate of inherited member name 'self' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "Duplicate of inherited member name 'start' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validatePerformActionUsageReference",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 58,
+   "message": "Must reference an action.",
+   "severity": "error"
+  },
+  {
+   "code": "validateActionUsageType_",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 69,
+   "message": "An action must be typed by action definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 69,
+   "message": "Duplicate of inherited member name 'done' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 69,
+   "message": "Duplicate of inherited member name 'done' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 69,
+   "message": "Duplicate of inherited member name 'self' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 69,
+   "message": "Duplicate of inherited member name 'self' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 69,
+   "message": "Duplicate of inherited member name 'start' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
+   "line": 69,
+   "message": "Duplicate of inherited member name 'start' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateAllocationUsageType_",
+   "file": "validation/invalid/AllocationUsage_Invalid.sysml.xt",
+   "line": 53,
+   "message": "An allocation must be typed by allocation definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateAllocationUsageType_",
+   "file": "validation/invalid/AllocationUsage_Invalid.sysml.xt",
+   "line": 55,
+   "message": "An allocation must be typed by allocation definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateAllocationUsageType_",
+   "file": "validation/invalid/AllocationUsage_Invalid.sysml.xt",
+   "line": 57,
+   "message": "An allocation must be typed by allocation definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "validation/invalid/AssignmentActionUsage_invalid.sysml.xt",
+   "line": 41,
+   "message": "Couldn't resolve reference to Element 'b'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "validation/invalid/AssignmentActionUsage_invalid.sysml.xt",
+   "line": 43,
+   "message": "Couldn't resolve reference to Element 'c'.",
+   "severity": "error"
+  },
+  {
+   "code": "validateAssignmentActionUsageReferentIsTimeVarying",
+   "file": "validation/invalid/AssignmentActionUsage_invalid.sysml.xt",
+   "line": 45,
+   "message": "Referent must be time varying.",
+   "severity": "error"
+  },
+  {
+   "code": "validateAttributeUsageType_",
+   "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
+   "line": 45,
+   "message": "An attribute must be typed by attribute definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateAttributeUsageType_",
+   "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
+   "line": 48,
+   "message": "An attribute must be typed by attribute definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
+   "line": 48,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateAttributeUsageType_",
+   "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
+   "line": 50,
+   "message": "An attribute must be typed by attribute definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateAttributeUsageType_",
+   "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
+   "line": 53,
+   "message": "An attribute must be typed by attribute definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
+   "line": 53,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Port",
+   "severity": "warning"
+  },
+  {
+   "code": "validateAttributeUsageType_",
+   "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
+   "line": 55,
+   "message": "An attribute must be typed by attribute definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "validation/invalid/BindingConnector_Invalid2.sysml.xt",
+   "line": 43,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "validation/invalid/BindingConnector_Invalid3.sysml.xt",
+   "line": 57,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateBindingConnectorTypeConformance",
+   "file": "validation/invalid/BindingConnector_invalid0.sysml.xt",
+   "line": 41,
+   "message": "Bound features should have conforming types",
+   "severity": "warning"
+  },
+  {
+   "code": "validateSubsettingFeaturingTypes",
+   "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
+   "line": 106,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingFeaturingTypes",
+   "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
+   "line": 106,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingFeaturingTypes",
+   "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
+   "line": 111,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingFeaturingTypes",
+   "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
+   "line": 111,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingFeaturingTypes",
+   "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
+   "line": 116,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingFeaturingTypes",
+   "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
+   "line": 116,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "validateCalculationUsageType_",
+   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
+   "line": 44,
+   "message": "A calculation must be typed by one calculation definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCalculationUsageType_",
+   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
+   "line": 53,
+   "message": "A calculation must be typed by one calculation definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
+   "line": 53,
+   "message": "Duplicate of inherited member name 'done' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
+   "line": 53,
+   "message": "Duplicate of inherited member name 'self' from Calculation, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
+   "line": 53,
+   "message": "Duplicate of inherited member name 'start' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateCalculationUsageType_",
+   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
+   "line": 60,
+   "message": "A calculation must be typed by one calculation definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
+   "line": 60,
+   "message": "Duplicate of inherited member name 'done' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
+   "line": 60,
+   "message": "Duplicate of inherited member name 'self' from Calculation, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
+   "line": 60,
+   "message": "Duplicate of inherited member name 'start' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateCalculationUsageType_",
+   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
+   "line": 62,
+   "message": "A calculation must be typed by one calculation definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCalculationUsageType_",
+   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
+   "line": 64,
+   "message": "A calculation must be typed by one calculation definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCalculationUsageType_",
+   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
+   "line": 66,
+   "message": "A calculation must be typed by one calculation definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateFunctionResultParameterMembership",
+   "file": "validation/invalid/CalculationUsage_Invalid2.sysml.xt",
+   "line": 45,
+   "message": "Only one return parameter is allowed",
+   "severity": "error"
+  },
+  {
+   "code": "validateExpressionResultParameterMembership",
+   "file": "validation/invalid/CalculationUsage_Invalid2.sysml.xt",
+   "line": 53,
+   "message": "Only one return parameter is allowed",
+   "severity": "error"
+  },
+  {
+   "code": "validateCaseDefinitionOnlyOneSubject",
+   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
+   "line": 49,
+   "message": "Only one subject is allowed.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCaseDefinitionOnlyOneObjective",
+   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
+   "line": 54,
+   "message": "Only one objective is allowed.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCaseUsageOnlyOneSubject",
+   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
+   "line": 61,
+   "message": "Only one subject is allowed.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCaseUsageOnlyOneObjective",
+   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
+   "line": 64,
+   "message": "Only one objective is allowed.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCaseUsageOnlyOneObjective",
+   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
+   "line": 67,
+   "message": "Only one objective is allowed.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCaseDefinitionSubjectParameterPosition",
+   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
+   "line": 74,
+   "message": "Subject must be first parameter.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCaseDefinitionOnlyOneObjective",
+   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
+   "line": 77,
+   "message": "Only one objective is allowed.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCaseUsageOnlyOneObjective",
+   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
+   "line": 85,
+   "message": "Only one objective is allowed.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCaseUsageSubjectParameterPosition",
+   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
+   "line": 85,
+   "message": "Subject must be first parameter.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCaseUsageSubjectParameterPosition",
+   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
+   "line": 91,
+   "message": "Subject must be first parameter.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCaseUsageType_",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 60,
+   "message": "A case must be typed by one case definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateCaseUsageType_",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 67,
+   "message": "A case must be typed by one case definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 67,
+   "message": "Duplicate of inherited member name 'done' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 67,
+   "message": "Duplicate of inherited member name 'self' from Case, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 67,
+   "message": "Duplicate of inherited member name 'start' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateAnalysisCaseUsageType_",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 70,
+   "message": "An analysis case must be typed by one analysis case definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateAnalysisCaseUsageType_",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 72,
+   "message": "An analysis case must be typed by one analysis case definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateAnalysisCaseUsageType_",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 79,
+   "message": "An analysis case must be typed by one analysis case definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 79,
+   "message": "Duplicate of inherited member name 'done' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 79,
+   "message": "Duplicate of inherited member name 'self' from AnalysisCase, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 79,
+   "message": "Duplicate of inherited member name 'start' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateUseCaseUsageType_",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 82,
+   "message": "A use case must be typed by one use case definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUseCaseUsageType_",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 84,
+   "message": "A use case must be typed by one use case definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUseCaseUsageType_",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 91,
+   "message": "A use case must be typed by one use case definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 91,
+   "message": "Duplicate of inherited member name 'done' from Part, UseCase",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 91,
+   "message": "Duplicate of inherited member name 'self' from Part, UseCase",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 91,
+   "message": "Duplicate of inherited member name 'start' from Part, UseCase",
+   "severity": "warning"
+  },
+  {
+   "code": "validateIncludeUseCaseUsageReference",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 99,
+   "message": "Must reference a use case.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUseCaseUsageType_",
+   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
+   "line": 102,
+   "message": "A use case must be typed by one use case definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateConnectionDefinitionEndsAreUsages_",
+   "file": "validation/invalid/ConnectionUsage_End_Invalid.sysml.xt",
+   "line": 33,
+   "message": "A connection definition end must be a usage.",
+   "severity": "error"
+  },
+  {
+   "code": "validateConnectionUsageType_",
+   "file": "validation/invalid/ConnectionUsage_Invalid.sysml.xt",
+   "line": 58,
+   "message": "A connection must be typed by connection definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateConnectionUsageType_",
+   "file": "validation/invalid/ConnectionUsage_Invalid.sysml.xt",
+   "line": 60,
+   "message": "A connection must be typed by connection definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingFeaturingTypes",
+   "file": "validation/invalid/Connector_Invalid.sysml.xt",
+   "line": 45,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingFeaturingTypes",
+   "file": "validation/invalid/Connector_Invalid.sysml.xt",
+   "line": 45,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "validateConnectorTypeFeaturing",
+   "file": "validation/invalid/Connector_Invalid.sysml.xt",
+   "line": 50,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingFeaturingTypes",
+   "file": "validation/invalid/Connector_Invalid.sysml.xt",
+   "line": 54,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "Invalid Constraint Usage - invalid type",
+   "file": "validation/invalid/ConstraintUsage_Invalid.sysml.xt",
+   "line": 39,
+   "message": "A constraint must be typed by one constraint definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ConstraintUsage_Invalid.sysml.xt",
+   "line": 39,
+   "message": "Duplicate of inherited member name 'self' from ConstraintCheck, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "Invalid Constraint Usage - invalid type",
+   "file": "validation/invalid/ConstraintUsage_Invalid.sysml.xt",
+   "line": 42,
+   "message": "A constraint must be typed by one constraint definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ConstraintUsage_Invalid.sysml.xt",
+   "line": 42,
+   "message": "Duplicate of inherited member name 'self' from ConstraintCheck, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "Invalid Constraint Usage - invalid type",
+   "file": "validation/invalid/ConstraintUsage_Invalid.sysml.xt",
+   "line": 44,
+   "message": "A constraint must be typed by one constraint definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingMultiplicityConformance",
+   "file": "validation/invalid/DefaultMultiplicity_invalid.sysml.xt",
+   "line": 58,
+   "message": "Subsetting/redefining feature should not have larger multiplicity upper bound",
+   "severity": "warning"
+  },
+  {
+   "code": "validateSubsettingMultiplicityConformance",
+   "file": "validation/invalid/DefaultMultiplicity_invalid.sysml.xt",
+   "line": 60,
+   "message": "Subsetting/redefining feature should not have larger multiplicity upper bound",
+   "severity": "warning"
+  },
+  {
+   "code": "validateSubsettingMultiplicityConformance",
+   "file": "validation/invalid/DefaultMultiplicity_invalid.sysml.xt",
+   "line": 62,
+   "message": "Subsetting/redefining feature should not have larger multiplicity upper bound",
+   "severity": "warning"
+  },
+  {
+   "code": "validateSubsettingMultiplicityConformance",
+   "file": "validation/invalid/DefaultMultiplicity_invalid.sysml.xt",
+   "line": 64,
+   "message": "Subsetting/redefining feature should not have larger multiplicity upper bound",
+   "severity": "warning"
+  },
+  {
+   "code": "validateSubsettingMultiplicityConformance",
+   "file": "validation/invalid/DefaultMultiplicity_invalid.sysml.xt",
+   "line": 73,
+   "message": "Subsetting/redefining feature should not have larger multiplicity upper bound",
+   "severity": "warning"
+  },
+  {
+   "code": "validateSubsettingMultiplicityConformance",
+   "file": "validation/invalid/DefaultMultiplicity_invalid.sysml.xt",
+   "line": 75,
+   "message": "Subsetting/redefining feature should not have larger multiplicity upper bound",
+   "severity": "warning"
+  },
+  {
+   "code": "validateSubsettingMultiplicityConformance",
+   "file": "validation/invalid/DefaultMultiplicity_invalid.sysml.xt",
+   "line": 77,
+   "message": "Subsetting/redefining feature should not have larger multiplicity upper bound",
+   "severity": "warning"
+  },
+  {
+   "code": "validateSubsettingMultiplicityConformance",
+   "file": "validation/invalid/DefaultMultiplicity_invalid.sysml.xt",
+   "line": 79,
+   "message": "Subsetting/redefining feature should not have larger multiplicity upper bound",
+   "severity": "warning"
+  },
+  {
+   "code": "validateAttributeUsageEnumerationType_",
+   "file": "validation/invalid/EnumerationUsage_invalid.sysml.xt",
+   "line": 42,
+   "message": "An enumeration attribute cannot have more than one type.",
+   "severity": "error"
+  },
+  {
+   "code": "validateAttributeUsageEnumerationType_",
+   "file": "validation/invalid/EnumerationUsage_invalid.sysml.xt",
+   "line": 44,
+   "message": "An enumeration attribute cannot have more than one type.",
+   "severity": "error"
+  },
+  {
+   "code": "validateEnumerationUsageType_",
+   "file": "validation/invalid/EnumerationUsage_invalid.sysml.xt",
+   "line": 48,
+   "message": "An enumeration must be typed by one enumeration definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateEnumerationUsageType_",
+   "file": "validation/invalid/EnumerationUsage_invalid.sysml.xt",
+   "line": 50,
+   "message": "An enumeration must be typed by one enumeration definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateConnectorTypeFeaturing",
+   "file": "validation/invalid/FeaturePath_Invalid.sysml.xt",
+   "line": 46,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingFeaturingTypes",
+   "file": "validation/invalid/FeaturePath_Invalid.sysml.xt",
+   "line": 62,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "validateFlowDefinitionEndsAreUsages_",
+   "file": "validation/invalid/FlowUsage_End_Invalid.sysml.xt",
+   "line": 33,
+   "message": "A flow definition end must be a usage.",
+   "severity": "error"
+  },
+  {
+   "code": "validateFlowDefinitionConnectionEnds",
+   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
+   "line": 53,
+   "message": "A flow definition can have at most two ends.",
+   "severity": "error"
+  },
+  {
+   "code": "validateFlowDefinitionConnectionEnds",
+   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
+   "line": 57,
+   "message": "A flow definition can have at most two ends.",
+   "severity": "error"
+  },
+  {
+   "code": "validateFlowUsageType_",
+   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
+   "line": 72,
+   "message": "A flow usage must be typed by flow definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
+   "line": 72,
+   "message": "Duplicate of inherited member name 'done' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
+   "line": 72,
+   "message": "Duplicate of inherited member name 'self' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
+   "line": 72,
+   "message": "Duplicate of inherited member name 'start' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateFlowUsageType_",
+   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
+   "line": 79,
+   "message": "A flow usage must be typed by flow definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
+   "line": 79,
+   "message": "Duplicate of inherited member name 'done' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
+   "line": 79,
+   "message": "Duplicate of inherited member name 'self' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/FlowUsage_Invalid.sysml.xt",
+   "line": 79,
+   "message": "Duplicate of inherited member name 'start' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "Syntax",
+   "file": "validation/invalid/Import_Visibility_Invalid.sysml.xt",
+   "line": 24,
+   "message": "mismatched input 'import' expecting '}'",
+   "severity": "error"
+  },
+  {
+   "code": "Syntax",
+   "file": "validation/invalid/Import_Visibility_Invalid.sysml.xt",
+   "line": 26,
+   "message": "extraneous input '}' expecting EOF",
+   "severity": "error"
+  },
+  {
+   "code": "At most one individual definition is allowed.",
+   "file": "validation/invalid/IndividualUsage_Invalid.sysml.xt",
+   "line": 47,
+   "message": "At most one individual definition is allowed.",
+   "severity": "error"
+  },
+  {
+   "code": "validateOccurrenceUsageIndividualUsage",
+   "file": "validation/invalid/IndividualUsage_Invalid.sysml.xt",
+   "line": 50,
+   "message": "An individual must be typed by one individual definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateInterfaceDefinitionEnd_",
+   "file": "validation/invalid/InterfaceUsage_Invalid.sysml.xt",
+   "line": 53,
+   "message": "An interface definition end must be a port.",
+   "severity": "error"
+  },
+  {
+   "code": "validateInterfaceUsageType_",
+   "file": "validation/invalid/InterfaceUsage_Invalid.sysml.xt",
+   "line": 71,
+   "message": "An interface must be typed by interface definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateInterfaceUsageType_",
+   "file": "validation/invalid/InterfaceUsage_Invalid.sysml.xt",
+   "line": 75,
+   "message": "An interface must be typed by interface definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateInterfaceUsageEnd_",
+   "file": "validation/invalid/InterfaceUsage_Invalid.sysml.xt",
+   "line": 79,
+   "message": "An interface end must be a port.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/InterfaceUsage_Invalid.sysml.xt",
+   "line": 79,
+   "message": "Duplicate of inherited member name 'self' from Part, Port",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 42,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 42,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 45,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 45,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "Duplicate of inherited member name 'done' from Action, Item",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "Duplicate of inherited member name 'self' from Action, Item",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "Duplicate of inherited member name 'start' from Action, Item",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 55,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 55,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Item",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 58,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 58,
+   "message": "Duplicate of inherited member name 'self' from Item, Port",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 60,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 63,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
+   "line": 63,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/Membership_distingushability_invalid.sysml.xt",
+   "line": 43,
+   "message": "Duplicate of inherited member name 'b' from A",
+   "severity": "warning"
+  },
+  {
+   "code": "validateElementFilterMembershipIsModelLevelEvaluable",
+   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
+   "line": 66,
+   "message": "Must be model-level evaluable",
+   "severity": "error"
+  },
+  {
+   "code": "validateElementFilterMembershipIsModelLevelEvaluable",
+   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
+   "line": 68,
+   "message": "Must be model-level evaluable",
+   "severity": "error"
+  },
+  {
+   "code": "validateElementFilterMembershipIsModelLevelEvaluable",
+   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
+   "line": 70,
+   "message": "Must be model-level evaluable",
+   "severity": "error"
+  },
+  {
+   "code": "validateElementFilterMembershipIsBoolean",
+   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
+   "line": 72,
+   "message": "Must have a Boolean result",
+   "severity": "error"
+  },
+  {
+   "code": "invalidateMetadataFeatureBody",
+   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
+   "line": 83,
+   "message": "Must be model-level evaluable",
+   "severity": "error"
+  },
+  {
+   "code": "invalidateMetadataFeatureBody",
+   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
+   "line": 86,
+   "message": "Must be model-level evaluable",
+   "severity": "error"
+  },
+  {
+   "code": "invalidateMetadataFeatureBody",
+   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
+   "line": 90,
+   "message": "Must redefine an owning-type feature",
+   "severity": "error"
+  },
+  {
+   "code": "validateMetadataFeatureAnnotatedElement",
+   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
+   "line": 97,
+   "message": "Cannot annotate ItemUsage",
+   "severity": "error"
+  },
+  {
+   "code": "validateMetadataFeatureMetadataNotAbstract",
+   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
+   "line": 99,
+   "message": "Must have a concrete type",
+   "severity": "error"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
+   "line": 42,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
+   "line": 42,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Occurrence",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
+   "line": 45,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
+   "line": 45,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Occurrence",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
+   "line": 48,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
+   "line": 48,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateEventOccurrenceUsageReferent",
+   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
+   "line": 56,
+   "message": "Must reference an occurrence.",
+   "severity": "error"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
+   "line": 63,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
+   "line": 63,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Occurrence",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
+   "line": 63,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Occurrence",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 42,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 42,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 45,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 45,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "Duplicate of inherited member name 'done' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "Duplicate of inherited member name 'self' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "Duplicate of inherited member name 'start' from Action, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 55,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 55,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 58,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 58,
+   "message": "Duplicate of inherited member name 'self' from Part, Port",
+   "severity": "warning"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 60,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 63,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
+   "line": 63,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Part",
+   "severity": "warning"
+  },
+  {
+   "code": "validatePortDefinitionOwnedUsagesNotComposite",
+   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
+   "line": 36,
+   "message": "Owned usages of a port definition (other than ports) must be referential.",
+   "severity": "error"
+  },
+  {
+   "code": "validatePortUsageType_",
+   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
+   "line": 42,
+   "message": "A port must be typed by port definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
+   "line": 42,
+   "message": "Duplicate of inherited member name 'self' from Part, Port",
+   "severity": "warning"
+  },
+  {
+   "code": "validatePortUsageType_",
+   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
+   "line": 45,
+   "message": "A port must be typed by port definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
+   "line": 45,
+   "message": "Duplicate of inherited member name 'self' from DataValue, Port",
+   "severity": "warning"
+  },
+  {
+   "code": "validatePortUsageNestedUsagesNotComposite",
+   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
+   "line": 51,
+   "message": "Nested usages in a port usage (other than ports) must be referential.",
+   "severity": "error"
+  },
+  {
+   "code": "validatePortUsageType_",
+   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
+   "line": 57,
+   "message": "A port must be typed by port definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
+   "line": 57,
+   "message": "Duplicate of inherited member name 'self' from Part, Port",
+   "severity": "warning"
+  },
+  {
+   "code": "validateRedefinitionDirectionConformance",
+   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
+   "line": 66,
+   "message": "Redefining feature must have a compatible direction",
+   "severity": "error"
+  },
+  {
+   "code": "validateRedefinitionDirectionConformance",
+   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
+   "line": 68,
+   "message": "Redefining feature must have a compatible direction",
+   "severity": "error"
+  },
+  {
+   "code": "Must be owned by an occurrence definition or usage.",
+   "file": "validation/invalid/PortionUsage_Invalid.sysml.xt",
+   "line": 52,
+   "message": "Must be owned by an occurrence definition or usage.",
+   "severity": "error"
+  },
+  {
+   "code": "Must be owned by an occurrence definition or usage.",
+   "file": "validation/invalid/PortionUsage_Invalid.sysml.xt",
+   "line": 54,
+   "message": "Must be owned by an occurrence definition or usage.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/RedefinitionDiamond1_invalid.sysml.xt",
+   "line": 41,
+   "message": "Duplicate of inherited member name 'p' from A2",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/RedefinitionDiamond_Invalid.sysml.xt",
+   "line": 41,
+   "message": "Duplicate of inherited member name 'p' from A2",
+   "severity": "warning"
+  },
+  {
+   "code": "validateSubsettingMultiplicityConformance",
+   "file": "validation/invalid/Redefinition_MultiplicityConformance_Invalid.sysml.xt",
+   "line": 34,
+   "message": "Subsetting/redefining feature should not have larger multiplicity upper bound",
+   "severity": "warning"
+  },
+  {
+   "code": "validateRedefinitionMultiplicityConformance",
+   "file": "validation/invalid/Redefinition_MultiplicityConformance_Invalid.sysml.xt",
+   "line": 39,
+   "message": "Redefining feature should not have smaller multiplicity lower bound",
+   "severity": "warning"
+  },
+  {
+   "code": "validateSubsettingMultiplicityConformance",
+   "file": "validation/invalid/Redefinition_MultiplicityConformance_Invalid.sysml.xt",
+   "line": 39,
+   "message": "Subsetting/redefining feature should not have larger multiplicity upper bound",
+   "severity": "warning"
+  },
+  {
+   "code": "validateRedefinitionMultiplicityConformance",
+   "file": "validation/invalid/Redefinition_MultiplicityConformance_Invalid.sysml.xt",
+   "line": 43,
+   "message": "Redefining feature should not have smaller multiplicity lower bound",
+   "severity": "warning"
+  },
+  {
+   "code": "validateRedefinitionFeaturingTypes",
+   "file": "validation/invalid/Redefinition_OwningType_Invalid.sysml.xt",
+   "line": 33,
+   "message": "A package-level feature cannot be redefined",
+   "severity": "error"
+  },
+  {
+   "code": "validateRedefinitionFeaturingTypes",
+   "file": "validation/invalid/Redefinition_OwningType_Invalid.sysml.xt",
+   "line": 42,
+   "message": "Featuring types of redefining feature and redefined feature cannot be the same",
+   "severity": "error"
+  },
+  {
+   "code": "validateConnectorRelatedFeatures",
+   "file": "validation/invalid/Relationship_invalid_relatedElement0.sysml.xt",
+   "line": 33,
+   "message": "Must have at least two related elements",
+   "severity": "error"
+  },
+  {
+   "code": "validateConnectorRelatedFeatures",
+   "file": "validation/invalid/Relationship_invalid_relatedElement1.sysml.xt",
+   "line": 54,
+   "message": "Must have at least two related elements",
+   "severity": "error"
+  },
+  {
+   "code": "validateFlowEndSubsetting",
+   "file": "validation/invalid/Relationship_invalid_relatedElement1.sysml.xt",
+   "line": 54,
+   "message": "Cannot identify flow end (use dot notation)",
+   "severity": "error"
+  },
+  {
+   "code": "validateFlowEndSubsetting",
+   "file": "validation/invalid/Relationship_invalid_relatedElement1.sysml.xt",
+   "line": 54,
+   "message": "Cannot identify flow end (use dot notation)",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingFeaturingTypes",
+   "file": "validation/invalid/Relationship_invalid_relatedElement1.sysml.xt",
+   "line": 54,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingFeaturingTypes",
+   "file": "validation/invalid/Relationship_invalid_relatedElement1.sysml.xt",
+   "line": 54,
+   "message": "Must be an accessible feature (use dot notation for nesting)",
+   "severity": "error"
+  },
+  {
+   "code": "validateRequirementDefinitionOnlyOneSubject",
+   "file": "validation/invalid/RequirementSubject_Invalid.sysml.xt",
+   "line": 59,
+   "message": "Only one subject is allowed.",
+   "severity": "error"
+  },
+  {
+   "code": "validateRequirementUsageOnlyOneSubject",
+   "file": "validation/invalid/RequirementSubject_Invalid.sysml.xt",
+   "line": 66,
+   "message": "Only one subject is allowed.",
+   "severity": "error"
+  },
+  {
+   "code": "validateRequirementDefinitionSubjectParameterPosition",
+   "file": "validation/invalid/RequirementSubject_Invalid.sysml.xt",
+   "line": 73,
+   "message": "Subject must be first parameter.",
+   "severity": "error"
+  },
+  {
+   "code": "validateRequirementUsageSubjectParameterPosition",
+   "file": "validation/invalid/RequirementSubject_Invalid.sysml.xt",
+   "line": 80,
+   "message": "Subject must be first parameter.",
+   "severity": "error"
+  },
+  {
+   "code": "validateRequirementUsageType_",
+   "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
+   "line": 65,
+   "message": "A requirement must be typed by one requirement definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateRequirementUsageType_",
+   "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
+   "line": 69,
+   "message": "A requirement must be typed by one requirement definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateRequirementUsageType_",
+   "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
+   "line": 71,
+   "message": "A requirement must be typed by one requirement definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateRequirementUsageType_",
+   "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
+   "line": 76,
+   "message": "A requirement must be typed by one requirement definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
+   "line": 76,
+   "message": "Duplicate of inherited member name 'self' from Part, RequirementCheck",
+   "severity": "warning"
+  },
+  {
+   "code": "validateRequirementUsageType_",
+   "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
+   "line": 81,
+   "message": "A requirement must be typed by one requirement definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
+   "line": 81,
+   "message": "Duplicate of inherited member name 'self' from Part, RequirementCheck",
+   "severity": "warning"
+  },
+  {
+   "code": "validateRequirementUsageType_",
+   "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
+   "line": 85,
+   "message": "A requirement must be typed by one requirement definition.",
+   "severity": "error"
+  },
+  {
+   "code": "validateMetadataFeatureMetadataNotAbstract",
+   "file": "validation/invalid/SemanticMetadata_invalid.sysml.xt",
+   "line": 66,
+   "message": "Must have a concrete type",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "validation/invalid/SemanticMetadata_invalid.sysml.xt",
+   "line": 68,
+   "message": "Couldn't resolve reference to Feature 'x'.",
+   "severity": "error"
+  },
+  {
+   "code": "Linking",
+   "file": "validation/invalid/SemanticMetadata_invalid.sysml.xt",
+   "line": 75,
+   "message": "Couldn't resolve reference to Feature 'y'.",
+   "severity": "error"
+  },
+  {
+   "code": "validateMetadataFeatureMetadataNotAbstract",
+   "file": "validation/invalid/SemanticMetadata_invalid.sysml.xt",
+   "line": 80,
+   "message": "Must have a concrete type",
+   "severity": "error"
+  },
+  {
+   "code": "validateStateDefinitionSubactionKind",
+   "file": "validation/invalid/StateSubactions_invalid.sysml.xt",
+   "line": 49,
+   "message": "A state may have at most one exit action.",
+   "severity": "error"
+  },
+  {
+   "code": "validateStateDefinitionSubactionKind",
+   "file": "validation/invalid/StateSubactions_invalid.sysml.xt",
+   "line": 51,
+   "message": "A state may have at most one entry action.",
+   "severity": "error"
+  },
+  {
+   "code": "validateStateDefinitionSubactionKind",
+   "file": "validation/invalid/StateSubactions_invalid.sysml.xt",
+   "line": 53,
+   "message": "A state may have at most one do action.",
+   "severity": "error"
+  },
+  {
+   "code": "validateStateUsageSubactionKind",
+   "file": "validation/invalid/StateSubactions_invalid.sysml.xt",
+   "line": 62,
+   "message": "A state may have at most one exit action.",
+   "severity": "error"
+  },
+  {
+   "code": "validateStateUsageSubactionKind",
+   "file": "validation/invalid/StateSubactions_invalid.sysml.xt",
+   "line": 64,
+   "message": "A state may have at most one entry action.",
+   "severity": "error"
+  },
+  {
+   "code": "validateStateUsageSubactionKind",
+   "file": "validation/invalid/StateSubactions_invalid.sysml.xt",
+   "line": 66,
+   "message": "A state may have at most one do action.",
+   "severity": "error"
+  },
+  {
+   "code": "validateStateUsageType_",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "A state must be typed by state definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "Duplicate of inherited member name 'done' from Part, StateAction",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "Duplicate of inherited member name 'self' from Part, StateAction",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 52,
+   "message": "Duplicate of inherited member name 'start' from Part, StateAction",
+   "severity": "warning"
+  },
+  {
+   "code": "validateStateUsageType_",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 55,
+   "message": "A state must be typed by state definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 55,
+   "message": "Duplicate of inherited member name 'self' from DataValue, StateAction",
+   "severity": "warning"
+  },
+  {
+   "code": "validateStateUsageType_",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 57,
+   "message": "A state must be typed by state definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateStateUsageSubactionKind",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 62,
+   "message": "A state may have at most one entry action.",
+   "severity": "error"
+  },
+  {
+   "code": "validateStateUsageSubactionKind",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 66,
+   "message": "A state may have at most one do action.",
+   "severity": "error"
+  },
+  {
+   "code": "validateStateUsageSubactionKind",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 70,
+   "message": "A state may have at most one exit action.",
+   "severity": "error"
+  },
+  {
+   "code": "validateStateUsageType_",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 78,
+   "message": "A state must be typed by state definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 78,
+   "message": "Duplicate of inherited member name 'done' from Part, StateAction",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 78,
+   "message": "Duplicate of inherited member name 'self' from Part, StateAction",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 78,
+   "message": "Duplicate of inherited member name 'start' from Part, StateAction",
+   "severity": "warning"
+  },
+  {
+   "code": "validateExhibitStateUsageReference",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 84,
+   "message": "Must reference a state.",
+   "severity": "error"
+  },
+  {
+   "code": "validateStateUsageType_",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 95,
+   "message": "A state must be typed by state definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 95,
+   "message": "Duplicate of inherited member name 'done' from Part, StateAction",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 95,
+   "message": "Duplicate of inherited member name 'done' from Part, StateAction",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 95,
+   "message": "Duplicate of inherited member name 'self' from Part, StateAction",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 95,
+   "message": "Duplicate of inherited member name 'self' from Part, StateAction",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 95,
+   "message": "Duplicate of inherited member name 'start' from Part, StateAction",
+   "severity": "warning"
+  },
+  {
+   "code": "validateNamespaceDistinguishablity",
+   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
+   "line": 95,
+   "message": "Duplicate of inherited member name 'start' from Part, StateAction",
+   "severity": "warning"
+  },
+  {
+   "code": "A parallel state cannot have successions or transitions.",
+   "file": "validation/invalid/TransitionUsage_invalid.sysml.xt",
+   "line": 46,
+   "message": "A parallel state cannot have successions or transitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateTransitionUsageTriggerActions",
+   "file": "validation/invalid/TransitionUsage_invalid.sysml.xt",
+   "line": 55,
+   "message": "A transition with an accepter must have a state as its source.",
+   "severity": "error"
+  },
+  {
+   "code": "A parallel state cannot have successions or transitions.",
+   "file": "validation/invalid/TransitionUsage_invalid.sysml.xt",
+   "line": 69,
+   "message": "A parallel state cannot have successions or transitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "validation/invalid/UsageDefinition_invalid.sysml.xt",
+   "line": 33,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "validation/invalid/UsageDefinition_invalid.sysml.xt",
+   "line": 35,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateAttributeUsageType_",
+   "file": "validation/invalid/UsageDefinition_invalid.sysml.xt",
+   "line": 37,
+   "message": "An attribute must be typed by attribute definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "validation/invalid/UsageDefinition_invalid.sysml.xt",
+   "line": 42,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "validation/invalid/UsageDefinition_invalid.sysml.xt",
+   "line": 44,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/UsageDefinition_invalid.sysml.xt",
+   "line": 46,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "validation/invalid/UsageDefinition_invalid.sysml.xt",
+   "line": 51,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "validation/invalid/UsageDefinition_invalid.sysml.xt",
+   "line": 53,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateOccurrenceUsageType_",
+   "file": "validation/invalid/UsageDefinition_invalid.sysml.xt",
+   "line": 55,
+   "message": "An occurrence, item or part must be typed by occurrence definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "validation/invalid/UsageDefinition_invalid.sysml.xt",
+   "line": 60,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageType_",
+   "file": "validation/invalid/UsageDefinition_invalid.sysml.xt",
+   "line": 62,
+   "message": "A usage must be typed by definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateActionUsageType_",
+   "file": "validation/invalid/UsageDefinition_invalid.sysml.xt",
+   "line": 64,
+   "message": "An action must be typed by action definitions.",
+   "severity": "error"
+  },
+  {
+   "code": "validateDefinitionVariationMembership",
+   "file": "validation/invalid/Variability_invalid.sysml.xt",
+   "line": 48,
+   "message": "An owned usage of a variation must be a variant.",
+   "severity": "error"
+  },
+  {
+   "code": "validateDefinitionVariationSpecialization",
+   "file": "validation/invalid/Variability_invalid.sysml.xt",
+   "line": 52,
+   "message": "A variation must not specialize another variation.",
+   "severity": "error"
+  },
+  {
+   "code": "validateVariationMembershipOwningNamespace",
+   "file": "validation/invalid/Variability_invalid.sysml.xt",
+   "line": 56,
+   "message": "A variant must be an owned member of a variation.",
+   "severity": "error"
+  },
+  {
+   "code": "validateVariationMembershipOwningNamespace",
+   "file": "validation/invalid/Variability_invalid.sysml.xt",
+   "line": 58,
+   "message": "A variant must be an owned member of a variation.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageVariationMembership",
+   "file": "validation/invalid/Variability_invalid.sysml.xt",
+   "line": 68,
+   "message": "An owned usage of a variation must be a variant.",
+   "severity": "error"
+  },
+  {
+   "code": "validateVariationMembershipOwningNamespace",
+   "file": "validation/invalid/Variability_invalid.sysml.xt",
+   "line": 74,
+   "message": "A variant must be an owned member of a variation.",
+   "severity": "error"
+  },
+  {
+   "code": "validateUsageVariationSpecialization",
+   "file": "validation/invalid/Variability_invalid.sysml.xt",
+   "line": 79,
+   "message": "A variation must not specialize another variation.",
+   "severity": "error"
+  },
+  {
+   "code": "validateRequirementVerificationMembershipOwningType",
+   "file": "validation/invalid/Verification_invalid.sysml.xt",
+   "line": 59,
+   "message": "A requirement verification must be in the objective of a verification case.",
+   "severity": "error"
+  },
+  {
+   "code": "validateRequirementVerificationMembershipOwningType",
+   "file": "validation/invalid/Verification_invalid.sysml.xt",
+   "line": 62,
+   "message": "A requirement verification must be in the objective of a verification case.",
+   "severity": "error"
+  },
+  {
+   "code": "validateRequirementVerificationMembershipOwningType",
+   "file": "validation/invalid/Verification_invalid.sysml.xt",
+   "line": 74,
+   "message": "A requirement verification must be in the objective of a verification case.",
+   "severity": "error"
+  },
+  {
+   "code": "validateRequirementVerificationMembershipOwningType",
+   "file": "validation/invalid/Verification_invalid.sysml.xt",
+   "line": 81,
+   "message": "A requirement verification must be in the objective of a verification case.",
+   "severity": "error"
+  },
+  {
+   "code": "validateViewDefinitionOnlyOnvViewRendering",
+   "file": "validation/invalid/ViewRendering_invalid.sysml.xt",
+   "line": 45,
+   "message": "A view definition may have at most one view rendering.",
+   "severity": "error"
+  },
+  {
+   "code": "validateViewUsageOnlyOneRendering",
+   "file": "validation/invalid/ViewRendering_invalid.sysml.xt",
+   "line": 52,
+   "message": "A view may have at most one view rendering.",
+   "severity": "error"
+  },
+  {
+   "code": "validateViewUsageOnlyOneRendering",
+   "file": "validation/invalid/ViewRendering_invalid.sysml.xt",
+   "line": 54,
+   "message": "A view may have at most one view rendering.",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingUniquenessConformance",
+   "file": "validation/valid/Subsetting_UniquenessConformance_Invalid.sysml.xt",
+   "line": 39,
+   "message": "Subsetting/redefining feature cannot be nonunique if subsetted/redefined feature is unique",
+   "severity": "error"
+  },
+  {
+   "code": "validateSubsettingUniquenessConformance",
+   "file": "validation/valid/Subsetting_UniquenessConformance_Invalid.sysml.xt",
+   "line": 41,
+   "message": "Subsetting/redefining feature cannot be nonunique if subsetted/redefined feature is unique",
+   "severity": "error"
+  }
+ ],
+ "files": [
+  "expression/15_01-Constants.sysml.xt",
+  "expression/PathExpressions.sysml.xt",
+  "expression/SimpleArithmeticExpression.sysml.xt",
+  "expression/SimpleUnitExpression.sysml.xt",
+  "linking/GlobalQualification.sysml.xt",
+  "queryx/failing/QPE-Qualifier.sysml.xt",
+  "queryx/failing/QPE-Traversal.sysml.xt",
+  "queryx/failing/QPE-Wildcard.sysml.xt",
+  "simpletests/ActionTest.sysml.xt",
+  "simpletests/AliasTest.sysml.xt",
+  "simpletests/AllocationTest.sysml.xt",
+  "simpletests/AnalysisTest.sysml.xt",
+  "simpletests/AnnotationTest.sysml.xt",
+  "simpletests/AssignmentTest.sysml.xt",
+  "simpletests/CalculationTest.sysml.xt",
+  "simpletests/CommentTest.sysml.xt",
+  "simpletests/ConjugationTest.sysml.xt",
+  "simpletests/ConnectionTest.sysml.xt",
+  "simpletests/ConstraintTest.sysml.xt",
+  "simpletests/ConstraintTest_verbose.sysml.xt",
+  "simpletests/ControlNodeTest.sysml.xt",
+  "simpletests/DecisionTest.sysml.xt",
+  "simpletests/DefaultValueUsage.sysml.xt",
+  "simpletests/DependencyTest.sysml.xt",
+  "simpletests/ElementFilter.sysml.xt",
+  "simpletests/EnumerationTest.sysml.xt",
+  "simpletests/FeaturePathTest.sysml.xt",
+  "simpletests/ImportTest.sysml.xt",
+  "simpletests/IndividualTest.sysml.xt",
+  "simpletests/InterfaceTest.sysml.xt",
+  "simpletests/ItemTest.sysml.xt",
+  "simpletests/MetadataTest.sysml.xt",
+  "simpletests/OccurrenceTest.sysml.xt",
+  "simpletests/ParameterTest.sysml.xt",
+  "simpletests/PartTest.sysml.xt",
+  "simpletests/RequirementTest.sysml.xt",
+  "simpletests/RootPackageTest.sysml.xt",
+  "simpletests/StateTest.sysml.xt",
+  "simpletests/StructuredControlTest.sysml.xt",
+  "simpletests/TextualRepresentationTest.sysml.xt",
+  "simpletests/TradeStudyTest.sysml.xt",
+  "simpletests/UseCaseTest.sysml.xt",
+  "simpletests/VariabilityTest.sysml.xt",
+  "simpletests/VerificationTest.sysml.xt",
+  "simpletests/ViewTest.sysml.xt",
+  "validation/invalid/ActionUsage_invalid.sysml.xt",
+  "validation/invalid/AllocationUsage_Invalid.sysml.xt",
+  "validation/invalid/AssignmentActionUsage_invalid.sysml.xt",
+  "validation/invalid/AttributeUsage_invalid.sysml.xt",
+  "validation/invalid/BindingConnector_Invalid2.sysml.xt",
+  "validation/invalid/BindingConnector_Invalid3.sysml.xt",
+  "validation/invalid/BindingConnector_invalid0.sysml.xt",
+  "validation/invalid/BindingConnector_invalid1.sysml.xt",
+  "validation/invalid/BindingConnector_redefine.sysml.xt",
+  "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
+  "validation/invalid/CalculationUsage_Invalid2.sysml.xt",
+  "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
+  "validation/invalid/CaseUsage_Invalid.sysml.xt",
+  "validation/invalid/ConnectionUsage_End_Invalid.sysml.xt",
+  "validation/invalid/ConnectionUsage_Invalid.sysml.xt",
+  "validation/invalid/Connector_Invalid.sysml.xt",
+  "validation/invalid/ConstraintUsage_Invalid.sysml.xt",
+  "validation/invalid/DefaultMultiplicity_invalid.sysml.xt",
+  "validation/invalid/EnumerationUsage_invalid.sysml.xt",
+  "validation/invalid/FeaturePath_Invalid.sysml.xt",
+  "validation/invalid/Feature_invalid_noType.sysml.xt",
+  "validation/invalid/FlowUsage_End_Invalid.sysml.xt",
+  "validation/invalid/FlowUsage_Invalid.sysml.xt",
+  "validation/invalid/Import_Visibility_Invalid.sysml.xt",
+  "validation/invalid/IndividualUsage_Invalid.sysml.xt",
+  "validation/invalid/InterfaceUsage_Invalid.sysml.xt",
+  "validation/invalid/ItemUsage_invalid.sysml.xt",
+  "validation/invalid/Membership_distingushability_invalid.sysml.xt",
+  "validation/invalid/MetadataUsage_Invalid.sysml.xt",
+  "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
+  "validation/invalid/PartUsage_invalid.sysml.xt",
+  "validation/invalid/PortUsage_Invalid.sysml.xt",
+  "validation/invalid/PortionUsage_Invalid.sysml.xt",
+  "validation/invalid/RedefinitionDiamond1_invalid.sysml.xt",
+  "validation/invalid/RedefinitionDiamond_Invalid.sysml.xt",
+  "validation/invalid/Redefinition_MultiplicityConformance_Invalid.sysml.xt",
+  "validation/invalid/Redefinition_OwningType_Invalid.sysml.xt",
+  "validation/invalid/Relationship_invalid_relatedElement0.sysml.xt",
+  "validation/invalid/Relationship_invalid_relatedElement1.sysml.xt",
+  "validation/invalid/RequirementSubject_Invalid.sysml.xt",
+  "validation/invalid/RequirementUsage_Invalid.sysml.xt",
+  "validation/invalid/SemanticMetadata_invalid.sysml.xt",
+  "validation/invalid/StateSubactions_invalid.sysml.xt",
+  "validation/invalid/StateUsage_invalid.sysml.xt",
+  "validation/invalid/TransitionUsage_invalid.sysml.xt",
+  "validation/invalid/UsageDefinition_invalid.sysml.xt",
+  "validation/invalid/Variability_invalid.sysml.xt",
+  "validation/invalid/Verification_invalid.sysml.xt",
+  "validation/invalid/ViewRendering_invalid.sysml.xt",
+  "validation/valid/ActionUsage.sysml.xt",
+  "validation/valid/AttributeUsage.sysml.xt",
+  "validation/valid/BindingConnector_path.sysml.xt",
+  "validation/valid/BindingConnector_redefined.sysml.xt",
+  "validation/valid/BindingConnector_simple.sysml.xt",
+  "validation/valid/CalculationUsage.sysml.xt",
+  "validation/valid/CaseUsage.sysml.xt",
+  "validation/valid/Connector0.sysml.xt",
+  "validation/valid/Connector1.sysml.xt",
+  "validation/valid/Connector2.sysml.xt",
+  "validation/valid/Connector3.sysml.xt",
+  "validation/valid/Connector4.sysml.xt",
+  "validation/valid/ConstraintUsage.sysml.xt",
+  "validation/valid/Expose_Visibility.sysml.xt",
+  "validation/valid/IndividualUsage.sysml.xt",
+  "validation/valid/InterfaceUsage.sysml.xt",
+  "validation/valid/ItemUsage.sysml.xt",
+  "validation/valid/KernelLibraryTest.sysml.xt",
+  "validation/valid/Metadata_valid.sysml.xt",
+  "validation/valid/PartUsage.sysml.xt",
+  "validation/valid/PortUsage.sysml.xt",
+  "validation/valid/RedefinitionDiamond0.sysml.xt",
+  "validation/valid/RedefinitionDiamond2.sysml.xt",
+  "validation/valid/RedefinitionHopthrough.sysml.xt",
+  "validation/valid/Redefinition_MultiplicityConformance.sysml.xt",
+  "validation/valid/Redefinition_OwningType.sysml.xt",
+  "validation/valid/Redefinition_OwningType_Cyclic_Gen.sysml.xt",
+  "validation/valid/RequirementUsage.sysml.xt",
+  "validation/valid/SemanticMetadata_valid.sysml.xt",
+  "validation/valid/StateUsage.sysml.xt",
+  "validation/valid/Subsetting_MultiplicityConformance.sysml.xt",
+  "validation/valid/Subsetting_OwningType.sysml.xt",
+  "validation/valid/Subsetting_UniquenessConformance_Invalid.sysml.xt",
+  "validation/valid/Variability.sysml.xt"
+ ],
+ "inputs": {
+  "files": 128,
+  "mode": "per-file",
+  "pilot_repo_commit": "82d26f18a72569263f1971e1156c0f5f100e0b05",
+  "sha256": "4f338ce39b6dc9fc945acd52d40499454cb52964a8951485c3fb2fc5abca17d3"
+ },
+ "oracle": "pilot 0.64.0",
+ "suite": "xpect"
+}

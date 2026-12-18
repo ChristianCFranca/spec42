@@ -371,7 +371,7 @@ fn render_relationship_matrix(
             .collect()
     };
     const CHARACTER: f64 = 6.2;
-    const LABEL_LIMIT: usize = 28;
+    const LABEL_LIMIT: usize = 48;
     let label_width =
         |header: &MatrixHeader| header.label.chars().count().min(LABEL_LIMIT) as f64 * CHARACTER;
     let cell_size = 36.0;

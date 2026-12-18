@@ -241,7 +241,15 @@ package M {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              0
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,

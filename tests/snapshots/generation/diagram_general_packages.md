@@ -526,7 +526,15 @@ package PackageExample {
     },
     "nodes": [
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              1
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -564,7 +572,17 @@ package PackageExample {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              3,
+              5,
+              6
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -583,7 +601,15 @@ package PackageExample {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              4
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,

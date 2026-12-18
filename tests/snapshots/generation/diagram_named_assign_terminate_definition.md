@@ -1497,7 +1497,15 @@ package NamedNodes {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              6
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": "in",
         "featureDirection": "in",

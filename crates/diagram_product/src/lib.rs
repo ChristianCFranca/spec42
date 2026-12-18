@@ -1332,6 +1332,9 @@ fn notation_role(value: model::DiagramNotationRole) -> &'static str {
 
 fn compartment_kind(value: model::DiagramCompartmentKind) -> &'static str {
     match value {
+        model::DiagramCompartmentKind::Subject => "subject",
+        model::DiagramCompartmentKind::Actors => "actors",
+        model::DiagramCompartmentKind::Stakeholders => "stakeholders",
         model::DiagramCompartmentKind::Attributes => "attributes",
         model::DiagramCompartmentKind::Parts => "parts",
         model::DiagramCompartmentKind::Ports => "ports",
@@ -1344,6 +1347,16 @@ fn compartment_kind(value: model::DiagramCompartmentKind) -> &'static str {
         model::DiagramCompartmentKind::Connections => "connections",
         model::DiagramCompartmentKind::Interfaces => "interfaces",
         model::DiagramCompartmentKind::Occurrences => "occurrences",
+        model::DiagramCompartmentKind::Allocations => "allocations",
+        model::DiagramCompartmentKind::Cases => "cases",
+        model::DiagramCompartmentKind::UseCases => "use-cases",
+        model::DiagramCompartmentKind::Analyses => "analyses",
+        model::DiagramCompartmentKind::Verifications => "verifications",
+        model::DiagramCompartmentKind::Views => "views",
+        model::DiagramCompartmentKind::Viewpoints => "viewpoints",
+        model::DiagramCompartmentKind::Renderings => "renderings",
+        model::DiagramCompartmentKind::Metadata => "metadata",
+        model::DiagramCompartmentKind::Members => "members",
     }
 }
 

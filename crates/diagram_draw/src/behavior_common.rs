@@ -432,6 +432,22 @@ pub(crate) fn place_unpositioned_edge_label(
     (label.x + label.width / 2.0, label.y + 10.0)
 }
 
+/// The middle of the longest run of an edge's laid-out sections, where a mark on the line
+/// reads best, and whether that run is upright.
+pub(crate) fn sections_midpoint(sections: &[EdgeSection]) -> Option<(f64, f64, bool)> {
+    let points: Vec<Point> = sections.iter().flat_map(section_points).collect();
+    let run = points.windows(2).max_by(|a, b| {
+        let length = |w: &[Point]| (w[1].x - w[0].x).hypot(w[1].y - w[0].y);
+        length(a).total_cmp(&length(b))
+    })?;
+    let vertical = (run[1].y - run[0].y).abs() > (run[1].x - run[0].x).abs();
+    Some((
+        (run[0].x + run[1].x) / 2.0,
+        (run[0].y + run[1].y) / 2.0,
+        vertical,
+    ))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

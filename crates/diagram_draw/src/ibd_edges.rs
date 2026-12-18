@@ -43,14 +43,11 @@ fn apply_edge_marker_ibd(edge_kind: &str, theme: &Theme, typed_projection: bool)
                 ("marker-end", marker_url("ibd-interface-arrow")),
             ],
         },
+        // SysML 8.2.3.13: a binding connection is a plain line; its `=` is the label.
         "bind" | "binding" => MarkerStyle {
             unsupported: false,
-            attrs: vec![("stroke", stroke)],
-            styles: vec![
-                ("stroke-dasharray", "6,4".to_string()),
-                ("marker-start", marker_url("ibd-connection-dot")),
-                ("marker-end", marker_url("ibd-connection-dot")),
-            ],
+            attrs: vec![("stroke", stroke), ("stroke-width", "2")],
+            styles: vec![],
         },
         "reference" => MarkerStyle {
             unsupported: false,
@@ -359,6 +356,10 @@ fn ibd_edge_display_label(edge: &LaidOutEdge, edge_kind: &str) -> String {
     let interface_name = attr_text(&edge.attributes, "interfaceName");
     if edge_kind == "interface" && !interface_name.is_empty() {
         return interface_name;
+    }
+    // SysML 8.2.3.13 `binding-connection`: the line is marked `=`.
+    if edge_kind == "bind" || edge_kind == "binding" {
+        return "=".to_owned();
     }
     let label = edge.label.trim();
     if matches!(

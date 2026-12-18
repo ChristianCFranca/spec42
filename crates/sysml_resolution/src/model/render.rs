@@ -1760,6 +1760,7 @@ pub(crate) fn filter_form_name(form: FilterForm) -> &'static str {
         FilterForm::View => "view",
         FilterForm::Rendering => "rendering",
         FilterForm::PackageImport => "package-import",
+        FilterForm::Expose => "expose",
     }
 }
 

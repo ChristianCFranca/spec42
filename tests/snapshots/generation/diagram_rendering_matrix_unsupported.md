@@ -33,7 +33,7 @@ package Trace {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a0502a48984aea9c4632ec90eb59f5dcf06e0ab630f127d4ae78bcc6aada89e3") (admitted (standard-library 94) (library 1)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8f870770dd4271eedf1ab0b4d658033838aadf08ebc1a0a77a1369fd31f9c4d1") (admitted (standard-library 94) (library 1)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -226,7 +226,7 @@ package Trace {
 ~~~json
 {
   "schemaVersion": 15,
-  "modelDigest": "blake3:6c73626f6eab09c7cc118f233fa20f2b1431fccc77c89b9b19bf0015e3c85ea7",
+  "modelDigest": "blake3:ba5442ecba82f0929cb250f4b52c243cdca1d4b79db8ef90693875724c4f810b",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_rendering_matrix_unsupported.md",

@@ -2086,15 +2086,27 @@ fn interconnection_scene_from_typed_projection(
         .iter()
         .enumerate()
         .filter_map(|(index, edge)| {
-            let kind = as_string(field(edge, "kind"), "");
+            let mut kind = as_string(field(edge, "kind"), "");
             if !is_interconnection_edge_kind(&kind) {
                 return None;
             }
             let source = endpoint(field(edge, "source"))?;
             let target = endpoint(field(edge, "target"))?;
+            // SysML 8.2.3.13 (`binding-connection`, Tables 10 and 11): a binding between parts
+            // or ports is a line marked `=`.
+            let binding = field(edge, "origin")
+                .as_u64()
+                .and_then(|origin| raw_nodes.get(origin as usize))
+                .and_then(|origin| field(origin, "metaclass").as_str())
+                .is_some_and(|metaclass| metaclass.starts_with("BindingConnector"));
+            if binding {
+                kind = "bind".to_owned();
+            }
             // A connector is labelled with its authored name, else its type (`: PowerLink`);
             // an anonymous, untyped `connect a to b` has no label.
-            let label = if normalize_edge_kind(&kind) == "connection" {
+            let label = if binding {
+                Some("=".to_owned())
+            } else if normalize_edge_kind(&kind) == "connection" {
                 field(edge, "origin")
                     .as_u64()
                     .and_then(|origin| raw_nodes.get(origin as usize))
@@ -2941,12 +2953,12 @@ fn prepare_typed_action_flow(
         .enumerate()
         .filter_map(|(index, edge)| {
             let kind = field(edge, "kind").as_str()?;
-            if kind != "succession" && kind != "flow" {
+            if kind != "succession" && kind != "flow" && kind != "bind" {
                 return None;
             }
             let source = field(edge, "source").as_u64()? as usize;
             let target = field(edge, "target").as_u64()? as usize;
-            let ((source, source_parameter), (target, target_parameter)) = if kind == "flow" {
+            let ((source, source_parameter), (target, target_parameter)) = if kind != "succession" {
                 (flow_end(source)?, flow_end(target)?)
             } else {
                 ((source, None), (target, None))
@@ -2969,6 +2981,8 @@ fn prepare_typed_action_flow(
                 "attributes": {
                     "succession": kind == "succession",
                     "streamingFlow": kind == "flow",
+                    // SysML 8.2.3.17: a binding between parameters is a plain line marked `=`.
+                    "binding": kind == "bind",
                     "sourceParameter": parameter(source_parameter),
                     "targetParameter": parameter(target_parameter),
                     "typedProjection": true,

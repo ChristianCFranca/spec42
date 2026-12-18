@@ -684,6 +684,30 @@ pub fn render_action_flow_view(
         ) || guard == "flow";
         let conditional = matches!(edge.attributes.get("conditional"), Some(Value::Bool(true)));
         let path = path_from_sections(sections).unwrap_or_else(|| fallback.path.clone());
+        // SysML 8.2.3.17 (`binding-connection`, Table 15): a binding between parameters is a
+        // plain line with no arrowhead, marked `=` at its middle.
+        if matches!(edge.attributes.get("binding"), Some(Value::Bool(true))) {
+            let visible = Element::new("path")
+                .attr("class", "activity-flow action-flow-edge aflow-binding")
+                .attr("data-flow-kind", "binding")
+                .attr("d", path.clone())
+                .style("fill", "none")
+                .style("stroke", theme.edge_default)
+                .style("stroke-width", "1.5px");
+            flow_layer = flow_layer.child(mark_visible_edge(visible, &edge.id, "1.5"));
+            let tooltip_text = tooltip_fallback_text(&behavior_edge_tooltip_descriptor(
+                "action-flow-view",
+                edge,
+                &nodes_by_id,
+            ));
+            flow_layer =
+                flow_layer.child(path_edge_hit_target(&path, &edge.id, Some(&tooltip_text)));
+            let (mx, my, vertical) = sections
+                .and_then(crate::behavior_common::sections_midpoint)
+                .unwrap_or((fallback.label_x, fallback.label_y, false));
+            flow_layer = flow_layer.child(binding_mark(mx, my, vertical, &edge.id, theme));
+            continue;
+        }
 
         let class = if succession {
             if conditional {
@@ -844,6 +868,32 @@ pub fn render_action_flow_view(
         content,
         theme,
     )
+}
+
+/// The `=` of a binding connection, beside the middle of the line (right of an upright run,
+/// above a level one), and part of the edge for a click.
+pub(crate) fn binding_mark(
+    x: f64,
+    y: f64,
+    vertical: bool,
+    edge_id: &str,
+    theme: &Theme,
+) -> Element {
+    let (tx, ty, anchor) = if vertical {
+        (x + 5.0, y + 5.0, "start")
+    } else {
+        (x, y - 4.0, "middle")
+    };
+    Element::new("text")
+        .attr("class", "binding-mark")
+        .attr("data-edge-id", edge_id)
+        .attr_f("x", tx)
+        .attr_f("y", ty)
+        .attr("text-anchor", anchor)
+        .style("font-size", "15px")
+        .style("font-weight", "700")
+        .style("fill", theme.edge_default)
+        .text("=")
 }
 
 /// Port of `addActionFlowMarkers`.

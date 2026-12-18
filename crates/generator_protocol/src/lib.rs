@@ -1432,6 +1432,19 @@ pub enum DiagramCompartmentKind {
     Connections,
     Interfaces,
     Occurrences,
+    Subject,
+    Actors,
+    Stakeholders,
+    Allocations,
+    Cases,
+    UseCases,
+    Analyses,
+    Verifications,
+    Views,
+    Viewpoints,
+    Renderings,
+    Metadata,
+    Members,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Schema)]
@@ -1892,7 +1905,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0x1b1098f7493f40a4,
+            SCHEMA_FINGERPRINT, 0x69fc8047f6ff35f9,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -1900,7 +1913,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0x9dda519780e072d4,
+            COMPATIBILITY_TOKEN, 0x3b78355c774d0ea1,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }

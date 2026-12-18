@@ -2075,7 +2075,15 @@ package Counting {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              7
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": "in",
         "featureDirection": "in",
@@ -2167,7 +2175,15 @@ package Counting {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              11
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": "in",
         "featureDirection": "in",
@@ -2259,7 +2275,15 @@ package Counting {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              15
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": "in",
         "featureDirection": "in",

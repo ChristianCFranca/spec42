@@ -929,6 +929,81 @@ impl<D> SemanticModel<D> {
         )
     }
 
+    /// Local patch: the feature a fixed feature value binds this feature to, when the value is
+    /// nothing but a reference to it (`in item scene = trigger.scene;`): SysML 7.13.4 makes such
+    /// a value a binding, and Table 15 draws it as one. Returns that feature, the path as
+    /// written, and where it is written. `None` for a default or initial value (`default =`,
+    /// `:=`), which binds nothing at declaration, and for any value that computes something.
+    pub(crate) fn bound_feature_value(
+        &self,
+        symbol: SymbolId,
+    ) -> Option<(SymbolId, String, Option<crate::SourceLocation>)> {
+        use crate::lower::facts::FeatureValueKind;
+        let id = self.declaration_of(symbol)?;
+        let record = self
+            .storage
+            .feature_values
+            .iter()
+            .find(|record| record.declaration == id)?;
+        if record.is_default || record.is_expression_body || record.kind != FeatureValueKind::Bind {
+            return None;
+        }
+        // The value must be a bare reference: a feature reference expression (`= a`), or one
+        // dotted chain (`= a.b`) written on the value expression itself, with nothing below it
+        // but the features every expression owns (no literal, no nested operation).
+        let value = record.value;
+        let [reference_id] = self.outgoing_reference_ids(value) else {
+            return None;
+        };
+        let mut pending = self.child_declarations(value).to_vec();
+        while let Some(child) = pending.pop() {
+            let declaration = self.storage.declaration(child)?;
+            if declaration.kind != crate::model::DeclarationKind::KermlFeature
+                || !self.outgoing_reference_ids(child).is_empty()
+            {
+                return None;
+            }
+            pending.extend(self.child_declarations(child).iter().copied());
+        }
+        let plain_reference = self
+            .storage
+            .feature_reference_expressions
+            .iter()
+            .any(|record| record.expression == value);
+        let reference = self.storage.references.get(reference_id.index())?;
+        // The reference must be the whole value: `-a` and `-a.b` own one reference too.
+        let whole = self.storage.declaration(value).is_some_and(|declaration| {
+            declaration.span.offset == reference.span.offset
+                && declaration.span.len == reference.span.len
+        });
+        let bare = whole
+            && match reference.kind {
+                ReferenceKind::MemberAccessOperand => true,
+                ReferenceKind::ExpressionOperand => plain_reference,
+                _ => false,
+            };
+        if !bare {
+            return None;
+        }
+        let Some(ResolutionStatus::Resolved(target)) = self.resolution.outcome(*reference_id)
+        else {
+            return None;
+        };
+        let target = self.symbol_id(target)?;
+        let location = self
+            .storage
+            .declaration(reference.source)
+            .and_then(|source| {
+                let range = document_range(&self.storage, source.document, &reference.span).ok()?;
+                Some(crate::SourceLocation {
+                    document: self.document_handle(source.document)?,
+                    range,
+                    role: crate::OccurrenceRole::Reference,
+                })
+            });
+        Some((target, self.authored_path(reference.path), location))
+    }
+
     /// Where the succession of a `then` shorthand starts, keyed by the [`SymbolId`] of what the
     /// `then` declared: its continuation to a named feature, or the node written after it.
     ///

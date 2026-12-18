@@ -3096,6 +3096,16 @@ impl SemanticModelBuilder {
             span: node.value.target.span,
             import: None,
         })?;
+        if let ImportShape::Filter { members, .. } = &node.value.target.shape {
+            for member in members {
+                self.lower_filter_condition(
+                    document,
+                    declaration,
+                    FilterForm::Expose,
+                    &member.value.expression,
+                )?;
+            }
+        }
         if let sysml_v2_parser::ast::Body::Brace { elements, .. } = &node.value.body {
             self.lower_relationship_body_elements(document, Some(declaration), elements)?;
         }

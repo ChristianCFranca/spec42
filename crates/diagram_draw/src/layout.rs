@@ -1432,6 +1432,7 @@ fn route_parameter_flows(prepared: &Value, layout: &mut Value, horizontal: bool)
         found
     };
     let mut routes = Vec::new();
+    let mut drawn_runs: Vec<((f64, f64), (f64, f64))> = Vec::new();
     for edge in as_array(field(prepared, "edges")) {
         let attributes = field(edge, "attributes");
         let (Some(from), Some(to)) = (
@@ -1449,15 +1450,48 @@ fn route_parameter_flows(prepared: &Value, layout: &mut Value, horizontal: bool)
                 around.insert(end.clone());
             }
         }
-        let boxes: Vec<crate::ortho_route::Rect> = nodes
+        let mut boxes: Vec<crate::ortho_route::Rect> = nodes
             .iter()
             .map(|node| as_string(field(node, "id"), ""))
             .filter(|id| !around.contains(id))
             .filter_map(|id| rect_of(layout, &id))
             .chain(names.iter().copied())
             .collect();
-        let points = pin_route(from.0, from.2, to.0, to.2, &boxes, FLOW_CLEARANCE)
-            .unwrap_or_else(|| vec![from.0, to.0]);
+        let sides: Vec<crate::ortho_route::Rect> =
+            around.iter().filter_map(|id| rect_of(layout, id)).collect();
+        // A line between a parameter on the edge of an action and one inside it stays inside
+        // that action: a closed ring just outside its sides keeps the route from leaving.
+        for (end, other) in [(&from.1, &to.1), (&to.1, &from.1)] {
+            if containers.contains(end) && (end == other || ancestors(other).contains(end)) {
+                if let Some((x, y, width, height)) = rect_of(layout, end) {
+                    let (gap, thick) = (14.0, 2.0);
+                    boxes.extend([
+                        (x - gap, y - gap, thick, height + 2.0 * gap),
+                        (x + width + gap - thick, y - gap, thick, height + 2.0 * gap),
+                        (x - gap, y - gap, width + 2.0 * gap, thick),
+                        (x - gap, y + height + gap - thick, width + 2.0 * gap, thick),
+                    ]);
+                }
+            }
+        }
+        // A line keeps clear of the lines already drawn where it runs beside them, so that two
+        // flows or bindings never merge into one; it still crosses them.
+        let points = crate::ortho_route::pin_route_beside(
+            from.0,
+            from.2,
+            to.0,
+            to.2,
+            &boxes,
+            &drawn_runs,
+            &sides,
+            FLOW_CLEARANCE,
+        )
+        .or_else(|| pin_route(from.0, from.2, to.0, to.2, &boxes, FLOW_CLEARANCE))
+        .unwrap_or_else(|| vec![from.0, to.0]);
+        // The stubs at the ends are left out: lines from neighbouring parameters start close.
+        if points.len() > 3 {
+            drawn_runs.extend(points[1..points.len() - 1].windows(2).map(|w| (w[0], w[1])));
+        }
         routes.push((as_string(field(edge, "id"), ""), section(&points)));
     }
     // Layout does not know where the parameters stand on an action's edges, so a succession it

@@ -4523,12 +4523,9 @@ impl<D> SemanticModel<D> {
                 continue;
             };
             let reference = &self.storage.references[reference_id.index()];
-            if reference.flags.filtered {
-                obstacles.insert(ViewExposureObstacle::ExposureUnsupported {
-                    exposure: exposure_symbol,
-                });
-                continue;
-            }
+            // Local patch: a bracketed expose filter is applied below, per exposure.
+            let mut exposure_candidates = std::collections::BTreeSet::new();
+            let candidates_before = std::mem::take(&mut candidates);
             match self.resolution.outcome(*reference_id) {
                 // Every Type is a Namespace, so `vehicle::*` on a part usage exposes its members
                 // just as `Catalog::*` does on a package. An alias target is not expanded here.
@@ -4582,6 +4579,13 @@ impl<D> SemanticModel<D> {
                     });
                 }
             }
+            exposure_candidates.append(&mut candidates);
+            if reference.flags.filtered {
+                exposure_candidates
+                    .retain(|candidate| self.expose_filters_accept(exposure, *candidate));
+            }
+            candidates = candidates_before;
+            candidates.append(&mut exposure_candidates);
         }
 
         let mut elements = Vec::new();
@@ -4640,6 +4644,71 @@ impl<D> SemanticModel<D> {
                 .into_boxed_slice(),
             obstacles: obstacles.into_iter().collect::<Vec<_>>().into_boxed_slice(),
         })
+    }
+
+    /// Local patch: the elements each `expose` of `symbol` names, before filters, one set per
+    /// expose in declaration order. Used by the `axesByExpose` matrix rendering.
+    pub(crate) fn view_exposure_groups(
+        &self,
+        symbol: SymbolId,
+    ) -> Vec<std::collections::BTreeSet<SymbolId>> {
+        let Ok(view) = self.single_declaration::<()>(symbol) else {
+            return Vec::new();
+        };
+        let mut groups = Vec::new();
+        for exposure in self
+            .child_declarations(view)
+            .iter()
+            .copied()
+            .filter(|candidate| {
+                self.storage
+                    .declaration(*candidate)
+                    .is_some_and(|value| value.kind == DeclarationKind::Expose)
+            })
+        {
+            let mut candidates = std::collections::BTreeSet::new();
+            let references = self
+                .outgoing_reference_ids(exposure)
+                .iter()
+                .copied()
+                .filter(|reference| {
+                    self.storage.references[reference.index()].kind == ReferenceKind::ViewExpose
+                })
+                .collect::<Vec<_>>();
+            if let [reference_id] = references.as_slice() {
+                let reference = &self.storage.references[reference_id.index()];
+                if let Some(ResolutionStatus::Resolved(target)) =
+                    self.resolution.outcome(*reference_id)
+                {
+                    if reference.flags.wildcard {
+                        self.collect_exposed_namespace_members(
+                            target,
+                            reference.flags.recursive,
+                            &mut candidates,
+                        );
+                    } else {
+                        candidates.insert(target);
+                        if reference.flags.recursive {
+                            self.collect_exposed_namespace_members(target, true, &mut candidates);
+                        }
+                    }
+                }
+            }
+            if references.len() == 1
+                && self.storage.references[references[0].index()]
+                    .flags
+                    .filtered
+            {
+                candidates.retain(|candidate| self.expose_filters_accept(exposure, *candidate));
+            }
+            groups.push(
+                candidates
+                    .into_iter()
+                    .filter_map(|candidate| self.symbol_id(candidate))
+                    .collect(),
+            );
+        }
+        groups
     }
 
     /// The visible members of a Namespace: its public owned members (an unauthored visibility is

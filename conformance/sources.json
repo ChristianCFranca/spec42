@@ -1,0 +1,62 @@
+{
+  "pilot": {
+    "version": "0.64.0",
+    "package_url": "https://conda.anaconda.org/conda-forge/noarch/jupyter-sysml-kernel-0.64.0-pyhd8ed1ab_0.conda",
+    "package_sha256": "fd77326f125b48d8698cb5c1a56cf21680878f36d1246304836d4e85979c6e03",
+    "kernel_dir": "share/jupyter/kernels/sysml",
+    "jar": "jupyter-sysml-kernel-0.64.0-all.jar",
+    "library_dir": "sysml.library"
+  },
+  "pilot_repo": {
+    "url": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation",
+    "tag": "2026-10",
+    "commit": "82d26f18a72569263f1971e1156c0f5f100e0b05",
+    "paths": [
+      "sysml/src",
+      "org.omg.sysml.xpect.tests/src"
+    ]
+  },
+  "line_tolerance": 1,
+  "suites": [
+    {
+      "name": "omg-corpus",
+      "title": "Corpus OMG (examples, training, validation)",
+      "source": "pilot_repo",
+      "root": "sysml/src",
+      "glob": "**/*.sysml",
+      "mode": "workspace"
+    },
+    {
+      "name": "xpect",
+      "title": "Testes Xpect SysML do pilot",
+      "source": "pilot_repo",
+      "root": "org.omg.sysml.xpect.tests/src/org/omg/sysml/xpect/tests",
+      "glob": "**/*.sysml.xt",
+      "mode": "per-file"
+    },
+    {
+      "name": "guide",
+      "title": "Listagens do guia SRR v2.0",
+      "source": "local",
+      "env": "CONFORMANCE_GUIDE_DIR",
+      "glob": "**/*.sysml",
+      "mode": "per-file",
+      "exercise_marker": "_deliberate-error",
+      "exclude": [
+        "A_solutions/AWOS_MaintenanceContext.sysml",
+        "ch09/AWOS_Performance.sysml",
+        "ch10/UsingProjectMetadata.sysml",
+        "ch13/AWOS_ReviewViews.sysml"
+      ],
+      "exclude_reason": "These listings import other listings or the AWOS model and are not standalone."
+    },
+    {
+      "name": "awos",
+      "title": "Modelo AWOS v2",
+      "source": "local",
+      "env": "CONFORMANCE_AWOS_DIR",
+      "glob": "**/*.sysml",
+      "mode": "workspace"
+    }
+  ]
+}

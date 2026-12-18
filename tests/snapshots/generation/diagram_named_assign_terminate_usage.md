@@ -1112,7 +1112,15 @@ package NamedUsage {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              5
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": "in",
         "featureDirection": "in",
