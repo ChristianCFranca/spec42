@@ -925,7 +925,30 @@ require_no_diagnostics=true
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "subject",
+            "members": [
+              5
+            ],
+            "provenance": "direct"
+          },
+          {
+            "kind": "actors",
+            "members": [
+              3,
+              4
+            ],
+            "provenance": "direct"
+          },
+          {
+            "kind": "use-cases",
+            "members": [
+              6
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,

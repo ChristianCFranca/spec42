@@ -293,7 +293,15 @@ package BrowserProbe {
     },
     "nodes": [
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              1
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,

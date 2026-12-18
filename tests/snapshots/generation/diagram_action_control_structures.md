@@ -1642,6 +1642,15 @@ package Controls {
     {
       "document": 0,
       "range": [
+        12,
+        45,
+        12,
+        46
+      ]
+    },
+    {
+      "document": 0,
+      "range": [
         14,
         20,
         14,
@@ -1817,7 +1826,7 @@ package Controls {
       "kind": "source-anchor",
       "metaclass": "IfActionUsage",
       "ownerQualifiedName": "Controls::Process",
-      "source": 25,
+      "source": 26,
       "sourceDomain": "workspace"
     },
     {
@@ -1897,19 +1906,19 @@ package Controls {
     },
     {
       "kind": "relationship",
-      "ordinal": 26,
+      "ordinal": 27,
       "relationshipKind": "containment",
       "source": 0
     },
     {
       "kind": "relationship",
-      "ordinal": 28,
+      "ordinal": 29,
       "relationshipKind": "containment",
       "source": 1
     },
     {
       "kind": "relationship",
-      "ordinal": 29,
+      "ordinal": 30,
       "relationshipKind": "containment",
       "source": 1
     },
@@ -2017,7 +2026,7 @@ package Controls {
     },
     {
       "kind": "relationship",
-      "ordinal": 25,
+      "ordinal": 26,
       "relationshipKind": "containment",
       "source": 7
     },
@@ -2047,6 +2056,12 @@ package Controls {
     },
     {
       "kind": "relationship",
+      "ordinal": 25,
+      "relationshipKind": "bind",
+      "source": 9
+    },
+    {
+      "kind": "relationship",
       "ordinal": 62,
       "relationshipKind": "typing",
       "source": 10
@@ -2059,7 +2074,7 @@ package Controls {
     },
     {
       "kind": "relationship",
-      "ordinal": 27,
+      "ordinal": 28,
       "relationshipKind": "succession",
       "source": 11
     },
@@ -2116,7 +2131,7 @@ package Controls {
     "reference": 18,
     "kind": "action-flow-view",
     "name": "selected",
-    "source": 30
+    "source": 31
   },
   "completeness": {
     "status": "complete",
@@ -2216,7 +2231,7 @@ package Controls {
       },
       {
         "kind": "containment",
-        "navigation": 28,
+        "navigation": 29,
         "origin": 7,
         "provenance": "authored",
         "reference": 28,
@@ -2225,7 +2240,7 @@ package Controls {
       },
       {
         "kind": "succession",
-        "navigation": 28,
+        "navigation": 29,
         "origin": 7,
         "provenance": "authored",
         "reference": 36,
@@ -2234,16 +2249,16 @@ package Controls {
       },
       {
         "kind": "containment",
-        "navigation": 29,
+        "navigation": 30,
         "origin": 8,
         "provenance": "authored",
-        "reference": 61,
+        "reference": 62,
         "source": 7,
         "target": 8
       },
       {
         "kind": "containment",
-        "navigation": 23,
+        "navigation": 24,
         "origin": 9,
         "provenance": "authored",
         "reference": 29,
@@ -2252,7 +2267,7 @@ package Controls {
       },
       {
         "kind": "succession",
-        "navigation": 23,
+        "navigation": 24,
         "origin": 9,
         "provenance": "authored",
         "reference": 54,
@@ -2261,10 +2276,10 @@ package Controls {
       },
       {
         "kind": "containment",
-        "navigation": 24,
+        "navigation": 25,
         "origin": 10,
         "provenance": "authored",
-        "reference": 59,
+        "reference": 60,
         "source": 9,
         "target": 10
       },
@@ -2350,6 +2365,15 @@ package Controls {
         "target": 24
       },
       {
+        "kind": "bind",
+        "navigation": 23,
+        "origin": 24,
+        "provenance": "authored",
+        "reference": 58,
+        "source": 24,
+        "target": 21
+      },
+      {
         "kind": "containment",
         "navigation": 18,
         "origin": 21,
@@ -2360,7 +2384,7 @@ package Controls {
       },
       {
         "kind": "containment",
-        "navigation": 25,
+        "navigation": 26,
         "origin": 4,
         "provenance": "authored",
         "reference": 33,
@@ -2369,16 +2393,16 @@ package Controls {
       },
       {
         "kind": "succession",
-        "navigation": 25,
+        "navigation": 26,
         "origin": 4,
         "provenance": "authored",
-        "reference": 60,
+        "reference": 61,
         "source": 9,
         "target": 4
       },
       {
         "kind": "containment",
-        "navigation": 27,
+        "navigation": 28,
         "origin": 5,
         "provenance": "authored",
         "reference": 34,
@@ -2387,7 +2411,7 @@ package Controls {
       },
       {
         "kind": "containment",
-        "navigation": 26,
+        "navigation": 27,
         "origin": 6,
         "provenance": "authored",
         "reference": 35,
@@ -2529,7 +2553,7 @@ package Controls {
         "owner": 0,
         "presentationKey": "p:b9744706df0042b691c0294298259fd23ab56095c98771ecc58f4e362a3e5e5c",
         "reference": 20,
-        "source": 25,
+        "source": 26,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2548,7 +2572,7 @@ package Controls {
         "owner": 4,
         "presentationKey": "p:480b72ace7e495d4d776b4a3fdd2b9b2ee6038ece99a7f5cb507c5417d78bda9",
         "reference": 2,
-        "source": 27,
+        "source": 28,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2567,7 +2591,7 @@ package Controls {
         "owner": 4,
         "presentationKey": "p:9da3e4761bfc5a16b6269371a3709777cb21894a1a13b73b13c9a179ee1376fc",
         "reference": 3,
-        "source": 26,
+        "source": 27,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2594,7 +2618,7 @@ package Controls {
         "owner": 0,
         "presentationKey": "p:de840d7a5f44645386fe67ea698209035f7c1be8301959a563536fc18584ad16",
         "reference": 13,
-        "source": 28,
+        "source": 29,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2613,7 +2637,7 @@ package Controls {
         "owner": 7,
         "presentationKey": "p:72d6ceda457b4e26485e71165e3b37d4af3da465ff72996c121a9fdb8265a667",
         "reference": 14,
-        "source": 29,
+        "source": 30,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2640,7 +2664,7 @@ package Controls {
         "owner": 0,
         "presentationKey": "p:ace4d44dca043380372c0082ddefc3a9f8fafdcaa635a952e8d39ab0a47163d7",
         "reference": 11,
-        "source": 23,
+        "source": 24,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2659,7 +2683,7 @@ package Controls {
         "owner": 9,
         "presentationKey": "p:88db46b86b37f8e56c483002ed6508176ca2466795d26c86565141938fd46d0d",
         "reference": 12,
-        "source": 24,
+        "source": 25,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -3071,7 +3095,7 @@ package Controls {
         "kind": "typing",
         "navigation": 1,
         "provenance": "authored",
-        "reference": 66,
+        "reference": 67,
         "source": 12,
         "target": {
           "reference": 19,
@@ -3082,7 +3106,7 @@ package Controls {
         "kind": "typing",
         "navigation": 3,
         "provenance": "authored",
-        "reference": 62,
+        "reference": 63,
         "source": 13,
         "target": {
           "reference": 19,
@@ -3104,7 +3128,7 @@ package Controls {
         "kind": "typing",
         "navigation": 1,
         "provenance": "authored",
-        "reference": 67,
+        "reference": 68,
         "source": 15,
         "target": {
           "reference": 19,
@@ -3115,7 +3139,7 @@ package Controls {
         "kind": "typing",
         "navigation": 3,
         "provenance": "authored",
-        "reference": 63,
+        "reference": 64,
         "source": 16,
         "target": {
           "reference": 19,
@@ -3137,7 +3161,7 @@ package Controls {
         "kind": "typing",
         "navigation": 1,
         "provenance": "authored",
-        "reference": 68,
+        "reference": 69,
         "source": 18,
         "target": {
           "reference": 19,
@@ -3148,7 +3172,7 @@ package Controls {
         "kind": "typing",
         "navigation": 3,
         "provenance": "authored",
-        "reference": 64,
+        "reference": 65,
         "source": 19,
         "target": {
           "reference": 19,
@@ -3203,7 +3227,7 @@ package Controls {
         "kind": "typing",
         "navigation": 3,
         "provenance": "authored",
-        "reference": 65,
+        "reference": 66,
         "source": 23,
         "target": {
           "reference": 19,
@@ -3214,7 +3238,7 @@ package Controls {
         "kind": "typing",
         "navigation": 19,
         "provenance": "authored",
-        "reference": 58,
+        "reference": 59,
         "source": 21,
         "target": {
           "reference": 19,

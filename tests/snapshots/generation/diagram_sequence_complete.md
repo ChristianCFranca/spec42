@@ -1228,7 +1228,16 @@ package SequenceExample {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              3,
+              5
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1247,7 +1256,15 @@ package SequenceExample {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              4
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1285,7 +1302,15 @@ package SequenceExample {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              6
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1323,7 +1348,16 @@ package SequenceExample {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              8,
+              10
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1342,7 +1376,15 @@ package SequenceExample {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              9
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1380,7 +1422,15 @@ package SequenceExample {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              11
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,

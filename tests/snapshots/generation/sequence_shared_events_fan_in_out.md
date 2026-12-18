@@ -1705,7 +1705,16 @@ package Repro {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              2,
+              4
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1724,7 +1733,15 @@ package Repro {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              3
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1762,7 +1779,15 @@ package Repro {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              5
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1800,7 +1825,16 @@ package Repro {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              7,
+              9
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1819,7 +1853,15 @@ package Repro {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              8
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1857,7 +1899,15 @@ package Repro {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              10
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1895,7 +1945,16 @@ package Repro {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              12,
+              14
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1914,7 +1973,15 @@ package Repro {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              13
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1952,7 +2019,15 @@ package Repro {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              15
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1990,7 +2065,16 @@ package Repro {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              17,
+              19
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -2009,7 +2093,15 @@ package Repro {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              18
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -2047,7 +2139,15 @@ package Repro {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              20
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,

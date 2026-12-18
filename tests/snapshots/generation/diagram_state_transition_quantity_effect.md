@@ -2333,7 +2333,15 @@ package Timer {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              8
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": "in",
         "featureDirection": "in",

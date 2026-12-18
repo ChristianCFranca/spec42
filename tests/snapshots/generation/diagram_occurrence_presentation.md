@@ -1672,7 +1672,15 @@ package Presentation {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "metadata",
+            "members": [
+              7
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,

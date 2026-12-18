@@ -686,7 +686,22 @@ require_no_diagnostics=true
     },
     "nodes": [
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "subject",
+            "members": [
+              1
+            ],
+            "provenance": "direct"
+          },
+          {
+            "kind": "use-cases",
+            "members": [
+              2
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
