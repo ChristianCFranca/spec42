@@ -42,7 +42,7 @@ switches on your view kind or metaclass, so streams do not conflict.
 
 | Work stream | File | Registers |
 |---|---|---|
-| R1 General View | `src/kinds/general.ts` | `kinds` for `general-view` |
+| R1 General View | `src/kinds/general.ts` | `kinds` for `general-view`; the 8.2.3.6 type-relationship and membership edge styles; the package-with-name-in-tab shape |
 | R2 Interconnection View (IBD) | `src/kinds/interconnection.ts` | `kinds` for `interconnection-view`, port painters |
 | R3 Action Flow View | `src/kinds/action-flow.ts` | `kinds` for `action-flow-view`, control-node shapes |
 | R4 State Transition View | `src/kinds/state-transition.ts` | `kinds` for `state-transition-view`, pseudostate shapes |
