@@ -1,0 +1,351 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     27,
+     17,
+     27,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     16,
+     28,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     23,
+     28,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     29,
+     14,
+     29,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     29,
+     27,
+     29,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     51,
+     9,
+     51,
+     16
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::Dock"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::ServiceDock"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::ServiceDock::dock"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::ServiceDock::technician"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::Technician"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeRental::service"
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "case-subject",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "case-actor",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "typing",
+    "ordinal": 4
+   }
+  ],
+  "selectedView": {
+   "reference": 5,
+   "kind": "general-view",
+   "name": "service",
+   "source": 5
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 1,
+     "presentationKey": "p:ee8d42994c53a0c9584f35d2988d3940538178715428b1f80a5a5fef1fb17720",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "ServiceDock",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        2
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "The dock is back in service."
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:57b8445a5038cf37d0e0a8eebe3864cd446bdd36d9139bda68efe3f8713c53f6",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "technician",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 4,
+        "label": "Technician"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:a329552080847d00511b7945f2c16c278f08db8637e649c8dd670f367bea589d",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "dock",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Dock"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 7,
+     "source": 2,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 9,
+     "source": 1,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 4
+    }
+   ],
+   "edges": [
+    {
+     "reference": 6,
+     "source": 2,
+     "target": 0,
+     "origin": 2,
+     "kind": "case-subject",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 8,
+     "source": 1,
+     "target": 0,
+     "origin": 1,
+     "kind": "case-actor",
+     "provenance": "authored",
+     "navigation": 3
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "service",
+   "shortName": null,
+   "qualifiedName": "BikeRental::service",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+    "range": [
+     51,
+     9,
+     51,
+     16
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "ServiceDock",
+      "shortName": null,
+      "qualifiedName": "BikeRental::ServiceDock",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "range": [
+        27,
+        17,
+        27,
+        28
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}
