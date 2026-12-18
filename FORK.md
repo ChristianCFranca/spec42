@@ -52,7 +52,8 @@ Arquivos do upstream tocados pelos patches (onde o sync pode conflitar): `diagra
 `main` é compartilhado por várias frentes em paralelo, então o sync é por **merge** num branch
 próprio, nunca por rebase de `main` (rebase reescreveria commits em que outros PRs se apoiam).
 
-    git fetch upstream origin
+    git fetch upstream --tags && git fetch origin
+    git push origin --tags     # o workflow Documentation lê as tags de release do upstream
     git switch -c sync/upstream-AAAA-MM-DD origin/main
     git merge --no-ff upstream/main
     # resolver conflitos; os prováveis estão na lista acima
