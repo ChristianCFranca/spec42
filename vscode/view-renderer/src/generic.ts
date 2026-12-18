@@ -193,20 +193,28 @@ export function genericContent(context: BuildContext, options: GenericOptions): 
     return notation ? notation.decorate(draft, nodes[index], index, context) : draft;
   };
 
-  const box = (index: number, level: number): SceneNode => {
+  const placement = (index: number) => registry.element(nodes[index], context)?.placement?.(nodes[index], index, context);
+
+  /** The box of a product node. Members placed `beside` it are added to `siblings`, after it. */
+  const box = (index: number, level: number, siblings: SceneNode[]): SceneNode => {
     const node = nodes[index];
     const draft = draftNode(node, index);
     drawn.set(index, draft.id);
     const nested = new Set<number>();
+    const beside: SceneNode[] = [];
     for (const child of children.get(index) ?? []) {
       const childNode = nodes[child];
       if (edgeElements.has(child) || isAnnotation(childNode)) continue;
-      if (ports.has(childNode.metaclass)) {
+      if (placement(child) === "beside") {
+        // A member that is also an exposed root is drawn once.
+        if (!drawn.has(child)) box(child, level, beside);
+        nested.add(child);
+      } else if (ports.has(childNode.metaclass)) {
         draft.ports.push(draftPort(childNode, child));
         drawn.set(child, nodeId(child));
         nested.add(child);
       } else if (level < options.depth) {
-        draft.children.push(box(child, level + 1));
+        box(child, level + 1, draft.children);
         nested.add(child);
       }
     }
@@ -220,11 +228,14 @@ export function genericContent(context: BuildContext, options: GenericOptions): 
           .map((member) => memberLine(nodes[member], compartment.provenance === "inherited")),
       }))
       .filter((compartment) => compartment.lines.length > 0);
-    return decorate(draft, index);
+    const decorated = decorate(draft, index);
+    siblings.push(decorated, ...beside);
+    return decorated;
   };
 
   const roots = projection.exposedRoots.filter((root) => !isAnnotation(nodes[root]) || options.annotations);
-  const sceneNodes = roots.map((root) => box(root, 0));
+  const sceneNodes: SceneNode[] = [];
+  for (const root of roots) if (!drawn.has(root)) box(root, 0, sceneNodes);
 
   // An edge whose end is not drawn attaches to the nearest drawn owner of that end. When both
   // ends meet in one box the edge says nothing the box does not, so it is left out.
