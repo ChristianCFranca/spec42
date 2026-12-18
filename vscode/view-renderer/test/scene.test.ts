@@ -39,7 +39,8 @@ describe("the generic scene", () => {
     expect(scene.nodes).toHaveLength(6);
     for (const node of scene.nodes) {
       expect(node.children).toEqual([]);
-      expect(node.compartments.map((compartment) => compartment.title)).toEqual(["subject", "actors", "members"]);
+      // The members compartment held only documentation, which a general view does not list.
+      expect(node.compartments.map((compartment) => compartment.title)).toEqual(["subject", "actors"]);
     }
   });
 
