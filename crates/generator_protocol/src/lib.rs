@@ -1753,6 +1753,11 @@ pub struct StateTransitionNode {
     pub semantic_id: String,
     pub label: String,
     pub kind: StateTransitionNodeKind,
+    /// Index into the projection's `elements` of the element this vertex draws. `None` where
+    /// the vertex is not a projected element of a diagram view.
+    pub element: Option<u32>,
+    /// A `parallel` state: its nested states are concurrent regions (SysML 8.2.2.17).
+    pub parallel: bool,
     pub source: SourceReference,
 }
 
@@ -1795,6 +1800,10 @@ pub enum TransitionTrigger {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
 pub struct StateTransitionEdge {
     pub semantic_id: String,
+    /// Index into the projection's `elements` of the element the transition was composed for:
+    /// the transition usage, or the succession that names the initial state. `None` where the
+    /// transition is not composed from a projected element of a diagram view.
+    pub origin: Option<u32>,
     pub label: Option<String>,
     pub source: String,
     pub target: String,
@@ -1905,7 +1914,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0x69fc8047f6ff35f9,
+            SCHEMA_FINGERPRINT, 0xdeff1845cb7658b1,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -1913,7 +1922,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0x3b78355c774d0ea1,
+            COMPATIBILITY_TOKEN, 0x5bc049ada0f462a4,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }

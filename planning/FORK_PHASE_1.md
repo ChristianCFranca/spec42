@@ -38,7 +38,7 @@ Contrato de extensão e regras em [`vscode/view-renderer/README.md`](../vscode/v
 | R1. General View | `src/kinds/general.ts` | Notação de definições, usos, pacotes e relações (8.2.3.1–8.2.3.10); compartimentos; especialização e composição |
 | R2. Interconnection (IBD) | `src/kinds/interconnection.ts` | Detalhes do protótipo aprovado: flow sobre connection numa linha com pílula, `~`, famílias de porta, interfaces, binding, portas proxy em fronteiras aninhadas |
 | R3. Action Flow | `src/kinds/action-flow.ts` | Pinos, nós de controle (fork, join, decision, merge), successions, flows, `perform` |
-| R4. State Transition | `src/kinds/state-transition.ts` | Pseudoestados, transição com rótulo (trigger, guard, effect) numa aresta só, estados paralelos; hoje sai transição e succession duplicadas e um nó "succession" no inicial |
+| R4. State Transition | `src/kinds/state-transition.ts` | Restante: o rótulo mostra só o tipo aceito; falta `via <porta>` e gatilhos de tempo/mudança (`at`, `after`, `when`), que o produto ainda não publica |
 | R5. Use case | `src/notations/use-case.ts` | Use case, actor, subject, include (8.2.3.25) em qualquer vista |
 | R6. Requisitos | `src/notations/requirement.ts` | Requirement, concern, stakeholder, satisfy/verify/derive/refine (8.2.3.23–8.2.3.24) |
 

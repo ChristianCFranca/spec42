@@ -1914,6 +1914,7 @@ impl GeneratorModelView {
                     .iter()
                     .map(|vertex| StateTransitionNode {
                         semantic_id: self.token(vertex.semantic_id),
+                        element: Some(vertex.element),
                         label: self
                             .model
                             .symbol_name(vertex.semantic_id)
@@ -1930,6 +1931,7 @@ impl GeneratorModelView {
                                 StateTransitionNodeKind::Final
                             }
                         },
+                        parallel: vertex.parallel,
                         source: source_reference(
                             &vertex.source,
                             self.model
@@ -1945,6 +1947,7 @@ impl GeneratorModelView {
                         semantic_id: projection
                             .transition_scene_id(transition)
                             .unwrap_or_default(),
+                        origin: Some(transition.origin),
                         label: transition.label.as_deref().map(str::to_owned),
                         source: self.token(transition.source),
                         target: self.token(transition.target),
@@ -2254,6 +2257,8 @@ impl GeneratorModelView {
                         semantic_id: self.token(child.entry.identity),
                         label: display_label(&self.model, &child.entry),
                         kind: StateTransitionNodeKind::State,
+                        element: None,
+                        parallel: inspection.modifiers.contains(&ElementModifier::Parallel),
                         source: inspection_source(
                             &inspection,
                             self.model
@@ -2269,6 +2274,8 @@ impl GeneratorModelView {
                             semantic_id: initial_id.clone(),
                             label: String::new(),
                             kind: StateTransitionNodeKind::Initial,
+                            element: None,
+                            parallel: false,
                             source: inspection_source(
                                 &inspection,
                                 self.model
@@ -2278,6 +2285,7 @@ impl GeneratorModelView {
                         });
                         transitions.push(StateTransitionEdge {
                             semantic_id: format!("{}#edge", self.token(child.entry.identity)),
+                            origin: None,
                             label: None,
                             source: initial_id,
                             target: self.token(target),
@@ -2339,6 +2347,8 @@ impl GeneratorModelView {
                             semantic_id: target_token,
                             label: "done".to_owned(),
                             kind: StateTransitionNodeKind::Final,
+                            element: None,
+                            parallel: false,
                             source: inspection_source(
                                 &inspection,
                                 self.model
@@ -2349,6 +2359,7 @@ impl GeneratorModelView {
                     }
                     transitions.push(StateTransitionEdge {
                         semantic_id: self.token(child.entry.identity),
+                        origin: None,
                         label: child.entry.name.as_deref().map(str::to_owned),
                         source: self.token(source),
                         target: self.token(target),

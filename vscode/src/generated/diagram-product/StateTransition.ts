@@ -3,4 +3,9 @@ import type { ProjectionFeature } from "./ProjectionFeature";
 import type { Provenance } from "./Provenance";
 import type { TransitionTrigger } from "./TransitionTrigger";
 
-export type StateTransition = { id: string, label: string | null, source: number, target: number, trigger: TransitionTrigger, guard: ProjectionFeature, effect: ProjectionFeature, provenance: Provenance, navigation: number, };
+export type StateTransition = { id: string,
+/**
+ * The index of the node the transition was composed for: its transition usage, or the
+ * succession that names the initial state.
+ */
+origin?: number, label: string | null, source: number, target: number, trigger: TransitionTrigger, guard: ProjectionFeature, effect: ProjectionFeature, provenance: Provenance, navigation: number, };

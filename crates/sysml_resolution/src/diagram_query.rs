@@ -418,8 +418,13 @@ pub struct DiagramStateTransitionScene {
 /// borrows from the settled symbol blob, rather than being handed a copy per vertex.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct DiagramStateVertex {
+    /// Index into the projection's `elements` of the element this vertex draws, so a consumer
+    /// places the vertex without matching it by name or source.
+    pub element: u32,
     pub semantic_id: SymbolId,
     pub kind: DiagramStateVertexKind,
+    /// A `parallel` state: its nested states are concurrent regions (SysML 8.2.2.17).
+    pub parallel: bool,
     pub source: SourceLocation,
 }
 
@@ -3682,7 +3687,8 @@ fn diagram_scene(
                 .collect::<BTreeSet<_>>();
             let vertices = elements
                 .iter()
-                .filter_map(|element| {
+                .enumerate()
+                .filter_map(|(index, element)| {
                     let kind = if initial_sources.contains(&element.semantic_id) {
                         DiagramStateVertexKind::Initial
                     } else {
@@ -3700,8 +3706,11 @@ fn diagram_scene(
                         }
                     };
                     Some(DiagramStateVertex {
+                        element: u32::try_from(index).ok()?,
                         semantic_id: element.semantic_id,
                         kind,
+                        parallel: kind == DiagramStateVertexKind::State
+                            && resolution.model.is_parallel_state(element.semantic_id),
                         source: element.source,
                     })
                 })

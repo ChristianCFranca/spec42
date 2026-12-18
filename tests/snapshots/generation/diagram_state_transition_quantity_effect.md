@@ -2896,6 +2896,7 @@ package Timer {
           "id": "transition-0",
           "label": null,
           "navigation": 5,
+          "origin": 20,
           "provenance": "authored",
           "source": 0,
           "target": 1,
@@ -2915,6 +2916,7 @@ package Timer {
           "id": "transition-1",
           "label": "bump",
           "navigation": 15,
+          "origin": 1,
           "provenance": "implied",
           "source": 1,
           "target": 1,
@@ -2938,6 +2940,7 @@ package Timer {
           "id": "transition-2",
           "label": "start",
           "navigation": 10,
+          "origin": 13,
           "provenance": "implied",
           "source": 1,
           "target": 2,
@@ -2957,19 +2960,22 @@ package Timer {
           "id": "state-0",
           "kind": "initial",
           "label": "",
-          "navigation": 4
+          "navigation": 4,
+          "node": 20
         },
         {
           "id": "state-1",
           "kind": "state",
           "label": "idle",
-          "navigation": 6
+          "navigation": 6,
+          "node": 22
         },
         {
           "id": "state-2",
           "kind": "state",
           "label": "running",
-          "navigation": 7
+          "navigation": 7,
+          "node": 23
         }
       ]
     }

@@ -13221,6 +13221,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           "id": "transition-0",
           "label": null,
           "navigation": 4,
+          "origin": 58,
           "provenance": "authored",
           "source": 0,
           "target": 1,
@@ -13238,6 +13239,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           "id": "transition-1",
           "label": "to_paused",
           "navigation": 30,
+          "origin": 50,
           "provenance": "implied",
           "source": 4,
           "target": 2,
@@ -13261,6 +13263,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           "id": "transition-2",
           "label": "to_expired",
           "navigation": 35,
+          "origin": 1,
           "provenance": "implied",
           "source": 4,
           "target": 3,
@@ -13284,6 +13287,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           "id": "transition-3",
           "label": "to_running",
           "navigation": 15,
+          "origin": 8,
           "provenance": "implied",
           "source": 1,
           "target": 4,
@@ -13307,6 +13311,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           "id": "transition-4",
           "label": "decrement_idle",
           "navigation": 25,
+          "origin": 15,
           "provenance": "implied",
           "source": 1,
           "target": 1,
@@ -13330,6 +13335,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           "id": "transition-5",
           "label": "increment_idle",
           "navigation": 20,
+          "origin": 22,
           "provenance": "implied",
           "source": 1,
           "target": 1,
@@ -13353,6 +13359,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           "id": "transition-6",
           "label": "to_running_resume",
           "navigation": 40,
+          "origin": 29,
           "provenance": "implied",
           "source": 2,
           "target": 4,
@@ -13376,6 +13383,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           "id": "transition-7",
           "label": "to_idle_from_paused",
           "navigation": 45,
+          "origin": 36,
           "provenance": "implied",
           "source": 2,
           "target": 1,
@@ -13399,6 +13407,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           "id": "transition-8",
           "label": "to_idle_from_expired",
           "navigation": 50,
+          "origin": 43,
           "provenance": "implied",
           "source": 3,
           "target": 1,
@@ -13418,31 +13427,36 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           "id": "state-0",
           "kind": "initial",
           "label": "",
-          "navigation": 3
+          "navigation": 3,
+          "node": 58
         },
         {
           "id": "state-1",
           "kind": "state",
           "label": "idle",
-          "navigation": 5
+          "navigation": 5,
+          "node": 60
         },
         {
           "id": "state-2",
           "kind": "state",
           "label": "paused",
-          "navigation": 9
+          "navigation": 9,
+          "node": 61
         },
         {
           "id": "state-3",
           "kind": "state",
           "label": "expired",
-          "navigation": 11
+          "navigation": 11,
+          "node": 62
         },
         {
           "id": "state-4",
           "kind": "state",
           "label": "running",
-          "navigation": 7
+          "navigation": 7,
+          "node": 63
         }
       ]
     }

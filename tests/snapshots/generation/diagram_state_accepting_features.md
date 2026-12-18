@@ -5791,6 +5791,7 @@ package Behavior {
           "id": "transition-0",
           "label": null,
           "navigation": 42,
+          "origin": 1,
           "provenance": "implied",
           "source": 1,
           "target": 2,
@@ -5814,6 +5815,7 @@ package Behavior {
           "id": "transition-1",
           "label": null,
           "navigation": 13,
+          "origin": 33,
           "provenance": "authored",
           "source": 0,
           "target": 1,
@@ -5831,6 +5833,7 @@ package Behavior {
           "id": "transition-2",
           "label": "begin",
           "navigation": 29,
+          "origin": 26,
           "provenance": "implied",
           "source": 1,
           "target": 2,
@@ -5854,6 +5857,7 @@ package Behavior {
           "id": "transition-3",
           "label": "brakeStuck",
           "navigation": 39,
+          "origin": 8,
           "provenance": "implied",
           "source": 2,
           "target": 1,
@@ -5877,6 +5881,7 @@ package Behavior {
           "id": "transition-4",
           "label": "completion",
           "navigation": 48,
+          "origin": 15,
           "provenance": "implied",
           "source": 2,
           "target": 1,
@@ -5896,6 +5901,7 @@ package Behavior {
           "id": "transition-5",
           "label": "dwellExpired",
           "navigation": 35,
+          "origin": 19,
           "provenance": "implied",
           "source": 2,
           "target": 1,
@@ -5915,25 +5921,29 @@ package Behavior {
           "id": "state-0",
           "kind": "initial",
           "label": "",
-          "navigation": 12
+          "navigation": 12,
+          "node": 33
         },
         {
           "id": "state-1",
           "kind": "state",
           "label": "idle",
-          "navigation": 14
+          "navigation": 14,
+          "node": 35
         },
         {
           "id": "state-2",
           "kind": "state",
           "label": "moving",
-          "navigation": 15
+          "navigation": 15,
+          "node": 36
         },
         {
           "id": "state-3",
           "kind": "state",
           "label": "running",
-          "navigation": 22
+          "navigation": 22,
+          "node": 40
         }
       ]
     }

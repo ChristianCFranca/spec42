@@ -100,6 +100,8 @@ struct NormalizedProduct {
     references: Vec<model::DiagramSemanticReference>,
     reference_indexes: BTreeMap<ReferenceKey, ReferenceIndex>,
     node_indexes: BTreeMap<OccurrenceKey, NodeIndex>,
+    /// Nodes are the projection's elements, in order.
+    node_count: usize,
 }
 
 /// The diagram product of `projection` as the bytes of `diagram.json`: pretty-printed JSON with a
@@ -407,6 +409,7 @@ impl NormalizedProduct {
             references: reference_values,
             reference_indexes,
             node_indexes,
+            node_count: typed.elements.len(),
         })
     }
 
@@ -477,7 +480,7 @@ impl NormalizedProduct {
                                         transition.target
                                     )
                                 })?;
-                            Ok(json!({
+                            let mut value = json!({
                                 "id": format!("transition-{index}"),
                                 "label": transition.label,
                                 "source": source,
@@ -487,7 +490,11 @@ impl NormalizedProduct {
                                 "effect": scene_feature(&transition.effect, self)?,
                                 "provenance": provenance(&transition.provenance),
                                 "navigation": self.source(&transition.source_reference)?,
-                            }))
+                            });
+                            if let Some(origin) = transition.origin {
+                                value["origin"] = json!(self.element_node(origin)?);
+                            }
+                            Ok(value)
                         })
                         .collect::<Result<Vec<Value>, String>>()?;
                 json!({
@@ -497,12 +504,22 @@ impl NormalizedProduct {
                         "label": machine.label,
                         "navigation": self.source(&machine.source)?,
                     }))).transpose()?,
-                    "vertices": scene.vertices.iter().enumerate().map(|(index, vertex)| Ok(json!({
-                        "id": format!("state-{index}"),
-                        "label": vertex.label,
-                        "kind": state_vertex_kind(&vertex.kind),
-                        "navigation": self.source(&vertex.source)?,
-                    }))).collect::<Result<Vec<Value>, String>>()?,
+                    "vertices": scene.vertices.iter().enumerate().map(|(index, vertex)| {
+                        let mut value = json!({
+                            "id": format!("state-{index}"),
+                            "label": vertex.label,
+                            "kind": state_vertex_kind(&vertex.kind),
+                            "navigation": self.source(&vertex.source)?,
+                        });
+                        if let Some(element) = vertex.element {
+                            value["node"] = json!(self.element_node(element)?);
+                        }
+                        // Written only when set, so products without parallel states keep their bytes.
+                        if vertex.parallel {
+                            value["parallel"] = json!(true);
+                        }
+                        Ok(value)
+                    }).collect::<Result<Vec<Value>, String>>()?,
                     "transitions": transitions,
                 })
             }
@@ -901,6 +918,16 @@ impl NormalizedProduct {
             .get(&reference_key(value))
             .copied()
             .ok_or_else(|| "diagram semantic reference was not interned".to_owned())
+    }
+
+    /// The node of the projection element at `index`; nodes are the elements in order.
+    fn element_node(&self, index: u32) -> Result<NodeIndex, String> {
+        let index = usize::try_from(index).map_err(|error| error.to_string())?;
+        if index < self.node_count {
+            Ok(index)
+        } else {
+            Err(format!("element {index} is outside the projected node set"))
+        }
     }
 
     fn node(&self, value: &model::DiagramOccurrenceIdentity) -> Result<NodeIndex, String> {
@@ -1543,17 +1570,22 @@ mod tests {
                     semantic_id: "P::Machine#initial".to_owned(),
                     label: String::new(),
                     kind: model::StateTransitionNodeKind::Initial,
+                    element: None,
+                    parallel: false,
                     source: source(2),
                 },
                 model::StateTransitionNode {
                     semantic_id: "P::Machine::idle".to_owned(),
                     label: "idle".to_owned(),
                     kind: model::StateTransitionNodeKind::State,
+                    element: None,
+                    parallel: false,
                     source: source(3),
                 },
             ],
             transitions: vec![model::StateTransitionEdge {
                 semantic_id: "P::Machine#entry".to_owned(),
+                origin: None,
                 label: None,
                 source: "P::Machine#initial".to_owned(),
                 target: "P::Machine::idle".to_owned(),

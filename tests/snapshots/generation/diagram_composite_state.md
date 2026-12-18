@@ -3550,6 +3550,7 @@ package Lamp {
           "id": "transition-0",
           "label": null,
           "navigation": 12,
+          "origin": 25,
           "provenance": "implied",
           "source": 4,
           "target": 3,
@@ -3567,6 +3568,7 @@ package Lamp {
           "id": "transition-1",
           "label": null,
           "navigation": 8,
+          "origin": 29,
           "provenance": "authored",
           "source": 2,
           "target": 4,
@@ -3584,6 +3586,7 @@ package Lamp {
           "id": "transition-2",
           "label": null,
           "navigation": 3,
+          "origin": 22,
           "provenance": "authored",
           "source": 0,
           "target": 5,
@@ -3601,6 +3604,7 @@ package Lamp {
           "id": "transition-3",
           "label": "fail",
           "navigation": 27,
+          "origin": 1,
           "provenance": "implied",
           "source": 3,
           "target": 6,
@@ -3624,6 +3628,7 @@ package Lamp {
           "id": "transition-4",
           "label": "turnOn",
           "navigation": 16,
+          "origin": 8,
           "provenance": "implied",
           "source": 5,
           "target": 1,
@@ -3647,6 +3652,7 @@ package Lamp {
           "id": "transition-5",
           "label": "turnOff",
           "navigation": 21,
+          "origin": 15,
           "provenance": "implied",
           "source": 1,
           "target": 5,
@@ -3666,43 +3672,50 @@ package Lamp {
           "id": "state-0",
           "kind": "initial",
           "label": "",
-          "navigation": 2
+          "navigation": 2,
+          "node": 22
         },
         {
           "id": "state-1",
           "kind": "state",
           "label": "on",
-          "navigation": 5
+          "navigation": 5,
+          "node": 24
         },
         {
           "id": "state-2",
           "kind": "initial",
           "label": "",
-          "navigation": 7
+          "navigation": 7,
+          "node": 29
         },
         {
           "id": "state-3",
           "kind": "state",
           "label": "ready",
-          "navigation": 10
+          "navigation": 10,
+          "node": 31
         },
         {
           "id": "state-4",
           "kind": "state",
           "label": "warming",
-          "navigation": 9
+          "navigation": 9,
+          "node": 32
         },
         {
           "id": "state-5",
           "kind": "state",
           "label": "off",
-          "navigation": 4
+          "navigation": 4,
+          "node": 33
         },
         {
           "id": "state-6",
           "kind": "state",
           "label": "fault",
-          "navigation": 24
+          "navigation": 24,
+          "node": 34
         }
       ]
     }

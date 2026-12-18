@@ -3548,6 +3548,7 @@ package Door {
           "id": "transition-0",
           "label": null,
           "navigation": 7,
+          "origin": 23,
           "provenance": "authored",
           "source": 0,
           "target": 2,
@@ -3565,6 +3566,7 @@ package Door {
           "id": "transition-1",
           "label": "shut",
           "navigation": 26,
+          "origin": 1,
           "provenance": "implied",
           "source": 3,
           "target": 1,
@@ -3590,6 +3592,7 @@ package Door {
           "id": "transition-2",
           "label": "nudge",
           "navigation": 21,
+          "origin": 8,
           "provenance": "implied",
           "source": 2,
           "target": 3,
@@ -3617,6 +3620,7 @@ package Door {
           "id": "transition-3",
           "label": "reopen",
           "navigation": 14,
+          "origin": 15,
           "provenance": "implied",
           "source": 2,
           "target": 4,
@@ -3636,31 +3640,36 @@ package Door {
           "id": "state-0",
           "kind": "initial",
           "label": "",
-          "navigation": 6
+          "navigation": 6,
+          "node": 23
         },
         {
           "id": "state-1",
           "kind": "state",
           "label": "closed",
-          "navigation": 11
+          "navigation": 11,
+          "node": 25
         },
         {
           "id": "state-2",
           "kind": "state",
           "label": "closing",
-          "navigation": 8
+          "navigation": 8,
+          "node": 26
         },
         {
           "id": "state-3",
           "kind": "state",
           "label": "nudging",
-          "navigation": 10
+          "navigation": 10,
+          "node": 27
         },
         {
           "id": "state-4",
           "kind": "state",
           "label": "opening",
-          "navigation": 9
+          "navigation": 9,
+          "node": 28
         }
       ]
     }

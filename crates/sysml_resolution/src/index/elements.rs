@@ -838,6 +838,14 @@ impl<D> SemanticModel<D> {
         }
     }
 
+    /// Whether a state definition or usage is declared `parallel` (SysML 8.2.2.17: its nested
+    /// states are concurrent regions), keyed by [`SymbolId`] like [`Self::state_subaction_kind`].
+    pub(crate) fn is_parallel_state(&self, symbol: SymbolId) -> bool {
+        self.declaration_of(symbol)
+            .and_then(|id| self.storage.declaration_facts(id))
+            .is_some_and(|facts| facts.modifiers.parallel)
+    }
+
     /// The accepting feature carried by a transition's canonical trigger action.
     pub(crate) fn owned_transition_trigger(
         &self,

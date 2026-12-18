@@ -2517,6 +2517,7 @@ package Oven {
           "id": "transition-0",
           "label": null,
           "navigation": 3,
+          "origin": 15,
           "provenance": "authored",
           "source": 0,
           "target": 1,
@@ -2534,6 +2535,7 @@ package Oven {
           "id": "transition-1",
           "label": "stop",
           "navigation": 21,
+          "origin": 1,
           "provenance": "implied",
           "source": 2,
           "target": 1,
@@ -2557,6 +2559,7 @@ package Oven {
           "id": "transition-2",
           "label": "start",
           "navigation": 16,
+          "origin": 8,
           "provenance": "implied",
           "source": 1,
           "target": 2,
@@ -2576,19 +2579,22 @@ package Oven {
           "id": "state-0",
           "kind": "initial",
           "label": "",
-          "navigation": 2
+          "navigation": 2,
+          "node": 15
         },
         {
           "id": "state-1",
           "kind": "state",
           "label": "idle",
-          "navigation": 4
+          "navigation": 4,
+          "node": 17
         },
         {
           "id": "state-2",
           "kind": "state",
           "label": "baking",
-          "navigation": 11
+          "navigation": 11,
+          "node": 21
         }
       ]
     }

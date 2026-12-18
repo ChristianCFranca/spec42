@@ -660,6 +660,14 @@ pub struct StateVertex {
     pub id: String,
     pub label: String,
     pub kind: StateVertexKind,
+    /// The index of the node this vertex draws.
+    #[serde(default)]
+    #[ts(optional)]
+    pub node: Option<usize>,
+    /// Present and `true` on a `parallel` state: its nested states are concurrent regions.
+    #[serde(default)]
+    #[ts(optional)]
+    pub parallel: Option<bool>,
     pub navigation: usize,
 }
 
@@ -675,6 +683,11 @@ pub enum StateVertexKind {
 #[serde(deny_unknown_fields)]
 pub struct StateTransition {
     pub id: String,
+    /// The index of the node the transition was composed for: its transition usage, or the
+    /// succession that names the initial state.
+    #[serde(default)]
+    #[ts(optional)]
+    pub origin: Option<usize>,
     pub label: Option<String>,
     pub source: usize,
     pub target: usize,
