@@ -29,7 +29,7 @@ audit_dir() {
 }
 
 status=0
-for dir in vscode/diagram-renderer vscode; do
+for dir in vscode/diagram-renderer vscode/view-renderer vscode; do
   echo "==> npm audit --omit=dev (${dir})"
   audit_dir "${dir}" || status=1
 done
