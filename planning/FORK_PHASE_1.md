@@ -37,7 +37,7 @@ Contrato de extensão e regras em [`vscode/view-renderer/README.md`](../vscode/v
 | B1. Costura no upstream | — | Tentar PR no `elan8/spec42` da costura de `main` (`InspectionQueries::view_specification`, `view_selection`, `view_rendering`, `view_exposure_groups`, `(as M).f` no núcleo) |
 | R1. General View | `src/kinds/general.ts` | Notação de definições, usos, pacotes e relações (8.2.3.1–8.2.3.10); compartimentos; especialização e composição |
 | R2. Interconnection (IBD) | `src/kinds/interconnection.ts` | Detalhes do protótipo aprovado: flow sobre connection numa linha com pílula, `~`, famílias de porta, interfaces, binding, portas proxy em fronteiras aninhadas |
-| R3. Action Flow | `src/kinds/action-flow.ts` | Pinos, nós de controle (fork, join, decision, merge), successions, flows, `perform` |
+| R3. Action Flow | `src/kinds/action-flow.ts` + produto | Raias de `perform` (o produto não publica alocações); corpo de `if`/`loop`; nome do payload do `accept` e payload do `send` (o produto só traz o tipo e o alvo); `action x send ...` nomeado sai como `ActionUsage` no produto (núcleo) |
 | R4. State Transition | `src/kinds/state-transition.ts` | Pseudoestados, transição com rótulo (trigger, guard, effect) numa aresta só, estados paralelos; hoje sai transição e succession duplicadas e um nó "succession" no inicial |
 | R5. Use case | `src/notations/use-case.ts` | Use case, actor, subject, include (8.2.3.25) em qualquer vista |
 | R6. Requisitos | `src/notations/requirement.ts` | Requirement, concern, stakeholder, satisfy/verify/derive/refine (8.2.3.23–8.2.3.24) |
