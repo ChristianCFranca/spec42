@@ -964,13 +964,13 @@ impl SemanticModelBuilder {
         node: &Node<ParserInterfaceUsage>,
     ) -> Result<(), ConstructionError> {
         let no_multiplicity_modifiers = sysml_v2_parser::ast::MultiplicityModifiers::default();
-        let (prefix, name, short_name, interface_type, multiplicity, multiplicity_modifiers) =
+        let (prefix, name, short_name, typing, multiplicity, multiplicity_modifiers) =
             match &node.value {
                 ParserInterfaceUsage::TypedConnect {
                     prefix,
                     name,
                     short_name,
-                    interface_type,
+                    typing,
                     multiplicity,
                     multiplicity_modifiers,
                     ..
@@ -979,7 +979,7 @@ impl SemanticModelBuilder {
                     prefix,
                     name,
                     short_name,
-                    interface_type,
+                    typing,
                     multiplicity,
                     multiplicity_modifiers,
                     ..
@@ -987,7 +987,7 @@ impl SemanticModelBuilder {
                     prefix,
                     *name,
                     *short_name,
-                    interface_type.as_ref(),
+                    typing.as_ref(),
                     multiplicity.as_deref(),
                     multiplicity_modifiers,
                 ),
@@ -1068,22 +1068,8 @@ impl SemanticModelBuilder {
             node.span,
         )?;
         self.lower_occurrence_prefix_members(document, declaration, prefix)?;
-        if let Some(type_reference) = interface_type {
-            let span = self.documents[document.index()]
-                .parsed
-                .qualified_reference(*type_reference)
-                .ok_or(ConstructionError::InvalidParserReference)?
-                .metadata
-                .span;
-            self.push_reference(PendingReference {
-                source: declaration,
-                kind: ReferenceKind::FeatureTyping,
-                document,
-                local: *type_reference,
-                flags: RelationshipFlags::default(),
-                span,
-                import: None,
-            })?;
+        if let Some(typing) = typing {
+            self.lower_typing_relationship(document, declaration, typing)?;
         }
         if let Some(relationship) = subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;

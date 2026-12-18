@@ -2025,8 +2025,10 @@ pub struct OccurrenceUsage {
     pub short_name: Option<DeclarationName>,
     /// Existing occurrence referenced by the shorthand `event path` form.
     pub occurrence_reference: Option<QualifiedReferenceId>,
-    pub type_name: Option<QualifiedReferenceId>,
-    pub type_is_conjugated: bool,
+    /// `FeatureTyping` clause of the `UsageDeclaration` (`:`/`defined by`/`typed by`), with every
+    /// comma-separated target in authored order. Was a single `type_name` plus a separate
+    /// `type_is_conjugated` flag, so `occurrence x : A, B;` silently dropped `B`.
+    pub typing: Option<Node<TypingRelationship>>,
     /// GH-51: `occurrence_usage` previously had no multiplicity support at all, so real usage
     /// like `abstract constant ref occurrence causes[1..*] :>> causes :> participant { ... }`
     /// (Systems Library `Domain Libraries/Cause and Effect/CausationConnections.sysml`) fell
@@ -2060,8 +2062,10 @@ pub struct AssertConstraintMember {
     pub target: Option<QualifiedReferenceId>,
     /// Optional type after `:`, e.g. `DiscBrakeFitConstraint_Alt` in `assert constraint
     /// discBrakeFitConstraint_Alt : DiscBrakeFitConstraint_Alt { ... }` (§6 G22 — the named form
-    /// was closed in G3 but the typed one still fell through to opaque recovery).
-    pub type_name: Option<QualifiedReferenceId>,
+    /// was closed in G3 but the typed one still fell through to opaque recovery). Every
+    /// comma-separated target in authored order: `assert constraint c : A, B;` is one
+    /// `FeatureTyping` clause with two targets (`UsageDeclaration`), not a malformed member.
+    pub typing: Option<Node<TypingRelationship>>,
     pub body: ConstraintDefBody,
     /// `true` for a negated assert: `assert not constraint ...`.
     pub is_negated: bool,
@@ -2319,7 +2323,10 @@ pub enum InterfaceUsage {
         name: Option<DeclarationName>,
         /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
         short_name: Option<DeclarationName>,
-        interface_type: Option<QualifiedReferenceId>,
+        /// `UsageDeclaration`'s `FeatureTyping` clause, every comma-separated target in authored
+        /// order. Was a single `interface_type` reference, so `interface i : A, B connect ...`
+        /// failed after `A` and fell into recovery.
+        typing: Option<Node<TypingRelationship>>,
         /// The `UsageDeclaration`'s multiplicity, before or after the type. Boxed to keep the
         /// enum's variants close in size.
         multiplicity: Option<Box<Node<Multiplicity>>>,
@@ -2363,7 +2370,10 @@ pub enum InterfaceUsage {
         name: Option<DeclarationName>,
         /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
         short_name: Option<DeclarationName>,
-        interface_type: Option<QualifiedReferenceId>,
+        /// `UsageDeclaration`'s `FeatureTyping` clause, every comma-separated target in authored
+        /// order. Was a single `interface_type` reference, so `interface i : A, B connect ...`
+        /// failed after `A` and fell into recovery.
+        typing: Option<Node<TypingRelationship>>,
         /// The `UsageDeclaration`'s multiplicity, before or after the type. Boxed to keep the
         /// enum's variants close in size.
         multiplicity: Option<Box<Node<Multiplicity>>>,

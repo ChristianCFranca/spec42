@@ -4439,7 +4439,7 @@ macro_rules! ast_traversal {
         pub fn walk_occurrence_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<OccurrenceUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let OccurrenceUsage { prefix, then_span, is_event, has_occurrence_keyword, name, short_name, occurrence_reference, type_name, type_is_conjugated, multiplicity, subsets, redefines, references, crosses, intersects, value, body, membership } = &$($mutability)? node.value;
+            let OccurrenceUsage { prefix, then_span, is_event, has_occurrence_keyword, name, short_name, occurrence_reference, typing, multiplicity, subsets, redefines, references, crosses, intersects, value, body, membership } = &$($mutability)? node.value;
             visitor.visit_occurrence_usage_prefix(prefix);
             if let Some(inner) = then_span {
                 visitor.visit_span(inner);
@@ -4453,10 +4453,9 @@ macro_rules! ast_traversal {
             if let Some(inner) = occurrence_reference {
                 visitor.visit_qualified_reference(inner);
             }
-            if let Some(inner) = type_name {
-                visitor.visit_qualified_reference(inner);
+            if let Some(inner) = typing {
+                visitor.visit_typing_relationship(inner);
             }
-            let _ = type_is_conjugated;
             if let Some(inner) = multiplicity {
                 visitor.visit_multiplicity(inner);
             }
@@ -4739,7 +4738,7 @@ macro_rules! ast_traversal {
         pub fn walk_assert_constraint_member<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<AssertConstraintMember>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let AssertConstraintMember { declaration_name, short_name, target, type_name, body, is_negated, membership } = &$($mutability)? node.value;
+            let AssertConstraintMember { declaration_name, short_name, target, typing, body, is_negated, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
             }
@@ -4749,8 +4748,8 @@ macro_rules! ast_traversal {
             if let Some(inner) = target {
                 visitor.visit_qualified_reference(inner);
             }
-            if let Some(inner) = type_name {
-                visitor.visit_qualified_reference(inner);
+            if let Some(inner) = typing {
+                visitor.visit_typing_relationship(inner);
             }
             visitor.visit_constraint_def_body(body);
             let _ = is_negated;
@@ -4928,7 +4927,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
-                InterfaceUsage::TypedConnect { prefix, name, short_name, interface_type, multiplicity, multiplicity_modifiers, subsets, redefines, references, value, part, body } => {
+                InterfaceUsage::TypedConnect { prefix, name, short_name, typing, multiplicity, multiplicity_modifiers, subsets, redefines, references, value, part, body } => {
                     visitor.visit_occurrence_usage_prefix(prefix);
                     if let Some(inner) = short_name {
                         visitor.visit_declaration_name(inner);
@@ -4936,8 +4935,8 @@ macro_rules! ast_traversal {
                     if let Some(inner) = name {
                         visitor.visit_declaration_name(inner);
                     }
-                    if let Some(inner) = interface_type {
-                        visitor.visit_qualified_reference(inner);
+                    if let Some(inner) = typing {
+                        visitor.visit_typing_relationship(inner);
                     }
                     if let Some(inner) = multiplicity {
                         visitor.visit_multiplicity(inner);
@@ -4969,7 +4968,7 @@ macro_rules! ast_traversal {
                     visitor.visit_interface_part(part);
                     walk_interface_usage_body(visitor, body);
                 }
-                InterfaceUsage::Declaration { prefix, name, short_name, interface_type, multiplicity, multiplicity_modifiers, subsets, redefines, references, value, body } => {
+                InterfaceUsage::Declaration { prefix, name, short_name, typing, multiplicity, multiplicity_modifiers, subsets, redefines, references, value, body } => {
                     visitor.visit_occurrence_usage_prefix(prefix);
                     if let Some(inner) = short_name {
                         visitor.visit_declaration_name(inner);
@@ -4977,8 +4976,8 @@ macro_rules! ast_traversal {
                     if let Some(inner) = name {
                         visitor.visit_declaration_name(inner);
                     }
-                    if let Some(inner) = interface_type {
-                        visitor.visit_qualified_reference(inner);
+                    if let Some(inner) = typing {
+                        visitor.visit_typing_relationship(inner);
                     }
                     if let Some(inner) = multiplicity {
                         visitor.visit_multiplicity(inner);

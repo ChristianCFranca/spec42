@@ -2116,10 +2116,8 @@ impl SemanticModelBuilder {
 
     /// Lowers a package/definition/usage-level `occurrence` feature member (BNF OccurrenceUsage),
     /// e.g. `occurrence o;` or `occurrence o : SomeOccurrence;`, mirroring `lower_port_usage`.
-    /// `type_name` is a bare `QualifiedReferenceId` (like `ItemUsage`/`MetadataUsage`), not a
-    /// structured `TypingRelationship`, but does carry an independent `type_is_conjugated` flag
-    /// (mirrored as an explicit `RelationshipFlags::conjugated` fact on the pushed `FeatureTyping`
-    /// reference, the same convention `lower_typing_relationship` uses for `PortUsage`). Individual/
+    /// Every target of the structured `typing` clause becomes a `FeatureTyping` reference through
+    /// `lower_typing_relationship` (a `~` target keeps its `conjugated` flag). Individual/
     /// event/portion-of-life prefixes retain their occurrence facts. The `event path` shorthand
     /// owns a ReferenceSubsetting to the referenced occurrence. Owned members use the shared
     /// `lower_occurrence_body_element` dispatcher.
@@ -2169,25 +2167,8 @@ impl SemanticModelBuilder {
         if let Some(feature_value) = &node.value.value {
             self.record_feature_value(document, declaration, feature_value)?;
         }
-        if let Some(type_name) = node.value.type_name {
-            let span = self.documents[document.index()]
-                .parsed
-                .qualified_reference(type_name)
-                .ok_or(ConstructionError::InvalidParserReference)?
-                .metadata
-                .span;
-            self.push_reference(PendingReference {
-                source: declaration,
-                kind: ReferenceKind::FeatureTyping,
-                document,
-                local: type_name,
-                flags: RelationshipFlags {
-                    conjugated: node.value.type_is_conjugated,
-                    ..RelationshipFlags::default()
-                },
-                span,
-                import: None,
-            })?;
+        if let Some(typing) = &node.value.typing {
+            self.lower_typing_relationship(document, declaration, typing)?;
         }
         if let Some(relationship) = &node.value.subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;

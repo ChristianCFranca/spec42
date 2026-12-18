@@ -1186,7 +1186,7 @@ pub(crate) fn emit_interface_usage(
             prefix,
             name,
             short_name,
-            interface_type,
+            typing,
             multiplicity,
             multiplicity_modifiers,
             subsets,
@@ -1205,9 +1205,8 @@ pub(crate) fn emit_interface_usage(
             if let Some(n) = name {
                 w.push_declaration_name("interface/name", *n)?;
             }
-            if let Some(ty) = interface_type {
-                w.push_str(" : ");
-                w.push_qualified_reference("interface type", *ty)?;
+            if let Some(typing) = typing {
+                emit_typing_clause(w, &typing.value)?;
             }
             if let Some(multiplicity) = multiplicity {
                 emit_multiplicity(w, &multiplicity.value)?;
@@ -1251,7 +1250,7 @@ pub(crate) fn emit_interface_usage(
             prefix,
             name,
             short_name,
-            interface_type,
+            typing,
             multiplicity,
             multiplicity_modifiers,
             subsets,
@@ -1269,9 +1268,8 @@ pub(crate) fn emit_interface_usage(
             if let Some(n) = name {
                 w.push_declaration_name("interface/name", *n)?;
             }
-            if let Some(ty) = interface_type {
-                w.push_str(" : ");
-                w.push_qualified_reference("interface type", *ty)?;
+            if let Some(typing) = typing {
+                emit_typing_clause(w, &typing.value)?;
             }
             if let Some(multiplicity) = multiplicity {
                 emit_multiplicity(w, &multiplicity.value)?;
@@ -1288,7 +1286,7 @@ pub(crate) fn emit_interface_usage(
                 super::expr::emit_feature_value(w, value)?;
             }
             if name.is_none()
-                && interface_type.is_none()
+                && typing.is_none()
                 && subsets.is_none()
                 && redefines.is_none()
                 && references.is_empty()

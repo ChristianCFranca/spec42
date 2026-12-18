@@ -5895,7 +5895,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 prefix,
                 name,
                 short_name,
-                interface_type,
+                typing,
                 multiplicity,
                 multiplicity_modifiers,
                 references,
@@ -5910,7 +5910,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                     Some((
                         *name,
                         *short_name,
-                        *interface_type,
+                        typing,
                         multiplicity,
                         multiplicity_modifiers,
                         references,
@@ -5930,7 +5930,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 prefix,
                 name,
                 short_name,
-                interface_type,
+                typing,
                 multiplicity,
                 multiplicity_modifiers,
                 references,
@@ -5944,7 +5944,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                     Some((
                         *name,
                         *short_name,
-                        *interface_type,
+                        typing,
                         multiplicity,
                         multiplicity_modifiers,
                         references,
@@ -5957,23 +5957,16 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         };
         self.writer.write_str(") ")?;
         self.write_occurrence_usage_prefix(prefix)?;
-        if let Some((
-            name,
-            short_name,
-            interface_type,
-            multiplicity,
-            modifiers,
-            references,
-            value,
-        )) = declaration
+        if let Some((name, short_name, typing, multiplicity, modifiers, references, value)) =
+            declaration
         {
             self.writer.write_str(" (name ")?;
             self.write_optional_name(name)?;
             self.writer.write_str(") (short-name ")?;
             self.write_optional_name(short_name)?;
             self.writer.write_str(") (type ")?;
-            match interface_type {
-                Some(reference) => self.write_reference(reference)?,
+            match typing {
+                Some(typing) => self.write_typing(&typing.value)?,
                 None => self.writer.write_str("none")?,
             }
             self.writer.write_str(") (multiplicity ")?;
@@ -6244,6 +6237,13 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             self.writer.write_str("none")?;
         }
         self.writer.write_str(") ")?;
+        // Written only when authored, so untyped occurrences keep their projection; a typed one
+        // shows every target of its `FeatureTyping` clause.
+        if let Some(typing) = &occurrence.typing {
+            self.writer.write_str("(type ")?;
+            self.write_typing(&typing.value)?;
+            self.writer.write_str(") ")?;
+        }
         self.write_occurrence_usage_body(&occurrence.body)?;
         self.writer.write_char(')')
     }

@@ -918,22 +918,8 @@ impl SemanticModelBuilder {
                 import: None,
             })?;
         }
-        if let Some(type_name) = node.value.type_name {
-            let span = self.documents[document.index()]
-                .parsed
-                .qualified_reference(type_name)
-                .ok_or(ConstructionError::InvalidParserReference)?
-                .metadata
-                .span;
-            self.push_reference(PendingReference {
-                source: declaration,
-                kind: ReferenceKind::FeatureTyping,
-                document,
-                local: type_name,
-                flags: RelationshipFlags::default(),
-                span,
-                import: None,
-            })?;
+        if let Some(typing) = &node.value.typing {
+            self.lower_typing_relationship(document, declaration, typing)?;
         }
         self.lower_constraint_def_body(document, declaration, &node.value.body)
     }
@@ -943,7 +929,7 @@ impl SemanticModelBuilder {
     /// `assume constraint <name> { ... }` shape (`has_constraint_keyword == true`) declares an
     /// anonymous or named nested `ConstraintUsage` feature, structurally identical to
     /// `AssertConstraintMember`'s constraint-keyword form (`lower_assert_constraint_member`) minus
-    /// the `is_negated`/shorthand-`target`/`type_name` operands `AssertConstraintMember` has and
+    /// the `is_negated`/shorthand-`target`/`typing` operands `AssertConstraintMember` has and
     /// `RequireConstraint` does not. Its body *is* `ConstraintDefBody` upstream (the duplicate
     /// `RequireConstraintBody` name collapsed into the type it was always equal to), so it is
     /// dispatched through the existing `lower_constraint_def_body` walker unchanged.
