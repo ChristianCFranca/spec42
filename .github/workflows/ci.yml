@@ -56,6 +56,10 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
 
+      # Fork: the vendored parser's grammar tests read the pinned OMG release BNF.
+      - name: Fetch SysML v2 Release for the vendored parser (pinned)
+        run: bash vendor/sysml-v2-parser/scripts/fetch-sysml-v2-release.sh
+
       - name: Mini CI (workspace tests)
         run: scripts/minici.sh tests-workspace
 
