@@ -170,6 +170,15 @@ pub(crate) fn resolve_facts(
                 synthesize_transition_feature_specializations(storage)?.implied_relationships,
             );
         }
+        // `checkFeatureValuationSpecialization` (KerML 8.3.3.3.4): a bound, undirected Feature
+        // with no owned specialization subsets its value Expression's result. The edge is owned
+        // by lowering alone, and it is how `attribute f = x.frame;` gives `f.transformation` the
+        // members of `frame`'s type, so name resolution must see it from the first pass. A value
+        // whose result has no settled type leaves the Feature without one; nothing is guessed.
+        relationships.extend(
+            crate::resolve::implied::synthesize_feature_valuation_specializations(storage)?
+                .into_vec(),
+        );
         relationships.sort_by_key(|edge| (edge.kind, edge.source.0, edge.target.0));
         relationships.dedup();
         relationships.into_boxed_slice()
