@@ -864,8 +864,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "flow_direction_incompatible",
         severity: "warning",
-        meaning: "Connected port features have incompatible flow directions.",
-        typical_fix: "Align in/out directions or use conjugated port pairing.",
+        meaning: "Modeling guidance: two connected ports, after their own conjugation, both only accept (or both only offer) the same directed item, so nothing can flow between them. SysML has no validation constraint for it; the connection is legal but carries nothing.",
+        typical_fix: "Conjugate one end (`~P`) or align the in/out directions of the port definitions.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
@@ -1360,6 +1360,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
 const MODELING_GUIDANCE_CODES: &[&str] = &[
     "ambiguous_imported_name",
     "duplicate_root_package",
+    "flow_direction_incompatible",
     "flow_item_type_incompatible",
     "missing_final_state",
     "missing_initial_state",
