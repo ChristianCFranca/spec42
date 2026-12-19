@@ -7,7 +7,6 @@
 // webview lays the view out and paints it, so the host stays free while ELK runs.
 import * as vscode from "vscode";
 import type { LspClientHandles } from "../activation/lspClient";
-import { ANALYSIS_STATUS_CHANGED_METHOD } from "../generated/editor-status";
 import {
   DIAGRAM_PRESENTATION_METHOD,
   type DiagramPresentationParams,
@@ -122,7 +121,11 @@ class ForkViewHost implements vscode.Disposable {
         if (surface.visible && this.stale) this.scheduleRefresh();
       }),
       surface.webview.onDidReceiveMessage((message: ForkViewWebviewMessage) => void this.receive(message)),
-      handles.client.onNotification(ANALYSIS_STATUS_CHANGED_METHOD, () => this.scheduleRefresh()),
+      handles.onAnalysisStatusChanged(() => this.scheduleRefresh()),
+      // A file added, removed or renamed outside an editor changes the catalog too.
+      vscode.workspace.onDidCreateFiles(() => this.scheduleRefresh()),
+      vscode.workspace.onDidDeleteFiles(() => this.scheduleRefresh()),
+      vscode.workspace.onDidRenameFiles(() => this.scheduleRefresh()),
       vscode.workspace.onDidChangeConfiguration((event) => {
         if (event.affectsConfiguration(`${THEME_SECTION}.${THEME_KEY}`)) this.post({ type: "theme", theme: themePreference() });
       }),

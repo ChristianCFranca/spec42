@@ -58,7 +58,13 @@ class Harness {
         return this.handler(params);
       },
     };
-    this.provider = new DiagramViewProvider({} as vscode.ExtensionContext, { client: this.client } as unknown as LspClientHandles);
+    this.provider = new DiagramViewProvider({} as vscode.ExtensionContext, {
+      client: this.client,
+      onAnalysisStatusChanged: (listener: () => void) => {
+        this.notifications.set(ANALYSIS_STATUS_CHANGED_METHOD, listener);
+        return { dispose: () => undefined };
+      },
+    } as unknown as LspClientHandles);
     this.host = this.provider as unknown as {
       view: vscode.WebviewView; webviewReady: boolean;
       resolveAnchorUri(): Promise<string>; requestRefresh(): void; onWebviewMessage(message: unknown): void;
