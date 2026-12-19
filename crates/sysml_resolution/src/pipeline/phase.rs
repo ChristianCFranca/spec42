@@ -211,11 +211,28 @@ pub(crate) fn resolve_facts(
         .collect::<Vec<_>>();
     let mut inherited_import_scopes = None;
     let mut effective_import_names = None;
+    // A positional parameter or objective redefinition can make an owner inherit members whose
+    // own parameters then redefine further ones, so each owned parameter is at most one more
+    // dependency link, and so is each objective.
+    let parameter_links = crate::resolve::parameter_positions::owned_parameters(storage)?
+        .iter()
+        .map(Vec::len)
+        .sum::<usize>()
+        .saturating_add(
+            storage
+                .declarations
+                .iter()
+                .filter(|declaration| {
+                    declaration.kind == crate::model::DeclarationKind::ObjectiveRequirement
+                })
+                .count(),
+        );
     let mut relationship_passes_remaining = storage
         .metadata_annotations
         .len()
         .saturating_add(expression_links)
         .saturating_add(import_slots.len())
+        .saturating_add(parameter_links)
         .saturating_add(2);
     // Import shadowing is not monotone. Detect repeated complete feedback states as well as
     // retaining a finite dependency budget; a two-state oscillation must not spend that budget.
@@ -326,6 +343,36 @@ pub(crate) fn resolve_facts(
         } else {
             resolution
         };
+        // `checkFeatureParameterRedefinition`: an owned parameter redefines the parameter at its
+        // position in every Behavior or Step its owner specializes, so `focus.image.x` reaches
+        // `x` through the type that `image` inherits from `Focus::image`; likewise a case
+        // objective inherits the members of the objective it redefines
+        // (`checkRequirementUsageObjectiveRedefinition`, already settled in `implied`). Name
+        // lookup needs these redefinitions as prerequisites; the canonical parameter synthesis
+        // still runs once after this barrier.
+        let redefinition_relationships = if resolution.solver_status == SolverStatus::Converged {
+            let settled = crate::resolve::SettledTypeEdges::collect(
+                &storage.references,
+                &resolution.outcomes,
+                &resolution.implied_relationships,
+            )?;
+            let mut redefinitions =
+                crate::resolve::parameter_positions::synthesize_parameter_redefinitions(
+                    storage,
+                    settled.edges.iter().copied(),
+                    &settled.authored_redefinitions,
+                )?;
+            redefinitions.extend(
+                crate::resolve::objective_redefinitions::synthesize_objective_redefinitions(
+                    storage,
+                    settled.edges,
+                    &settled.authored_redefinitions,
+                )?,
+            );
+            redefinitions
+        } else {
+            Vec::new()
+        };
         let expression_relationships = if has_expression_roots {
             crate::resolve::implied::synthesize_access_expression_result_relationships(
                 storage,
@@ -368,6 +415,7 @@ pub(crate) fn resolve_facts(
         let mut next_relationships = provisional_library_specializations.to_vec();
         next_relationships.extend(metadata_relationships.iter().copied());
         next_relationships.extend(expression_relationships.iter().copied());
+        next_relationships.extend(redefinition_relationships.iter().copied());
         next_relationships.sort_by_key(|relationship| {
             (
                 relationship.kind,
