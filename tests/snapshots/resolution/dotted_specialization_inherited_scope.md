@@ -51,7 +51,7 @@ package P {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 15 16) (end 15 61))
@@ -84,7 +84,7 @@ package P {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 15 16) (end 15 61))
