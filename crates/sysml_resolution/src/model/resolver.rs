@@ -3860,17 +3860,17 @@ mod tests {
     }
 
     #[test]
-    fn cyclic_specialization_yields_a_typed_non_converged_typing_outcome_not_a_loop() {
+    fn cyclic_specialization_settles_an_owned_typing_outcome_not_a_loop() {
         let fixture = cyclic_specialization_fixture();
         let (_, _, _, _, resolution) = resolve_fixture(&fixture);
-        // The import/typing fixed point above this family still converges; only the
-        // ancestor-closure-dependent FeatureTyping outcome for the cyclically-specialized owner
-        // is explicitly NonConverged, rather than the solver looping forever or silently guessing
-        // an inherited candidate through the self-referential closure.
+        // A Type on a specialization cycle still has a finite inherited scope: KerML 8.3.3.1.10
+        // `Type::inheritedMemberships(excluded)` leaves the Type itself out. So the FeatureTyping
+        // its member owns settles against that scope (here `X` is declared nowhere, so it is
+        // unresolved) instead of being published as non-converged or looping.
         assert_eq!(resolution.solver_status, SolverStatus::Converged);
         assert_eq!(
             resolution.outcome(AuthoredReferenceId(2)),
-            Some(ResolutionStatus::NonConverged)
+            Some(ResolutionStatus::Unresolved)
         );
     }
 
