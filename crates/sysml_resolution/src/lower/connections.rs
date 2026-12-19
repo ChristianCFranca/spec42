@@ -1140,12 +1140,90 @@ impl SemanticModelBuilder {
                 InterfaceUsageBodyElement::PortUsage(port_usage) => {
                     self.lower_port_usage(document, Some(declaration), port_usage)?;
                 }
-                InterfaceUsageBodyElement::RefRedef { .. } => self.push_unsupported(
+                InterfaceUsageBodyElement::RefRedef {
+                    target,
+                    value,
+                    body,
+                } => self.lower_ref_redefinition(
                     document,
-                    UnsupportedFamily::InterfaceDefinitionMember,
+                    declaration,
                     element.span,
-                ),
+                    *target,
+                    value,
+                    body,
+                )?,
             }
+        }
+        Ok(())
+    }
+
+    /// Lowers `ref :>> target = value { ... }` in an interface usage body: the anonymous
+    /// `ReferenceUsage` it declares (named by its redefined feature, KerML 7.3.4.5), its
+    /// `Redefinition` of `target`, its FeatureValue and its `UsageBody` members, the same shape
+    /// `lower_ref_decl` gives `ref :>> target = value;` elsewhere.
+    fn lower_ref_redefinition(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        span: sysml_v2_parser::Span,
+        target: sysml_v2_parser::ast::QualifiedReferenceId,
+        value: &Node<sysml_v2_parser::ast::Expression>,
+        body: &sysml_v2_parser::ast::RefBody,
+    ) -> Result<(), ConstructionError> {
+        let declaration = self.push_typed_declaration(
+            document,
+            Some(owner),
+            DeclarationKind::ReferenceUsage,
+            None,
+            span,
+            DeclarationFacts::none(),
+        )?;
+        self.push_membership(
+            declaration,
+            MembershipKind::Feature,
+            Visibility::Default,
+            span,
+        )?;
+        let target_span = self.documents[document.index()]
+            .parsed
+            .qualified_reference(target)
+            .ok_or(ConstructionError::InvalidParserReference)?
+            .metadata
+            .span;
+        self.push_reference(PendingReference {
+            source: declaration,
+            kind: ReferenceKind::Redefinition,
+            document,
+            local: target,
+            flags: RelationshipFlags::default(),
+            span: target_span,
+            import: None,
+        })?;
+        // The production spells `=` only, so the value is a binding FeatureValue; its operator
+        // span is not kept, so the value clause is the expression's own span.
+        let feature_value = Node::new(
+            value.span,
+            sysml_v2_parser::ast::FeatureValue {
+                kind: sysml_v2_parser::ast::FeatureValueKind::Bind,
+                is_default: false,
+                has_operator: true,
+                expression: value.clone(),
+                span: value.span,
+            },
+        );
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::ReferenceUsageMember,
+            Some(&feature_value),
+        )?;
+        for element in body.members() {
+            self.lower_part_usage_body_element(
+                document,
+                declaration,
+                UnsupportedFamily::ReferenceUsageMember,
+                element,
+            )?;
         }
         Ok(())
     }
