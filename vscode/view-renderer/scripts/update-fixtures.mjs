@@ -27,6 +27,12 @@ const FIXTURES = [
   ["general-packages", "vscode/view-renderer/test/models/general", "General::fleet"],
   ["solar-pump-station", "vscode/view-renderer/test/models/interconnection", "SolarPump::stationView"],
   ["states-washer-cycle", "vscode/view-renderer/test/models/states", "States::washerCycle"],
+  // Grid Views are tables, not drawings: their fixtures live apart from the drawn ones.
+  ["grid/kettle-needs", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::needsToRequirements"],
+  ["grid/kettle-design", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementsToDesign"],
+  ["grid/kettle-tests", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementsToTests"],
+  ["grid/kettle-refinement", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::functionsToUseCases"],
+  ["grid/kettle-table", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementTable"],
 ];
 
 const repositoryUri = pathToFileURL(root).href;
@@ -44,6 +50,8 @@ for (const [name, model, view] of FIXTURES) {
   const input = JSON.parse(normalize(json));
   // The digest commits to the machine's absolute paths; the renderer never reads it.
   input.product.modelDigest = "fixture";
-  writeFileSync(path.join(out, `${name}.view-input.json`), `${JSON.stringify(input, null, 1)}\n`);
+  const file = path.join(out, `${name}.view-input.json`);
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, `${JSON.stringify(input, null, 1)}\n`);
   console.log(`wrote ${name}`);
 }

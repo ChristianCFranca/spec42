@@ -1,0 +1,441 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/ModelingMetadata.sysml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     42,
+     19,
+     42,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     46,
+     21,
+     46,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     8,
+     73,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     9,
+     73,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     20,
+     73,
+     65
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     31,
+     73,
+     43
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     47,
+     73,
+     64
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     89,
+     13,
+     89,
+     32
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Design::BoilWater"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Design::Heat"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Trace::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Trace::::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::TraceViews::functionsToUseCases"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ModelingMetadata::Refinement"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 4,
+    "ownerQualifiedName": "KettleTrace::Trace",
+    "metaclass": "Dependency",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 2,
+    "ownerQualifiedName": "KettleTrace::Trace::",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "dependency",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 2
+   }
+  ],
+  "selectedView": {
+   "reference": 4,
+   "kind": "grid-view",
+   "name": "functionsToUseCases",
+   "source": 7
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "grid-view",
+   "exposedRoots": [
+    2,
+    3
+   ],
+   "nodes": [
+    {
+     "reference": 6,
+     "presentationKey": "p:7c9f8e64361af8d583a21b738dc0d3af849f07c30fd5d6dcec6669870aff3bfd",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 4,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:a6967d27e1123449384e852670d9d619a8604d8cff9c3a7a5fd039029639e721",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "refinement"
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:a0376b824bb2ce88942f42d465629bc85894095b823f1be2a971a5e3060eea52",
+     "metaclass": "ActionDefinition",
+     "notationRole": "definition",
+     "name": "Heat",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 0,
+     "presentationKey": "p:43955bf6ed0bd998340a4feb065feb547ceae381155bd01c6733886f55ed13af",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "BoilWater",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 10,
+     "source": 0,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 2
+     },
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 11,
+     "source": 0,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 12,
+     "source": 1,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 5
+     },
+     "provenance": "authored",
+     "navigation": 3
+    }
+   ],
+   "edges": [
+    {
+     "reference": 8,
+     "source": 2,
+     "target": 3,
+     "origin": 0,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 9,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 2
+    }
+   ],
+   "metadata": {
+    "layout": "relationship-matrix",
+    "rows": [
+     2
+    ],
+    "columns": [
+     3
+    ],
+    "cells": [
+     {
+      "row": 2,
+      "column": 3,
+      "edge": 0
+     }
+    ]
+   },
+   "scene": {
+    "kind": "grid"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "functionsToUseCases",
+   "shortName": null,
+   "qualifiedName": "KettleTrace::TraceViews::functionsToUseCases",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "range": [
+     89,
+     13,
+     89,
+     32
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GridView",
+    "shortName": "grv",
+    "qualifiedName": "StandardViewDefinitions::GridView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      102,
+      19,
+      102,
+      27
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Heat",
+      "shortName": null,
+      "qualifiedName": "KettleTrace::Design::Heat",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+       "range": [
+        42,
+        19,
+        42,
+        23
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "BoilWater",
+      "shortName": null,
+      "qualifiedName": "KettleTrace::Design::BoilWater",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+       "range": [
+        46,
+        21,
+        46,
+        30
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 2,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 2
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}
