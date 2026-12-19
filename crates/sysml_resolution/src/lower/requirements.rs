@@ -1005,6 +1005,11 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
+        // `requirement r :>> r { ... }` (SysML `FeatureSpecializationPart`): the redefinition a
+        // `satisfy` body uses to refine a requirement of the satisfied one.
+        if let Some(relationship) = &node.value.redefines {
+            self.lower_subsetting_relationship(document, declaration, relationship)?;
+        }
         self.lower_single_target_subsettings(
             document,
             declaration,

@@ -439,6 +439,9 @@ pub struct RequirementUsage {
     pub typing: Option<Node<crate::ast::TypingRelationship>>,
     pub multiplicity: Option<Node<Multiplicity>>,
     pub subsets: Option<Node<SubsettingRelationship>>,
+    /// Redefinition after `:>>` / `redefines` (`requirement r :>> r { ... }` in a `satisfy`
+    /// body, SysML `FeatureSpecializationPart`).
+    pub redefines: Option<Node<SubsettingRelationship>>,
     /// Reference subsetting after `::>` / `references` (validation `08`:
     /// `requirement references vehicleMass1 { … }`).
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
