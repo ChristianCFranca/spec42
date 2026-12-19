@@ -632,22 +632,31 @@
     "views": {
       "spec42": [
         {
+          "id": "spec42ForkHome",
+          "name": "Spec42 Fork",
+          "when": "!config.spec42.sidebar.showOriginal"
+        },
+        {
           "id": "spec42Help",
-          "name": "Help"
+          "name": "Help",
+          "when": "config.spec42.sidebar.showOriginal"
         },
         {
           "id": "spec42Examples",
-          "name": "Examples"
+          "name": "Examples",
+          "when": "config.spec42.sidebar.showOriginal"
         },
         {
           "id": "spec42Library",
           "name": "Library",
           "type": "webview",
-          "contextualTitle": "Spec42 Library"
+          "contextualTitle": "Spec42 Library",
+          "when": "config.spec42.sidebar.showOriginal"
         },
         {
           "id": "spec42Elan8Tools",
-          "name": "ModelApps"
+          "name": "ModelApps",
+          "when": "config.spec42.sidebar.showOriginal"
         }
       ],
       "sysmlInspectorContainer": [
@@ -773,6 +782,10 @@
     ],
     "viewsWelcome": [
       {
+        "view": "spec42ForkHome",
+        "contents": "This space is reserved for a future feature of the fork.\n\nExamples, libraries and help are still in the Command Palette, under Spec42. To show the original panels here again, turn on [spec42.sidebar.showOriginal](command:workbench.action.openSettings?%22spec42.sidebar.showOriginal%22)."
+      },
+      {
         "view": "spec42Library",
         "contents": "The SysML standard library and Elan8 domain libraries are bundled with the Spec42 language server.\\n\\n- Run [Manage Custom Libraries](command:sysml.library.managePaths)\\n- Run [Standard Library Information](command:sysml.library.showStdLibStatus)\\n- Run [Domain Libraries Information](command:sysml.library.showDomainLibrariesStatus)"
       }
@@ -832,6 +845,11 @@
           "type": "boolean",
           "default": false,
           "description": "Also show upstream Spec42's Views in the side bar and open them from Open Views and Show View. Off: the fork's Views are used."
+        },
+        "spec42.sidebar.showOriginal": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show upstream Spec42's Help, Examples, Library and ModelApps panels in the Spec42 side bar. Off: the side bar holds the fork's own space, reserved for a future feature."
         },
         "spec42.statusBar.enabled": {
           "type": "boolean",
@@ -908,7 +926,7 @@
     "build:pdf-preview": "node scripts/stage-pdf-preview.js",
     "compile": "npm run typecheck && tsc -p ./ && npm run build:extension && npm run build:diagram-webview && npm run build:fork-view-webview && npm run build:pdf-preview",
     "test:lm-cli-unit": "tsc -p ./ && node --test out/test/suite/spec42Cli.test.js",
-    "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/diagramViewerCore.test.js",
+    "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/diagramViewerCore.test.js out/test/suite/forkViewPicker.test.js",
     "test:doc42-unit": "tsc -p ./ && node --test out/test/suite/doc42Cli.test.js out/test/suite/elan8Token.test.js",
     "typecheck": "tsc -p ./ --noEmit",
     "watch": "tsc -watch -p ./",
