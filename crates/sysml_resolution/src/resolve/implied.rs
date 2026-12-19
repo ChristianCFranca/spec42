@@ -1898,7 +1898,7 @@ pub(crate) fn synthesize_transition_feature_specializations(
             continue;
         };
         implied.push(ImpliedRelationship {
-            kind: implied_library_specialization_kind(storage, feature, *library_anchor)?,
+            kind: transition_feature_specialization_kind(storage, feature, *library_anchor)?,
             source: feature,
             target: *library_anchor,
         });
@@ -1923,6 +1923,27 @@ pub(crate) fn synthesize_transition_feature_specializations(
         projections: projections.into_boxed_slice(),
         status,
     })
+}
+
+/// The relationship a transition feature has to its `TransitionAction` role.
+///
+/// SysML 8.4.14.3 (Transition Usages) maps a TransitionUsage onto `Actions::TransitionAction`:
+/// its trigger is `accepter`, its guard `guard` and its effect `effect`, each one *redefined* by
+/// the owned feature (`step efct redefines Actions::TransitionAction::effect`), not merely
+/// subsetted. Redefinition is what makes `t.effect` denote the transition's own effect action, with
+/// that action's members (`t.effect.sentMessage`), instead of the inherited library step. The
+/// abstract-syntax constraints (`checkAcceptActionUsageTriggerActionSpecialization` and kin) only
+/// require *some* specialization; the semantics clause pins it to Redefinition. A non-Feature
+/// source cannot redefine, so it keeps the KerML Table 10 specialization kind.
+fn transition_feature_specialization_kind(
+    storage: &SemanticModelStorage,
+    source: DeclarationId,
+    target: DeclarationId,
+) -> Result<ReferenceKind, ResolutionError> {
+    match implied_library_specialization_kind(storage, source, target)? {
+        ReferenceKind::Subsetting => Ok(ReferenceKind::Redefinition),
+        kind => Ok(kind),
+    }
 }
 
 /// Resolves all three fixed transition-feature anchors in one declaration pass. The corpus builds

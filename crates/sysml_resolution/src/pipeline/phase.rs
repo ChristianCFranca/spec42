@@ -157,9 +157,21 @@ pub(crate) fn resolve_facts(
         {
             relationships
                 .extend(synthesize_transition_payload_subsettings(storage)?.implied_relationships);
-            relationships.sort_by_key(|edge| (edge.kind, edge.source.0, edge.target.0));
-            relationships.dedup();
         }
+        // A transition's trigger, guard and effect redefine their `TransitionAction` roles (SysML
+        // 8.4.14.3). The edge is owned by lowering and library identity alone, and it names an
+        // anonymous effect `effect`, so `t.effect.sentMessage` must see it from the first pass.
+        if storage
+            .declaration_facts
+            .iter()
+            .any(|facts| facts.transition_feature_role.is_some())
+        {
+            relationships.extend(
+                synthesize_transition_feature_specializations(storage)?.implied_relationships,
+            );
+        }
+        relationships.sort_by_key(|edge| (edge.kind, edge.source.0, edge.target.0));
+        relationships.dedup();
         relationships.into_boxed_slice()
     };
     let shadowed_library_roots = crate::resolve::library_seed::shadowed_library_roots(storage);

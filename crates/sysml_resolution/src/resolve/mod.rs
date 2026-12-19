@@ -296,6 +296,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             membership_records,
             references,
             &outcomes,
+            provisional_relationships,
         )?
     };
     let mut direct_names = build_direct_name_index(
@@ -1321,6 +1322,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     membership_records,
                     references,
                     &outcomes,
+                    provisional_relationships,
                 )?;
                 if next_effective_names == effective_names {
                     relationships_converged = true;
@@ -1688,6 +1690,7 @@ fn derive_effective_names<R: ResolutionReferenceFact>(
     membership_records: &[MembershipRecord],
     references: &[R],
     outcomes: &[ResolutionStatus],
+    implied: &[ImpliedRelationship],
 ) -> Result<Vec<EffectiveNameFacts>, ResolutionError> {
     if outcomes.len() != references.len()
         || declaration_facts.is_some_and(|facts| facts.len() != declarations.len())
@@ -1710,6 +1713,31 @@ fn derive_effective_names<R: ResolutionReferenceFact>(
     let mut performed_action = vec![None; declarations.len()];
     let mut variant_reference = vec![None; declarations.len()];
     let variant_members = variant_reference_members(declarations, membership_records)?;
+    // The implied Redefinitions that name their source: a transition's trigger, guard and effect
+    // redefine their `TransitionAction` roles (SysML 8.4.14.3), so an anonymous `do send ...` is
+    // named `effect`. KerML `effectiveName()` reads the first owned Redefinition, implied ones
+    // included; an authored Redefinition, when present, comes first and wins. Other provisional
+    // Redefinitions (positional parameters, feature-chain expression results) are settled by
+    // their own syntheses and do not name their sources here.
+    let mut implied_naming = vec![None; declarations.len()];
+    for relationship in implied {
+        if relationship.kind != ReferenceKind::Redefinition
+            || !declaration_facts
+                .and_then(|facts| facts.get(relationship.source.index()))
+                .is_some_and(|facts| facts.transition_feature_role.is_some())
+            || !declarations
+                .get(relationship.target.index())
+                .is_some_and(|target| is_feature_declaration(target.kind))
+        {
+            continue;
+        }
+        let slot = implied_naming
+            .get_mut(relationship.source.index())
+            .ok_or(ResolutionError::InvalidStorage)?;
+        if slot.is_none() {
+            *slot = Some(relationship.target);
+        }
+    }
     for (reference_index, reference) in references.iter().enumerate() {
         let source = reference.source().index();
         let slot = match reference.kind() {
@@ -1795,6 +1823,16 @@ fn derive_effective_names<R: ResolutionReferenceFact>(
             };
         provenance[index] = naming_provenance;
         let Some(reference_index) = naming_reference else {
+            if let Some(target) = implied_naming[index] {
+                // An implied first Redefinition names the feature exactly as an authored one does
+                // (KerML 8.3.3.3.4); its target is a settled declaration, not a reference outcome.
+                dependency[index] = Some(target.index());
+                dependants
+                    .get_mut(target.index())
+                    .ok_or(ResolutionError::InvalidStorage)?
+                    .push(index);
+                continue;
+            }
             settled[index] = true;
             queue.push_back(index);
             continue;
