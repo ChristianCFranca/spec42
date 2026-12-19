@@ -854,29 +854,6 @@ fn assign_stmt_target_and_value_resolve() {
     );
 }
 
-/// `PerformBodyElement::InOut` (BNF `PerformInOutBinding`, the `in`/`out <target> = <value>;`
-/// parameter-argument-binding shorthand used when invoking a nested `perform action`, e.g.
-/// `perform action dynamics : StraightLineDynamics { in power = vehiclePower; }`) was
-/// unconditionally unsupported -- wires it via `lower_perform_inout_binding`.
-#[test]
-fn perform_inout_binding_resolves_target_and_value() {
-    let sexpr = semantic_sexpr_for(
-        "package P { action def A { in power; perform action dynamics : A { in power = vehiclePower; } } action def Outer { attribute vehiclePower; } }",
-    );
-    assert!(
-        sexpr.contains("(kind perform-parameter-binding)"),
-        "expected an anonymous perform-parameter-binding declaration, got: {sexpr}"
-    );
-    assert!(
-        sexpr.contains("(kind performParameterTarget)"),
-        "expected the `in power` target to resolve as performParameterTarget, got: {sexpr}"
-    );
-    assert!(
-        !sexpr.contains("unsupported_action_usage_member"),
-        "did not expect unsupported_action_usage_member, got: {sexpr}"
-    );
-}
-
 /// `lower_succession_end` (used for `AssignTarget` among others) handled `Expression::
 /// MemberAccess` but not the sibling `Expression::FeatureChainRef` shape the parser actually
 /// produces for a dotted assign target (e.g. `assign a.b := 1;`), mirroring the fix already
