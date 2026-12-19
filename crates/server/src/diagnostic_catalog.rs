@@ -871,8 +871,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "connection_context_invalid",
         severity: "warning",
-        meaning: "Connection endpoints are not connectable in the containing structural context.",
-        typical_fix: "Connect compatible port or structural features within the same context.",
+        meaning: "Modeling guidance: a connection without ports has an end that is not an occurrence (for example an attribute). SysML connections link occurrences: parts, items, actions, states, constraints and requirements all qualify.",
+        typical_fix: "Connect ports, or occurrence usages such as parts, items or actions.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {

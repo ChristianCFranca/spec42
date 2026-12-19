@@ -748,9 +748,9 @@ semantic_diagnostic_codes! {
         "The flow's payload type is unrelated to the type of the item at this end.";
     }
     Validation {
-    /// Connected elements are neither ports nor a pair of structural parts.
+    /// Connected elements are neither ports nor occurrences.
     ConnectionContextInvalid => "connection_context_invalid",
-        "Connected elements must be ports, or a pair of structural parts.";
+        "Connected elements must be ports, or occurrences such as parts, items and actions.";
     /// An interface end declares no port type.
     InterfaceEndInvalid => "interface_end_invalid",
         "An interface end must declare a port type.";
