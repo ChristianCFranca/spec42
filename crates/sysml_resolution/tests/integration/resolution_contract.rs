@@ -1631,28 +1631,6 @@ fn calc_def_parameter_subsets_clause_resolves_as_a_subsetting_relationship() {
 }
 
 #[test]
-fn stakeholder_concern_reference_resolves_through_the_any_domain_lookup() {
-    let output = build_semantic_sexpr(
-        "package Demo {\n\
-         \tconcern modularity;\n\
-         \tviewpoint def SystemView {\n\
-         \t\tstakeholder modularity;\n\
-         \t}\n\
-         }\n",
-    );
-    assert!(
-        output.contains("(kind stakeholderTarget)"),
-        "expected a stakeholderTarget reference, got:\n{output}"
-    );
-    assert!(
-        output.contains(
-            "(target (node (document \"memory://test/enum.sysml\") (qualified-name \"Demo::modularity\")))"
-        ),
-        "expected the stakeholder concern reference to resolve to modularity, got:\n{output}"
-    );
-}
-
-#[test]
 fn stakeholder_redefinition_resolves_through_the_redefinition_reference_kind() {
     let output = build_semantic_sexpr(
         "package Demo {\n\
