@@ -7,7 +7,6 @@
 // webview lays the view out and paints it, so the host stays free while ELK runs.
 import * as vscode from "vscode";
 import type { LspClientHandles } from "../activation/lspClient";
-import { ANALYSIS_STATUS_CHANGED_METHOD } from "../generated/editor-status";
 import {
   DIAGRAM_PRESENTATION_METHOD,
   type DiagramPresentationParams,
@@ -19,7 +18,15 @@ import type { DiagramProduct } from "../generated/diagram-product/DiagramProduct
 import type { ViewSpecificationParams } from "../generated/view-specification/ViewSpecificationParams";
 import type { ViewSpecificationResult } from "../generated/view-specification/ViewSpecificationResult";
 import { VIEW_SPECIFICATION_METHOD } from "../generated/view-specification/schemaVersion";
-import type { ForkViewHostMessage, ForkViewOption, ForkViewOrientation, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
+import { ViewFollower } from "./forkViewFollow";
+import type {
+  ForkViewCatalog,
+  ForkViewHostMessage,
+  ForkViewOption,
+  ForkViewOrientation,
+  ForkViewThemePreference,
+  ForkViewWebviewMessage,
+} from "./forkViewProtocol";
 
 const PANEL_TYPE = "spec42.forkView";
 /** The fork's "Views" entry in the Spec42 side bar (package.json `views`). */
@@ -31,6 +38,13 @@ const THEME_KEY = "theme";
 const SHOW_ORIGINAL_KEY = "showOriginal";
 /** Workspace state: the reading direction chosen for each view, by `viewKey`. */
 const ORIENTATION_STATE = "spec42.forkView.orientation";
+/** Workspace state: the views the reader pinned and those opened last, by `viewKey`. */
+const PINNED_STATE = "spec42.forkView.pinned";
+const RECENT_STATE = "spec42.forkView.recent";
+/** Recently opened views kept: the open one and the five before it. */
+const RECENT_VIEWS = 6;
+/** Workspace state: whether the picker follows the editor's cursor. */
+const FOLLOW_STATE = "spec42.forkView.follow";
 /** Refreshes a requested view may wait to be listed, as after Create View declared it. */
 const PENDING_VIEW_REFRESHES = 4;
 const MODEL_GLOB = "**/*.{sysml,kerml}";
@@ -40,8 +54,7 @@ function isModelDocument(document: vscode.TextDocument | undefined): document is
 }
 
 function optionOf(view: DiagramViewChoice): ForkViewOption {
-  const kind = view.kind.replace(/-/g, " ");
-  return { handle: view.handle, label: view.name, group: view.namespace ? `${view.namespace} · ${kind}` : kind };
+  return { handle: view.handle, key: viewKey(view), name: view.name, kind: view.kind, namespaces: view.namespaces };
 }
 
 /** Where a product node is declared, for navigation; `undefined` when the product names no source. */
@@ -90,6 +103,7 @@ class ForkViewHost implements vscode.Disposable {
   private ready = false;
   private pendingView: { qualifiedName: string; refreshes: number } | undefined;
   private disposed = false;
+  private readonly follower: ViewFollower;
 
   constructor(
     private readonly surface: ForkViewSurface,
@@ -99,13 +113,19 @@ class ForkViewHost implements vscode.Disposable {
     private readonly onDispose: () => void,
   ) {
     surface.webview.html = this.html();
+    this.follower = new ViewFollower(handles, (follow) => this.post({ type: "follow", follow }));
     this.disposables.push(
+      this.follower,
       surface.onDidDispose(() => this.dispose()),
       surface.onDidChangeVisibility(() => {
         if (surface.visible && this.stale) this.scheduleRefresh();
       }),
       surface.webview.onDidReceiveMessage((message: ForkViewWebviewMessage) => void this.receive(message)),
-      handles.client.onNotification(ANALYSIS_STATUS_CHANGED_METHOD, () => this.scheduleRefresh()),
+      handles.onAnalysisStatusChanged(() => this.scheduleRefresh()),
+      // A file added, removed or renamed outside an editor changes the catalog too.
+      vscode.workspace.onDidCreateFiles(() => this.scheduleRefresh()),
+      vscode.workspace.onDidDeleteFiles(() => this.scheduleRefresh()),
+      vscode.workspace.onDidRenameFiles(() => this.scheduleRefresh()),
       vscode.workspace.onDidChangeConfiguration((event) => {
         if (event.affectsConfiguration(`${THEME_SECTION}.${THEME_KEY}`)) this.post({ type: "theme", theme: themePreference() });
       }),
@@ -144,6 +164,7 @@ class ForkViewHost implements vscode.Disposable {
     switch (message.type) {
       case "ready":
         this.ready = true;
+        this.follower.setEnabled(this.state.get<boolean>(FOLLOW_STATE, false));
         return this.refresh();
       case "select": {
         const view = this.views.find((candidate) => candidate.handle === message.handle);
@@ -156,6 +177,8 @@ class ForkViewHost implements vscode.Disposable {
         return this.navigate(message.node);
       case "export":
         return this.exportSvg(message.svg, message.name);
+      case "exportFile":
+        return this.saveFile(message.content, message.name, message.format);
       case "setOrientation": {
         const view = this.views.find((candidate) => candidate.handle === message.handle);
         if (!view) return;
@@ -163,6 +186,15 @@ class ForkViewHost implements vscode.Disposable {
         await this.state.update(ORIENTATION_STATE, chosen);
         return;
       }
+      case "pin": {
+        const pinned = this.state.get<string[]>(PINNED_STATE, []).filter((key) => key !== message.key);
+        await this.state.update(PINNED_STATE, message.pinned ? [...pinned, message.key] : pinned);
+        return this.post({ type: "catalog", catalog: this.catalog() });
+      }
+      case "setFollow":
+        await this.state.update(FOLLOW_STATE, message.enabled);
+        this.follower.setEnabled(message.enabled);
+        return;
       case "setTheme":
         await vscode.workspace.getConfiguration(THEME_SECTION).update(THEME_KEY, message.theme, vscode.ConfigurationTarget.Global);
         return;
@@ -170,6 +202,22 @@ class ForkViewHost implements vscode.Disposable {
         void vscode.window.showErrorMessage(`Spec42 view: ${message.text}`);
         return;
     }
+  }
+
+  private catalog(): ForkViewCatalog {
+    return {
+      views: this.views.map(optionOf),
+      pinned: this.state.get<string[]>(PINNED_STATE, []),
+      recent: this.state.get<string[]>(RECENT_STATE, []),
+    };
+  }
+
+  /** The view just drawn goes first among the recent ones. */
+  private async remember(view: DiagramViewChoice): Promise<void> {
+    const key = viewKey(view);
+    const recent = this.state.get<string[]>(RECENT_STATE, []);
+    if (recent[0] === key) return;
+    await this.state.update(RECENT_STATE, [key, ...recent.filter((candidate) => candidate !== key)].slice(0, RECENT_VIEWS));
   }
 
   private async anchorUri(): Promise<string | undefined> {
@@ -250,9 +298,12 @@ class ForkViewHost implements vscode.Disposable {
           this.selection = result.selection;
           this.product = product;
           this.surface.setViewName(selected.name);
+          this.follower.update(projectUri, result.modelDigest, result.views);
+          await this.remember(selected);
+          if (!current()) return;
           return this.post({
             type: "render",
-            views: result.views.map(optionOf),
+            catalog: this.catalog(),
             selectedHandle: result.selectedHandle,
             input: { product, specification: specification.specification, specificationError: specification.error },
             orientation: this.state.get<Record<string, ForkViewOrientation>>(ORIENTATION_STATE, {})[viewKey(selected)] ?? null,
@@ -273,14 +324,18 @@ class ForkViewHost implements vscode.Disposable {
     await vscode.window.showTextDocument(document, { viewColumn: vscode.ViewColumn.One, selection: range, preserveFocus: false });
   }
 
-  private async exportSvg(svg: string, name: string): Promise<void> {
+  private exportSvg(svg: string, name: string): Promise<void> {
+    return this.saveFile(svg, name, "svg");
+  }
+
+  private async saveFile(content: string, name: string, format: "csv" | "svg"): Promise<void> {
     const folder = vscode.workspace.workspaceFolders?.[0]?.uri;
     const file = await vscode.window.showSaveDialog({
-      defaultUri: folder ? vscode.Uri.joinPath(folder, `${name}.svg`) : undefined,
-      filters: { SVG: ["svg"] },
+      defaultUri: folder ? vscode.Uri.joinPath(folder, `${name}.${format}`) : undefined,
+      filters: format === "csv" ? { CSV: ["csv"] } : { SVG: ["svg"] },
     });
     if (!file) return;
-    await vscode.workspace.fs.writeFile(file, new TextEncoder().encode(svg));
+    await vscode.workspace.fs.writeFile(file, new TextEncoder().encode(content));
     void vscode.window.showInformationMessage(`Saved ${vscode.workspace.asRelativePath(file)}.`);
   }
 
@@ -306,16 +361,24 @@ class ForkViewHost implements vscode.Disposable {
 <title>View</title></head>
 <body data-fonts="${fonts}" data-theme-preference="${themePreference()}">
 <header class="fv-toolbar">
-  <select id="fv-views" aria-label="View"></select>
+  <button id="fv-picker" class="fv-picker" title="Go to view (/)" aria-haspopup="dialog" aria-expanded="false"></button>
+  <button id="fv-follow" class="fv-icon" aria-pressed="false"></button>
   <span class="fv-spacer"></span>
   <button id="fv-fit" title="Fit the view to the window">Fit</button>
   <button id="fv-actual" title="Actual size">1:1</button>
   <button id="fv-orientation" class="fv-icon" title="Switch layout direction" aria-label="Switch layout direction"></button>
   <button id="fv-theme" class="fv-icon" title="Switch theme" aria-label="Switch theme"></button>
+  <button id="fv-csv" title="Export the table as CSV" hidden>CSV</button>
   <button id="fv-export" title="Export SVG with embedded fonts">SVG</button>
 </header>
 <div id="fv-status" class="fv-status" role="status"></div>
 <main id="fv-canvas" class="fv-canvas" tabindex="0"><div id="fv-stage" class="fv-stage"></div></main>
+<main id="fv-grid" hidden></main>
+<div id="fv-popover" class="fv-popover" role="dialog" aria-label="Go to view" hidden>
+  <input id="fv-search" class="fv-search" type="search" placeholder="Search views by name, package or kind" aria-controls="fv-list" autocomplete="off" spellcheck="false">
+  <div id="fv-follow-note" class="fv-note" hidden></div>
+  <div id="fv-list" class="fv-list" role="listbox" aria-label="Views"></div>
+</div>
 <script nonce="${nonce}" src="${script}"></script></body></html>`;
   }
 }

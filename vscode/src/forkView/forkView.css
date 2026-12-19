@@ -6,13 +6,61 @@ body[data-drawing-theme="light"] { --fv-dot: rgba(28, 35, 48, 0.16); --fv-highli
 body[data-drawing-theme="dark"] { --fv-dot: rgba(231, 235, 241, 0.12); --fv-highlight: #58a6ff; --fv-highlight-fill: rgba(88, 166, 255, 0.08); }
 
 .fv-toolbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px 8px; }
-.fv-toolbar select { flex: 1 1 10em; min-width: 8em; max-width: 28em; background: var(--vscode-dropdown-background); color: var(--vscode-dropdown-foreground); border: 1px solid var(--vscode-dropdown-border, transparent); padding: 2px 4px; }
 .fv-toolbar button { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border: none; border-radius: 2px; padding: 3px 9px; cursor: pointer; line-height: 16px; }
 .fv-toolbar button:disabled { opacity: 0.5; cursor: default; }
 .fv-toolbar button:hover { background: var(--vscode-button-secondaryHoverBackground); }
 .fv-toolbar button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 1px; }
 .fv-toolbar button.fv-icon { display: inline-flex; align-items: center; justify-content: center; padding: 3px 6px; }
 .fv-spacer { flex: 0 0 0; }
+.fv-toolbar button.fv-icon.fv-on { background: var(--vscode-button-background, #0e639c); color: var(--vscode-button-foreground, #fff); }
+
+/* The view picker: a button naming the open view, and a search popover over the canvas. */
+body { position: relative; }
+.fv-toolbar button.fv-picker {
+  flex: 1 1 10em; min-width: 8em; max-width: 28em; display: inline-flex; align-items: center; gap: 6px; padding: 2px 6px;
+  background: var(--vscode-dropdown-background); color: var(--vscode-dropdown-foreground); border: 1px solid var(--vscode-dropdown-border, transparent); text-align: left;
+}
+.fv-toolbar button.fv-picker:hover { background: var(--vscode-dropdown-background); border-color: var(--vscode-focusBorder); }
+.fv-picker-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fv-picker-chevron, .fv-kind, .fv-chevron { display: inline-flex; flex: none; opacity: 0.85; }
+.fv-badge { flex: none; min-width: 16px; padding: 0 5px; border-radius: 8px; font-size: 11px; line-height: 16px; text-align: center; background: var(--vscode-badge-background); color: var(--vscode-badge-foreground); }
+.fv-popover {
+  position: absolute; z-index: 10; top: 38px; left: 8px; width: min(440px, calc(100% - 16px)); max-height: min(70vh, 560px);
+  display: flex; flex-direction: column; box-sizing: border-box; padding: 6px;
+  background: var(--vscode-quickInput-background, var(--vscode-editorWidget-background, var(--vscode-sideBar-background, #252526)));
+  color: var(--vscode-quickInput-foreground, var(--vscode-foreground));
+  border: 1px solid var(--vscode-widget-border, var(--vscode-panel-border, transparent)); border-radius: 6px; box-shadow: 0 4px 16px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.36));
+}
+/* Author display rules (flex) would otherwise override the hidden attribute. */
+.fv-popover[hidden], .fv-note[hidden], .fv-status[hidden] { display: none; }
+.fv-search {
+  box-sizing: border-box; width: 100%; padding: 4px 6px; font: inherit;
+  background: var(--vscode-input-background); color: var(--vscode-input-foreground); border: 1px solid var(--vscode-input-border, transparent); border-radius: 2px; outline: none;
+}
+.fv-search:focus { border-color: var(--vscode-focusBorder); }
+.fv-note { display: flex; gap: 6px; align-items: center; padding: 6px 4px 2px; color: var(--vscode-descriptionForeground); }
+.fv-note strong { color: var(--vscode-foreground); }
+.fv-list { overflow-y: auto; margin-top: 4px; min-height: 0; }
+.fv-heading { padding: 8px 6px 3px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--vscode-descriptionForeground); }
+.fv-empty { padding: 10px 6px; color: var(--vscode-descriptionForeground); }
+.fv-row { display: flex; align-items: center; gap: 6px; min-height: 22px; padding-right: 4px; border-radius: 3px; cursor: pointer; white-space: nowrap; }
+.fv-row.fv-active { background: var(--vscode-quickInputList-focusBackground, var(--vscode-list-activeSelectionBackground, rgba(4, 57, 94, 0.9))); color: var(--vscode-quickInputList-focusForeground, var(--vscode-list-activeSelectionForeground, inherit)); }
+.fv-row.fv-current .fv-label { font-weight: 600; }
+.fv-row.fv-current::after { content: ""; flex: none; width: 6px; height: 6px; margin-left: 2px; border-radius: 50%; background: var(--vscode-focusBorder, #007fd4); order: 9; }
+.fv-label { overflow: hidden; text-overflow: ellipsis; }
+.fv-label mark { background: none; color: var(--vscode-list-highlightForeground, #2aaaff); font-weight: 600; }
+.fv-context { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 0.92em; color: var(--vscode-descriptionForeground); }
+.fv-row.fv-active .fv-context { color: inherit; opacity: 0.8; }
+.fv-group .fv-label { flex: 1; font-weight: 600; }
+.fv-count { flex: none; font-size: 11px; color: var(--vscode-descriptionForeground); }
+.fv-row.fv-active .fv-count { color: inherit; }
+.fv-view .fv-label { flex: none; max-width: 70%; }
+.fv-view:not(:has(.fv-context)) .fv-label { flex: 1; max-width: none; }
+.fv-toolbar button.fv-star, .fv-star {
+  flex: none; display: inline-flex; margin-left: auto; padding: 1px; border: none; border-radius: 2px; background: none; color: inherit; cursor: pointer; visibility: hidden; order: 10;
+}
+.fv-row:hover .fv-star, .fv-row.fv-active .fv-star, .fv-star.fv-pinned { visibility: visible; }
+.fv-star.fv-pinned { color: var(--vscode-charts-yellow, #e2b93d); }
 .fv-status { padding: 2px 10px 6px; color: var(--vscode-descriptionForeground); }
 .fv-status.fv-busy::before { content: "⟳ "; }
 

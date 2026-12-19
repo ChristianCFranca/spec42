@@ -1,0 +1,1616 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/ModelingMetadata.sysml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     20,
+     12,
+     20,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     31,
+     21,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     31,
+     24,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     31,
+     27,
+     46
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     31,
+     30,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     35,
+     12,
+     35,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     36,
+     17,
+     36,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     17,
+     37,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     17,
+     38,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     39,
+     17,
+     39,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     13,
+     41,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     22,
+     41,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     19,
+     42,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     43,
+     19,
+     43,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     15,
+     44,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     22,
+     44,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     15,
+     45,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     27,
+     45,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     46,
+     21,
+     46,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     69,
+     8,
+     69,
+     73
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     69,
+     16,
+     69,
+     47
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     69,
+     51,
+     69,
+     72
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     70,
+     8,
+     70,
+     77
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     70,
+     16,
+     70,
+     47
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     70,
+     51,
+     70,
+     76
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     71,
+     8,
+     71,
+     76
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     71,
+     16,
+     71,
+     51
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     71,
+     55,
+     71,
+     75
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     72,
+     8,
+     72,
+     55
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     72,
+     17,
+     72,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     72,
+     33,
+     72,
+     54
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     8,
+     73,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     9,
+     73,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     20,
+     73,
+     65
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     31,
+     73,
+     43
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     47,
+     73,
+     64
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     81,
+     13,
+     81,
+     33
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Design"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Design::BoilWater"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Design::Heat"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Design::Kettle"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Design::Kettle::heater"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Design::Kettle::shell"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Design::Kettle::thermostat"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Design::SwitchOff"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Design::heat"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Design::kettle"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Design::switchOff"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements::autoShutOff"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements::heaterPower"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements::noiseLimit"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements::wallTemperature"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Trace::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Trace::::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::TraceViews::requirementsToDesign"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ModelingMetadata::Refinement"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 28,
+    "ownerQualifiedName": "KettleTrace::Trace",
+    "metaclass": "AllocationUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 33,
+    "ownerQualifiedName": "KettleTrace::Trace",
+    "metaclass": "Dependency",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 19,
+    "ownerQualifiedName": "KettleTrace::Trace",
+    "metaclass": "SatisfyRequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 22,
+    "ownerQualifiedName": "KettleTrace::Trace",
+    "metaclass": "SatisfyRequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 25,
+    "ownerQualifiedName": "KettleTrace::Trace",
+    "metaclass": "SatisfyRequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 31,
+    "ownerQualifiedName": "KettleTrace::Trace::",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "dependency",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "satisfy",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "satisfy",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "satisfy",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "allocate",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 30
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "containment",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "containment",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "containment",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "typing",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "typing",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "typing",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "typing",
+    "ordinal": 34
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "allocateSource",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "allocateTarget",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "containment",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "satisfySource",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "satisfySource",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "satisfySource",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "satisfyTarget",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "satisfyTarget",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "satisfyTarget",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 17
+   }
+  ],
+  "selectedView": {
+   "reference": 18,
+   "kind": "grid-view",
+   "name": "requirementsToDesign",
+   "source": 36
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "grid-view",
+   "exposedRoots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    11,
+    12,
+    13,
+    14,
+    15,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "nodes": [
+    {
+     "reference": 11,
+     "presentationKey": "p:1b58aa9da25b778bc7477ebd95390c4a724e7bc001de4a997313425bfdd74253",
+     "metaclass": "Package",
+     "notationRole": "namespace",
+     "name": "SystemRequirements",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:8e9982fb49e950387d119604124a2380228e22115798cef79628dc55eda4a4e9",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "noiseLimit",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-04",
+     "documentation": [
+      "The kettle shall emit less than 55 dB while heating."
+     ]
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:126cc5ef01729a361fe648f11723ca4e8146431cc48f8e78d50399ec75ff0076",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "autoShutOff",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-02",
+     "documentation": [
+      "The kettle shall switch off within 5 s of boiling."
+     ]
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:5d6fa8765c2923c4347ba20eca0871169be16c409b93c54338da043d7c1e8779",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "heaterPower",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-01",
+     "documentation": [
+      "The heater shall deliver at least 2 kW."
+     ]
+    },
+    {
+     "reference": 15,
+     "presentationKey": "p:3f4ea44df76a2d750bcc69fcbaa97b53c0a51272c8efc23353bace72d5ce15c0",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "wallTemperature",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-03",
+     "documentation": [
+      "The outer wall shall stay below 45 °C."
+     ]
+    },
+    {
+     "reference": 21,
+     "presentationKey": "p:7c9f8e64361af8d583a21b738dc0d3af849f07c30fd5d6dcec6669870aff3bfd",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 33,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 25,
+     "presentationKey": "p:a6967d27e1123449384e852670d9d619a8604d8cff9c3a7a5fd039029639e721",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 5,
+     "source": 31,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "refinement"
+    },
+    {
+     "reference": 22,
+     "presentationKey": "p:6536f55c27adacf200422a3c780689fde81346036d34a4a16635008ef1aa0a59",
+     "metaclass": "SatisfyRequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 19,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 23,
+     "presentationKey": "p:3f2b84cadb32c3b94fd9ea6792c943dbd14f1f879e0c92705a6aab414619cf5e",
+     "metaclass": "SatisfyRequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 22,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 24,
+     "presentationKey": "p:e03ba6319b433edd6b7009676d8e070234b22537fef0f5c8bbd488e9982efd29",
+     "metaclass": "SatisfyRequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 25,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 20,
+     "presentationKey": "p:2ca48a2a10aa139925d6f16352d33b8e0b167ddfadbfd9708077ed649a8639af",
+     "metaclass": "AllocationUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 28,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 0,
+     "presentationKey": "p:c5b704a7449c755c71f18c3e0d5ccc45263f66f87cfff1af5ca214f432112d69",
+     "metaclass": "Package",
+     "notationRole": "namespace",
+     "name": "Design",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:a0376b824bb2ce88942f42d465629bc85894095b823f1be2a971a5e3060eea52",
+     "metaclass": "ActionDefinition",
+     "notationRole": "definition",
+     "name": "Heat",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 12,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:da4cea66343c275d513d7d390f30e01dae24698a207ef1fba14b36017b7a60db",
+     "metaclass": "ActionDefinition",
+     "notationRole": "definition",
+     "name": "SwitchOff",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 13,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:43955bf6ed0bd998340a4feb065feb547ceae381155bd01c6733886f55ed13af",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "BoilWater",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 18,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:27fe19e49a742432596798eec5f5ab15758e6e6242d1c838817747a314511df4",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "kettle",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 3,
+        "label": "Kettle"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 10,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "inherited",
+       "members": [
+        16,
+        17,
+        18
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:44cb201f51e5ef8e5ed4e3c1e028e3af6e22b432e20c09e1a57bb725b9670f65",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "thermostat",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 15,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:61b14b830e236e5ae8d74c9a955a85809c7c222c64855b76b61b525b0eafd0d5",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "shell",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 15,
+     "source": 9,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:bdaa689ee3ad00cdc295d76b0cccd86f9e881dbaa9d03c80d2fe4883035bb101",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "heater",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 15,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:98cec996804ae6b016066b6f1c086171ff07770a6e338c1d868927d9c9cc4c4f",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "heat",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 2,
+        "label": "Heat"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 14,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:727c89f86aa25846a7885b7ca7f2605130cf2d45958466f3f3882125a0940439",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "switchOff",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 7,
+        "label": "SwitchOff"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 16,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:1a9af0ce3a664ae832a490cfbeeeb44613d153c16a30307f16b156a17723f583",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "Kettle",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:d3756ed42d00f52eaaf4ace20eb084b2aab0e794f41a4cea92d24de1cb099ec4",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "thermostat",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:aaf91c961a4c7de0135ece66fb3c82d05953d88a7e7893b54e24bc469ac83ab9",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "shell",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 9,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:381344b89384892a430c745fd5055bfa7a71132190fb88c6aab18672968e004c",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "heater",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 45,
+     "source": 7,
+     "kind": "satisfySource",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 48,
+     "source": 7,
+     "kind": "satisfyTarget",
+     "target": {
+      "status": "resolved",
+      "node": 24
+     },
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 46,
+     "source": 8,
+     "kind": "satisfySource",
+     "target": {
+      "status": "resolved",
+      "node": 2
+     },
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 49,
+     "source": 8,
+     "kind": "satisfyTarget",
+     "target": {
+      "status": "resolved",
+      "node": 22
+     },
+     "provenance": "authored",
+     "navigation": 24
+    },
+    {
+     "reference": 47,
+     "source": 9,
+     "kind": "satisfySource",
+     "target": {
+      "status": "resolved",
+      "node": 4
+     },
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 50,
+     "source": 9,
+     "kind": "satisfyTarget",
+     "target": {
+      "status": "resolved",
+      "node": 23
+     },
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 40,
+     "source": 10,
+     "kind": "allocateSource",
+     "target": {
+      "status": "resolved",
+      "node": 19
+     },
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 41,
+     "source": 10,
+     "kind": "allocateTarget",
+     "target": {
+      "status": "resolved",
+      "node": 24
+     },
+     "provenance": "authored",
+     "navigation": 30
+    },
+    {
+     "reference": 43,
+     "source": 5,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 12
+     },
+     "provenance": "authored",
+     "navigation": 34
+    },
+    {
+     "reference": 44,
+     "source": 5,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 14
+     },
+     "provenance": "authored",
+     "navigation": 35
+    },
+    {
+     "reference": 51,
+     "source": 6,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 19
+     },
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 37,
+     "source": 15,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 21
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 32,
+     "source": 19,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 12
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 39,
+     "source": 20,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 13
+     },
+     "provenance": "authored",
+     "navigation": 17
+    }
+   ],
+   "edges": [
+    {
+     "reference": 27,
+     "source": 18,
+     "target": 3,
+     "origin": 7,
+     "kind": "satisfy",
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 29,
+     "source": 16,
+     "target": 2,
+     "origin": 8,
+     "kind": "satisfy",
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 28,
+     "source": 17,
+     "target": 4,
+     "origin": 9,
+     "kind": "satisfy",
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 30,
+     "source": 19,
+     "target": 24,
+     "origin": 10,
+     "kind": "allocate",
+     "provenance": "implied",
+     "navigation": 29
+    },
+    {
+     "reference": 26,
+     "source": 12,
+     "target": 14,
+     "origin": 5,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 34
+    },
+    {
+     "reference": 42,
+     "source": 5,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 31
+    },
+    {
+     "reference": 36,
+     "source": 15,
+     "target": 21,
+     "origin": 15,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 33,
+     "source": 15,
+     "target": 17,
+     "origin": 17,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 9
+    },
+    {
+     "reference": 34,
+     "source": 15,
+     "target": 18,
+     "origin": 18,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 7
+    },
+    {
+     "reference": 35,
+     "source": 15,
+     "target": 16,
+     "origin": 16,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 8
+    },
+    {
+     "reference": 31,
+     "source": 19,
+     "target": 12,
+     "origin": 19,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 38,
+     "source": 20,
+     "target": 13,
+     "origin": 20,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 17
+    }
+   ],
+   "metadata": {
+    "layout": "relationship-matrix",
+    "rows": [
+     3,
+     2,
+     4,
+     1
+    ],
+    "columns": [
+     21,
+     15,
+     16,
+     17,
+     18,
+     12,
+     13,
+     19,
+     20,
+     14
+    ],
+    "cells": [
+     {
+      "row": 3,
+      "column": 18,
+      "edge": 0
+     },
+     {
+      "row": 2,
+      "column": 16,
+      "edge": 1
+     },
+     {
+      "row": 4,
+      "column": 17,
+      "edge": 2
+     }
+    ]
+   },
+   "scene": {
+    "kind": "grid"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "requirementsToDesign",
+   "shortName": null,
+   "qualifiedName": "KettleTrace::TraceViews::requirementsToDesign",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "range": [
+     81,
+     13,
+     81,
+     33
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GridView",
+    "shortName": "grv",
+    "qualifiedName": "StandardViewDefinitions::GridView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      102,
+      19,
+      102,
+      27
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "SystemRequirements",
+      "shortName": null,
+      "qualifiedName": "KettleTrace::SystemRequirements",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+       "range": [
+        20,
+        12,
+        20,
+        30
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": true,
+    "candidates": 5,
+    "selected": 5,
+    "exposed": 5,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Design",
+      "shortName": null,
+      "qualifiedName": "KettleTrace::Design",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+       "range": [
+        35,
+        12,
+        35,
+        18
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": true,
+    "candidates": 11,
+    "selected": 11,
+    "exposed": 11,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 16,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 16
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

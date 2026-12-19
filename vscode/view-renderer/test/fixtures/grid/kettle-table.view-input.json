@@ -1,0 +1,404 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/Views.sysml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     21,
+     31,
+     21,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     31,
+     24,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     31,
+     27,
+     46
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     31,
+     30,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     93,
+     13,
+     93,
+     29
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements::autoShutOff"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements::heaterPower"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements::noiseLimit"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements::wallTemperature"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::TraceViews::requirementTable"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "Views::asElementTable"
+   }
+  ],
+  "selectedView": {
+   "reference": 4,
+   "kind": "grid-view",
+   "name": "requirementTable",
+   "source": 4
+  },
+  "rendering": {
+   "status": "supported",
+   "target": 5,
+   "kind": "element-table"
+  },
+  "elementTable": {
+   "columns": [
+    {
+     "kind": "identifier"
+    },
+    {
+     "kind": "name"
+    },
+    {
+     "kind": "documentation"
+    }
+   ],
+   "rows": [
+    {
+     "reference": 1,
+     "source": 0,
+     "cells": [
+      "SYS-01",
+      "heaterPower",
+      "The heater shall deliver at least 2 kW."
+     ]
+    },
+    {
+     "reference": 0,
+     "source": 1,
+     "cells": [
+      "SYS-02",
+      "autoShutOff",
+      "The kettle shall switch off within 5 s of boiling."
+     ]
+    },
+    {
+     "reference": 3,
+     "source": 2,
+     "cells": [
+      "SYS-03",
+      "wallTemperature",
+      "The outer wall shall stay below 45 °C."
+     ]
+    },
+    {
+     "reference": 2,
+     "source": 3,
+     "cells": [
+      "SYS-04",
+      "noiseLimit",
+      "The kettle shall emit less than 55 dB while heating."
+     ]
+    }
+   ]
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "grid-view",
+   "exposedRoots": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "nodes": [
+    {
+     "reference": 2,
+     "presentationKey": "p:8e9982fb49e950387d119604124a2380228e22115798cef79628dc55eda4a4e9",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "noiseLimit",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-04",
+     "documentation": [
+      "The kettle shall emit less than 55 dB while heating."
+     ]
+    },
+    {
+     "reference": 0,
+     "presentationKey": "p:126cc5ef01729a361fe648f11723ca4e8146431cc48f8e78d50399ec75ff0076",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "autoShutOff",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-02",
+     "documentation": [
+      "The kettle shall switch off within 5 s of boiling."
+     ]
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:5d6fa8765c2923c4347ba20eca0871169be16c409b93c54338da043d7c1e8779",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "heaterPower",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-01",
+     "documentation": [
+      "The heater shall deliver at least 2 kW."
+     ]
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:3f4ea44df76a2d750bcc69fcbaa97b53c0a51272c8efc23353bace72d5ce15c0",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "wallTemperature",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-03",
+     "documentation": [
+      "The outer wall shall stay below 45 °C."
+     ]
+    }
+   ],
+   "relationships": [],
+   "edges": [],
+   "metadata": {
+    "layout": "element-table",
+    "rows": [
+     2,
+     1,
+     3,
+     0
+    ],
+    "columns": [],
+    "cells": []
+   },
+   "scene": {
+    "kind": "grid"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "requirementTable",
+   "shortName": null,
+   "qualifiedName": "KettleTrace::TraceViews::requirementTable",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "range": [
+     93,
+     13,
+     93,
+     29
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GridView",
+    "shortName": "grv",
+    "qualifiedName": "StandardViewDefinitions::GridView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      102,
+      19,
+      102,
+      27
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "resolved",
+   "rendering": {
+    "name": "asElementTable",
+    "shortName": null,
+    "qualifiedName": "Views::asElementTable",
+    "source": {
+     "uri": "file:///stdlib/2026-04/Views.sysml",
+     "range": [
+      145,
+      11,
+      145,
+      25
+     ]
+    }
+   }
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "SystemRequirements",
+      "shortName": null,
+      "qualifiedName": "KettleTrace::SystemRequirements",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+       "range": [
+        20,
+        12,
+        20,
+        30
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": true,
+    "candidates": 5,
+    "selected": 5,
+    "exposed": 4,
+    "filters": []
+   }
+  ],
+  "filters": [
+   {
+    "owner": {
+     "name": "requirementTable",
+     "shortName": null,
+     "qualifiedName": "KettleTrace::TraceViews::requirementTable",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+      "range": [
+       93,
+       13,
+       93,
+       29
+      ]
+     }
+    },
+    "origin": "view",
+    "predicate": {
+     "kind": "metadata",
+     "target": {
+      "status": "resolved",
+      "element": {
+       "name": "RequirementUsage",
+       "shortName": null,
+       "qualifiedName": "SysML::Systems::RequirementUsage",
+       "source": {
+        "uri": "file:///stdlib/2026-04/SysML.sysml",
+        "range": [
+         331,
+         15,
+         331,
+         31
+        ]
+       }
+      }
+     }
+    }
+   }
+  ],
+  "selection": {
+   "candidates": 5,
+   "excluded": 1,
+   "undecided": 0,
+   "exposed": 4
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

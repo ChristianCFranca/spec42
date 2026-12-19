@@ -1888,3 +1888,88 @@ fn a_view_typed_by_no_standard_view_definition_is_reported_not_catalogued() {
         ["Views::PartsTreeView"]
     );
 }
+
+/// A flow owned outside the exposed elements, like a connector between separately exposed
+/// modules, is drawn when both of its ends are: between the ports themselves
+/// (`flow A.out to B.in`) or between the ports whose features it names
+/// (`flow of D from A.out.d to B.in.d`, SysML 8.2.3.13). A flow to an element the view does
+/// not show is not drawn.
+#[test]
+fn interconnection_view_draws_a_flow_owned_outside_the_exposed_elements() {
+    let published = build(
+        BuildRequest::new(
+            vec![
+                SourceInput::new(
+                    "memory://standard-views.sysml",
+                    "standard library package StandardViewDefinitions { view def InterconnectionView; }"
+                        .to_owned(),
+                    SourceKind::StandardLibrary,
+                ),
+                SourceInput::new(
+                    "memory://model.sysml",
+                    concat!(
+                        "package Model { private import StandardViewDefinitions::*; ",
+                        "item def D; ",
+                        "part def A { port leaving { out item d : D; } } ",
+                        "part def B { port entrance { in item d : D; } port side { in item d : D; } } ",
+                        "part def Hidden { port inlet { in item d : D; } } ",
+                        "flow A.leaving to B.entrance; ",
+                        "flow of D from A.leaving.d to B.side.d; ",
+                        "flow A.leaving to Hidden.inlet; ",
+                        "view external : InterconnectionView { expose A; expose B; } }",
+                    )
+                    .to_owned(),
+                    SourceKind::Workspace,
+                ),
+            ],
+            ConstructionSchedule::Sequential,
+            "contract-v1",
+        )
+        .unwrap(),
+    )
+    .unwrap();
+    let catalog = match published.diagram_view_catalog().answer {
+        QueryAnswer::Resolved(catalog) => catalog,
+        other => panic!("expected diagram catalog, got {other:?}"),
+    };
+    let view = catalog
+        .iter()
+        .find(|view| view.kind == DiagramViewKind::Interconnection)
+        .expect("interconnection view");
+    let projection = match published.diagram_view(view.semantic_id).answer {
+        QueryAnswer::Resolved(projection) => projection,
+        other => panic!("expected interconnection projection, got {other:?}"),
+    };
+    let name = |occurrence: &DiagramOccurrenceIdentity| {
+        projection
+            .elements
+            .iter()
+            .find(|element| &element.occurrence_id == occurrence)
+            .and_then(|element| element.name.as_deref())
+            .unwrap_or("?")
+            .to_owned()
+    };
+    let mut flows = projection
+        .edges
+        .iter()
+        .filter(|edge| edge.kind == DiagramEdgeKind::Flow)
+        .map(|edge| (name(&edge.source), name(&edge.target)))
+        .collect::<Vec<_>>();
+    flows.sort();
+    assert_eq!(
+        flows,
+        [
+            ("leaving".to_owned(), "entrance".to_owned()),
+            ("leaving".to_owned(), "side".to_owned()),
+        ],
+        "edges: {:?}",
+        projection.edges
+    );
+    assert!(
+        projection
+            .elements
+            .iter()
+            .all(|element| element.name.as_deref() != Some("Hidden")),
+        "a flow to an element the view does not show must not expose it"
+    );
+}

@@ -1,10 +1,33 @@
 // Messages between the fork's view panel (extension host) and its webview. Kept free of the
 // `vscode` module so the webview bundle and its typecheck can share it.
 import type { DiagramProduct } from "../generated/diagram-product/DiagramProduct";
+import type { ViewKind } from "../generated/diagram-product/ViewKind";
 import type { ViewSpecificationDocument } from "../generated/view-specification/ViewSpecificationDocument";
 
-/** One entry of the webview's view list. */
-export type ForkViewOption = { handle: string; label: string; group: string };
+/** One entry of the view picker. `key` names the view across sessions (pins, recents, the
+ * chosen direction); `handle` only in this model state. `namespaces` are the namespaces that own
+ * it, outermost first, as the server reports them. */
+export type ForkViewOption = {
+  handle: string;
+  key: string;
+  name: string;
+  kind: ViewKind;
+  namespaces: Array<{ name: string; qualifiedName: string }>;
+};
+
+/** The views to pick from, with the reader's pinned and recently opened ones (keys, the most
+ * recent first). */
+export type ForkViewCatalog = { views: ForkViewOption[]; pinned: string[]; recent: string[] };
+
+/** Follow the cursor: the element at the editor's cursor and the views that show it.
+ * `element: null`: the cursor is on no element any view could show. `indexing`: the views are
+ * still being read; `handles` lists those found so far. */
+export type ForkViewFollow = {
+  enabled: boolean;
+  element: string | null;
+  handles: string[];
+  indexing: { done: number; total: number } | null;
+};
 
 /** The renderer's input as the panel sends it: the shape `spec42 diagram --format view-input` writes. */
 export type ForkViewInput = {
@@ -21,7 +44,9 @@ export type ForkViewOrientation = "horizontal" | "vertical";
 
 /** What the panel tells the webview. */
 export type ForkViewHostMessage =
-  | { type: "render"; views: ForkViewOption[]; selectedHandle: string; input: ForkViewInput; orientation: ForkViewOrientation | null }
+  | { type: "render"; catalog: ForkViewCatalog; selectedHandle: string; input: ForkViewInput; orientation: ForkViewOrientation | null }
+  | { type: "catalog"; catalog: ForkViewCatalog }
+  | { type: "follow"; follow: ForkViewFollow }
   | { type: "status"; text: string; busy: boolean }
   | { type: "theme"; theme: ForkViewThemePreference };
 
@@ -31,6 +56,10 @@ export type ForkViewWebviewMessage =
   | { type: "select"; handle: string }
   | { type: "navigate"; node: number }
   | { type: "export"; svg: string; name: string }
+  /** A Grid View's table as CSV or SVG, the rows and columns the reader sees. */
+  | { type: "exportFile"; content: string; name: string; format: "csv" | "svg" }
   | { type: "setTheme"; theme: "light" | "dark" }
   | { type: "setOrientation"; handle: string; orientation: ForkViewOrientation }
+  | { type: "pin"; key: string; pinned: boolean }
+  | { type: "setFollow"; enabled: boolean }
   | { type: "error"; text: string };

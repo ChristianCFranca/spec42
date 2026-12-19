@@ -2,7 +2,6 @@ import { DIAGRAM_EDITING } from "./diagramEditing";
 import { DIAGRAM_PRODUCT_SCHEMA_VERSION } from "../generated/diagram-product/schemaVersion";
 import * as vscode from "vscode";
 import { diagramLimitations } from "./diagramLimitations";
-import { ANALYSIS_STATUS_CHANGED_METHOD } from "../generated/editor-status";
 import type { DiagramPresentationParams, DiagramPresentationResult, DiagramSelection, KnownDiagramProduct } from "../generated/diagram-presentation";
 import { DIAGRAM_PRESENTATION_METHOD } from "../generated/diagram-presentation";
 import { DiagramRefreshQueue } from "./diagramRefreshQueue";
@@ -172,7 +171,7 @@ export class DiagramViewProvider implements vscode.WebviewViewProvider, vscode.D
     this.disposables.push(
       // These are wakes to read the backend's current state, including failures and same-digest
       // completions. Register before the initial request so a completion cannot be lost.
-      this.handles.client.onNotification(ANALYSIS_STATUS_CHANGED_METHOD, () => this.requestRefresh()),
+      this.handles.onAnalysisStatusChanged(() => this.requestRefresh()),
       // A server restart rebuilds the publication from scratch; the notification for that build
       // can land before this view resolves, so treat "Running" as a reason to request current state.
       vscode.workspace.onDidCreateFiles(() => this.requestRefresh()),

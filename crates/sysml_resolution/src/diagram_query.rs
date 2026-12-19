@@ -578,8 +578,13 @@ pub struct DiagramViewProjection {
     pub element_table: Option<DiagramElementTable>,
     pub textual_fragments: Option<Box<[DiagramTextualFragment]>>,
     pub exposed_roots: Box<[SymbolId]>,
-    /// Local patch: for an `axesByExpose` matrix, the elements each `expose` names, in order.
+    /// Local patch: for an `axesByExpose` matrix, and for a Grid View with no rendering, the
+    /// elements each `expose` names, in order.
     pub exposure_groups: Box<[BTreeSet<SymbolId>]>,
+    /// Fork: on a Grid View, the exposed elements nested in another exposed element that is not
+    /// a package (a requirement's subject, a part's own parts). A matrix lists them on an axis
+    /// only where they take part in a relationship. Empty for other view kinds.
+    pub grid_nested: BTreeSet<SymbolId>,
     pub elements: Box<[DiagramElement]>,
     pub relationships: Box<[DiagramRelationship]>,
     pub edges: Box<[DiagramEdge]>,
@@ -1165,6 +1170,30 @@ impl PublishedResolution {
                 true
             })
             .collect::<BTreeSet<_>>();
+        let grid_nested = if grid {
+            let is_package = |kind: ElementKind| {
+                matches!(kind, ElementKind::Package | ElementKind::LibraryPackage)
+            };
+            roots
+                .iter()
+                .copied()
+                .filter(|element| {
+                    let mut owner = all.get(element).and_then(|entry| entry.owner);
+                    while let Some(current) = owner {
+                        let entry = all.get(&current);
+                        if exposed_set.contains(&current)
+                            && !entry.is_some_and(|entry| is_package(entry.kind))
+                        {
+                            return true;
+                        }
+                        owner = entry.and_then(|entry| entry.owner);
+                    }
+                    false
+                })
+                .collect::<BTreeSet<_>>()
+        } else {
+            BTreeSet::new()
+        };
         let mut interconnection_presentation =
             view_entry.kind() == DiagramViewKind::Interconnection;
         if view_entry.kind() == DiagramViewKind::General {
@@ -1508,42 +1537,68 @@ impl PublishedResolution {
                 .keys()
                 .map(|occurrence| occurrence.semantic_path.as_ref())
                 .collect::<Vec<_>>();
-            let incident = self
-                .model
-                .all_connectors()
+            let shows_end = |endpoint: &ConnectorEndpoint| match endpoint {
+                ConnectorEndpoint::Feature(RelationshipTarget::Resolved(target)) => {
+                    represented_paths
+                        .iter()
+                        .any(|path| path.last() == Some(target))
+                }
+                ConnectorEndpoint::FeatureChain { path, .. } => {
+                    let resolved = path
+                        .iter()
+                        .map(|segment| match segment {
+                            RelationshipTarget::Resolved(id) => Some(*id),
+                            _ => None,
+                        })
+                        .collect::<Option<Vec<_>>>();
+                    resolved.is_some_and(|resolved| {
+                        represented_paths.iter().any(|shown| {
+                            shown.len() >= 2
+                                && (shown.ends_with(&resolved) || resolved.ends_with(shown))
+                        })
+                    })
+                }
+                _ => false,
+            };
+            // SysML 8.2.3.13: a flow between features of two ports is drawn on the line
+            // between those ports, so a flow end is shown when the port on its path is: the
+            // longest leading part of the chain (`a.p` of `a.p.x`) that is drawn.
+            let shows_flow_end = |endpoint: &ConnectorEndpoint| {
+                shows_end(endpoint)
+                    || matches!(endpoint, ConnectorEndpoint::FeatureChain { path, .. }
+                    if (2..path.len()).rev().any(|length| {
+                        shows_end(&ConnectorEndpoint::FeatureChain {
+                            root: path[0].clone(),
+                            terminal: path[length - 1].clone(),
+                            authored: "".into(),
+                            path: path[..length].into(),
+                        })
+                    }))
+            };
+            let not_drawn = |identity: SymbolId| {
+                workspace.contains(&identity)
+                    && !occurrences.values().any(|(id, _)| *id == identity)
+            };
+            let connectors = self.model.all_connectors();
+            let flows = self.model.all_flows();
+            let incident = connectors
                 .iter()
                 .filter(|connector| {
-                    workspace.contains(&connector.identity)
-                        && !occurrences
-                            .values()
-                            .any(|(id, _)| *id == connector.identity)
+                    not_drawn(connector.identity)
                         && connector.ends.len() >= 2
-                        && connector.ends.iter().all(|end| match &end.endpoint {
-                            ConnectorEndpoint::Feature(RelationshipTarget::Resolved(target)) => {
-                                represented_paths
-                                    .iter()
-                                    .any(|path| path.last() == Some(target))
-                            }
-                            ConnectorEndpoint::FeatureChain { path, .. } => {
-                                let resolved = path
-                                    .iter()
-                                    .map(|segment| match segment {
-                                        RelationshipTarget::Resolved(id) => Some(*id),
-                                        _ => None,
-                                    })
-                                    .collect::<Option<Vec<_>>>();
-                                resolved.is_some_and(|resolved| {
-                                    represented_paths.iter().any(|shown| {
-                                        shown.len() >= 2
-                                            && (shown.ends_with(&resolved)
-                                                || resolved.ends_with(shown))
-                                    })
-                                })
-                            }
-                            _ => false,
-                        })
+                        && connector.ends.iter().all(|end| shows_end(&end.endpoint))
                 })
                 .map(|connector| connector.identity)
+                .chain(
+                    flows
+                        .iter()
+                        .filter(|flow| {
+                            not_drawn(flow.identity)
+                                && shows_flow_end(&flow.source)
+                                && shows_flow_end(&flow.target)
+                        })
+                        .map(|flow| flow.identity),
+                )
                 .collect::<Vec<_>>();
             for identity in incident {
                 if !self.diagram_view_selects(&view_entry, identity, &mut reasons) {
@@ -1565,6 +1620,44 @@ impl PublishedResolution {
         } else {
             Vec::new()
         };
+        if grid {
+            // Fork: a Grid View marks a relationship's cell with the prefix keywords it was
+            // declared with (`#refinement dependency`, `#derivation connection`), so the
+            // relationship elements on the grid carry their prefix metadata annotations even
+            // where no expose reaches them.
+            let relationship_roots = occurrences
+                .iter()
+                .filter(|(_, (identity, owner))| {
+                    owner.is_none()
+                        && all.get(identity).is_some_and(|entry| {
+                            matches!(
+                                entry.kind,
+                                ElementKind::Dependency
+                                    | ElementKind::ConnectionUsage
+                                    | ElementKind::AllocationUsage
+                            )
+                        })
+                })
+                .map(|(occurrence, (identity, _))| (occurrence.clone(), *identity))
+                .collect::<Vec<_>>();
+            for (occurrence, identity) in relationship_roots {
+                let Ok(QueryAnswer::Resolved(annotations)) =
+                    Ok::<_, ()>(self.metadata_annotations(identity).answer)
+                else {
+                    continue;
+                };
+                for annotation in annotations.iter().filter(|annotation| {
+                    annotation.form == crate::MetadataAnnotationForm::PrefixKeyword
+                }) {
+                    let Some(token) = self.symbol_token(annotation.annotation) else {
+                        continue;
+                    };
+                    occurrences
+                        .entry(occurrence.child(annotation.annotation, token.as_str()))
+                        .or_insert((annotation.annotation, Some(occurrence.clone())));
+                }
+            }
+        }
         let mut elements = occurrences
             .iter()
             .filter_map(|(occurrence_id, (identity, owner))| {
@@ -2504,11 +2597,17 @@ impl PublishedResolution {
             ) if selection.axes_by_expose => self
                 .view_exposure_groups(entry.semantic_id)
                 .into_boxed_slice(),
+            // Fork: a Grid View with no rendering puts its first `expose` on the rows of a
+            // relationship matrix and its second on the columns.
+            (None, DiagramProjectedView::Authored(entry)) if grid => self
+                .view_exposure_groups(entry.semantic_id)
+                .into_boxed_slice(),
             _ => Box::default(),
         };
         self.model
             .query_outcome(QueryAnswer::Resolved(DiagramViewProjection {
                 exposure_groups,
+                grid_nested,
                 view: view_entry,
                 rendering,
                 element_table,
@@ -2539,8 +2638,57 @@ impl PublishedResolution {
             DerivationEndpoint, SatisfyEndpoint, SatisfyPolarity, VerificationRequirement,
         };
         let mut edges = Vec::new();
+        let grid = view.kind() == DiagramViewKind::Grid;
         let mut add_edge =
             |identity, source: &[SymbolId], target: &[SymbolId], kind, provenance, location| {
+                let (mut source, mut target) = (source, target);
+                if grid {
+                    // Fork: a Grid View lists its exposed elements flat, so a feature chain end
+                    // (`satisfy R by kettle.heater`) has no nested occurrence to land on. When
+                    // both ends can land, add the chain under the exposed element it starts
+                    // from: the deepest segment that is an exposed element
+                    // (`Design::kettle.heater` starts from `kettle`, not from the package).
+                    let landing = |path: &[SymbolId]| {
+                        if occurrences
+                            .keys()
+                            .any(|occurrence| occurrence.semantic_path.ends_with(path))
+                        {
+                            return Some(None);
+                        }
+                        (0..path.len().saturating_sub(1)).rev().find_map(|index| {
+                            occurrences
+                                .iter()
+                                .find(|(occurrence, (_, owner))| {
+                                    owner.is_none()
+                                        && occurrence.semantic_path.as_ref() == [path[index]]
+                                })
+                                .map(|(occurrence, _)| Some((index, occurrence.clone())))
+                        })
+                    };
+                    if let (Some(source_landing), Some(target_landing)) =
+                        (landing(source), landing(target))
+                    {
+                        for (path, landing) in
+                            [(&mut source, source_landing), (&mut target, target_landing)]
+                        {
+                            let Some((start, mut parent)) = landing else {
+                                continue;
+                            };
+                            let full: &[SymbolId] = path;
+                            *path = &full[start..];
+                            for segment in &full[start + 1..] {
+                                let Some(token) = self.symbol_token(*segment) else {
+                                    break;
+                                };
+                                let child = parent.child(*segment, token.as_str());
+                                occurrences
+                                    .entry(child.clone())
+                                    .or_insert((*segment, Some(parent.clone())));
+                                parent = child;
+                            }
+                        }
+                    }
+                }
                 let mut origins = occurrences
                     .keys()
                     .filter(|occurrence| occurrence.semantic_id() == identity)

@@ -2,9 +2,12 @@
 // renderer's own fonts and design tokens. Bundled by scripts/build-fork-view-webview.js and
 // typechecked with the renderer (vscode/view-renderer/tsconfig.json).
 import {
+  buildGrid,
   createDefaultRegistry,
   createMeasurer,
   fontFaceRules,
+  gridToCsv,
+  gridToSvg,
   FONT_FILES,
   FONT_KEYS,
   paintScene,
@@ -12,26 +15,39 @@ import {
   renderView,
   TOKENS,
   type FontKey,
+  type GridModel,
   type Orientation,
   type RenderResult,
   type TextMeasurer,
   type ThemeName,
 } from "../../view-renderer/src/index.ts";
-import type { ForkViewHostMessage, ForkViewInput, ForkViewOption, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
+import { GridTable } from "./gridTable.ts";
+import type { ForkViewHostMessage, ForkViewInput, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
+import { createViewPicker, type PickerState } from "./viewPickerUi";
 
-declare function acquireVsCodeApi(): { postMessage(message: ForkViewWebviewMessage): void };
+declare function acquireVsCodeApi(): {
+  postMessage(message: ForkViewWebviewMessage): void;
+  getState(): unknown;
+  setState(state: unknown): void;
+};
 
 const vscode = acquireVsCodeApi();
 const registry = createDefaultRegistry();
 const fontBase = document.body.dataset.fonts ?? "";
 const fontUrl = (key: FontKey, extension: "woff" | "woff2") => `${fontBase}/${FONT_FILES[key][1]}.${extension}`;
 
-const select = document.getElementById("fv-views") as HTMLSelectElement;
 const status = document.getElementById("fv-status") as HTMLDivElement;
 const canvas = document.getElementById("fv-canvas") as HTMLElement;
 const stage = document.getElementById("fv-stage") as HTMLDivElement;
 const themeButton = document.getElementById("fv-theme") as HTMLButtonElement;
 const orientationButton = document.getElementById("fv-orientation") as HTMLButtonElement;
+const gridRoot = document.getElementById("fv-grid") as HTMLElement;
+const csvButton = document.getElementById("fv-csv") as HTMLButtonElement;
+/** Buttons that act on a drawing's canvas, hidden while a Grid View shows its table. */
+const canvasButtons = ["fv-fit", "fv-actual", "fv-orientation"].map((id) => document.getElementById(id)).filter((button): button is HTMLElement => !!button);
+const gridTable = new GridTable(gridRoot, (node) => vscode.postMessage({ type: "navigate", node }));
+/** The Grid View on screen, if the selected view is one: a table instead of a drawing. */
+let grid: GridModel | undefined;
 
 /** Pan and zoom. The drawing keeps at least this much of itself on screen, in pixels. */
 const KEEP_VISIBLE = 64;
@@ -90,9 +106,18 @@ function showOrientation(): void {
   orientationButton.setAttribute("aria-label", orientationButton.title);
 }
 
+/** A Grid View is a table (SysML v2 9.2.20.2.5); every other view kind is a drawing. */
+function showTable(table: boolean): void {
+  canvas.hidden = table;
+  gridRoot.hidden = !table;
+  csvButton.hidden = !table;
+  for (const button of canvasButtons) button.hidden = table;
+}
+
 /** Canvas colours and the theme button follow the drawing's theme. */
 function applyChromeTheme(): void {
   const theme = drawingTheme();
+  gridTable.setTheme(theme);
   document.body.dataset.drawingTheme = theme;
   canvas.style.backgroundColor = TOKENS.themes[theme].canvas;
   const next = theme === "dark" ? "light" : "dark";
@@ -123,22 +148,6 @@ function showStatus(text: string, busy: boolean): void {
   status.textContent = text;
   status.hidden = text.length === 0;
   status.classList.toggle("fv-busy", busy);
-}
-
-function fillViews(views: ForkViewOption[], selected: string): void {
-  select.replaceChildren();
-  const groups = new Map<string, HTMLOptGroupElement>();
-  for (const option of views) {
-    let group = groups.get(option.group);
-    if (!group) {
-      group = document.createElement("optgroup");
-      group.label = option.group;
-      groups.set(option.group, group);
-      select.appendChild(group);
-    }
-    const element = new Option(option.label, option.handle, false, option.handle === selected);
-    group.appendChild(element);
-  }
 }
 
 /** Keeps part of the drawing on screen: it cannot be dragged or zoomed out of reach. */
@@ -205,8 +214,8 @@ function paint(): void {
 }
 
 async function render(message: Extract<ForkViewHostMessage, { type: "render" }>): Promise<void> {
-  fillViews(message.views, message.selectedHandle);
-  viewName = message.views.find((option) => option.handle === message.selectedHandle)?.label ?? "view";
+  picker.setCatalog(message.catalog, message.selectedHandle);
+  viewName = message.catalog.views.find((option) => option.handle === message.selectedHandle)?.name ?? "view";
   await draw({ handle: message.selectedHandle, input: message.input, orientation: message.orientation ?? undefined });
 }
 
@@ -216,9 +225,25 @@ async function draw(next: NonNullable<typeof lastRender>, refit = false): Promis
   const ticket = ++generation;
   try {
     const input = parseViewInput(next.input);
+    if (input.product.projection.kind === "grid-view") {
+      const model = buildGrid(input);
+      if (ticket !== generation) return;
+      drawnHandle = next.handle;
+      lastRender = next;
+      rendered = undefined;
+      grid = model;
+      stage.replaceChildren();
+      showTable(true);
+      gridTable.show(model, next.handle);
+      showStatus("", false);
+      showOrientation();
+      return;
+    }
     const measure = await loadMeasurer();
     const result = await renderView(input, { registry, measure, theme: drawingTheme(), orientation: next.orientation });
     if (ticket !== generation) return;
+    grid = undefined;
+    showTable(false);
     const newView = drawnHandle !== next.handle;
     drawnHandle = next.handle;
     lastRender = next;
@@ -237,9 +262,8 @@ async function draw(next: NonNullable<typeof lastRender>, refit = false): Promis
   }
 }
 
-async function exportSvg(): Promise<void> {
-  if (!rendered) return;
-  const { result, measure } = rendered;
+/** `@font-face` rules with the fonts inlined, for a self-contained SVG. */
+async function embeddedFontCss(): Promise<string> {
   const embedded = await Promise.all(FONT_KEYS.map(async (key) => {
     const bytes = new Uint8Array(await fontBuffer(key, "woff2"));
     let binary = "";
@@ -247,13 +271,27 @@ async function exportSvg(): Promise<void> {
     return [key, `data:font/woff2;base64,${btoa(binary)}`] as const;
   }));
   const urls = Object.fromEntries(embedded) as Record<FontKey, string>;
+  return fontFaceRules(TOKENS, (key) => urls[key]);
+}
+
+const exportName = () => viewName.replace(/[^\w.-]+/g, "_");
+
+async function exportSvg(): Promise<void> {
+  if (grid) {
+    // The table as the reader sees it: its rows, columns and relationship kinds, in its order.
+    const svg = gridToSvg(grid, { measure: await loadMeasurer(), theme: drawingTheme(), fontFaceCss: await embeddedFontCss() }, gridTable.selection());
+    vscode.postMessage({ type: "exportFile", content: svg, name: exportName(), format: "svg" });
+    return;
+  }
+  if (!rendered) return;
+  const { result, measure } = rendered;
   const svg = paintScene(result.scene, result.layout, {
     registry,
     measure,
     theme: drawingTheme(),
-    fontFaceCss: fontFaceRules(TOKENS, (key) => urls[key]),
+    fontFaceCss: await embeddedFontCss(),
   });
-  vscode.postMessage({ type: "export", svg, name: viewName.replace(/[^\w.-]+/g, "_") });
+  vscode.postMessage({ type: "export", svg, name: exportName() });
 }
 
 // Hover: the element under the pointer gets an outline (boxes, ports) or a coloured line (edges).
@@ -370,7 +408,13 @@ canvas.addEventListener("keydown", (event) => {
 // The canvas fills the panel; a resize fits again while the reader has not moved the view.
 new ResizeObserver(() => (fitted ? fit() : applyTransform())).observe(canvas);
 
-select.addEventListener("change", () => vscode.postMessage({ type: "select", handle: select.value }));
+const picker = createViewPicker({
+  select: (handle) => vscode.postMessage({ type: "select", handle }),
+  pin: (key, pinned) => vscode.postMessage({ type: "pin", key, pinned }),
+  setFollow: (enabled) => vscode.postMessage({ type: "setFollow", enabled }),
+  loadState: () => (vscode.getState() as { picker?: PickerState } | undefined)?.picker,
+  saveState: (state) => vscode.setState({ ...(vscode.getState() as object | undefined), picker: state }),
+});
 document.getElementById("fv-fit")?.addEventListener("click", fit);
 document.getElementById("fv-actual")?.addEventListener("click", () => {
   const bounds = canvas.getBoundingClientRect();
@@ -382,6 +426,9 @@ themeButton.addEventListener("click", () => {
   vscode.postMessage({ type: "setTheme", theme: themePreference });
 });
 document.getElementById("fv-export")?.addEventListener("click", () => void exportSvg());
+csvButton.addEventListener("click", () => {
+  if (grid) vscode.postMessage({ type: "exportFile", content: gridToCsv(grid, gridTable.selection()), name: exportName(), format: "csv" });
+});
 orientationButton.addEventListener("click", () => {
   const current = rendered?.result.scene.orientation;
   if (!lastRender || !current) return;
@@ -398,6 +445,8 @@ new MutationObserver(() => {
 window.addEventListener("message", (event: MessageEvent<ForkViewHostMessage>) => {
   const message = event.data;
   if (message.type === "render") void render(message);
+  else if (message.type === "catalog") picker.setCatalog(message.catalog);
+  else if (message.type === "follow") picker.setFollow(message.follow);
   else if (message.type === "theme") {
     if (message.theme === themePreference) return;
     themePreference = message.theme;
@@ -406,6 +455,7 @@ window.addEventListener("message", (event: MessageEvent<ForkViewHostMessage>) =>
 });
 
 installFontFaces();
+showTable(false);
 applyChromeTheme();
 showOrientation();
 showStatus("Loading view…", true);
