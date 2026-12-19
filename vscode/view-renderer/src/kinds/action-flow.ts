@@ -259,7 +259,7 @@ export function buildActionFlow(context: BuildContext): SceneContent {
     const header: TextLine[] = [];
     let shape = shapeForRole(node);
     if (isAction) {
-      header.push([run(`«${[...prefixKeywords(context.projection, index).map((keyword) => `#${keyword}`), ACTION_KEYWORDS[node.metaclass] ?? keywordOf(node.metaclass)].join(" ")}»`, "keyword")]);
+      header.push(keywordLine(node, prefixKeywords(context.projection, index), ACTION_KEYWORDS[node.metaclass] ?? keywordOf(node.metaclass)));
       const name = actionNameLine(node);
       if (name) header.push(name);
       const payload = acceptPayload(index);

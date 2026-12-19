@@ -21,7 +21,7 @@ describe("interfaces and succession flows (8.2.3.14, 8.2.3.16)", () => {
     // The interface usage and its end features are never boxes or ports of their own.
     const headers = [...walkNodes(scene.nodes)].flatMap((node) => node.header.map(text));
     expect(headers.some((header) => header.includes("«interface»"))).toBe(false);
-    const ports = [...walkNodes(scene.nodes)].flatMap((node) => node.ports.map((port) => text(port.label)));
+    const ports = [...walkNodes(scene.nodes)].flatMap((node) => node.ports.map((port) => text(port.label ?? [])));
     expect(ports.some((port) => port.startsWith("entryPort") || port.startsWith("exitPort"))).toBe(false);
   });
 
@@ -52,5 +52,11 @@ describe("user-defined keywords (8.2.3.6, 8.2.3.7)", () => {
     expect(lines).toContain("#mop switchTime : DurationValue");
     expect(lines).toContain("powerIn : ~PowerPort");
     expect(controller.compartments.some((compartment) => compartment.title === "metadata")).toBe(false);
+  });
+
+  it("repeats the language-defined prefix of a declaration (8.2.3.6)", () => {
+    expect(text(nodeNamed(scene.nodes, "operator")!.header[0])).toBe("«ref part»");
+    const pilot = nodeNamed(buildScene(fixture("lighting-airfield"), registry).nodes, "pilot");
+    expect(text(pilot!.header[0])).toBe("«ref part»");
   });
 });

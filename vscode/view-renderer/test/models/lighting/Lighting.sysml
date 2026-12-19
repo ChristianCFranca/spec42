@@ -12,7 +12,9 @@ package Lighting {
     metadata def mop;
     metadata def safety;
 
+    part def Pilot;
     part def LightingController {
+        ref part operator : Pilot;
         port powerIn : ~PowerPort;
         port clickIn : ~ClickPort;
         port lampOut : PowerPort;
@@ -38,6 +40,7 @@ package Lighting {
         part lights : RunwayLights;
         part grid : PowerGrid;
         part backupGrid : PowerGrid;
+        ref part pilot : Pilot;
 
         connect radio.clickOut to controller.clickIn;
         flow of Clicks from radio.clickOut.clicks to controller.clickIn.clicks;

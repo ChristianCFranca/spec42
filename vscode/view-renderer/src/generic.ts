@@ -102,9 +102,18 @@ export function prefixKeywords(projection: Projection, index: number): string[] 
     .filter((keyword): keyword is string => typeof keyword === "string");
 }
 
-/** `«#sysReq requirement»`: the name compartment's keyword line. */
-export function keywordLine(node: ProductNode, keywords: readonly string[]): TextLine {
-  return [run(`«${[...keywords.map((keyword) => `#${keyword}`), keywordOf(node.metaclass)].join(" ")}»`, "keyword")];
+/**
+ * The prefix of a declaration as written, before its kind keyword: the language-defined keywords
+ * (`ref`, `abstract`, ...), then the user-defined ones (`#mop`). This is the grammar's order:
+ * `UsagePrefix = UnextendedUsagePrefix UsageExtensionKeyword*` (and likewise `DefinitionPrefix`).
+ */
+export function declarationPrefix(node: ProductNode, keywords: readonly string[]): string[] {
+  return [...(node.declarationPrefix ?? []), ...keywords.map((keyword) => `#${keyword}`)];
+}
+
+/** `«ref #mop part»`: the name compartment's keyword line (8.2.3.6, `'«' UsagePrefix 'part' '»'`). */
+export function keywordLine(node: ProductNode, keywords: readonly string[], kind = keywordOf(node.metaclass)): TextLine {
+  return [run(`«${[...declarationPrefix(node, keywords), kind].join(" ")}»`, "keyword")];
 }
 
 /** The labels of a node's resolved types; unsettled typing is said in words, never guessed. */
@@ -135,15 +144,16 @@ export function nameLine(node: ProductNode): TextLine {
 
 /**
  * `name : Type [m]` as a compartment line; `^` marks an inherited member (8.2.3.4). A compartment
- * element is `el-prefix? UsagePrefix usage-cp`, and `UsagePrefix` ends with the element's user-defined
- * keywords (`#mop`, its `UsageExtensionKeyword`s): `^in #mop name : Type`.
+ * element is `el-prefix? UsagePrefix usage-cp`; `UsagePrefix` is the direction and the other
+ * language-defined prefix keywords, then the user-defined ones (`#mop`): `^in ref #mop name : Type`.
  */
 export function memberLine(node: ProductNode, inherited: boolean, keywords: readonly string[] = []): TextLine {
   const types = typeLabels(node);
   const line: TextLine = [];
   if (inherited) line.push(run("^", "memberType"));
   if (node.direction) line.push(run(`${node.direction} `, "memberType"));
-  if (keywords.length > 0) line.push(run(`${keywords.map((keyword) => `#${keyword}`).join(" ")} `, "memberType"));
+  const prefix = declarationPrefix(node, keywords);
+  if (prefix.length > 0) line.push(run(`${prefix.join(" ")} `, "memberType"));
   line.push(run(node.name ?? keywordOf(node.metaclass), "member"));
   // A conjugated port is typed `~P` (8.2.3.12).
   if (types.length > 0) line.push(run(" : ", "memberType"), run(`${node.conjugated ? "~" : ""}${types.join(", ")}`, "memberType"));

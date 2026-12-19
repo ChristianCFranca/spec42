@@ -145,6 +145,12 @@ pub struct DiagramElement {
     /// owner's name compartment (`OccurrenceUsagePrefix`, 8.2.3.21): the annotating metadata
     /// definition's short name, else its name.
     pub prefix_keyword: Option<Box<str>>,
+    /// The language-defined prefix keywords the declaration was written with, in the order the
+    /// grammar fixes (`derived`, `abstract` or `variation`, `constant`, `ref`, `individual`): the
+    /// `BasicUsagePrefix` / `BasicDefinitionPrefix` the name compartment repeats inside its
+    /// `«...»` (8.2.3.6, e.g. `'«' OccurrenceUsagePrefix 'part' '»'`). A direction is published
+    /// apart, as `direction`.
+    pub declaration_prefix: Box<[&'static str]>,
     /// Authored FeatureTyping for compact labels; not the effective-type closure.
     pub typing: DiagramElementTyping,
     pub owner: Option<DiagramOccurrenceIdentity>,
@@ -1782,6 +1788,7 @@ impl PublishedResolution {
                     } else {
                         None
                     },
+                    declaration_prefix: self.declaration_prefix(entry.identity),
                     typing: diagram_element_typing(self.element_details(entry.identity)),
                     owner: owner.clone(),
                     source: entry.location,
@@ -3548,6 +3555,30 @@ impl PublishedResolution {
                 edge.target_semantic_id = target.semantic_id();
             }
         }
+    }
+
+    /// The authored language-defined prefix keywords of a declaration, in grammar order (see
+    /// [`DiagramElement::declaration_prefix`]).
+    fn declaration_prefix(&self, symbol: SymbolId) -> Box<[&'static str]> {
+        let Some(facts) = self
+            .model
+            .declaration_of(symbol)
+            .and_then(|declaration| self.model.storage.declaration_facts(declaration))
+        else {
+            return Box::default();
+        };
+        let modifiers = &facts.modifiers;
+        [
+            (modifiers.derived, "derived"),
+            (modifiers.is_abstract, "abstract"),
+            (modifiers.variation, "variation"),
+            (modifiers.constant, "constant"),
+            (modifiers.reference, "ref"),
+            (modifiers.individual, "individual"),
+        ]
+        .into_iter()
+        .filter_map(|(present, keyword)| present.then_some(keyword))
+        .collect()
     }
 
     fn is_objective(&self, symbol: SymbolId) -> bool {

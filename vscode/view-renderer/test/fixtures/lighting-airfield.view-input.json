@@ -12,35 +12,17 @@
    {
     "document": 0,
     "range": [
-     15,
-     13,
-     15,
-     20
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     15,
-     24,
-     15,
-     33
+     16,
+     17,
+     16,
+     25
     ]
    },
    {
     "document": 0,
     "range": [
      16,
-     13,
-     16,
-     20
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     16,
-     24,
+     28,
      16,
      33
     ]
@@ -58,277 +40,277 @@
     "document": 0,
     "range": [
      17,
+     24,
+     17,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     13,
+     18,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     24,
+     18,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     13,
+     19,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
      23,
-     17,
+     19,
      32
     ]
    },
    {
     "document": 0,
     "range": [
-     21,
+     23,
      42,
-     21,
+     23,
      50
     ]
    },
    {
     "document": 0,
     "range": [
-     21,
+     23,
      53,
-     21,
+     23,
      62
     ]
    },
    {
     "document": 0,
     "range": [
-     23,
+     25,
      13,
-     23,
+     25,
      20
     ]
    },
    {
     "document": 0,
     "range": [
-     23,
+     25,
      24,
-     23,
+     25,
      33
     ]
    },
    {
     "document": 0,
     "range": [
-     26,
+     28,
      30,
-     26,
+     28,
      38
     ]
    },
    {
     "document": 0,
     "range": [
-     26,
+     28,
      41,
-     26,
+     28,
      50
     ]
    },
    {
     "document": 0,
     "range": [
-     29,
+     31,
      12,
-     29,
+     31,
      21
     ]
    },
    {
     "document": 0,
     "range": [
-     29,
+     31,
      24,
-     29,
+     31,
      33
     ]
    },
    {
     "document": 0,
     "range": [
-     30,
+     32,
      12,
-     30,
+     32,
      20
     ]
    },
    {
     "document": 0,
     "range": [
-     30,
+     32,
      24,
-     30,
+     32,
      33
     ]
    },
    {
     "document": 0,
     "range": [
-     31,
+     33,
      8,
-     31,
+     33,
      69
     ]
    },
    {
     "document": 0,
     "range": [
-     31,
+     33,
      16,
-     31,
+     33,
      29
     ]
    },
    {
     "document": 0,
     "range": [
-     31,
+     33,
      35,
-     31,
+     33,
      50
     ]
    },
    {
     "document": 0,
     "range": [
-     31,
+     33,
      54,
-     31,
+     33,
      68
     ]
    },
    {
     "document": 0,
     "range": [
-     34,
+     36,
      13,
-     34,
+     36,
      36
     ]
    },
    {
     "document": 0,
     "range": [
-     35,
+     37,
      13,
-     35,
+     37,
      23
     ]
    },
    {
     "document": 0,
     "range": [
-     35,
+     37,
      26,
-     35,
+     37,
      44
     ]
    },
    {
     "document": 0,
     "range": [
-     36,
+     38,
      13,
-     36,
+     38,
      18
     ]
    },
    {
     "document": 0,
     "range": [
-     36,
+     38,
      21,
-     36,
+     38,
      34
     ]
    },
    {
     "document": 0,
     "range": [
-     37,
+     39,
      13,
-     37,
+     39,
      19
     ]
    },
    {
     "document": 0,
     "range": [
-     37,
+     39,
      22,
-     37,
+     39,
      34
     ]
    },
    {
     "document": 0,
     "range": [
-     38,
+     40,
      13,
-     38,
+     40,
      17
     ]
    },
    {
     "document": 0,
     "range": [
-     38,
+     40,
      20,
-     38,
+     40,
      29
     ]
    },
    {
     "document": 0,
     "range": [
-     39,
+     41,
      13,
-     39,
+     41,
      23
     ]
    },
    {
     "document": 0,
     "range": [
-     39,
+     41,
      26,
-     39,
+     41,
      35
     ]
    },
    {
     "document": 0,
     "range": [
-     41,
-     8,
-     41,
-     53
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     41,
-     16,
-     41,
-     30
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     41,
-     34,
-     41,
-     52
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
      42,
-     8,
-     42,
-     79
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     42,
-     16,
+     17,
      42,
      22
     ]
@@ -337,152 +319,206 @@
     "document": 0,
     "range": [
      42,
-     28,
+     25,
      42,
-     49
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     42,
-     53,
-     42,
-     78
+     30
     ]
    },
    {
     "document": 0,
     "range": [
      44,
-     18,
+     8,
      44,
-     26
+     53
     ]
    },
    {
     "document": 0,
     "range": [
      44,
-     29,
+     16,
      44,
-     46
+     30
     ]
    },
    {
     "document": 0,
     "range": [
      44,
-     55,
+     34,
      44,
-     64
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     44,
-     69,
-     44,
-     82
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     44,
-     86,
-     44,
-     94
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     44,
-     99,
-     44,
-     117
+     52
     ]
    },
    {
     "document": 0,
     "range": [
      45,
-     18,
+     8,
      45,
-     28
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     45,
-     31,
-     45,
-     48
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     45,
-     57,
-     45,
-     76
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     45,
-     80,
-     45,
-     98
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     47,
-     24,
-     47,
-     32
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     47,
-     36,
-     47,
-     49
-    ]
-   },
-   {
-    "document": 0,
-    "range": [
-     47,
-     55,
-     47,
      79
     ]
    },
    {
     "document": 0,
     "range": [
+     45,
+     16,
+     45,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     28,
+     45,
+     49
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     53,
+     45,
+     78
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
      47,
+     18,
+     47,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     29,
+     47,
+     46
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     55,
+     47,
+     64
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     69,
+     47,
+     82
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     86,
+     47,
+     94
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     99,
+     47,
+     117
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     48,
+     18,
+     48,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     48,
+     31,
+     48,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     48,
+     57,
+     48,
+     76
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     48,
+     80,
+     48,
+     98
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     50,
+     24,
+     50,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     50,
+     36,
+     50,
+     49
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     50,
+     55,
+     50,
+     79
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     50,
      83,
-     47,
+     50,
      103
     ]
    },
    {
     "document": 0,
     "range": [
-     68,
+     71,
      9,
-     68,
+     71,
      17
     ]
    }
@@ -556,6 +592,11 @@
    {
     "kind": "qualified-name",
     "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext::pilot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
     "qualifiedName": "Lighting::AirfieldLightingContext::radio"
    },
    {
@@ -616,7 +657,17 @@
    {
     "kind": "qualified-name",
     "document": 0,
+    "qualifiedName": "Lighting::LightingController::operator"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
     "qualifiedName": "Lighting::LightingController::powerIn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::Pilot"
    },
    {
     "kind": "qualified-name",
@@ -655,21 +706,21 @@
    },
    {
     "kind": "source-anchor",
-    "source": 31,
+    "source": 35,
     "ownerQualifiedName": "Lighting::AirfieldLightingContext",
     "metaclass": "ConnectionUsage",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 34,
+    "source": 38,
     "ownerQualifiedName": "Lighting::AirfieldLightingContext",
     "metaclass": "FlowUsage",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 16,
+    "source": 18,
     "ownerQualifiedName": "Lighting::ElectricInterface",
     "metaclass": "FlowUsage",
     "sourceDomain": "workspace"
@@ -678,7 +729,7 @@
     "kind": "relationship",
     "source": 1,
     "relationshipKind": "connection",
-    "ordinal": 9
+    "ordinal": 10
    },
    {
     "kind": "relationship",
@@ -690,7 +741,7 @@
     "kind": "relationship",
     "source": 1,
     "relationshipKind": "typing",
-    "ordinal": 22
+    "ordinal": 25
    },
    {
     "kind": "relationship",
@@ -708,49 +759,55 @@
     "kind": "relationship",
     "source": 2,
     "relationshipKind": "containment",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 24
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 30
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "noncomposite-membership",
     "ordinal": 4
-   },
-   {
-    "kind": "relationship",
-    "source": 2,
-    "relationshipKind": "containment",
-    "ordinal": 6
-   },
-   {
-    "kind": "relationship",
-    "source": 2,
-    "relationshipKind": "containment",
-    "ordinal": 8
-   },
-   {
-    "kind": "relationship",
-    "source": 2,
-    "relationshipKind": "containment",
-    "ordinal": 10
-   },
-   {
-    "kind": "relationship",
-    "source": 2,
-    "relationshipKind": "containment",
-    "ordinal": 12
-   },
-   {
-    "kind": "relationship",
-    "source": 2,
-    "relationshipKind": "containment",
-    "ordinal": 16
-   },
-   {
-    "kind": "relationship",
-    "source": 2,
-    "relationshipKind": "containment",
-    "ordinal": 22
-   },
-   {
-    "kind": "relationship",
-    "source": 2,
-    "relationshipKind": "containment",
-    "ordinal": 28
    },
    {
     "kind": "relationship",
@@ -774,67 +831,61 @@
     "kind": "relationship",
     "source": 3,
     "relationshipKind": "memberAccessOperand",
-    "ordinal": 35
+    "ordinal": 38
    },
    {
     "kind": "relationship",
     "source": 3,
     "relationshipKind": "memberAccessOperand",
-    "ordinal": 36
+    "ordinal": 39
    },
    {
     "kind": "relationship",
     "source": 4,
     "relationshipKind": "connectorEnd",
-    "ordinal": 91
+    "ordinal": 97
    },
    {
     "kind": "relationship",
     "source": 4,
     "relationshipKind": "connectorEnd",
-    "ordinal": 92
+    "ordinal": 98
    },
    {
     "kind": "relationship",
     "source": 4,
     "relationshipKind": "containment",
-    "ordinal": 24
-   },
-   {
-    "kind": "relationship",
-    "source": 4,
-    "relationshipKind": "noncomposite-membership",
     "ordinal": 26
    },
    {
     "kind": "relationship",
     "source": 4,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 27
+    "ordinal": 28
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 29
    },
    {
     "kind": "relationship",
     "source": 4,
     "relationshipKind": "typing",
-    "ordinal": 93
+    "ordinal": 99
    },
    {
     "kind": "relationship",
     "source": 5,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 11
+    "ordinal": 12
    },
    {
     "kind": "relationship",
     "source": 5,
     "relationshipKind": "typing",
-    "ordinal": 41
-   },
-   {
-    "kind": "relationship",
-    "source": 6,
-    "relationshipKind": "noncomposite-membership",
-    "ordinal": 13
+    "ordinal": 44
    },
    {
     "kind": "relationship",
@@ -851,8 +902,20 @@
    {
     "kind": "relationship",
     "source": 6,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
     "relationshipKind": "typing",
-    "ordinal": 49
+    "ordinal": 52
    },
    {
     "kind": "relationship",
@@ -870,73 +933,67 @@
     "kind": "relationship",
     "source": 8,
     "relationshipKind": "flowPayloadType",
-    "ordinal": 116
+    "ordinal": 122
    },
    {
     "kind": "relationship",
     "source": 8,
     "relationshipKind": "flowSource",
-    "ordinal": 117
+    "ordinal": 123
    },
    {
     "kind": "relationship",
     "source": 8,
     "relationshipKind": "flowTarget",
-    "ordinal": 118
+    "ordinal": 124
    },
    {
     "kind": "relationship",
     "source": 9,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 7
+    "ordinal": 8
    },
    {
     "kind": "relationship",
     "source": 9,
     "relationshipKind": "typing",
-    "ordinal": 26
+    "ordinal": 29
    },
    {
     "kind": "relationship",
     "source": 10,
     "relationshipKind": "containment",
-    "ordinal": 18
-   },
-   {
-    "kind": "relationship",
-    "source": 10,
-    "relationshipKind": "noncomposite-membership",
     "ordinal": 20
    },
    {
     "kind": "relationship",
     "source": 10,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 21
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 23
    },
    {
     "kind": "relationship",
     "source": 10,
     "relationshipKind": "typing",
-    "ordinal": 67
+    "ordinal": 73
    },
    {
     "kind": "relationship",
     "source": 11,
     "relationshipKind": "referenceSubsetting",
-    "ordinal": 88
+    "ordinal": 94
    },
    {
     "kind": "relationship",
     "source": 12,
     "relationshipKind": "referenceSubsetting",
-    "ordinal": 83
-   },
-   {
-    "kind": "relationship",
-    "source": 13,
-    "relationshipKind": "noncomposite-membership",
-    "ordinal": 5
+    "ordinal": 89
    },
    {
     "kind": "relationship",
@@ -946,124 +1003,142 @@
    },
    {
     "kind": "relationship",
-    "source": 18,
-    "relationshipKind": "flowPayloadType",
-    "ordinal": 72
+    "source": 14,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 6
    },
    {
     "kind": "relationship",
-    "source": 18,
-    "relationshipKind": "flowPayloadType",
-    "ordinal": 98
-   },
-   {
-    "kind": "relationship",
-    "source": 18,
-    "relationshipKind": "flowSource",
-    "ordinal": 73
-   },
-   {
-    "kind": "relationship",
-    "source": 18,
-    "relationshipKind": "flowSource",
-    "ordinal": 99
-   },
-   {
-    "kind": "relationship",
-    "source": 18,
-    "relationshipKind": "flowTarget",
-    "ordinal": 74
-   },
-   {
-    "kind": "relationship",
-    "source": 18,
-    "relationshipKind": "flowTarget",
-    "ordinal": 100
+    "source": 14,
+    "relationshipKind": "typing",
+    "ordinal": 21
    },
    {
     "kind": "relationship",
     "source": 19,
-    "relationshipKind": "typing",
-    "ordinal": 112
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 78
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 104
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowSource",
+    "ordinal": 79
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowSource",
+    "ordinal": 105
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowTarget",
+    "ordinal": 80
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowTarget",
+    "ordinal": 106
    },
    {
     "kind": "relationship",
     "source": 20,
     "relationshipKind": "typing",
-    "ordinal": 107
+    "ordinal": 118
    },
    {
     "kind": "relationship",
-    "source": 23,
+    "source": 21,
     "relationshipKind": "typing",
-    "ordinal": 53
+    "ordinal": 113
    },
    {
     "kind": "relationship",
     "source": 24,
+    "relationshipKind": "typing",
+    "ordinal": 56
+   },
+   {
+    "kind": "relationship",
+    "source": 25,
     "relationshipKind": "flow",
-    "ordinal": 29
-   },
-   {
-    "kind": "relationship",
-    "source": 24,
-    "relationshipKind": "typing",
-    "ordinal": 58
+    "ordinal": 31
    },
    {
     "kind": "relationship",
     "source": 25,
     "relationshipKind": "typing",
-    "ordinal": 62
+    "ordinal": 61
+   },
+   {
+    "kind": "relationship",
+    "source": 26,
+    "relationshipKind": "typing",
+    "ordinal": 70
    },
    {
     "kind": "relationship",
     "source": 27,
+    "relationshipKind": "typing",
+    "ordinal": 65
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
     "relationshipKind": "connection",
-    "ordinal": 17
-   },
-   {
-    "kind": "relationship",
-    "source": 27,
-    "relationshipKind": "connection",
-    "ordinal": 23
-   },
-   {
-    "kind": "relationship",
-    "source": 27,
-    "relationshipKind": "flow",
     "ordinal": 19
    },
    {
     "kind": "relationship",
-    "source": 27,
-    "relationshipKind": "flow",
+    "source": 30,
+    "relationshipKind": "connection",
     "ordinal": 25
    },
    {
     "kind": "relationship",
-    "source": 27,
+    "source": 30,
+    "relationshipKind": "flow",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "flow",
+    "ordinal": 27
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
     "relationshipKind": "typing",
     "ordinal": 14
    },
    {
     "kind": "relationship",
-    "source": 27,
+    "source": 30,
     "relationshipKind": "typing",
-    "ordinal": 45
+    "ordinal": 48
    },
    {
     "kind": "relationship",
-    "source": 31,
+    "source": 34,
     "relationshipKind": "typing",
-    "ordinal": 30
+    "ordinal": 33
    }
   ],
   "selectedView": {
-   "reference": 32,
+   "reference": 35,
    "kind": "interconnection-view",
    "name": "airfield",
-   "source": 52
+   "source": 56
   },
   "completeness": {
    "status": "complete",
@@ -1085,7 +1160,7 @@
       "status": "absent"
      },
      "owner": null,
-     "source": 20,
+     "source": 22,
      "compartments": [
       {
        "kind": "parts",
@@ -1093,9 +1168,10 @@
        "members": [
         4,
         6,
-        10,
-        12,
-        14
+        11,
+        13,
+        14,
+        16
        ]
       },
       {
@@ -1111,8 +1187,8 @@
        "kind": "interfaces",
        "provenance": "direct",
        "members": [
-        16,
-        20
+        18,
+        22
        ]
       }
      ],
@@ -1124,7 +1200,7 @@
      "featureDirection": null
     },
     {
-     "reference": 33,
+     "reference": 36,
      "presentationKey": "p:1a35ff831eb8eb68174165f907f8d3e6d6d60ec382590f35c9f2a2cf26b5445d",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
@@ -1133,7 +1209,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 31,
+     "source": 35,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1152,7 +1228,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 48,
+     "source": 52,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1162,7 +1238,7 @@
      "featureDirection": null
     },
     {
-     "reference": 34,
+     "reference": 37,
      "presentationKey": "p:7fde966c3c9ee9c9dd113cf285dee9ba52fee64c44721f9c5f99ad051679d360",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
@@ -1171,7 +1247,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 34,
+     "source": 38,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1190,13 +1266,13 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 26,
+        "reference": 29,
         "label": "PowerGrid"
        }
       ]
      },
      "owner": 0,
-     "source": 29,
+     "source": 31,
      "compartments": [
       {
        "kind": "ports",
@@ -1214,7 +1290,7 @@
      "featureDirection": null
     },
     {
-     "reference": 27,
+     "reference": 30,
      "presentationKey": "p:d64721da19ace0fa58a1628466aa5d6d6cd3917b825ace3a08872196a76c3daa",
      "metaclass": "PortUsage",
      "notationRole": "usage",
@@ -1223,13 +1299,13 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 28,
+        "reference": 31,
         "label": "PowerPort"
        }
       ]
      },
      "owner": 4,
-     "source": 10,
+     "source": 12,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1248,21 +1324,28 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 22,
+        "reference": 23,
         "label": "LightingController"
        }
       ]
      },
      "owner": 0,
-     "source": 21,
+     "source": 23,
      "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "inherited",
+       "members": [
+        7
+       ]
+      },
       {
        "kind": "ports",
        "provenance": "inherited",
        "members": [
-        7,
         8,
-        9
+        9,
+        10
        ]
       }
      ],
@@ -1274,7 +1357,35 @@
      "featureDirection": null
     },
     {
-     "reference": 23,
+     "reference": 26,
+     "presentationKey": "p:5bfe2fd80a299bdb8e7945df33aae311d04d1c35f68c6ebab8ea0334cf299f59",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "operator",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 28,
+        "label": "Pilot"
+       }
+      ]
+     },
+     "owner": 6,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 24,
      "presentationKey": "p:2ef574e5b79a27d9416d5d40db3e25fe042bca8108f297d06623e7b5e367a1cc",
      "metaclass": "PortUsage",
      "notationRole": "usage",
@@ -1283,13 +1394,13 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 14,
+        "reference": 15,
         "label": "ClickPort"
        }
       ]
      },
      "owner": 6,
-     "source": 2,
+     "source": 4,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1299,7 +1410,7 @@
      "featureDirection": "in"
     },
     {
-     "reference": 24,
+     "reference": 25,
      "presentationKey": "p:1a29c9b1ab81cb2a3eb20135b05ba29610a1c6eee842224742df500d24c4e9f0",
      "metaclass": "PortUsage",
      "notationRole": "usage",
@@ -1308,13 +1419,13 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 28,
+        "reference": 31,
         "label": "PowerPort"
        }
       ]
      },
      "owner": 6,
-     "source": 4,
+     "source": 6,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1324,7 +1435,7 @@
      "featureDirection": "out"
     },
     {
-     "reference": 25,
+     "reference": 27,
      "presentationKey": "p:2589ae94a88f211892dc7cfceac6a4de1b0922f68f118162f5a4c02bb748ee11",
      "metaclass": "PortUsage",
      "notationRole": "usage",
@@ -1333,13 +1444,13 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 28,
+        "reference": 31,
         "label": "PowerPort"
        }
       ]
      },
      "owner": 6,
-     "source": 0,
+     "source": 2,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1358,19 +1469,19 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 26,
+        "reference": 29,
         "label": "PowerGrid"
        }
       ]
      },
      "owner": 0,
-     "source": 27,
+     "source": 29,
      "compartments": [
       {
        "kind": "ports",
        "provenance": "inherited",
        "members": [
-        11
+        12
        ]
       }
      ],
@@ -1382,7 +1493,7 @@
      "featureDirection": null
     },
     {
-     "reference": 27,
+     "reference": 30,
      "presentationKey": "p:da267df296598042c8bb6947797b061bd1b276f4066e51d3003313ad47988add",
      "metaclass": "PortUsage",
      "notationRole": "usage",
@@ -1391,13 +1502,13 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 28,
+        "reference": 31,
         "label": "PowerPort"
        }
       ]
      },
-     "owner": 10,
-     "source": 10,
+     "owner": 11,
+     "source": 12,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1408,6 +1519,34 @@
     },
     {
      "reference": 13,
+     "presentationKey": "p:35eb76f8b385df8294bc60ff9fdefe66de4cb5161a29179984bb28c36de6bc69",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "pilot",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 28,
+        "label": "Pilot"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 33,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 14,
      "presentationKey": "p:740178bd0acff8ba518eada29117a32fab41a7cae804550e4a8ed149320f4c52",
      "metaclass": "PartUsage",
      "notationRole": "usage",
@@ -1418,64 +1557,6 @@
        {
         "reference": 0,
         "label": "AircraftRadio"
-       }
-      ]
-     },
-     "owner": 0,
-     "source": 23,
-     "compartments": [
-      {
-       "kind": "ports",
-       "provenance": "inherited",
-       "members": [
-        13
-       ]
-      }
-     ],
-     "multiplicity": null,
-     "direction": null,
-     "conjugated": false,
-     "stateSubaction": null,
-     "successionGuard": null,
-     "featureDirection": null
-    },
-    {
-     "reference": 1,
-     "presentationKey": "p:5d88da4be6e251b1c8085a41aeff265334d5f41f08603dae3e66634cb5d8c7fd",
-     "metaclass": "PortUsage",
-     "notationRole": "usage",
-     "name": "clickOut",
-     "typing": {
-      "status": "resolved",
-      "types": [
-       {
-        "reference": 14,
-        "label": "ClickPort"
-       }
-      ]
-     },
-     "owner": 12,
-     "source": 6,
-     "compartments": [],
-     "multiplicity": null,
-     "direction": null,
-     "conjugated": false,
-     "stateSubaction": null,
-     "successionGuard": null,
-     "featureDirection": "out"
-    },
-    {
-     "reference": 9,
-     "presentationKey": "p:b89c07c28f5c6b63496599c0abf54bb2518af6c3704cfe7f1700f353acb991a3",
-     "metaclass": "PartUsage",
-     "notationRole": "usage",
-     "name": "lights",
-     "typing": {
-      "status": "resolved",
-      "types": [
-       {
-        "reference": 30,
-        "label": "RunwayLights"
        }
       ]
      },
@@ -1498,7 +1579,65 @@
      "featureDirection": null
     },
     {
-     "reference": 31,
+     "reference": 1,
+     "presentationKey": "p:5d88da4be6e251b1c8085a41aeff265334d5f41f08603dae3e66634cb5d8c7fd",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "clickOut",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 15,
+        "label": "ClickPort"
+       }
+      ]
+     },
+     "owner": 14,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:b89c07c28f5c6b63496599c0abf54bb2518af6c3704cfe7f1700f353acb991a3",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "lights",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 33,
+        "label": "RunwayLights"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 27,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        17
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 34,
      "presentationKey": "p:c0bc774393bd816e81270f11507ca0e3e88d56a5a2602322a23ceb105490c44f",
      "metaclass": "PortUsage",
      "notationRole": "usage",
@@ -1507,13 +1646,13 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 28,
+        "reference": 31,
         "label": "PowerPort"
        }
       ]
      },
-     "owner": 14,
-     "source": 8,
+     "owner": 16,
+     "source": 10,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1532,27 +1671,27 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 17,
+        "reference": 18,
         "label": "ElectricInterface"
        }
       ]
      },
      "owner": 0,
-     "source": 44,
+     "source": 48,
      "compartments": [
       {
        "kind": "ports",
        "provenance": "inherited",
        "members": [
-        18,
-        19
+        20,
+        21
        ]
       },
       {
        "kind": "connections",
        "provenance": "inherited",
        "members": [
-        17
+        19
        ]
       }
      ],
@@ -1564,7 +1703,7 @@
      "featureDirection": null
     },
     {
-     "reference": 35,
+     "reference": 38,
      "presentationKey": "p:c23b7e227b45a3ec811c1734a9462aec568d1e19533f9190eeca60aad0fd0311",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
@@ -1572,8 +1711,8 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 16,
-     "source": 16,
+     "owner": 18,
+     "source": 18,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1583,7 +1722,7 @@
      "featureDirection": null
     },
     {
-     "reference": 20,
+     "reference": 21,
      "presentationKey": "p:0f98530dea3b44aeeb094111867822fc3bdfd2c9cc6b6fce11e005feeabee6d6",
      "metaclass": "PortUsage",
      "notationRole": "usage",
@@ -1592,13 +1731,13 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 28,
+        "reference": 31,
         "label": "PowerPort"
        }
       ]
      },
-     "owner": 16,
-     "source": 14,
+     "owner": 18,
+     "source": 16,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1608,7 +1747,7 @@
      "featureDirection": "in"
     },
     {
-     "reference": 19,
+     "reference": 20,
      "presentationKey": "p:9f69e79d23327843f9cb7894c97b2cbebd723e70a52be915f939d7f0be2dd766",
      "metaclass": "PortUsage",
      "notationRole": "usage",
@@ -1617,13 +1756,13 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 28,
+        "reference": 31,
         "label": "PowerPort"
        }
       ]
      },
-     "owner": 16,
-     "source": 12,
+     "owner": 18,
+     "source": 14,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1642,27 +1781,27 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 17,
+        "reference": 18,
         "label": "ElectricInterface"
        }
       ]
      },
      "owner": 0,
-     "source": 38,
+     "source": 42,
      "compartments": [
       {
        "kind": "ports",
        "provenance": "direct",
        "members": [
-        22,
-        23
+        24,
+        25
        ]
       },
       {
        "kind": "connections",
        "provenance": "inherited",
        "members": [
-        21
+        23
        ]
       }
      ],
@@ -1674,7 +1813,7 @@
      "featureDirection": null
     },
     {
-     "reference": 35,
+     "reference": 38,
      "presentationKey": "p:63380e8dcbfb498121e95dd7c6a2e30916d173d744fd1223e4f13124d79215b4",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
@@ -1682,8 +1821,8 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 20,
-     "source": 16,
+     "owner": 22,
+     "source": 18,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1701,8 +1840,8 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 20,
-     "source": 42,
+     "owner": 22,
+     "source": 46,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1720,8 +1859,8 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 20,
-     "source": 40,
+     "owner": 22,
+     "source": 44,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -1733,184 +1872,206 @@
    ],
    "relationships": [
     {
-     "reference": 49,
+     "reference": 53,
      "source": 3,
      "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 17
+     },
+     "provenance": "authored",
+     "navigation": 39
+    },
+    {
+     "reference": 54,
+     "source": 3,
+     "kind": "flowSource",
      "target": {
       "status": "resolved",
       "reference": 16
      },
      "provenance": "authored",
-     "navigation": 35
+     "navigation": 40
     },
     {
-     "reference": 50,
-     "source": 3,
-     "kind": "flowSource",
-     "target": {
-      "status": "resolved",
-      "reference": 15
-     },
-     "provenance": "authored",
-     "navigation": 36
-    },
-    {
-     "reference": 51,
+     "reference": 55,
      "source": 3,
      "kind": "flowTarget",
      "target": {
       "status": "resolved",
-      "reference": 15
+      "reference": 16
      },
      "provenance": "authored",
-     "navigation": 37
+     "navigation": 41
     },
     {
-     "reference": 67,
-     "source": 10,
+     "reference": 72,
+     "source": 11,
      "kind": "typing",
      "target": {
       "status": "resolved",
-      "reference": 26
+      "reference": 29
      },
      "provenance": "authored",
-     "navigation": 28
+     "navigation": 30
     },
     {
-     "reference": 97,
-     "source": 11,
+     "reference": 104,
+     "source": 12,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 84,
+     "source": 13,
      "kind": "typing",
      "target": {
       "status": "resolved",
       "reference": 28
      },
      "provenance": "authored",
-     "navigation": 11
+     "navigation": 34
     },
     {
-     "reference": 80,
-     "source": 12,
+     "reference": 86,
+     "source": 14,
      "kind": "typing",
      "target": {
       "status": "resolved",
       "reference": 0
      },
      "provenance": "authored",
-     "navigation": 24
-    },
-    {
-     "reference": 38,
-     "source": 13,
-     "kind": "typing",
-     "target": {
-      "status": "resolved",
-      "reference": 14
-     },
-     "provenance": "authored",
-     "navigation": 7
-    },
-    {
-     "reference": 72,
-     "source": 14,
-     "kind": "typing",
-     "target": {
-      "status": "resolved",
-      "reference": 30
-     },
-     "provenance": "authored",
      "navigation": 26
     },
     {
-     "reference": 99,
+     "reference": 41,
      "source": 15,
      "kind": "typing",
      "target": {
       "status": "resolved",
-      "reference": 28
+      "reference": 15
      },
      "provenance": "authored",
      "navigation": 9
     },
     {
-     "reference": 52,
-     "source": 1,
-     "kind": "memberAccessOperand",
-     "target": {
-      "status": "resolved",
-      "node": 13
-     },
-     "provenance": "authored",
-     "navigation": 32
-    },
-    {
-     "reference": 53,
-     "source": 1,
-     "kind": "memberAccessOperand",
-     "target": {
-      "status": "resolved",
-      "node": 7
-     },
-     "provenance": "authored",
-     "navigation": 33
-    },
-    {
-     "reference": 61,
-     "source": 4,
+     "reference": 77,
+     "source": 16,
      "kind": "typing",
      "target": {
       "status": "resolved",
-      "reference": 26
+      "reference": 33
      },
      "provenance": "authored",
-     "navigation": 30
+     "navigation": 28
     },
     {
-     "reference": 98,
-     "source": 5,
+     "reference": 106,
+     "source": 17,
      "kind": "typing",
      "target": {
       "status": "resolved",
-      "reference": 28
+      "reference": 31
      },
      "provenance": "authored",
      "navigation": 11
     },
     {
+     "reference": 56,
+     "source": 1,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 15
+     },
+     "provenance": "authored",
+     "navigation": 36
+    },
+    {
+     "reference": 57,
+     "source": 1,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 8
+     },
+     "provenance": "authored",
+     "navigation": 37
+    },
+    {
      "reference": 65,
+     "source": 4,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 29
+     },
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 105,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 70,
      "source": 6,
      "kind": "typing",
      "target": {
       "status": "resolved",
-      "reference": 22
+      "reference": 23
      },
      "provenance": "authored",
-     "navigation": 22
+     "navigation": 24
     },
     {
-     "reference": 89,
-     "source": 7,
-     "kind": "typing",
-     "target": {
-      "status": "resolved",
-      "reference": 14
-     },
-     "provenance": "authored",
-     "navigation": 3
-    },
-    {
-     "reference": 91,
+     "reference": 95,
      "source": 8,
      "kind": "typing",
      "target": {
       "status": "resolved",
-      "reference": 28
+      "reference": 15
      },
      "provenance": "authored",
      "navigation": 5
     },
     {
-     "reference": 92,
+     "reference": 97,
      "source": 9,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 99,
+     "source": 10,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 98,
+     "source": 7,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -1920,250 +2081,241 @@
      "navigation": 1
     },
     {
-     "reference": 76,
-     "source": 20,
+     "reference": 81,
+     "source": 22,
      "kind": "typing",
      "target": {
       "status": "resolved",
-      "reference": 17
-     },
-     "provenance": "authored",
-     "navigation": 39
-    },
-    {
-     "reference": 81,
-     "source": 21,
-     "kind": "flowPayloadType",
-     "target": {
-      "status": "resolved",
-      "reference": 21
-     },
-     "provenance": "authored",
-     "navigation": 17
-    },
-    {
-     "reference": 83,
-     "source": 21,
-     "kind": "flowSource",
-     "target": {
-      "status": "resolved",
-      "reference": 29
-     },
-     "provenance": "authored",
-     "navigation": 18
-    },
-    {
-     "reference": 85,
-     "source": 21,
-     "kind": "flowTarget",
-     "target": {
-      "status": "resolved",
-      "reference": 29
-     },
-     "provenance": "authored",
-     "navigation": 19
-    },
-    {
-     "reference": 78,
-     "source": 22,
-     "kind": "referenceSubsetting",
-     "target": {
-      "status": "resolved",
-      "node": 9
+      "reference": 18
      },
      "provenance": "authored",
      "navigation": 43
     },
     {
-     "reference": 77,
+     "reference": 87,
      "source": 23,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 22
+     },
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 89,
+     "source": 23,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 32
+     },
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 91,
+     "source": 23,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 32
+     },
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 83,
+     "source": 24,
      "kind": "referenceSubsetting",
      "target": {
       "status": "resolved",
-      "node": 11
+      "node": 10
      },
      "provenance": "authored",
-     "navigation": 41
+     "navigation": 47
     },
     {
-     "reference": 54,
-     "source": 16,
+     "reference": 82,
+     "source": 25,
+     "kind": "referenceSubsetting",
+     "target": {
+      "status": "resolved",
+      "node": 12
+     },
+     "provenance": "authored",
+     "navigation": 45
+    },
+    {
+     "reference": 58,
+     "source": 18,
      "kind": "connectorEnd",
      "target": {
       "status": "resolved",
       "node": 5
      },
      "provenance": "authored",
-     "navigation": 46
-    },
-    {
-     "reference": 55,
-     "source": 16,
-     "kind": "connectorEnd",
-     "target": {
-      "status": "resolved",
-      "node": 9
-     },
-     "provenance": "authored",
-     "navigation": 47
+     "navigation": 50
     },
     {
      "reference": 59,
-     "source": 16,
-     "kind": "typing",
+     "source": 18,
+     "kind": "connectorEnd",
      "target": {
       "status": "resolved",
-      "reference": 17
+      "node": 10
      },
      "provenance": "authored",
-     "navigation": 45
+     "navigation": 51
     },
     {
-     "reference": 82,
-     "source": 17,
-     "kind": "flowPayloadType",
-     "target": {
-      "status": "resolved",
-      "reference": 21
-     },
-     "provenance": "authored",
-     "navigation": 17
-    },
-    {
-     "reference": 84,
-     "source": 17,
-     "kind": "flowSource",
-     "target": {
-      "status": "resolved",
-      "reference": 29
-     },
-     "provenance": "authored",
-     "navigation": 18
-    },
-    {
-     "reference": 86,
-     "source": 17,
-     "kind": "flowTarget",
-     "target": {
-      "status": "resolved",
-      "reference": 29
-     },
-     "provenance": "authored",
-     "navigation": 19
-    },
-    {
-     "reference": 88,
+     "reference": 63,
      "source": 18,
      "kind": "typing",
      "target": {
       "status": "resolved",
-      "reference": 28
-     },
-     "provenance": "authored",
-     "navigation": 15
-    },
-    {
-     "reference": 87,
-     "source": 19,
-     "kind": "typing",
-     "target": {
-      "status": "resolved",
-      "reference": 28
-     },
-     "provenance": "authored",
-     "navigation": 13
-    },
-    {
-     "reference": 68,
-     "source": 2,
-     "kind": "flowPayloadType",
-     "target": {
-      "status": "resolved",
-      "reference": 21
+      "reference": 18
      },
      "provenance": "authored",
      "navigation": 49
     },
     {
-     "reference": 69,
+     "reference": 88,
+     "source": 19,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 22
+     },
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 90,
+     "source": 19,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 32
+     },
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 92,
+     "source": 19,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 32
+     },
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 94,
+     "source": 20,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 93,
+     "source": 21,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 73,
+     "source": 2,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 22
+     },
+     "provenance": "authored",
+     "navigation": 53
+    },
+    {
+     "reference": 74,
      "source": 2,
      "kind": "flowSource",
      "target": {
       "status": "resolved",
-      "reference": 29
+      "reference": 32
      },
      "provenance": "authored",
-     "navigation": 50
+     "navigation": 54
     },
     {
-     "reference": 70,
+     "reference": 75,
      "source": 2,
      "kind": "flowTarget",
      "target": {
       "status": "resolved",
-      "reference": 29
+      "reference": 32
      },
      "provenance": "authored",
-     "navigation": 51
+     "navigation": 55
     }
    ],
    "edges": [
     {
-     "reference": 39,
+     "reference": 42,
      "source": 0,
      "target": 3,
      "origin": 3,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 34
-    },
-    {
-     "reference": 37,
-     "source": 13,
-     "target": 7,
-     "origin": 3,
-     "kind": "flow",
-     "provenance": "implied",
-     "navigation": 35
+     "navigation": 38
     },
     {
      "reference": 40,
-     "source": 0,
-     "target": 10,
-     "origin": 10,
-     "kind": "containment",
-     "provenance": "authored",
-     "navigation": 27
+     "source": 15,
+     "target": 8,
+     "origin": 3,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 39
     },
     {
-     "reference": 66,
-     "source": 10,
+     "reference": 43,
+     "source": 0,
      "target": 11,
      "origin": 11,
-     "kind": "noncomposite-membership",
-     "provenance": "implied",
-     "navigation": 10
-    },
-    {
-     "reference": 41,
-     "source": 0,
-     "target": 12,
-     "origin": 12,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 23
+     "navigation": 29
     },
     {
-     "reference": 79,
-     "source": 12,
+     "reference": 71,
+     "source": 11,
+     "target": 12,
+     "origin": 12,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 12
+    },
+    {
+     "reference": 52,
+     "source": 0,
      "target": 13,
      "origin": 13,
      "kind": "noncomposite-membership",
-     "provenance": "implied",
-     "navigation": 6
+     "provenance": "authored",
+     "navigation": 33
     },
     {
-     "reference": 42,
+     "reference": 44,
      "source": 0,
      "target": 14,
      "origin": 14,
@@ -2172,7 +2324,7 @@
      "navigation": 25
     },
     {
-     "reference": 71,
+     "reference": 85,
      "source": 14,
      "target": 15,
      "origin": 15,
@@ -2181,61 +2333,70 @@
      "navigation": 8
     },
     {
-     "reference": 43,
+     "reference": 45,
      "source": 0,
-     "target": 1,
-     "origin": 1,
+     "target": 16,
+     "origin": 16,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 31
+     "navigation": 27
     },
     {
-     "reference": 36,
-     "source": 13,
-     "target": 7,
-     "origin": 1,
-     "kind": "connector",
-     "provenance": "authored",
-     "navigation": 32
-    },
-    {
-     "reference": 44,
-     "source": 0,
-     "target": 4,
-     "origin": 4,
-     "kind": "containment",
-     "provenance": "authored",
-     "navigation": 29
-    },
-    {
-     "reference": 60,
-     "source": 4,
-     "target": 5,
-     "origin": 5,
+     "reference": 76,
+     "source": 16,
+     "target": 17,
+     "origin": 17,
      "kind": "noncomposite-membership",
      "provenance": "implied",
      "navigation": 10
     },
     {
-     "reference": 45,
+     "reference": 46,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 35
+    },
+    {
+     "reference": 39,
+     "source": 15,
+     "target": 8,
+     "origin": 1,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 36
+    },
+    {
+     "reference": 47,
+     "source": 0,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 31
+    },
+    {
+     "reference": 64,
+     "source": 4,
+     "target": 5,
+     "origin": 5,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 12
+    },
+    {
+     "reference": 48,
      "source": 0,
      "target": 6,
      "origin": 6,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 21
+     "navigation": 23
     },
     {
-     "reference": 62,
-     "source": 6,
-     "target": 7,
-     "origin": 7,
-     "kind": "noncomposite-membership",
-     "provenance": "implied",
-     "navigation": 2
-    },
-    {
-     "reference": 63,
+     "reference": 66,
      "source": 6,
      "target": 8,
      "origin": 8,
@@ -2244,139 +2405,157 @@
      "navigation": 4
     },
     {
-     "reference": 64,
+     "reference": 67,
      "source": 6,
      "target": 9,
      "origin": 9,
      "kind": "noncomposite-membership",
      "provenance": "implied",
+     "navigation": 6
+    },
+    {
+     "reference": 68,
+     "source": 6,
+     "target": 10,
+     "origin": 10,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 69,
+     "source": 6,
+     "target": 7,
+     "origin": 7,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
      "navigation": 0
     },
     {
-     "reference": 46,
+     "reference": 49,
      "source": 0,
-     "target": 20,
-     "origin": 20,
-     "kind": "containment",
-     "provenance": "authored",
-     "navigation": 38
-    },
-    {
-     "reference": 93,
-     "source": 11,
-     "target": 9,
-     "origin": 20,
-     "kind": "connector",
-     "provenance": "authored",
-     "navigation": 41
-    },
-    {
-     "reference": 73,
-     "source": 20,
-     "target": 21,
-     "origin": 21,
-     "kind": "containment",
-     "provenance": "implied",
-     "navigation": 16
-    },
-    {
-     "reference": 95,
-     "source": 11,
-     "target": 9,
-     "origin": 21,
-     "kind": "flow",
-     "provenance": "implied",
-     "navigation": 17
-    },
-    {
-     "reference": 74,
-     "source": 20,
      "target": 22,
      "origin": 22,
-     "kind": "noncomposite-membership",
+     "kind": "containment",
      "provenance": "authored",
      "navigation": 42
     },
     {
-     "reference": 75,
-     "source": 20,
+     "reference": 100,
+     "source": 12,
+     "target": 10,
+     "origin": 22,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 45
+    },
+    {
+     "reference": 78,
+     "source": 22,
      "target": 23,
      "origin": 23,
-     "kind": "noncomposite-membership",
-     "provenance": "authored",
-     "navigation": 40
-    },
-    {
-     "reference": 47,
-     "source": 0,
-     "target": 16,
-     "origin": 16,
      "kind": "containment",
-     "provenance": "authored",
-     "navigation": 44
+     "provenance": "implied",
+     "navigation": 18
     },
     {
-     "reference": 94,
-     "source": 5,
-     "target": 9,
-     "origin": 16,
-     "kind": "connector",
+     "reference": 102,
+     "source": 12,
+     "target": 10,
+     "origin": 23,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 19
+    },
+    {
+     "reference": 79,
+     "source": 22,
+     "target": 24,
+     "origin": 24,
+     "kind": "noncomposite-membership",
      "provenance": "authored",
      "navigation": 46
     },
     {
-     "reference": 56,
-     "source": 16,
-     "target": 17,
-     "origin": 17,
-     "kind": "containment",
-     "provenance": "implied",
-     "navigation": 16
+     "reference": 80,
+     "source": 22,
+     "target": 25,
+     "origin": 25,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 44
     },
     {
-     "reference": 96,
-     "source": 5,
-     "target": 9,
-     "origin": 17,
-     "kind": "flow",
-     "provenance": "implied",
-     "navigation": 17
-    },
-    {
-     "reference": 57,
-     "source": 16,
+     "reference": 50,
+     "source": 0,
      "target": 18,
      "origin": 18,
-     "kind": "noncomposite-membership",
-     "provenance": "implied",
-     "navigation": 14
-    },
-    {
-     "reference": 58,
-     "source": 16,
-     "target": 19,
-     "origin": 19,
-     "kind": "noncomposite-membership",
-     "provenance": "implied",
-     "navigation": 12
-    },
-    {
-     "reference": 48,
-     "source": 0,
-     "target": 2,
-     "origin": 2,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 48
     },
     {
-     "reference": 90,
-     "source": 8,
-     "target": 15,
+     "reference": 101,
+     "source": 5,
+     "target": 10,
+     "origin": 18,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 50
+    },
+    {
+     "reference": 60,
+     "source": 18,
+     "target": 19,
+     "origin": 19,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 18
+    },
+    {
+     "reference": 103,
+     "source": 5,
+     "target": 10,
+     "origin": 19,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 19
+    },
+    {
+     "reference": 61,
+     "source": 18,
+     "target": 20,
+     "origin": 20,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 16
+    },
+    {
+     "reference": 62,
+     "source": 18,
+     "target": 21,
+     "origin": 21,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 14
+    },
+    {
+     "reference": 51,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 52
+    },
+    {
+     "reference": 96,
+     "source": 9,
+     "target": 17,
      "origin": 2,
      "kind": "flow",
      "provenance": "implied",
-     "navigation": 49
+     "navigation": 53
     }
    ],
    "metadata": {
@@ -2384,22 +2563,24 @@
      0,
      4,
      6,
-     10,
-     12,
-     14
+     7,
+     11,
+     13,
+     14,
+     16
     ],
     "ports": [
      5,
-     7,
      8,
      9,
-     11,
-     13,
+     10,
+     12,
      15,
-     18,
-     19,
-     22,
-     23
+     17,
+     20,
+     21,
+     24,
+     25
     ],
     "connectors": [
      1
@@ -2408,13 +2589,13 @@
      {
       "general": [
        {
-        "reference": 14,
+        "reference": 15,
         "label": "ClickPort"
        }
       ],
       "types": [
        {
-        "reference": 14,
+        "reference": 15,
         "label": "ClickPort"
        }
       ],
@@ -2425,19 +2606,19 @@
      {
       "general": [
        {
-        "reference": 28,
+        "reference": 31,
         "label": "PowerPort"
        }
       ],
       "types": [
        {
-        "reference": 28,
+        "reference": 31,
         "label": "PowerPort"
        }
       ],
       "connectors": [
-       16,
-       20
+       18,
+       22
       ]
      }
     ]
@@ -2456,9 +2637,9 @@
    "source": {
     "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
     "range": [
-     68,
+     71,
      9,
-     68,
+     71,
      17
     ]
    }
@@ -2493,9 +2674,9 @@
       "source": {
        "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
        "range": [
-        34,
+        36,
         13,
-        34,
+        36,
         36
        ]
       }
