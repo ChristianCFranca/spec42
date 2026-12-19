@@ -224,7 +224,33 @@ impl SemanticModelBuilder {
         owner: Option<DeclarationId>,
         node: &Node<StakeholderMember>,
     ) -> Result<(), ConstructionError> {
-        let name = self.intern_declaration_name(document, node.value.declaration_name)?;
+        // `StakeholderMember = MemberPrefix 'stakeholder' StakeholderUsage` with `StakeholderUsage
+        // : PartUsage = ... Usage` (SysML 8.2.2.21.2): `stakeholder s1;` declares the stakeholder
+        // `s1`, it does not reference an element named `s1`. The parser keeps a lone simple name
+        // as the `target` operand, so it is the declaration's name here; only a qualified
+        // spelling, which cannot be a declared name, stays a `StakeholderTarget` reference.
+        let target_as_name = match (node.value.declaration_name, node.value.target) {
+            (None, Some(target)) if !node.value.is_redefinition => {
+                let reference = self.documents[document.index()]
+                    .parsed
+                    .qualified_reference(target)
+                    .ok_or(ConstructionError::InvalidParserReference)?;
+                match reference.segments.len() {
+                    1 => Some(
+                        reference
+                            .segment_decoded_text(0)
+                            .ok_or(ConstructionError::InvalidParserReference)?
+                            .into_owned(),
+                    ),
+                    _ => None,
+                }
+            }
+            _ => None,
+        };
+        let name = match &target_as_name {
+            Some(text) => self.intern_declared_name(text)?.into(),
+            None => self.intern_declaration_name(document, node.value.declaration_name)?,
+        };
         let short_name = self.intern_short_name(document, node.value.short_name)?;
         let declaration = self.push_typed_declaration(
             document,
@@ -261,7 +287,7 @@ impl SemanticModelBuilder {
                 import: None,
             })?;
         }
-        if let Some(target) = node.value.target {
+        if let Some(target) = node.value.target.filter(|_| target_as_name.is_none()) {
             let span = self.documents[document.index()]
                 .parsed
                 .qualified_reference(target)
@@ -977,6 +1003,11 @@ impl SemanticModelBuilder {
             self.lower_typing_relationship(document, declaration, relationship)?;
         }
         if let Some(relationship) = &node.value.subsets {
+            self.lower_subsetting_relationship(document, declaration, relationship)?;
+        }
+        // `requirement r :>> r { ... }` (SysML `FeatureSpecializationPart`): the redefinition a
+        // `satisfy` body uses to refine a requirement of the satisfied one.
+        if let Some(relationship) = &node.value.redefines {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
         self.lower_single_target_subsettings(

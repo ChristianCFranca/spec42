@@ -617,6 +617,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "feature_reference_not_accessible",
+        severity: "error",
+        meaning: "A feature reference in an expression, such as the feature value of `part g = f::a;`, names a feature that is not featured within the expression or any of its enclosing features, typically a qualified name that reaches into another type or a nested part (KerML validateConnectorTypeFeaturing on the binding connector a FeatureReferenceExpression owns).",
+        typical_fix: "Reach the nested feature with dot notation from the expression's context, such as `f.a`, instead of a qualified name.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "flow_end_not_identified",
         severity: "warning",
         meaning: "A `flow` names an end with a bare or qualified name instead of dot notation, so the flow end has no owning feature to subset and the feature that flows cannot be identified (the Pilot's validateFlowEndSubsetting and validateFlowEndImplicitSubsetting). The flow itself is reported as relating fewer than two features. `message` ends are event occurrences and are not affected.",

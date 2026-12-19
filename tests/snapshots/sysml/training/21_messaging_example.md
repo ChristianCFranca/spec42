@@ -44,12 +44,6 @@ package 'Messaging Example' {
 (fixture-diagnostics
   (document "memory://snapshot/21_messaging_example.md"
     (diagnostics
-      (diagnostic
-        (severity warning)
-        (code "unresolved_reference")
-        (source "semantic")
-        (range (start 19 19) (end 19 32))
-      )
     )
   )
 )
@@ -95,6 +89,7 @@ package 'Messaging Example' {
     (declaration (id (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::shoot::image"))) (kind item) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::shoot::picture"))) (kind item) (membership (kind feature) (visibility default)) (facts (direction out)))
     (declaration (id (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger"))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (authored (membership (kind feature) (visibility default)) (relationships (acceptPayloadType (reference "Scene")))))
+    (declaration (id (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger::scene"))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)))
   )
   (references
     (reference (id (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::Focus::image"))) (kind featureTyping) (ordinal 0))
@@ -135,7 +130,7 @@ package 'Messaging Example' {
       (outcome (status resolved) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::Focus")))))
     (reference (id (source (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0))))) (kind memberAccessOperand) (ordinal 0))
       (authored-target "trigger::scene")
-      (outcome (status unresolved)))
+      (outcome (status resolved) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger::scene")))))
     (reference (id (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::shoot"))) (kind featureTyping) (ordinal 0))
       (authored-target "Shoot")
       (outcome (status resolved) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::Shoot")))))
@@ -156,6 +151,7 @@ package 'Messaging Example' {
     (relationship (kind flowTarget) (source (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (anonymous (kind flow) (ordinal 0))))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::shoot::image"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (anonymous (kind flow) (ordinal 0))))) (kind flowTarget) (ordinal 0)))
     (relationship (kind invocationCallee) (source (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (anonymous (kind send-action) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0))))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::Show"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (anonymous (kind send-action) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0))))) (kind invocationCallee) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::focus"))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::Focus"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::focus"))) (kind featureTyping) (ordinal 0)))
+    (relationship (kind memberAccessOperand) (source (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0))))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger::scene"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0))))) (kind memberAccessOperand) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::shoot"))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::Shoot"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::shoot"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind acceptPayloadType) (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger"))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::Scene"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger"))) (kind acceptPayloadType) (ordinal 0)))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::Focus::image"))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::Focus"))) (provenance implied))
@@ -187,6 +183,7 @@ package 'Messaging Example' {
     (relationship (kind subsetting) (source (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (target (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 2))))) (provenance implied))
     (relationship (kind featureChaining) (source (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 2))))) (target (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 1)) (anonymous (kind kerml-feature) (ordinal 0))))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 1)) (anonymous (kind kerml-feature) (ordinal 0))))) (target (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 1))))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 1)) (anonymous (kind kerml-feature) (ordinal 0))))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger::scene"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::shoot"))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture"))) (provenance implied))
     (relationship (kind succession) (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::shoot"))) (target (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (anonymous (kind flow) (ordinal 0))))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::shoot::image"))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::Shoot::image"))) (provenance implied))
@@ -194,9 +191,10 @@ package 'Messaging Example' {
     (relationship (kind redefinition) (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::shoot::picture"))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::Shoot::picture"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::shoot::picture"))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::shoot"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger"))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture"))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger::scene"))) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger"))) (provenance implied))
   )
   (evaluation
-    (evaluated (declaration (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0))))) (state unresolved-operand))
+    (evaluated (declaration (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0))))) (state non-constant))
   )
 )
 ~~~
@@ -330,6 +328,7 @@ package 'Messaging Example' {
     )
     (declaration (id (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 1)) (anonymous (kind kerml-feature) (ordinal 0)))))
       (featured-by (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 1)))))
+      (supertype (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger::scene")) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::shoot")))
       (featured-by (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture")))
@@ -352,12 +351,16 @@ package 'Messaging Example' {
     (declaration (id (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger")))
       (featured-by (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture")))
     )
+    (declaration (id (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger::scene")))
+      (featured-by (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger")))
+      (subtype (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 1)) (anonymous (kind kerml-feature) (ordinal 0)))) (scopes any feature))
+    )
 )
 ~~~
 # EXPRESSIONS
 ~~~sexpr
 (expressions
-  (declaration (id (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0))))) (outcome resolved) (result-typing (status unresolved)) (feature-reference "trigger::scene" (target unresolved)))
+  (declaration (id (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0))))) (outcome resolved) (result-typing (status unresolved)) (feature-reference "trigger::scene" (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger::scene")))))
 )
 ~~~
 # NAVIGATION
@@ -425,7 +428,7 @@ package 'Messaging Example' {
   )
   (query (document "memory://snapshot/21_messaging_example.md") (range (start 19 19) (end 19 32)) (probe (position 19 19))
     (reference (id (source (node (document "memory://snapshot/21_messaging_example.md") (path (named (kind package) (name "Messaging Example")) (named (kind action) (name "takePicture")) (named (kind action) (name "focus")) (named (kind item) (name "scene")) (anonymous (kind kerml-expression) (ordinal 0))))) (kind memberAccessOperand) (ordinal 0) (authored-target "trigger::scene")
-      (outcome (status unresolved)))
+      (outcome (status resolved) (target (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::takePicture::trigger::scene")))))
     )
   )
   (query (document "memory://snapshot/21_messaging_example.md") (range (start 25 22) (end 25 27)) (probe (position 25 22))

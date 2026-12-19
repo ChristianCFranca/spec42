@@ -6860,7 +6860,7 @@ macro_rules! ast_traversal {
         pub fn walk_requirement_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<RequirementUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let RequirementUsage { name, short_name, typing, multiplicity, subsets, references, is_abstract, is_variation, value, direction, body, membership } = &$($mutability)? node.value;
+            let RequirementUsage { name, short_name, typing, multiplicity, subsets, redefines, references, is_abstract, is_variation, value, direction, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }
@@ -6874,6 +6874,9 @@ macro_rules! ast_traversal {
                 visitor.visit_multiplicity(inner);
             }
             if let Some(inner) = subsets {
+                visitor.visit_subsetting_relationship(inner);
+            }
+            if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
             }
             for inner in references {

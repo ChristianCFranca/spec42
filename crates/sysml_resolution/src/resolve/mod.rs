@@ -653,10 +653,23 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
     // and `satisfy R by x { requirement r :>> r { attribute :>> massActual = ...; } }` redefines
     // them. An undotted target joins the relationship fixed point for the same reason a dotted
     // one does.
-    let satisfied_requirement_slots: Vec<usize> = state_binding_slots
+    //
+    // A state's `entry`/`do`/`exit a { ... }` is likewise a `PerformActionUsage` whose
+    // ownedReferenceSubsetting is `a` (SysML BNF `StatePerformActionUsage`): it inherits `a`'s
+    // members and is named by it (`PerformActionUsage::namingFeature`), so the binding joins the
+    // same fixed point that settles effective names.
+    let reference_subsetting_binding_slots: Vec<usize> = state_binding_slots
         .iter()
         .copied()
-        .filter(|index| references[*index].kind() == ReferenceKind::SatisfySource)
+        .filter(|index| {
+            matches!(
+                references[*index].kind(),
+                ReferenceKind::SatisfySource
+                    | ReferenceKind::EntryActionBinding
+                    | ReferenceKind::DoActionBinding
+                    | ReferenceKind::ExitActionBinding
+            )
+        })
         .collect();
     let mut work = ResolutionWork {
         direct_index_entries: u64::try_from(direct_names.candidates.len())
@@ -939,7 +952,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             .chain(&redefinition_slots)
             .chain(&typing_slots)
             .chain(&dotted_specialization_slots)
-            .chain(&satisfied_requirement_slots)
+            .chain(&reference_subsetting_binding_slots)
             .map(|index| references[*index].source())
             .collect::<std::collections::BTreeSet<_>>();
         let mut relationship_typing_slots = Vec::new();
@@ -975,7 +988,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             .chain(&redefinition_slots)
             .chain(&relationship_typing_slots)
             .chain(&dotted_specialization_slots)
-            .chain(&satisfied_requirement_slots)
+            .chain(&reference_subsetting_binding_slots)
         {
             let mut owner = declarations
                 .get(references[*index].source().index())
@@ -1025,7 +1038,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             .chain(&redefinition_slots)
             .chain(&relationship_typing_slots)
             .chain(&dotted_specialization_slots)
-            .chain(&satisfied_requirement_slots)
+            .chain(&reference_subsetting_binding_slots)
         {
             let (segments, _) = paths
                 .get(references[*index].path())
@@ -1042,7 +1055,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             variant_reference_members(declarations, membership_records)?;
         for reference in references.iter().filter(|reference| {
             reference.kind() == ReferenceKind::Redefinition
-                || (reference.kind() == ReferenceKind::References
+                || (reference.kind().names_performed_action()
                     && declarations
                         .get(reference.source().index())
                         .is_some_and(|source| source.kind == DeclarationKind::PerformActionUsage))
@@ -1092,7 +1105,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .chain(&alias_slots)
                 .chain(&relationship_typing_slots)
                 .chain(&dotted_specialization_slots)
-                .chain(&satisfied_requirement_slots)
+                .chain(&reference_subsetting_binding_slots)
                 .filter_map(|index| match outcomes[*index] {
                     ResolutionStatus::Resolved(target) => Some((
                         references[*index].source(),
@@ -1227,7 +1240,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .iter()
                 .chain(&redefinition_slots)
                 .chain(&relationship_typing_slots)
-                .chain(&satisfied_requirement_slots)
+                .chain(&reference_subsetting_binding_slots)
                 .copied()
             {
                 work.downstream_evaluations = work
@@ -1305,7 +1318,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .chain(&alias_slots)
                 .chain(&relationship_typing_slots)
                 .chain(&dotted_specialization_slots)
-                .chain(&satisfied_requirement_slots)
+                .chain(&reference_subsetting_binding_slots)
                 .filter_map(|index| match outcomes[*index] {
                     ResolutionStatus::Resolved(target) => Some((
                         references[*index].source(),
@@ -1736,8 +1749,8 @@ fn derive_effective_names<R: ResolutionReferenceFact>(
             {
                 variant_reference.get_mut(source)
             }
-            ReferenceKind::References
-                if declarations
+            kind if kind.names_performed_action()
+                && declarations
                     .get(source)
                     .is_some_and(|source| source.kind == DeclarationKind::PerformActionUsage) =>
             {
@@ -1930,6 +1943,10 @@ fn build_ancestor_closures_with_implied<R: ResolutionReferenceFact>(
 /// lookup, and KerML 8.3.3.1 also draws `inheritedMemberships` from the owned conjugator's
 /// `originalType`. The published specialization relation is unchanged, and name lookup uses the
 /// original member; direction facts do not yet reverse for a member inherited this way.
+///
+/// The `entry`/`do`/`exit` binding of a state's perform usage is that usage's
+/// ownedReferenceSubsetting (SysML BNF `StatePerformActionUsage`), so the performed action's
+/// members are inherited by it exactly as through `perform a { ... }`'s `References`.
 fn build_specialization_ancestor_closures<R: ResolutionReferenceFact>(
     declarations: &[Declaration],
     references: &[R],
@@ -1958,6 +1975,9 @@ fn build_specialization_ancestor_closures<R: ResolutionReferenceFact>(
                         | ReferenceKind::MetadataAnnotation
                         | ReferenceKind::Conjugation
                         | ReferenceKind::SatisfySource
+                        | ReferenceKind::EntryActionBinding
+                        | ReferenceKind::DoActionBinding
+                        | ReferenceKind::ExitActionBinding
                 )
         },
     )
@@ -2742,7 +2762,7 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
         });
     // The reference that names a perform usage's performed action does not see anonymous perform
     // usages, which are named by what they perform (see `is_anonymous_perform`).
-    let excludes_anonymous_performs = reference.kind() == ReferenceKind::References
+    let excludes_anonymous_performs = reference.kind().names_performed_action()
         && source.kind == DeclarationKind::PerformActionUsage;
     scratch.candidates.clear();
     scratch.next_candidates.clear();
@@ -3158,19 +3178,40 @@ pub(crate) fn resolve_member_access_reference_with_path<R: ResolutionReferenceFa
         // name traverses: owned, then inherited (including effective-type members), then the
         // namespace's public imports. Featured-within conformance is a separate rule over the
         // settled hop (`feature_chaining_not_featured_within_previous`), not a lookup filter.
-        let direct = indexes.direct_names.candidates(Some(candidate), *segment);
-        let inherited = indexes
-            .inherited_names
-            .map_or(&[][..], |names| names.candidates(Some(candidate), *segment));
-        if !direct.is_empty() {
-            scratch.next_candidates.extend_from_slice(direct);
-        } else if !inherited.is_empty() {
-            scratch.next_candidates.extend_from_slice(inherited);
-        } else if let Some(imports) = indexes.exported_imports {
-            record_lookup(scratch.work)?;
-            scratch
-                .next_candidates
-                .extend_from_slice(imports.candidates(Some(candidate), *segment));
+        //
+        // Like a qualified name's segment, a hop reaches only visible memberships (KerML
+        // 8.2.3.5.3): a private or protected member is visible from inside the namespace that
+        // owns it, never from a chain written elsewhere (`assign i.b := ...` with `protected
+        // attribute b` in `i`).
+        let visible = |member: &DeclarationId| {
+            member_visible_from(declarations, &indexes, *member, reference.source())
+        };
+        let before = scratch.next_candidates.len();
+        scratch.next_candidates.extend(
+            indexes
+                .direct_names
+                .candidates(Some(candidate), *segment)
+                .iter()
+                .copied()
+                .filter(visible),
+        );
+        if scratch.next_candidates.len() == before {
+            scratch.next_candidates.extend(
+                indexes
+                    .inherited_names
+                    .map_or(&[][..], |names| names.candidates(Some(candidate), *segment))
+                    .iter()
+                    .copied()
+                    .filter(visible),
+            );
+        }
+        if scratch.next_candidates.len() == before {
+            if let Some(imports) = indexes.exported_imports {
+                record_lookup(scratch.work)?;
+                scratch
+                    .next_candidates
+                    .extend_from_slice(imports.candidates(Some(candidate), *segment));
+            }
         }
         scratch.next_candidates.sort_unstable();
         scratch.next_candidates.dedup();
@@ -3183,6 +3224,41 @@ pub(crate) fn resolve_member_access_reference_with_path<R: ResolutionReferenceFa
         }
     }
     status_from_candidates(scratch.candidates, scratch.ambiguous_candidates)
+}
+
+/// Whether `member` is visible to a reference sourced at `source`: a public membership is
+/// visible everywhere, and a private or protected one from inside the namespace that owns it
+/// (KerML 8.2.3.5.3). The canonical effective membership owns the visibility fact.
+fn member_visible_from(
+    declarations: &[Declaration],
+    indexes: &ResolutionIndexes<'_>,
+    member: DeclarationId,
+    source: DeclarationId,
+) -> bool {
+    let public = indexes.memberships.is_none_or(|memberships| {
+        memberships
+            .get(member)
+            .is_none_or(|membership| membership.visibility == EffectiveVisibility::Public)
+    });
+    if public {
+        return true;
+    }
+    let Some(namespace) = declarations
+        .get(member.index())
+        .and_then(|declaration| declaration.owner)
+    else {
+        return true;
+    };
+    let mut scope = Some(source);
+    while let Some(current) = scope {
+        if current == namespace {
+            return true;
+        }
+        scope = declarations
+            .get(current.index())
+            .and_then(|declaration| declaration.owner);
+    }
+    false
 }
 
 /// The members named `segment` that a qualified name reaches through `owner`, appended to `out`.

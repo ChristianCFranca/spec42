@@ -3,7 +3,6 @@
 description=Recursive imports visit inherited visible memberships of nested typed features and propagate them through public re-exports (KerML 8.3.2.4).
 type=file
 libraries=standard
-require_no_diagnostics=true
 require_complete_publication=true
 ~~~
 # SOURCE
@@ -36,6 +35,79 @@ package Consumers {
     package Shadow { private import Recursive::ShadowReqs::**; attribute value = duration; }
 }
 ~~~
+# EXPECTED DIAGNOSTICS
+~~~sexpr
+(fixture-diagnostics
+  (document "memory://snapshot/consumers.sysml"
+    (diagnostics
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 3 22) (end 3 27))
+        (related-information
+          (related
+            (uri "memory://snapshot/definitions.sysml")
+            (range (start 5 56) (end 5 72))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 4 22) (end 4 30))
+        (related-information
+          (related
+            (uri "memory://snapshot/definitions.sysml")
+            (range (start 2 22) (end 2 41))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 7 73) (end 7 81))
+        (related-information
+          (related
+            (uri "memory://snapshot/definitions.sysml")
+            (range (start 2 22) (end 2 41))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 8 95) (end 8 103))
+        (related-information
+          (related
+            (uri "memory://snapshot/definitions.sysml")
+            (range (start 2 22) (end 2 41))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 9 81) (end 9 89))
+        (related-information
+          (related
+            (uri "memory://snapshot/definitions.sysml")
+            (range (start 9 31) (end 9 54))
+          )
+        )
+      )
+    )
+  )
+  (document "memory://snapshot/definitions.sysml"
+    (diagnostics
+    )
+  )
+)
+~~~
 # EXPECTED SEMANTICS
 ~~~sexpr
 (fixture-semantics
@@ -51,6 +123,66 @@ package Consumers {
 (fixture-diagnostics
   (document "memory://snapshot/consumers.sysml"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 3 22) (end 3 27))
+        (related-information
+          (related
+            (uri "memory://snapshot/definitions.sysml")
+            (range (start 5 56) (end 5 72))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 4 22) (end 4 30))
+        (related-information
+          (related
+            (uri "memory://snapshot/definitions.sysml")
+            (range (start 2 22) (end 2 41))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 7 73) (end 7 81))
+        (related-information
+          (related
+            (uri "memory://snapshot/definitions.sysml")
+            (range (start 2 22) (end 2 41))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 8 95) (end 8 103))
+        (related-information
+          (related
+            (uri "memory://snapshot/definitions.sysml")
+            (range (start 2 22) (end 2 41))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 9 81) (end 9 89))
+        (related-information
+          (related
+            (uri "memory://snapshot/definitions.sysml")
+            (range (start 9 31) (end 9 54))
+          )
+        )
+      )
     )
   )
   (document "memory://snapshot/definitions.sysml"

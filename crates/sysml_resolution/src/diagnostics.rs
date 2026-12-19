@@ -609,6 +609,12 @@ semantic_diagnostic_codes! {
     /// not featured within every featuring type of the connector.
     ConnectorEndOutsideContext => "connector_end_outside_context",
         "A connected feature must be featured within the connector's context; use dot notation from that context.";
+    /// KerML 8.3.4.5.3 `validateConnectorTypeFeaturing` over the BindingConnector a
+    /// FeatureReferenceExpression owns between its referent and its result
+    /// (`checkFeatureReferenceExpressionBindingConnector`, KerML 8.3.4.8.5): the referent is not
+    /// accessible from the expression.
+    FeatureReferenceNotAccessible => "feature_reference_not_accessible",
+        "A referenced feature must be accessible from the expression; use dot notation to reach a nested feature.";
     /// The Pilot's `validateFlowEndSubsetting` / `validateFlowEndImplicitSubsetting`: a flow end
     /// names its feature with dot notation (`part.port`), whose prefix the FlowEnd subsets.
     FlowEndNotIdentified => "flow_end_not_identified",

@@ -27,7 +27,7 @@ use sysml_v2_parser::ast::{
     InterfaceEndTarget, InterfacePart, InterfaceUsage as ParserInterfaceUsage,
     InterfaceUsageBodyElement, MembershipKind as ParserMembershipKind, Node, PortBody,
     PortBodyElement, PortDef, PortDefBody, PortDefBodyElement, PortUsage as ParserPortUsage,
-    QualifiedReferenceId,
+    QualifiedReferenceId, Span,
 };
 
 impl SemanticModelBuilder {
@@ -473,7 +473,12 @@ impl SemanticModelBuilder {
                         self.lower_end_decl(document, declaration, end_decl)?;
                     }
                     ConnectionDefBodyElement::ConnectStmt(connect_stmt) => {
-                        self.lower_connect_stmt(document, declaration, connect_stmt)?;
+                        self.lower_connect_stmt(
+                            document,
+                            declaration,
+                            UnsupportedFamily::ConnectionDefinitionMember,
+                            connect_stmt,
+                        )?;
                     }
                     ConnectionDefBodyElement::AttributeDef(attribute) => {
                         self.lower_attribute_def(document, Some(declaration), attribute)?;
@@ -629,11 +634,12 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.typing {
             self.lower_typing_relationship(document, declaration, relationship)?;
         }
-        // A reference-only end (`end e ::> target;`) names the connected feature.
+        // A reference-only end (`end e ::> target;`) names the connected feature through its
+        // ReferenceSubsetting, which, as on every usage, makes the end specialize that feature.
         self.lower_single_target_subsettings(
             document,
             declaration,
-            ReferenceKind::ConnectorEnd,
+            ReferenceKind::References,
             &node.value.references,
         )?;
         // `end e ::> a :> b`: an ordinary subsetting beside the reference subsetting.
@@ -679,34 +685,34 @@ impl SemanticModelBuilder {
         self.intern_declared_name(&decoded)
     }
 
-    /// Lowers an inline `connect from to to (, extra)*` statement (BNF `ConnectStmt`) as
-    /// `ConnectorEnd` references from the owning connection def/usage declaration to each end's
-    /// target. `ConnectionUsage`'s body is `UsageBody`, so a braced body owns the whole usage
-    /// member set; a `connect` statement mints no declaration of its own, so those members have no
-    /// element to belong to and stay explicitly unsupported (see the body walk below).
+    /// Lowers a `connect from to to (, extra)*` member of a connection or interface definition
+    /// body (BNF `ConnectStmt`). The production is `ConnectionUsage = OccurrenceUsagePrefix
+    /// 'connect' ConnectorPart UsageBody` (SysML 8.2.2.13.2), so the statement declares its own
+    /// connection usage owned by `owner` -- the same anonymous `BareConnect` a part body's
+    /// `connect a to b;` declares -- rather than adding ends to the enclosing definition. Its
+    /// ends therefore resolve in the definition's scope (where the definition's own `end`
+    /// features are visible) and are not counted as the definition's owned end features.
     pub(crate) fn lower_connect_stmt(
         &mut self,
         document: DocumentIdx,
         owner: DeclarationId,
+        family: UnsupportedFamily,
         node: &Node<ConnectStmt>,
     ) -> Result<(), ConstructionError> {
-        for end in connector_part_ends(&node.value.connector) {
-            self.lower_connector_end(document, owner, end)?;
-        }
-        // `ConnectionUsage`'s body is `UsageBody`, so a braced `connect a to b { ... }` owns the
-        // whole usage member set. A `connect` statement mints no declaration of its own -- its ends
-        // are lowered directly against the enclosing `owner` -- so there is nothing for those
-        // members to belong to, and attributing them to `owner` would report them as its own. They
-        // stay an explicit unsupported member of the enclosing connection scope until the statement
-        // form owns a declaration.
-        for element in node.value.body.members() {
-            self.push_unsupported(
-                document,
-                UnsupportedFamily::ConnectionDefinitionMember,
-                element.span,
-            );
-        }
-        Ok(())
+        self.lower_connect_usage(
+            document,
+            owner,
+            family,
+            node.span,
+            ConnectUsageParts {
+                prefix: &node.value.prefix,
+                connector: &node.value.connector,
+                membership: &node.value.membership,
+                body: &node.value.body,
+                subsets: None,
+                redefines: None,
+            },
+        )
     }
 
     /// Counts one owned end feature on a connector whose end is not a nested declaration.
@@ -750,30 +756,25 @@ impl SemanticModelBuilder {
         // `bead` and subsets `t.bead` through it. The named end is the same positional end
         // declaration `lower_end_decl` mints for `end bead ::> t.bead;`, so both spellings
         // publish one shape; the bare end keeps sourcing its reference at the connector.
-        let owner = match &node.value.declared_name {
-            Some(declared) => {
-                let name = self.intern_declaration_name(document, Some(declared.name))?;
-                let positional_end = self.next_positional_end_ordinal(owner)?;
-                let end = self.push_typed_declaration(
-                    document,
-                    Some(owner),
-                    DeclarationKind::ConnectionUsage,
-                    name,
-                    node.span,
-                    DeclarationFacts {
-                        cross_multiplicity: multiplicity_facts(node.value.multiplicity.as_ref()),
-                        positional_end: Some(positional_end),
-                        ..DeclarationFacts::none()
-                    },
-                )?;
-                self.push_membership(end, MembershipKind::Feature, Visibility::Default, node.span)?;
-                end
-            }
-            None => {
-                self.note_owned_end_feature(owner)?;
-                owner
-            }
-        };
+        if let Some(declared) = &node.value.declared_name {
+            let name = self.intern_declaration_name(document, Some(declared.name))?;
+            let end = self.push_named_connector_end(
+                document,
+                owner,
+                DeclarationKind::ConnectionUsage,
+                name,
+                multiplicity_facts(node.value.multiplicity.as_ref()),
+                node.span,
+            )?;
+            return self.lower_end_reference_subsetting(
+                document,
+                end,
+                UnsupportedFamily::ConnectionDefinitionMember,
+                &node.value.expression,
+                node.span,
+            );
+        }
+        self.note_owned_end_feature(owner)?;
         match &node.value.expression.value {
             Expression::FeatureRef(target) => {
                 let span = self.documents[document.index()]
@@ -810,6 +811,97 @@ impl SemanticModelBuilder {
                 node.span,
             ),
         }
+        Ok(())
+    }
+
+    /// Mints the end feature a named connector end (`e ::> target`) declares: a positional end of
+    /// `owner`, owned through a FeatureMembership. Its `::>` target is lowered separately as the
+    /// end's ReferenceSubsetting.
+    fn push_named_connector_end(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        kind: DeclarationKind,
+        name: crate::lower::facts::DeclaredName,
+        cross_multiplicity: Option<crate::lower::facts::MultiplicityRecord>,
+        span: Span,
+    ) -> Result<DeclarationId, ConstructionError> {
+        let positional_end = self.next_positional_end_ordinal(owner)?;
+        let end = self.push_typed_declaration(
+            document,
+            Some(owner),
+            kind,
+            name,
+            span,
+            DeclarationFacts {
+                cross_multiplicity,
+                positional_end: Some(positional_end),
+                ..DeclarationFacts::none()
+            },
+        )?;
+        self.push_membership(end, MembershipKind::Feature, Visibility::Default, span)?;
+        Ok(end)
+    }
+
+    /// Lowers the `::>`/`references` target of a named connector end as the end feature's
+    /// ReferenceSubsetting (`ReferenceKind::References`), the relationship `::>` states on every
+    /// other usage. As a Subsetting it is a Specialization (KerML 8.3.3.3.10), so the end
+    /// inherits the members of the feature it references: `e.pub` reaches `pub` through
+    /// `e ::> s.p` exactly as it would through `ref e :> s.p`. A dotted target is a feature chain
+    /// whose last feature is the subsetted feature.
+    fn lower_end_reference_subsetting(
+        &mut self,
+        document: DocumentIdx,
+        end: DeclarationId,
+        family: UnsupportedFamily,
+        expression: &Node<Expression>,
+        span: Span,
+    ) -> Result<(), ConstructionError> {
+        match &expression.value {
+            Expression::FeatureRef(target) | Expression::FeatureChainRef(target) => {
+                self.push_end_reference_subsetting(document, end, *target)?;
+            }
+            Expression::MemberAccess { .. } => {
+                match self.push_member_access_expression_with_kind(
+                    end,
+                    document,
+                    ReferenceKind::References,
+                    expression,
+                )? {
+                    // The flattened chain is a dotted ReferenceSubsetting target, which the
+                    // resolver walks hop by hop like `:> a.b`.
+                    Some(reference) => {
+                        self.references[reference.index()].flags.dotted = true;
+                    }
+                    None => self.push_unsupported(document, family, span),
+                }
+            }
+            _ => self.push_unsupported(document, family, span),
+        }
+        Ok(())
+    }
+
+    fn push_end_reference_subsetting(
+        &mut self,
+        document: DocumentIdx,
+        end: DeclarationId,
+        target: QualifiedReferenceId,
+    ) -> Result<(), ConstructionError> {
+        let span = self.documents[document.index()]
+            .parsed
+            .qualified_reference(target)
+            .ok_or(ConstructionError::InvalidParserReference)?
+            .metadata
+            .span;
+        self.push_reference(PendingReference {
+            source: end,
+            kind: ReferenceKind::References,
+            document,
+            local: target,
+            flags: RelationshipFlags::default(),
+            span,
+            import: None,
+        })?;
         Ok(())
     }
 
@@ -916,7 +1008,12 @@ impl SemanticModelBuilder {
                         self.lower_end_decl(document, declaration, end_decl)?;
                     }
                     InterfaceDefBodyElement::ConnectStmt(connect_stmt) => {
-                        self.lower_connect_stmt(document, declaration, connect_stmt)?;
+                        self.lower_connect_stmt(
+                            document,
+                            declaration,
+                            UnsupportedFamily::InterfaceDefinitionMember,
+                            connect_stmt,
+                        )?;
                     }
                     InterfaceDefBodyElement::AttributeDef(attribute) => {
                         self.lower_attribute_def(document, Some(declaration), attribute)?;
@@ -1250,10 +1347,12 @@ impl SemanticModelBuilder {
         Ok(())
     }
 
-    /// Lowers one `InterfaceEnd` as a `ConnectorEnd` reference. The production owns a required
-    /// reference subsetting, so the endpoint target is a source-backed qualified reference rather
-    /// than an expression; an optional declaration label (`left ::> port`) is not itself a
-    /// reference and is not lowered here.
+    /// Lowers one `InterfaceEnd`. The production owns a required reference subsetting, so the
+    /// endpoint target is a source-backed qualified reference rather than an expression. A bare
+    /// end is a `ConnectorEnd` reference sourced at the interface; a labelled end
+    /// (`left ::> port`) declares its end feature -- a `PortUsage`, as every interface end is
+    /// (`InterfaceUsage::interfaceEnd : PortUsage`, SysML 8.3.14.3) -- whose ReferenceSubsetting
+    /// names the target, the same shape a connection usage's named end has.
     pub(crate) fn lower_interface_end(
         &mut self,
         document: DocumentIdx,
@@ -1262,7 +1361,18 @@ impl SemanticModelBuilder {
     ) -> Result<(), ConstructionError> {
         let target = match &end.value.target {
             InterfaceEndTarget::Direct(target) => *target,
-            InterfaceEndTarget::Named { target, .. } => *target,
+            InterfaceEndTarget::Named { name, target, .. } => {
+                let name = self.intern_declaration_name(document, Some(*name))?;
+                let declared = self.push_named_connector_end(
+                    document,
+                    owner,
+                    DeclarationKind::PortUsage,
+                    name,
+                    multiplicity_facts(end.value.multiplicity.as_ref()),
+                    end.span,
+                )?;
+                return self.push_end_reference_subsetting(document, declared, *target);
+            }
         };
         self.note_owned_end_feature(owner)?;
         let span = self.documents[document.index()]
@@ -1709,19 +1819,45 @@ impl SemanticModelBuilder {
         family: UnsupportedFamily,
         node: &Node<sysml_v2_parser::ast::Connect>,
     ) -> Result<(), ConstructionError> {
+        self.lower_connect_usage(
+            document,
+            owner,
+            family,
+            node.span,
+            ConnectUsageParts {
+                prefix: &node.value.prefix,
+                connector: &node.value.connector,
+                membership: &node.value.membership,
+                body: &node.value.body,
+                subsets: node.value.subsets.as_ref(),
+                redefines: node.value.redefines.as_ref(),
+            },
+        )
+    }
+
+    /// The anonymous connection usage a keyword-less `connect` member declares, shared by a part
+    /// body's `Connect` and a connection/interface definition body's `ConnectStmt`.
+    fn lower_connect_usage(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        family: UnsupportedFamily,
+        span: Span,
+        parts: ConnectUsageParts<'_>,
+    ) -> Result<(), ConstructionError> {
         let declaration = self.push_typed_declaration(
             document,
             Some(owner),
             DeclarationKind::BareConnect,
             None,
-            node.span,
+            span,
             // A synthesized scope giving the bare `connect a to b;` ends a lexical owner. Its end
             // count starts at zero, as a connection usage's does, so a named (`references`) end,
             // which is its own end declaration, is counted alongside a bare one.
             DeclarationFacts {
-                modifiers: occurrence_prefix_modifiers(&node.value.prefix),
-                direction: occurrence_prefix_direction(&node.value.prefix),
-                portion_kind: portion_kind_node_fact(node.value.prefix.portion()),
+                modifiers: occurrence_prefix_modifiers(parts.prefix),
+                direction: occurrence_prefix_direction(parts.prefix),
+                portion_kind: portion_kind_node_fact(parts.prefix.portion()),
                 owned_end_feature_count: Some(0),
                 ..DeclarationFacts::none()
             },
@@ -1729,27 +1865,34 @@ impl SemanticModelBuilder {
         self.push_membership(
             declaration,
             MembershipKind::Feature,
-            self.member_visibility(
-                &node.value.membership,
-                ParserMembershipKind::FeatureMembership,
-            )?,
-            node.span,
+            self.member_visibility(parts.membership, ParserMembershipKind::FeatureMembership)?,
+            span,
         )?;
-        self.lower_occurrence_prefix_members(document, declaration, &node.value.prefix)?;
-        for end in connector_part_ends(&node.value.connector) {
+        self.lower_occurrence_prefix_members(document, declaration, parts.prefix)?;
+        for end in connector_part_ends(parts.connector) {
             self.lower_connector_end(document, declaration, end)?;
         }
-        if let Some(relationship) = &node.value.subsets {
+        if let Some(relationship) = parts.subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
-        if let Some(relationship) = &node.value.redefines {
+        if let Some(relationship) = parts.redefines {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
-        for element in node.value.body.members() {
+        for element in parts.body.members() {
             self.lower_part_usage_body_element(document, declaration, family, element)?;
         }
         Ok(())
     }
+}
+
+/// The parser facts of a keyword-less `connect` member that its connection usage lowers.
+struct ConnectUsageParts<'a> {
+    prefix: &'a sysml_v2_parser::ast::OccurrenceUsagePrefix,
+    connector: &'a sysml_v2_parser::ast::ConnectorPart,
+    membership: &'a sysml_v2_parser::ast::Membership,
+    body: &'a sysml_v2_parser::ast::PartUsageBody,
+    subsets: Option<&'a Node<sysml_v2_parser::ast::SubsettingRelationship>>,
+    redefines: Option<&'a Node<sysml_v2_parser::ast::SubsettingRelationship>>,
 }
 
 /// The ends of a binary (`a to b`) or parenthesized (`(a, b, c)`) connector, in authored order.

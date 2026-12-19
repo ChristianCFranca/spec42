@@ -71,6 +71,7 @@ package Flow {
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0)) (anonymous (kind flow-end) (ordinal 1))))) (kind flow-end) (membership (kind feature) (visibility default)) (facts (positional-end 1)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0)) (anonymous (kind flow-end) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (kind kerml-feature) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0)) (anonymous (kind flow-end) (ordinal 1)) (anonymous (kind kerml-feature) (ordinal 0))))) (kind kerml-feature) (membership (kind feature) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)) (named (kind parameter) (name "receipt"))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::choice"))) (kind decide) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::finish"))) (kind action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::joined"))) (kind join) (membership (kind feature) (visibility default)))
@@ -81,6 +82,7 @@ package Flow {
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::right"))) (kind action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::split"))) (kind fork) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment"))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (authored (membership (kind feature) (visibility default)) (relationships (acceptPayloadType (reference "Paid")))))
+    (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment::payment"))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::process"))) (kind view) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "ActionFlowView")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind view) (name "process")) (anonymous (kind expose) (ordinal 0))))) (kind expose) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (viewExpose (reference "Process")))))
   )
@@ -207,6 +209,8 @@ package Flow {
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0)) (anonymous (kind flow-end) (ordinal 1)) (anonymous (kind kerml-feature) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0)) (anonymous (kind flow-end) (ordinal 1))))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0)) (anonymous (kind flow-end) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/transfers.md") (qualified-name "Transfers::Transfer::source::sourceOutput"))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0)) (anonymous (kind flow-end) (ordinal 1)) (anonymous (kind kerml-feature) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/transfers.md") (qualified-name "Transfers::Transfer::target::targetInput"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)) (named (kind parameter) (name "receipt"))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (path (named (kind library-package) (name "Actions")) (named (kind action-def) (name "AcceptMessageAction")) (anonymous (kind parameter) (ordinal 0))))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)) (named (kind parameter) (name "receipt"))))) (target (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0))))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::choice"))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action::decisions"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::choice"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process"))) (provenance implied))
     (relationship (kind succession) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::choice"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::joined"))) (provenance implied))
@@ -235,6 +239,8 @@ package Flow {
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment"))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::acceptActions"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process"))) (provenance implied))
     (relationship (kind succession) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::choice"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment::payment"))) (target (node (document "memory://snapshot/sysml.library/actions.md") (path (named (kind library-package) (name "Actions")) (named (kind action-def) (name "AcceptMessageAction")) (anonymous (kind parameter) (ordinal 0))))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment::payment"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::process"))) (target (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::views"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind view) (name "process")) (anonymous (kind expose) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::process"))) (provenance implied))
   )
@@ -491,6 +497,14 @@ package Flow {
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/transfers.md") (qualified-name "Transfers::Transfer::target::targetInput")) (scopes any feature))
+    )
+    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)) (named (kind parameter) (name "receipt")))))
+      (featured-by (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (path (named (kind library-package) (name "Actions")) (named (kind action-def) (name "AcceptMessageAction")) (anonymous (kind parameter) (ordinal 0)))) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/transfers.md") (qualified-name "Transfers::AcceptPerformance::payload")) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::choice")))
       (featured-by (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process")))
@@ -755,6 +769,14 @@ package Flow {
       (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::performances")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/transfers.md") (qualified-name "Transfers::AcceptPerformance")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/transfers.md") (qualified-name "Transfers::acceptPerformances")) (scopes any feature))
+    )
+    (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment::payment")))
+      (featured-by (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment")))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (path (named (kind library-package) (name "Actions")) (named (kind action-def) (name "AcceptMessageAction")) (anonymous (kind parameter) (ordinal 0)))) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/transfers.md") (qualified-name "Transfers::AcceptPerformance::payload")) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::process")))
       (type (node (document "memory://snapshot/sysml.library/standard_view_definitions.md") (qualified-name "StandardViewDefinitions::ActionFlowView")) (provenance authored))
@@ -1185,6 +1207,15 @@ package Flow {
       "document": 0,
       "range": [
         19,
+        42,
+        19,
+        49
+      ]
+    },
+    {
+      "document": 0,
+      "range": [
+        19,
         52,
         19,
         56
@@ -1197,6 +1228,15 @@ package Flow {
         13,
         20,
         35
+      ]
+    },
+    {
+      "document": 0,
+      "range": [
+        20,
+        20,
+        20,
+        27
       ]
     },
     {
@@ -1346,6 +1386,11 @@ package Flow {
     {
       "document": 0,
       "kind": "qualified-name",
+      "qualifiedName": "Flow::Process::::receipt"
+    },
+    {
+      "document": 0,
+      "kind": "qualified-name",
       "qualifiedName": "Flow::Process::choice"
     },
     {
@@ -1396,6 +1441,11 @@ package Flow {
     {
       "document": 0,
       "kind": "qualified-name",
+      "qualifiedName": "Flow::Process::waitForPayment::payment"
+    },
+    {
+      "document": 0,
+      "kind": "qualified-name",
       "qualifiedName": "Flow::process"
     },
     {
@@ -1427,7 +1477,7 @@ package Flow {
       "kind": "source-anchor",
       "metaclass": "AcceptActionUsage",
       "ownerQualifiedName": "Flow::Process",
-      "source": 31,
+      "source": 32,
       "sourceDomain": "workspace"
     },
     {
@@ -1483,14 +1533,14 @@ package Flow {
       "kind": "source-anchor",
       "metaclass": "SuccessionAsUsage",
       "ownerQualifiedName": "Flow::Process",
-      "source": 33,
+      "source": 35,
       "sourceDomain": "workspace"
     },
     {
       "kind": "source-anchor",
       "metaclass": "SuccessionAsUsage",
       "ownerQualifiedName": "Flow::Process",
-      "source": 35,
+      "source": 37,
       "sourceDomain": "workspace"
     },
     {
@@ -1577,61 +1627,49 @@ package Flow {
     },
     {
       "kind": "relationship",
-      "ordinal": 15,
-      "relationshipKind": "containment",
-      "source": 2
-    },
-    {
-      "kind": "relationship",
       "ordinal": 16,
       "relationshipKind": "containment",
       "source": 2
     },
     {
       "kind": "relationship",
-      "ordinal": 18,
+      "ordinal": 17,
       "relationshipKind": "containment",
       "source": 2
     },
     {
       "kind": "relationship",
-      "ordinal": 20,
+      "ordinal": 19,
       "relationshipKind": "containment",
       "source": 2
     },
     {
       "kind": "relationship",
-      "ordinal": 22,
+      "ordinal": 21,
       "relationshipKind": "containment",
       "source": 2
     },
     {
       "kind": "relationship",
-      "ordinal": 24,
+      "ordinal": 23,
       "relationshipKind": "containment",
       "source": 2
     },
     {
       "kind": "relationship",
-      "ordinal": 26,
+      "ordinal": 25,
       "relationshipKind": "containment",
       "source": 2
     },
     {
       "kind": "relationship",
-      "ordinal": 28,
+      "ordinal": 27,
       "relationshipKind": "containment",
       "source": 2
     },
     {
       "kind": "relationship",
-      "ordinal": 30,
-      "relationshipKind": "containment",
-      "source": 2
-    },
-    {
-      "kind": "relationship",
-      "ordinal": 31,
+      "ordinal": 29,
       "relationshipKind": "containment",
       "source": 2
     },
@@ -1643,13 +1681,25 @@ package Flow {
     },
     {
       "kind": "relationship",
+      "ordinal": 33,
+      "relationshipKind": "containment",
+      "source": 2
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 34,
+      "relationshipKind": "containment",
+      "source": 2
+    },
+    {
+      "kind": "relationship",
       "ordinal": 30,
       "relationshipKind": "acceptPayloadType",
       "source": 3
     },
     {
       "kind": "relationship",
-      "ordinal": 34,
+      "ordinal": 15,
       "relationshipKind": "containment",
       "source": 3
     },
@@ -1661,13 +1711,19 @@ package Flow {
     },
     {
       "kind": "relationship",
-      "ordinal": 78,
+      "ordinal": 38,
+      "relationshipKind": "containment",
+      "source": 3
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 82,
       "relationshipKind": "flowSource",
       "source": 3
     },
     {
       "kind": "relationship",
-      "ordinal": 79,
+      "ordinal": 83,
       "relationshipKind": "flowTarget",
       "source": 3
     },
@@ -1715,39 +1771,33 @@ package Flow {
     },
     {
       "kind": "relationship",
-      "ordinal": 27,
+      "ordinal": 28,
       "relationshipKind": "succession",
       "source": 3
     },
     {
       "kind": "relationship",
-      "ordinal": 49,
+      "ordinal": 51,
       "relationshipKind": "thenTarget",
       "source": 3
     },
     {
       "kind": "relationship",
-      "ordinal": 53,
+      "ordinal": 55,
       "relationshipKind": "thenTarget",
       "source": 3
     },
     {
       "kind": "relationship",
-      "ordinal": 57,
+      "ordinal": 59,
       "relationshipKind": "thenTarget",
       "source": 3
     },
     {
       "kind": "relationship",
-      "ordinal": 61,
+      "ordinal": 63,
       "relationshipKind": "thenTarget",
       "source": 3
-    },
-    {
-      "kind": "relationship",
-      "ordinal": 35,
-      "relationshipKind": "containment",
-      "source": 4
     },
     {
       "kind": "relationship",
@@ -1757,130 +1807,142 @@ package Flow {
     },
     {
       "kind": "relationship",
-      "ordinal": 29,
-      "relationshipKind": "succession",
-      "source": 5
+      "ordinal": 39,
+      "relationshipKind": "containment",
+      "source": 4
     },
     {
       "kind": "relationship",
-      "ordinal": 6,
+      "ordinal": 30,
       "relationshipKind": "succession",
       "source": 6
     },
     {
       "kind": "relationship",
-      "ordinal": 17,
+      "ordinal": 6,
       "relationshipKind": "succession",
       "source": 7
     },
     {
       "kind": "relationship",
+      "ordinal": 18,
+      "relationshipKind": "succession",
+      "source": 8
+    },
+    {
+      "kind": "relationship",
       "ordinal": 11,
       "relationshipKind": "containment",
-      "source": 8
+      "source": 9
     },
     {
       "kind": "relationship",
       "ordinal": 2,
       "relationshipKind": "succession",
-      "source": 8
+      "source": 9
     },
     {
       "kind": "relationship",
       "ordinal": 24,
       "relationshipKind": "typing",
-      "source": 9
-    },
-    {
-      "kind": "relationship",
-      "ordinal": 19,
-      "relationshipKind": "containment",
       "source": 10
     },
     {
       "kind": "relationship",
-      "ordinal": 33,
-      "relationshipKind": "flow",
+      "ordinal": 20,
+      "relationshipKind": "containment",
       "source": 11
     },
     {
       "kind": "relationship",
-      "ordinal": 44,
+      "ordinal": 35,
+      "relationshipKind": "flow",
+      "source": 12
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 46,
       "relationshipKind": "typing",
-      "source": 11
+      "source": 12
     },
     {
       "kind": "relationship",
       "ordinal": 4,
       "relationshipKind": "succession",
-      "source": 12
-    },
-    {
-      "kind": "relationship",
-      "ordinal": 23,
-      "relationshipKind": "succession",
       "source": 13
     },
     {
       "kind": "relationship",
-      "ordinal": 25,
+      "ordinal": 24,
       "relationshipKind": "succession",
-      "source": 13
-    },
-    {
-      "kind": "relationship",
-      "ordinal": 63,
-      "relationshipKind": "acceptPayloadType",
       "source": 14
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 26,
+      "relationshipKind": "succession",
+      "source": 14
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 65,
+      "relationshipKind": "acceptPayloadType",
+      "source": 15
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 31,
+      "relationshipKind": "containment",
+      "source": 15
     },
     {
       "kind": "relationship",
       "ordinal": 14,
       "relationshipKind": "succession",
-      "source": 14
+      "source": 15
     },
     {
       "kind": "relationship",
-      "ordinal": 69,
+      "ordinal": 73,
       "relationshipKind": "redefinition",
-      "source": 17
+      "source": 19
     },
     {
       "kind": "relationship",
-      "ordinal": 68,
+      "ordinal": 72,
       "relationshipKind": "typing",
-      "source": 17
+      "source": 19
     },
     {
       "kind": "relationship",
-      "ordinal": 74,
+      "ordinal": 78,
       "relationshipKind": "redefinition",
-      "source": 18
+      "source": 20
     },
     {
       "kind": "relationship",
       "ordinal": 8,
       "relationshipKind": "succession",
-      "source": 18
+      "source": 20
     },
     {
       "kind": "relationship",
-      "ordinal": 21,
+      "ordinal": 22,
       "relationshipKind": "succession",
-      "source": 18
+      "source": 20
     },
     {
       "kind": "relationship",
-      "ordinal": 73,
+      "ordinal": 77,
       "relationshipKind": "typing",
-      "source": 18
+      "source": 20
     }
   ],
   "selectedView": {
-    "reference": 15,
+    "reference": 17,
     "kind": "action-flow-view",
     "name": "process",
-    "source": 38
+    "source": 40
   },
   "completeness": {
     "status": "complete",
@@ -1893,7 +1955,7 @@ package Flow {
         "navigation": 12,
         "origin": 1,
         "provenance": "authored",
-        "reference": 35,
+        "reference": 37,
         "source": 0,
         "target": 1
       },
@@ -1902,7 +1964,7 @@ package Flow {
         "navigation": 21,
         "origin": 2,
         "provenance": "authored",
-        "reference": 36,
+        "reference": 38,
         "source": 0,
         "target": 2
       },
@@ -1911,16 +1973,16 @@ package Flow {
         "navigation": 22,
         "origin": 2,
         "provenance": "implied",
-        "reference": 78,
-        "source": 18,
-        "target": 17
+        "reference": 81,
+        "source": 20,
+        "target": 19
       },
       {
         "kind": "containment",
         "navigation": 24,
         "origin": 3,
         "provenance": "authored",
-        "reference": 37,
+        "reference": 39,
         "source": 0,
         "target": 3
       },
@@ -1929,58 +1991,31 @@ package Flow {
         "navigation": 25,
         "origin": 3,
         "provenance": "implied",
-        "reference": 83,
-        "source": 20,
-        "target": 17
+        "reference": 86,
+        "source": 22,
+        "target": 19
       },
       {
         "kind": "containment",
-        "navigation": 35,
+        "navigation": 37,
         "origin": 4,
         "provenance": "authored",
-        "reference": 38,
+        "reference": 40,
         "source": 0,
         "target": 4
       },
       {
         "kind": "succession",
-        "navigation": 36,
+        "navigation": 38,
         "origin": 4,
         "provenance": "implied",
-        "reference": 75,
-        "source": 21,
-        "target": 25
+        "reference": 78,
+        "source": 23,
+        "target": 27
       },
       {
         "kind": "containment",
         "navigation": 16,
-        "origin": 16,
-        "provenance": "authored",
-        "reference": 39,
-        "source": 0,
-        "target": 16
-      },
-      {
-        "kind": "succession",
-        "navigation": 16,
-        "origin": 16,
-        "provenance": "authored",
-        "reference": 91,
-        "source": 26,
-        "target": 16
-      },
-      {
-        "kind": "containment",
-        "navigation": 27,
-        "origin": 17,
-        "provenance": "authored",
-        "reference": 40,
-        "source": 0,
-        "target": 17
-      },
-      {
-        "kind": "containment",
-        "navigation": 4,
         "origin": 18,
         "provenance": "authored",
         "reference": 41,
@@ -1988,125 +2023,125 @@ package Flow {
         "target": 18
       },
       {
+        "kind": "succession",
+        "navigation": 16,
+        "origin": 18,
+        "provenance": "authored",
+        "reference": 95,
+        "source": 28,
+        "target": 18
+      },
+      {
         "kind": "containment",
-        "navigation": 5,
+        "navigation": 27,
         "origin": 19,
         "provenance": "authored",
-        "reference": 77,
-        "source": 18,
+        "reference": 42,
+        "source": 0,
         "target": 19
       },
       {
         "kind": "containment",
-        "navigation": 7,
+        "navigation": 4,
         "origin": 20,
         "provenance": "authored",
-        "reference": 42,
+        "reference": 43,
         "source": 0,
         "target": 20
       },
       {
         "kind": "containment",
-        "navigation": 31,
-        "origin": 5,
-        "provenance": "authored",
-        "reference": 43,
-        "source": 0,
-        "target": 5
-      },
-      {
-        "kind": "succession",
-        "navigation": 31,
-        "origin": 5,
-        "provenance": "authored",
-        "reference": 87,
-        "source": 6,
-        "target": 5
-      },
-      {
-        "kind": "containment",
-        "navigation": 8,
+        "navigation": 5,
         "origin": 21,
         "provenance": "authored",
-        "reference": 44,
-        "source": 0,
+        "reference": 80,
+        "source": 20,
         "target": 21
       },
       {
         "kind": "containment",
-        "navigation": 28,
-        "origin": 24,
-        "provenance": "authored",
-        "reference": 45,
-        "source": 0,
-        "target": 24
-      },
-      {
-        "kind": "succession",
-        "navigation": 28,
-        "origin": 24,
-        "provenance": "authored",
-        "reference": 76,
-        "source": 17,
-        "target": 24
-      },
-      {
-        "kind": "containment",
-        "navigation": 1,
+        "navigation": 7,
         "origin": 22,
         "provenance": "authored",
-        "reference": 46,
+        "reference": 44,
         "source": 0,
         "target": 22
       },
       {
         "kind": "containment",
-        "navigation": 2,
+        "navigation": 32,
+        "origin": 5,
+        "provenance": "authored",
+        "reference": 45,
+        "source": 0,
+        "target": 5
+      },
+      {
+        "kind": "succession",
+        "navigation": 32,
+        "origin": 5,
+        "provenance": "authored",
+        "reference": 91,
+        "source": 7,
+        "target": 5
+      },
+      {
+        "kind": "containment",
+        "navigation": 33,
+        "origin": 6,
+        "provenance": "authored",
+        "reference": 58,
+        "source": 5,
+        "target": 6
+      },
+      {
+        "kind": "containment",
+        "navigation": 8,
         "origin": 23,
         "provenance": "authored",
-        "reference": 80,
-        "source": 22,
+        "reference": 46,
+        "source": 0,
         "target": 23
       },
       {
         "kind": "containment",
-        "navigation": 14,
-        "origin": 7,
+        "navigation": 28,
+        "origin": 26,
         "provenance": "authored",
         "reference": 47,
         "source": 0,
-        "target": 7
+        "target": 26
       },
       {
         "kind": "succession",
-        "navigation": 14,
-        "origin": 7,
+        "navigation": 28,
+        "origin": 26,
         "provenance": "authored",
-        "reference": 92,
-        "source": 26,
-        "target": 22
+        "reference": 79,
+        "source": 19,
+        "target": 26
       },
       {
         "kind": "containment",
-        "navigation": 17,
-        "origin": 8,
+        "navigation": 1,
+        "origin": 24,
         "provenance": "authored",
         "reference": 48,
         "source": 0,
-        "target": 8
-      },
-      {
-        "kind": "succession",
-        "navigation": 17,
-        "origin": 8,
-        "provenance": "authored",
-        "reference": 84,
-        "source": 16,
-        "target": 18
+        "target": 24
       },
       {
         "kind": "containment",
-        "navigation": 19,
+        "navigation": 2,
+        "origin": 25,
+        "provenance": "authored",
+        "reference": 83,
+        "source": 24,
+        "target": 25
+      },
+      {
+        "kind": "containment",
+        "navigation": 14,
         "origin": 9,
         "provenance": "authored",
         "reference": 49,
@@ -2115,16 +2150,16 @@ package Flow {
       },
       {
         "kind": "succession",
-        "navigation": 19,
+        "navigation": 14,
         "origin": 9,
         "provenance": "authored",
-        "reference": 85,
-        "source": 16,
-        "target": 20
+        "reference": 96,
+        "source": 28,
+        "target": 24
       },
       {
         "kind": "containment",
-        "navigation": 33,
+        "navigation": 17,
         "origin": 10,
         "provenance": "authored",
         "reference": 50,
@@ -2133,102 +2168,147 @@ package Flow {
       },
       {
         "kind": "succession",
-        "navigation": 33,
+        "navigation": 17,
         "origin": 10,
         "provenance": "authored",
-        "reference": 67,
-        "source": 5,
-        "target": 21
+        "reference": 87,
+        "source": 18,
+        "target": 20
       },
       {
         "kind": "containment",
-        "navigation": 29,
-        "origin": 6,
-        "provenance": "authored",
-        "reference": 51,
-        "source": 0,
-        "target": 6
-      },
-      {
-        "kind": "succession",
-        "navigation": 29,
-        "origin": 6,
-        "provenance": "authored",
-        "reference": 74,
-        "source": 24,
-        "target": 6
-      },
-      {
-        "kind": "containment",
-        "navigation": 42,
-        "origin": 25,
-        "provenance": "implied",
-        "reference": 52,
-        "source": 0,
-        "target": 25
-      },
-      {
-        "kind": "containment",
-        "navigation": 39,
-        "origin": 26,
-        "provenance": "implied",
-        "reference": 53,
-        "source": 0,
-        "target": 26
-      },
-      {
-        "kind": "containment",
-        "navigation": 9,
+        "navigation": 19,
         "origin": 11,
         "provenance": "authored",
-        "reference": 54,
+        "reference": 51,
         "source": 0,
         "target": 11
       },
       {
-        "kind": "flow",
-        "navigation": 10,
+        "kind": "succession",
+        "navigation": 19,
         "origin": 11,
-        "provenance": "implied",
-        "reference": 81,
-        "source": 23,
-        "target": 19
+        "provenance": "authored",
+        "reference": 88,
+        "source": 18,
+        "target": 22
       },
       {
         "kind": "containment",
-        "navigation": 10,
+        "navigation": 35,
         "origin": 12,
         "provenance": "authored",
-        "reference": 56,
-        "source": 11,
+        "reference": 52,
+        "source": 0,
         "target": 12
       },
       {
-        "kind": "containment",
-        "navigation": 10,
-        "origin": 13,
+        "kind": "succession",
+        "navigation": 35,
+        "origin": 12,
         "provenance": "authored",
-        "reference": 72,
-        "source": 12,
-        "target": 13
+        "reference": 70,
+        "source": 5,
+        "target": 23
       },
       {
         "kind": "containment",
-        "navigation": 11,
+        "navigation": 29,
+        "origin": 7,
+        "provenance": "authored",
+        "reference": 53,
+        "source": 0,
+        "target": 7
+      },
+      {
+        "kind": "succession",
+        "navigation": 29,
+        "origin": 7,
+        "provenance": "authored",
+        "reference": 77,
+        "source": 26,
+        "target": 7
+      },
+      {
+        "kind": "containment",
+        "navigation": 30,
+        "origin": 8,
+        "provenance": "authored",
+        "reference": 90,
+        "source": 7,
+        "target": 8
+      },
+      {
+        "kind": "containment",
+        "navigation": 44,
+        "origin": 27,
+        "provenance": "implied",
+        "reference": 54,
+        "source": 0,
+        "target": 27
+      },
+      {
+        "kind": "containment",
+        "navigation": 41,
+        "origin": 28,
+        "provenance": "implied",
+        "reference": 55,
+        "source": 0,
+        "target": 28
+      },
+      {
+        "kind": "containment",
+        "navigation": 9,
+        "origin": 13,
+        "provenance": "authored",
+        "reference": 56,
+        "source": 0,
+        "target": 13
+      },
+      {
+        "kind": "flow",
+        "navigation": 10,
+        "origin": 13,
+        "provenance": "implied",
+        "reference": 84,
+        "source": 25,
+        "target": 21
+      },
+      {
+        "kind": "containment",
+        "navigation": 10,
         "origin": 14,
         "provenance": "authored",
-        "reference": 57,
-        "source": 11,
+        "reference": 59,
+        "source": 13,
         "target": 14
       },
       {
         "kind": "containment",
-        "navigation": 11,
+        "navigation": 10,
         "origin": 15,
         "provenance": "authored",
-        "reference": 73,
+        "reference": 75,
         "source": 14,
         "target": 15
+      },
+      {
+        "kind": "containment",
+        "navigation": 11,
+        "origin": 16,
+        "provenance": "authored",
+        "reference": 60,
+        "source": 13,
+        "target": 16
+      },
+      {
+        "kind": "containment",
+        "navigation": 11,
+        "origin": 17,
+        "provenance": "authored",
+        "reference": 76,
+        "source": 16,
+        "target": 17
       }
     ],
     "exposedRoots": [
@@ -2239,18 +2319,18 @@ package Flow {
       "actions": [
         0,
         5,
-        6,
-        18,
+        7,
         20,
-        21,
         22,
-        25,
-        26
+        23,
+        24,
+        27,
+        28
       ],
       "controlNodes": [
-        16,
-        17,
-        24
+        18,
+        19,
+        26
       ]
     },
     "nodes": [
@@ -2260,26 +2340,26 @@ package Flow {
             "kind": "actions",
             "members": [
               5,
-              6,
-              18,
+              7,
               20,
-              21,
-              22
+              22,
+              23,
+              24
             ],
             "provenance": "direct"
           },
           {
             "kind": "actions",
             "members": [
-              25,
-              26
+              27,
+              28
             ],
             "provenance": "inherited"
           },
           {
             "kind": "connections",
             "members": [
-              11
+              13
             ],
             "provenance": "direct"
           }
@@ -2312,7 +2392,7 @@ package Flow {
         "notationRole": "unsupported",
         "owner": 0,
         "presentationKey": "p:3cdc67ffa1654379d66691426d3dfe4b134f68b83ce60ca5583fdb6f724c478c",
-        "reference": 23,
+        "reference": 25,
         "source": 12,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2331,7 +2411,7 @@ package Flow {
         "notationRole": "unsupported",
         "owner": 0,
         "presentationKey": "p:d5d5c21d9807506238a9642f81a57343dceb2aeb87e239ebda345c29186dcfd9",
-        "reference": 27,
+        "reference": 29,
         "source": 21,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2350,7 +2430,7 @@ package Flow {
         "notationRole": "unsupported",
         "owner": 0,
         "presentationKey": "p:b61a72b4ec0063a6f3553e5cc1010e6f9e151ed7b375b2175ea27f64ace0ecea",
-        "reference": 28,
+        "reference": 30,
         "source": 24,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2369,8 +2449,8 @@ package Flow {
         "notationRole": "unsupported",
         "owner": 0,
         "presentationKey": "p:e6e17c96c447f989bff9a3087b74ee3c70d0b4c135d529fcb0cae682aeefbc15",
-        "reference": 30,
-        "source": 35,
+        "reference": 32,
+        "source": 37,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2378,7 +2458,15 @@ package Flow {
         }
       },
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "attributes",
+            "members": [
+              6
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -2388,8 +2476,8 @@ package Flow {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:330052481269521a268c6f9206066d5517f5d9eabf5034751265f08b8ffad53e",
-        "reference": 21,
-        "source": 31,
+        "reference": 23,
+        "source": 32,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2399,6 +2487,33 @@ package Flow {
       {
         "compartments": [],
         "conjugated": false,
+        "direction": "inout",
+        "featureDirection": "inout",
+        "metaclass": "ReferenceUsage",
+        "multiplicity": null,
+        "name": "receipt",
+        "notationRole": "reference-usage",
+        "owner": 5,
+        "presentationKey": "p:b547fec8d8d7e020b81c0ea344288096ac8e5029ad6a98f7b417dc58f96d2c2f",
+        "reference": 5,
+        "source": 33,
+        "stateSubaction": null,
+        "successionGuard": null,
+        "typing": {
+          "status": "absent"
+        }
+      },
+      {
+        "compartments": [
+          {
+            "kind": "attributes",
+            "members": [
+              8
+            ],
+            "provenance": "direct"
+          }
+        ],
+        "conjugated": false,
         "direction": null,
         "featureDirection": null,
         "metaclass": "AcceptActionUsage",
@@ -2407,8 +2522,27 @@ package Flow {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:e63afe656e39d5c83877b03412e7d2fe8bc698a75af72e2550c2d18174930d96",
-        "reference": 14,
+        "reference": 15,
         "source": 29,
+        "stateSubaction": null,
+        "successionGuard": null,
+        "typing": {
+          "status": "absent"
+        }
+      },
+      {
+        "compartments": [],
+        "conjugated": false,
+        "direction": "inout",
+        "featureDirection": "inout",
+        "metaclass": "ReferenceUsage",
+        "multiplicity": null,
+        "name": "payment",
+        "notationRole": "reference-usage",
+        "owner": 7,
+        "presentationKey": "p:54ce5f1d866e13dc81ab167884f820811e1009280ee179d76e877b74856b04e5",
+        "reference": 16,
+        "source": 30,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2426,7 +2560,7 @@ package Flow {
         "notationRole": "unsupported",
         "owner": 0,
         "presentationKey": "p:3627f6c388623461dd569b08aea71bc474af4e88a87eea1d65fda68c23e8efd3",
-        "reference": 24,
+        "reference": 26,
         "source": 14,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2445,7 +2579,7 @@ package Flow {
         "notationRole": "unsupported",
         "owner": 0,
         "presentationKey": "p:83205b187a03bd120fa084a59ac19c62d8b8a5960d64a345472f7a11dff2f2bf",
-        "reference": 25,
+        "reference": 27,
         "source": 17,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2464,7 +2598,7 @@ package Flow {
         "notationRole": "unsupported",
         "owner": 0,
         "presentationKey": "p:275fd8fbdaa2eae7858281091e44e6436281b4fe0099749b5c5a403e329edb7d",
-        "reference": 26,
+        "reference": 28,
         "source": 19,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2483,8 +2617,8 @@ package Flow {
         "notationRole": "unsupported",
         "owner": 0,
         "presentationKey": "p:33071b4a72176324c357cd54501f3efd6e54b0ddc344dd6cc27b90c33dd627f3",
-        "reference": 29,
-        "source": 33,
+        "reference": 31,
+        "source": 35,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2496,8 +2630,8 @@ package Flow {
           {
             "kind": "members",
             "members": [
-              12,
-              14
+              14,
+              16
             ],
             "provenance": "direct"
           }
@@ -2511,54 +2645,8 @@ package Flow {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:dabd977fb04e24e83e850e1d4621318ad882c741cabfc21cdad8518564af9fe9",
-        "reference": 22,
+        "reference": 24,
         "source": 9,
-        "stateSubaction": null,
-        "successionGuard": null,
-        "typing": {
-          "status": "absent"
-        }
-      },
-      {
-        "compartments": [
-          {
-            "kind": "members",
-            "members": [
-              13
-            ],
-            "provenance": "direct"
-          }
-        ],
-        "conjugated": false,
-        "direction": null,
-        "featureDirection": null,
-        "metaclass": "FlowEnd",
-        "multiplicity": null,
-        "name": null,
-        "notationRole": "unsupported",
-        "owner": 11,
-        "presentationKey": "p:bcc2fe693a0b85e1ea0d712b259f1617ea03637e018d0fbb71b34577ff2960c1",
-        "reference": 31,
-        "source": 10,
-        "stateSubaction": null,
-        "successionGuard": null,
-        "typing": {
-          "status": "absent"
-        }
-      },
-      {
-        "compartments": [],
-        "conjugated": false,
-        "direction": null,
-        "featureDirection": null,
-        "metaclass": "Feature",
-        "multiplicity": null,
-        "name": null,
-        "notationRole": "unsupported",
-        "owner": 12,
-        "presentationKey": "p:29478e89a6d5dc885e790599196c08150566863f959ded0cab4d97746081a47b",
-        "reference": 33,
-        "source": 10,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2582,10 +2670,10 @@ package Flow {
         "multiplicity": null,
         "name": null,
         "notationRole": "unsupported",
-        "owner": 11,
-        "presentationKey": "p:d811ba93e7956eb220204e585fc189e56ae16f432ba7ad0d3a47694ea7bd9e1f",
-        "reference": 32,
-        "source": 11,
+        "owner": 13,
+        "presentationKey": "p:bcc2fe693a0b85e1ea0d712b259f1617ea03637e018d0fbb71b34577ff2960c1",
+        "reference": 33,
+        "source": 10,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2602,8 +2690,54 @@ package Flow {
         "name": null,
         "notationRole": "unsupported",
         "owner": 14,
-        "presentationKey": "p:9aac023f239e17494278b42d8805d9c0cdb79ab9fef05becb1b6bcc93f9dafbe",
+        "presentationKey": "p:29478e89a6d5dc885e790599196c08150566863f959ded0cab4d97746081a47b",
+        "reference": 35,
+        "source": 10,
+        "stateSubaction": null,
+        "successionGuard": null,
+        "typing": {
+          "status": "absent"
+        }
+      },
+      {
+        "compartments": [
+          {
+            "kind": "members",
+            "members": [
+              17
+            ],
+            "provenance": "direct"
+          }
+        ],
+        "conjugated": false,
+        "direction": null,
+        "featureDirection": null,
+        "metaclass": "FlowEnd",
+        "multiplicity": null,
+        "name": null,
+        "notationRole": "unsupported",
+        "owner": 13,
+        "presentationKey": "p:d811ba93e7956eb220204e585fc189e56ae16f432ba7ad0d3a47694ea7bd9e1f",
         "reference": 34,
+        "source": 11,
+        "stateSubaction": null,
+        "successionGuard": null,
+        "typing": {
+          "status": "absent"
+        }
+      },
+      {
+        "compartments": [],
+        "conjugated": false,
+        "direction": null,
+        "featureDirection": null,
+        "metaclass": "Feature",
+        "multiplicity": null,
+        "name": null,
+        "notationRole": "unsupported",
+        "owner": 16,
+        "presentationKey": "p:9aac023f239e17494278b42d8805d9c0cdb79ab9fef05becb1b6bcc93f9dafbe",
+        "reference": 36,
         "source": 11,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2622,7 +2756,7 @@ package Flow {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:baf894c77acc3d817be471e68731bb7bcf19b87316fd477d0a00eca06049344d",
-        "reference": 13,
+        "reference": 14,
         "source": 16,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2641,7 +2775,7 @@ package Flow {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:34506476a89c33aab0a9c3f33b6416d9b3923772d5b2467ce9847e637eee772d",
-        "reference": 7,
+        "reference": 8,
         "source": 27,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2654,7 +2788,7 @@ package Flow {
           {
             "kind": "items",
             "members": [
-              19
+              21
             ],
             "provenance": "direct"
           }
@@ -2668,7 +2802,7 @@ package Flow {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:dd7a67817ee841a73925446043a04826a7d08bafb2fe2bd31041f669bdd00f6b",
-        "reference": 8,
+        "reference": 9,
         "source": 4,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2685,9 +2819,9 @@ package Flow {
         "multiplicity": null,
         "name": "order",
         "notationRole": "usage",
-        "owner": 18,
+        "owner": 20,
         "presentationKey": "p:efdb97da15751250bc1f13010071e7b4d6cca3f5e3d99d751a5d380669cfa235",
-        "reference": 9,
+        "reference": 10,
         "source": 5,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2712,7 +2846,7 @@ package Flow {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:4415900b0bb7b2aae6245a874001ac5af8ceccde829a6206e5ff4570b7df405b",
-        "reference": 12,
+        "reference": 13,
         "source": 7,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2731,7 +2865,7 @@ package Flow {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:a123766bdc009602e04c19384b5899ac63c1039ce076a2ed74cf179daaf93866",
-        "reference": 6,
+        "reference": 7,
         "source": 8,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2744,7 +2878,7 @@ package Flow {
           {
             "kind": "items",
             "members": [
-              23
+              25
             ],
             "provenance": "direct"
           }
@@ -2758,7 +2892,7 @@ package Flow {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:43fb0dd77eef26604b7871a408cd81371e5d33f8e74488f98b2d72d8b5d282ed",
-        "reference": 10,
+        "reference": 11,
         "source": 1,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2775,9 +2909,9 @@ package Flow {
         "multiplicity": null,
         "name": "order",
         "notationRole": "usage",
-        "owner": 22,
+        "owner": 24,
         "presentationKey": "p:68f7313756a69f56745519d6ea416e8e61242fbc9c6f728280a66179fc170398",
-        "reference": 11,
+        "reference": 12,
         "source": 2,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2802,7 +2936,7 @@ package Flow {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:3d72238ab8545f559d654b82198c94424048d4ee8d7ce36fc2c381193c684a0d",
-        "reference": 5,
+        "reference": 6,
         "source": 28,
         "stateSubaction": null,
         "successionGuard": null,
@@ -2821,8 +2955,8 @@ package Flow {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:8f2c0d09c7aa4b6a3fd3a24fde14f3d0bc39161c47034f008e8b263f9a69cf08",
-        "reference": 17,
-        "source": 42,
+        "reference": 19,
+        "source": 44,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2830,7 +2964,7 @@ package Flow {
           "types": [
             {
               "label": "Action",
-              "reference": 16
+              "reference": 18
             }
           ]
         }
@@ -2846,8 +2980,8 @@ package Flow {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:a67f6f29306944c4a08cd17fbc01af46bfbdf6d98fe47daf5f98665e37e02a59",
-        "reference": 18,
-        "source": 39,
+        "reference": 20,
+        "source": 41,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -2855,7 +2989,7 @@ package Flow {
           "types": [
             {
               "label": "Action",
-              "reference": 16
+              "reference": 18
             }
           ]
         }
@@ -2866,10 +3000,10 @@ package Flow {
         "kind": "succession",
         "navigation": 13,
         "provenance": "authored",
-        "reference": 60,
+        "reference": 63,
         "source": 1,
         "target": {
-          "node": 26,
+          "node": 28,
           "status": "resolved"
         }
       },
@@ -2877,30 +3011,8 @@ package Flow {
         "kind": "succession",
         "navigation": 22,
         "provenance": "authored",
-        "reference": 61,
+        "reference": 64,
         "source": 2,
-        "target": {
-          "node": 18,
-          "status": "resolved"
-        }
-      },
-      {
-        "kind": "succession",
-        "navigation": 23,
-        "provenance": "authored",
-        "reference": 62,
-        "source": 2,
-        "target": {
-          "node": 17,
-          "status": "resolved"
-        }
-      },
-      {
-        "kind": "succession",
-        "navigation": 25,
-        "provenance": "authored",
-        "reference": 63,
-        "source": 3,
         "target": {
           "node": 20,
           "status": "resolved"
@@ -2908,34 +3020,56 @@ package Flow {
       },
       {
         "kind": "succession",
-        "navigation": 26,
-        "provenance": "authored",
-        "reference": 64,
-        "source": 3,
-        "target": {
-          "node": 17,
-          "status": "resolved"
-        }
-      },
-      {
-        "kind": "succession",
-        "navigation": 36,
+        "navigation": 23,
         "provenance": "authored",
         "reference": 65,
-        "source": 4,
+        "source": 2,
         "target": {
-          "node": 21,
+          "node": 19,
           "status": "resolved"
         }
       },
       {
         "kind": "succession",
-        "navigation": 37,
+        "navigation": 25,
         "provenance": "authored",
         "reference": 66,
+        "source": 3,
+        "target": {
+          "node": 22,
+          "status": "resolved"
+        }
+      },
+      {
+        "kind": "succession",
+        "navigation": 26,
+        "provenance": "authored",
+        "reference": 67,
+        "source": 3,
+        "target": {
+          "node": 19,
+          "status": "resolved"
+        }
+      },
+      {
+        "kind": "succession",
+        "navigation": 38,
+        "provenance": "authored",
+        "reference": 68,
         "source": 4,
         "target": {
-          "node": 25,
+          "node": 23,
+          "status": "resolved"
+        }
+      },
+      {
+        "kind": "succession",
+        "navigation": 39,
+        "provenance": "authored",
+        "reference": 69,
+        "source": 4,
+        "target": {
+          "node": 27,
           "status": "resolved"
         }
       },
@@ -2943,8 +3077,8 @@ package Flow {
         "kind": "typing",
         "navigation": 6,
         "provenance": "authored",
-        "reference": 79,
-        "source": 19,
+        "reference": 82,
+        "source": 21,
         "target": {
           "reference": 0,
           "status": "resolved"
@@ -2952,9 +3086,9 @@ package Flow {
       },
       {
         "kind": "acceptPayloadType",
-        "navigation": 32,
+        "navigation": 34,
         "provenance": "authored",
-        "reference": 55,
+        "reference": 57,
         "source": 5,
         "target": {
           "reference": 1,
@@ -2965,8 +3099,8 @@ package Flow {
         "kind": "typing",
         "navigation": 3,
         "provenance": "authored",
-        "reference": 82,
-        "source": 23,
+        "reference": 85,
+        "source": 25,
         "target": {
           "reference": 0,
           "status": "resolved"
@@ -2976,10 +3110,10 @@ package Flow {
         "kind": "thenTarget",
         "navigation": 15,
         "provenance": "authored",
-        "reference": 68,
-        "source": 7,
+        "reference": 71,
+        "source": 9,
         "target": {
-          "node": 22,
+          "node": 24,
           "status": "resolved"
         }
       },
@@ -2987,19 +3121,8 @@ package Flow {
         "kind": "thenTarget",
         "navigation": 18,
         "provenance": "authored",
-        "reference": 69,
-        "source": 8,
-        "target": {
-          "node": 18,
-          "status": "resolved"
-        }
-      },
-      {
-        "kind": "thenTarget",
-        "navigation": 20,
-        "provenance": "authored",
-        "reference": 70,
-        "source": 9,
+        "reference": 72,
+        "source": 10,
         "target": {
           "node": 20,
           "status": "resolved"
@@ -3007,21 +3130,32 @@ package Flow {
       },
       {
         "kind": "thenTarget",
-        "navigation": 34,
+        "navigation": 20,
         "provenance": "authored",
-        "reference": 71,
-        "source": 10,
+        "reference": 73,
+        "source": 11,
         "target": {
-          "node": 21,
+          "node": 22,
+          "status": "resolved"
+        }
+      },
+      {
+        "kind": "thenTarget",
+        "navigation": 36,
+        "provenance": "authored",
+        "reference": 74,
+        "source": 12,
+        "target": {
+          "node": 23,
           "status": "resolved"
         }
       },
       {
         "kind": "acceptPayloadType",
-        "navigation": 30,
+        "navigation": 31,
         "provenance": "authored",
-        "reference": 86,
-        "source": 6,
+        "reference": 89,
+        "source": 7,
         "target": {
           "reference": 1,
           "status": "resolved"
@@ -3029,45 +3163,45 @@ package Flow {
       },
       {
         "kind": "typing",
-        "navigation": 43,
+        "navigation": 45,
         "provenance": "authored",
-        "reference": 89,
-        "source": 25,
+        "reference": 93,
+        "source": 27,
         "target": {
-          "reference": 16,
+          "reference": 18,
           "status": "resolved"
         }
       },
       {
         "kind": "redefinition",
-        "navigation": 44,
+        "navigation": 46,
         "provenance": "authored",
-        "reference": 88,
-        "source": 25,
+        "reference": 92,
+        "source": 27,
         "target": {
-          "reference": 19,
+          "reference": 21,
           "status": "resolved"
         }
       },
       {
         "kind": "typing",
-        "navigation": 40,
+        "navigation": 42,
         "provenance": "authored",
-        "reference": 93,
-        "source": 26,
+        "reference": 97,
+        "source": 28,
         "target": {
-          "reference": 16,
+          "reference": 18,
           "status": "resolved"
         }
       },
       {
         "kind": "redefinition",
-        "navigation": 41,
+        "navigation": 43,
         "provenance": "authored",
-        "reference": 90,
-        "source": 26,
+        "reference": 94,
+        "source": 28,
         "target": {
-          "reference": 20,
+          "reference": 22,
           "status": "resolved"
         }
       },
@@ -3075,10 +3209,10 @@ package Flow {
         "kind": "flowSource",
         "navigation": 10,
         "provenance": "authored",
-        "reference": 58,
-        "source": 11,
+        "reference": 61,
+        "source": 13,
         "target": {
-          "node": 23,
+          "node": 25,
           "status": "resolved"
         }
       },
@@ -3086,10 +3220,10 @@ package Flow {
         "kind": "flowTarget",
         "navigation": 11,
         "provenance": "authored",
-        "reference": 59,
-        "source": 11,
+        "reference": 62,
+        "source": 13,
         "target": {
-          "node": 19,
+          "node": 21,
           "status": "resolved"
         }
       }

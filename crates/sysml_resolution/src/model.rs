@@ -1521,6 +1521,20 @@ impl ReferenceKind {
                 | Self::Crosses
         )
     }
+
+    /// Whether this reference names the `performedAction` of a `PerformActionUsage` source: its
+    /// ownedReferenceSubsetting, `perform a;` in a body (`References`) or `entry`/`do`/`exit a;`
+    /// in a state (SysML BNF `StatePerformActionUsage`, which keeps the state-subaction binding
+    /// kind). SysML `PerformActionUsage::namingFeature` names the usage by that action.
+    pub(crate) const fn names_performed_action(self) -> bool {
+        matches!(
+            self,
+            Self::References
+                | Self::EntryActionBinding
+                | Self::DoActionBinding
+                | Self::ExitActionBinding
+        )
+    }
 }
 
 /// Unit evidence used by the folding algebra. The authored spelling travels separately.

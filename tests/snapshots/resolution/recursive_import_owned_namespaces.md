@@ -29,6 +29,42 @@ package Use {
   (document "memory://snapshot/recursive_import_owned_namespaces.md"
     (diagnostics
       (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 8 28) (end 8 33))
+        (related-information
+          (related
+            (uri "memory://snapshot/recursive_import_owned_namespaces.md")
+            (range (start 4 41) (end 4 59))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 9 32) (end 9 41))
+        (related-information
+          (related
+            (uri "memory://snapshot/recursive_import_owned_namespaces.md")
+            (range (start 3 22) (end 3 45))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 10 29) (end 10 34))
+        (related-information
+          (related
+            (uri "memory://snapshot/recursive_import_owned_namespaces.md")
+            (range (start 1 20) (end 1 36))
+          )
+        )
+      )
+      (diagnostic
         (severity warning)
         (code "unresolved_reference")
         (source "semantic")
@@ -43,6 +79,42 @@ package Use {
 (fixture-diagnostics
   (document "memory://snapshot/recursive_import_owned_namespaces.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 8 28) (end 8 33))
+        (related-information
+          (related
+            (uri "memory://snapshot/recursive_import_owned_namespaces.md")
+            (range (start 4 41) (end 4 59))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 9 32) (end 9 41))
+        (related-information
+          (related
+            (uri "memory://snapshot/recursive_import_owned_namespaces.md")
+            (range (start 3 22) (end 3 45))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 10 29) (end 10 34))
+        (related-information
+          (related
+            (uri "memory://snapshot/recursive_import_owned_namespaces.md")
+            (range (start 1 20) (end 1 36))
+          )
+        )
+      )
       (diagnostic
         (severity warning)
         (code "unresolved_reference")
