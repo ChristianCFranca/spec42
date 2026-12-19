@@ -9,6 +9,7 @@ import { genericContent } from "./generic.ts";
 import { paintFrame } from "./paint/frame.ts";
 import { attrs } from "./paint/svg.ts";
 import type { TextMeasurer } from "./text.ts";
+import { orientContent, type Orientation } from "./orientation.ts";
 import { themeTokens, TOKENS, type ThemeName, type Tokens } from "./tokens.ts";
 
 export interface RenderOptions {
@@ -20,6 +21,8 @@ export interface RenderOptions {
   fontFaceCss?: string;
   /** Prefix for SVG ids, unique per document on one page. */
   idPrefix?: string;
+  /** Read left to right or top to bottom; the view kind's own direction when absent. */
+  orientation?: Orientation;
 }
 
 export interface RenderResult {
@@ -28,15 +31,16 @@ export interface RenderResult {
   svg: string;
 }
 
-/** The scene of `input`: the view kind's module builds the content, the core frames it. */
-export function buildScene(input: ViewInput, registry: Registry): Scene {
+/** The scene of `input`: the view kind's module builds the content, the core frames it and
+ * turns it to `orientation` when the reader asked for the other direction. */
+export function buildScene(input: ViewInput, registry: Registry, orientation?: Orientation): Scene {
   const context: BuildContext = { input, product: input.product, projection: input.product.projection, registry };
   const kind = input.product.projection.kind;
   const module = registry.kind(kind);
   const content = module
     ? module.build(context)
     : { ...genericContent(context, { depth: 0 }), notices: [`No module draws ${kind}; it is drawn generically.`] };
-  return { ...content, kind, frame: buildFrame(input, content.notices) };
+  return { ...orientContent(content, orientation), kind, frame: buildFrame(input, content.notices) };
 }
 
 /** Paints a laid-out scene. Theme changes repaint without a new layout. */
@@ -75,7 +79,7 @@ export function paintScene(scene: Scene, layout: PlacedScene, options: RenderOpt
 
 export async function renderView(input: ViewInput, options: RenderOptions): Promise<RenderResult> {
   const tokens = options.tokens ?? TOKENS;
-  const scene = buildScene(input, options.registry);
+  const scene = buildScene(input, options.registry, options.orientation);
   const layout = await layoutScene(scene, options.registry, { tokens, measure: options.measure });
   return { scene, layout, svg: paintScene(scene, layout, options) };
 }
