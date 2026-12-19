@@ -40,6 +40,7 @@ const STYLE = `
 .fg-head .fg-warning { color: var(--fg-gap-text); background: var(--fg-gap-fill); border-radius: 3px; padding: 1px 6px; margin-top: 2px; }
 .fg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .fg-bar input { flex: 0 1 16em; min-width: 8em; background: var(--fg-fill); color: var(--fg-text); border: 1px solid var(--fg-rule); border-radius: 2px; padding: 3px 6px; font: inherit; font-size: 12px; }
+.fg-tools { display: contents; }
 .fg-bar input::placeholder { color: var(--fg-muted); }
 .fg-bar input:focus { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
 .fg-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--fg-rule); background: var(--fg-fill); color: var(--fg-text); border-radius: 10px; padding: 1px 8px; font: inherit; font-size: 11.5px; cursor: pointer; line-height: 18px; }
@@ -124,6 +125,9 @@ export class GridTable {
   private readonly bar = element("div", "fg-bar");
   private readonly scroll = element("div", "fg-scroll");
   private readonly search = element("input");
+  /** Everything in the bar after the search box. The box itself never leaves the page, so it
+   * keeps the focus while the reader types. */
+  private readonly tools = element("span", "fg-tools");
   private model: GridModel | undefined;
   private key = "";
   private readonly states = new Map<string, GridState>();
@@ -152,6 +156,7 @@ export class GridTable {
       this.state().query = this.search.value;
       this.renderBody();
     });
+    this.bar.replaceChildren(this.search, this.tools);
     root.replaceChildren(this.head, this.bar, this.scroll);
     this.scroll.addEventListener("pointerover", (event) => this.hover(event.target as Element));
     this.scroll.addEventListener("pointerleave", () => this.clearHot());
@@ -306,7 +311,7 @@ export class GridTable {
     if (matrix.complete && (gapRows > 0 || gapColumns > 0)) {
       summary.append(" · ", element("span", "fg-gap-count", `untraced: ${gapRows} ${gapRows === 1 ? "row" : "rows"}, ${gapColumns} ${gapColumns === 1 ? "column" : "columns"}`));
     } else if (matrix.complete) summary.append(" · every row and column traced");
-    this.bar.replaceChildren(this.search, ...chips, gaps, summary);
+    this.tools.replaceChildren(...chips, gaps, summary);
 
     if (matrix.rows.length === 0 && matrix.columns.length === 0) {
       this.scroll.replaceChildren(element("div", "fg-empty", "The view exposes no elements to arrange in a grid."));
@@ -434,7 +439,7 @@ export class GridTable {
     }
     this.shown = { rows };
     const summary = element("span", "fg-summary", query ? `${rows.length} of ${table.rows.length} rows` : `${table.rows.length} ${table.rows.length === 1 ? "row" : "rows"}`);
-    this.bar.replaceChildren(this.search, summary);
+    this.tools.replaceChildren(summary);
     if (table.rows.length === 0) {
       this.scroll.replaceChildren(element("div", "fg-empty", "The view exposes no elements to list."));
       return;
