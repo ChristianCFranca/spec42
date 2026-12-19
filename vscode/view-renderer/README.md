@@ -84,6 +84,27 @@ Rules:
 - Cite the SysML v2 clause (8.2.3.x, 9.2.20.x) for each notation you add, in the module header.
 - Do not copy code, CSS or icons from other SysML tools.
 
+## Grid View: a table, not a drawing
+
+SysML v2 9.2.20.2.5 defines the Grid View as "exposed model elements and their relationships,
+arranged in a rectangular grid" (tabular view, data value tabular view, relationship matrix view)
+and gives it no graphical notation. The fork shows it as a table, so it skips the scene and ELK:
+
+| File | Owns |
+|---|---|
+| `src/grid/model.ts` | `buildGrid(input)`: the product's grid metadata as rows, columns and marked cells (a relationship matrix), or its `elementTable` (`render asElementTable`) |
+| `src/grid/export.ts` | `gridToCsv` and `gridToSvg` of what the reader sees (`GridSelection`: rows, columns and relationship kinds, in screen order) |
+| `../src/forkView/gridTable.ts` | the panel's table: sticky headers, search, sort, relationship-kind chips, "untraced only", row and column hover, click to open a declaration |
+
+The core decides the axes (`grid_trace_matrix` in `crates/generator_api`): a Grid View with two
+`expose` members and no rendering lists every element of the first expose on the rows and of the
+second on the columns, related or not, so an empty row or column is an element without a trace. A
+feature chain end (`satisfy R by kettle.heater`) lands on the chain under its exposed root, and a
+dependency carries its prefix metadata (`#refinement`), which turns its mark into a refinement.
+With another number of exposes the matrix keeps upstream's axes (the ends of the relationships
+present), and the panel says that gaps cannot be read from it. Marks point from the
+relationship's source: `→` when the row is the source, `←` when the column is.
+
 ## Tests, fixtures and goldens
 
 ```
@@ -93,6 +114,7 @@ npm test                 # determinism, geometry invariants, theme parity, golde
 npm run update-goldens   # after an intended visual change; review every changed SVG
 npm run update-fixtures  # after a product or specification change (needs target/debug/spec42)
 npm run render -- test/fixtures/webshop-connections.view-input.json --theme dark -o out.svg
+npm run render -- test/fixtures/grid/kettle-needs.view-input.json --csv   # a Grid View as CSV
 ```
 
 Fixtures are `spec42 diagram --format view-input` outputs of `examples/` models and of

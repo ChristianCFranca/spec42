@@ -56,6 +56,8 @@ export type ForkViewWebviewMessage =
   | { type: "select"; handle: string }
   | { type: "navigate"; node: number }
   | { type: "export"; svg: string; name: string }
+  /** A Grid View's table as CSV or SVG, the rows and columns the reader sees. */
+  | { type: "exportFile"; content: string; name: string; format: "csv" | "svg" }
   | { type: "setTheme"; theme: "light" | "dark" }
   | { type: "setOrientation"; handle: string; orientation: ForkViewOrientation }
   | { type: "pin"; key: string; pinned: boolean }

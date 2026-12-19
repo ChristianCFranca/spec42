@@ -2124,6 +2124,25 @@ impl GeneratorModelView {
                     (group(0), group(1))
                 });
                 grid_metadata(&roots, &elements, &edges, Some(*selection), axes)
+            } else if view.kind == DiagramViewKind::GridView
+                && rendering.is_none()
+                && projection.exposure_groups.len() == 2
+            {
+                // Fork: a Grid View with no rendering and two exposes is a traceability matrix,
+                // the first expose on the rows and the second on the columns.
+                let occurrences = |symbols: &dyn Fn(&SymbolId) -> bool| {
+                    projection
+                        .exposed_roots
+                        .iter()
+                        .zip(roots.iter())
+                        .filter(|(symbol, _)| symbols(symbol))
+                        .map(|(_, occurrence)| occurrence.clone())
+                        .collect::<Vec<_>>()
+                };
+                let rows = occurrences(&|symbol| projection.exposure_groups[0].contains(symbol));
+                let columns = occurrences(&|symbol| projection.exposure_groups[1].contains(symbol));
+                let nested = occurrences(&|symbol| projection.grid_nested.contains(symbol));
+                grid_trace_matrix(&roots, &elements, &edges, &rows, &columns, &nested)
             } else {
                 diagram_metadata(
                     view.kind,
@@ -3230,6 +3249,145 @@ fn diagram_metadata(
                 .collect(),
             primitives: Vec::new(),
         },
+    }
+}
+
+/// Fork: a Grid View with no rendering and two `expose` members as a traceability matrix
+/// (SysML v2 9.2.20.2.5, relationship matrix view). The elements the first expose names are
+/// the rows and those the second names (and the first does not) the columns, in declaration
+/// order, whether or not they take part in a relationship: an empty row or column is an
+/// element without a trace. Elements that declare a drawn relationship (a satisfy, a derivation
+/// connection, a dependency) are its cells, never rows, and packages are never on an axis. An
+/// element nested in another exposed element that is not a package is listed only where it
+/// takes part in a relationship with the other axis. A cell is a relationship between its row
+/// and its column in either direction; its edge says which end is the source.
+fn grid_trace_matrix(
+    roots: &[DiagramOccurrenceIdentity],
+    elements: &[DiagramElement],
+    edges: &[DiagramEdge],
+    first: &[DiagramOccurrenceIdentity],
+    second: &[DiagramOccurrenceIdentity],
+    nested: &[DiagramOccurrenceIdentity],
+) -> DiagramViewMetadata {
+    use spec42_generator_protocol::{DiagramGridCell, DiagramGridLayout, Metaclass as M};
+    let declared = |occurrence: &DiagramOccurrenceIdentity| {
+        elements
+            .iter()
+            .find(|element| &element.occurrence == occurrence)
+            .map(|element| {
+                let range = &element.source.range;
+                (
+                    element.source.uri.clone(),
+                    range.start_line,
+                    range.start_character,
+                )
+            })
+    };
+    let mut ordered = roots.to_vec();
+    ordered.sort_by_cached_key(|root| declared(root));
+    let relationships = edges
+        .iter()
+        .enumerate()
+        .filter(|(_, edge)| matches!(edge.kind, DiagramEdgeKind::Relationship(_)))
+        .collect::<Vec<_>>();
+    let eligible = |root: &DiagramOccurrenceIdentity| {
+        let package = elements
+            .iter()
+            .find(|element| &element.occurrence == root)
+            .is_some_and(|element| matches!(element.metaclass, M::Package | M::LibraryPackage));
+        // A typed usage is the origin of its own typing edge; only an element that declares a
+        // relationship between two others is a cell.
+        !package
+            && !relationships.iter().any(|(_, edge)| {
+                &edge.origin_occurrence == root
+                    && &edge.source_occurrence != root
+                    && &edge.target_occurrence != root
+            })
+    };
+    // A feature chain end (`kettle.heater`) is an element nested under an exposed root; it
+    // belongs to its root's axis and, like any nested element, shows where it is related.
+    let root_of = |element: &DiagramElement| {
+        let mut current = element;
+        while let Some(owner) = &current.owner {
+            match elements
+                .iter()
+                .find(|candidate| &candidate.occurrence == owner)
+            {
+                Some(next) => current = next,
+                None => break,
+            }
+        }
+        current.occurrence.clone()
+    };
+    let chain_ends = elements
+        .iter()
+        .filter(|element| element.owner.is_some() && !roots.contains(&element.occurrence))
+        .filter(|element| {
+            relationships.iter().any(|(_, edge)| {
+                edge.source_occurrence == element.occurrence
+                    || edge.target_occurrence == element.occurrence
+            })
+        })
+        .map(|element| (element.occurrence.clone(), root_of(element)))
+        .collect::<Vec<_>>();
+    let mut nested = nested.to_vec();
+    nested.extend(chain_ends.iter().map(|(occurrence, _)| occurrence.clone()));
+    let pool = |group: &[DiagramOccurrenceIdentity], skip: &[DiagramOccurrenceIdentity]| {
+        let mut pool = Vec::new();
+        for root in ordered.iter().filter(|root| group.contains(root)) {
+            if !skip.contains(root) && eligible(root) {
+                pool.push(root.clone());
+            }
+            pool.extend(
+                chain_ends
+                    .iter()
+                    .filter(|(_, top)| top == root && !skip.contains(root))
+                    .map(|(occurrence, _)| occurrence.clone()),
+            );
+        }
+        pool
+    };
+    let row_pool = pool(first, &[]);
+    let column_pool = pool(second, first);
+    let linked = |root: &DiagramOccurrenceIdentity, others: &[DiagramOccurrenceIdentity]| {
+        relationships.iter().any(|(_, edge)| {
+            (&edge.source_occurrence == root && others.contains(&edge.target_occurrence))
+                || (&edge.target_occurrence == root && others.contains(&edge.source_occurrence))
+        })
+    };
+    let rows = row_pool
+        .iter()
+        .filter(|root| !nested.contains(root) || linked(root, &column_pool))
+        .cloned()
+        .collect::<Vec<_>>();
+    let columns = column_pool
+        .iter()
+        .filter(|root| !nested.contains(root) || linked(root, &row_pool))
+        .cloned()
+        .collect::<Vec<_>>();
+    let cells = relationships
+        .iter()
+        .filter_map(|(index, edge)| {
+            let (source, target) = (&edge.source_occurrence, &edge.target_occurrence);
+            let (row, column) = if rows.contains(source) && columns.contains(target) {
+                (source, target)
+            } else if rows.contains(target) && columns.contains(source) {
+                (target, source)
+            } else {
+                return None;
+            };
+            Some(DiagramGridCell {
+                row: row.clone(),
+                column: column.clone(),
+                edge: *index as u32,
+            })
+        })
+        .collect();
+    DiagramViewMetadata::Grid {
+        layout: DiagramGridLayout::RelationshipMatrix,
+        rows,
+        columns,
+        cells,
     }
 }
 

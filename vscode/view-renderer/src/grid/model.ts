@@ -1,0 +1,251 @@
+// Grid View (SysML v2 9.2.20.2.5): "exposed model elements and their relationships, arranged in a
+// rectangular grid", the generalization of the tabular view, the data value tabular view and the
+// relationship matrix view. The specification gives the Grid View no graphical notation of its
+// own, so the fork presents it as a table, not as a drawing.
+//
+// This module turns the product into the table's content and decides nothing semantic:
+// - a relationship matrix comes from the product's grid metadata: its rows, its columns and its
+//   cells, each cell naming a relationship edge between its row and its column. A Grid View with
+//   two `expose` members and no rendering puts the first on the rows and the second on the
+//   columns, untraced elements included (the fork's `grid_trace_matrix`);
+// - an element table (`render asElementTable`) comes from the product's `elementTable`.
+// A mark's kind is the edge's kind, refined by the prefix keyword its declaration carries
+// (`#refinement dependency` is a refinement); its direction is the edge's source.
+import { keywordOf } from "../generic.ts";
+import { buildFrame } from "../frame.ts";
+import type { ProductEdge, ProductNode, Projection, ViewInput } from "../input.ts";
+import { prefixKeywords } from "../notations/requirement.ts";
+import type { SceneFrame } from "../scene.ts";
+
+/** The colour token of a mark kind in `themes.*.grid`. */
+export type MarkToken =
+  | "satisfy"
+  | "notSatisfy"
+  | "verify"
+  | "derivation"
+  | "refinement"
+  | "allocate"
+  | "dependency"
+  | "structural";
+
+export interface MarkKind {
+  /** The edge kind, or the prefix keyword of a dependency (`refinement`). */
+  key: string;
+  /** The keyword as SysML writes it: `satisfy`, `#derivation`. */
+  label: string;
+  /** The cell's abbreviation. */
+  short: string;
+  token: MarkToken;
+  /** Traceability relationships are shown by default; typing and specialization are not. */
+  traceability: boolean;
+  /** Marks of this kind in the matrix. */
+  count: number;
+}
+
+const KNOWN: Record<string, Omit<MarkKind, "key" | "count">> = {
+  satisfy: { label: "satisfy", short: "sat", token: "satisfy", traceability: true },
+  "not-satisfy": { label: "not satisfy", short: "¬sat", token: "notSatisfy", traceability: true },
+  verify: { label: "verify", short: "ver", token: "verify", traceability: true },
+  derivation: { label: "#derivation", short: "der", token: "derivation", traceability: true },
+  refinement: { label: "#refinement", short: "ref", token: "refinement", traceability: true },
+  allocate: { label: "allocate", short: "alloc", token: "allocate", traceability: true },
+  dependency: { label: "dependency", short: "dep", token: "dependency", traceability: true },
+  typing: { label: "defined by", short: "typ", token: "structural", traceability: false },
+  specializes: { label: "specializes", short: "spec", token: "structural", traceability: false },
+  subsetting: { label: "subsets", short: "sub", token: "structural", traceability: false },
+  redefinition: { label: "redefines", short: "redef", token: "structural", traceability: false },
+  "reference-subsetting": { label: "references", short: "refs", token: "structural", traceability: false },
+  bind: { label: "bind", short: "bind", token: "structural", traceability: false },
+};
+
+/** Display order of the kinds in the legend. */
+const ORDER = Object.keys(KNOWN);
+
+export interface GridEntry {
+  /** Index into the product's nodes, for navigation. */
+  node: number;
+  /** The short name (`SYS-01`); a requirement's ID. */
+  id: string | null;
+  /** The name, with the chain it was reached through (`kettle.heater`). */
+  name: string;
+  /** `requirement`, `part def`... */
+  keyword: string;
+  /** `SYS-01 heaterPower`, for search, sort and export. */
+  text: string;
+}
+
+export interface GridMark {
+  /** Index into the product's edges. */
+  edge: number;
+  kind: string;
+  /** The row is the relationship's source (`→`); otherwise the column is (`←`). */
+  forward: boolean;
+  /** The node that declares the relationship (the satisfy, the connection), for navigation. */
+  origin: number;
+}
+
+export interface RelationshipMatrix {
+  layout: "matrix";
+  rows: GridEntry[];
+  columns: GridEntry[];
+  /** Marks by `row:column` (indexes into `rows` and `columns`), in product order. */
+  cells: Map<string, GridMark[]>;
+  kinds: MarkKind[];
+  /** Rows and columns list every element of their expose, related or not: gaps are meaningful. */
+  complete: boolean;
+}
+
+export interface ElementTableColumn {
+  title: string;
+  /** Identifier and name columns are set in the ID and name styles. */
+  role: "id" | "name" | "text";
+}
+
+export interface ElementTableRow {
+  /** Index into the product's nodes, or `null` when the row names no node. */
+  node: number | null;
+  cells: string[];
+}
+
+export interface ElementTable {
+  layout: "table";
+  columns: ElementTableColumn[];
+  rows: ElementTableRow[];
+}
+
+export interface GridModel {
+  /** The view's frame: name, definition, `expose`/`filter`/`render` lines, warnings. */
+  frame: SceneFrame;
+  content: RelationshipMatrix | ElementTable;
+}
+
+export const cellKey = (row: number, column: number) => `${row}:${column}`;
+
+/** The kind of a mark: the edge's kind, or a dependency's prefix keyword. */
+function markKind(projection: Projection, edge: ProductEdge): string {
+  if (edge.kind !== "dependency") return edge.kind;
+  return prefixKeywords(projection, edge.origin)[0] ?? edge.kind;
+}
+
+export function markKindOf(key: string): Omit<MarkKind, "count"> {
+  const known = KNOWN[key];
+  if (known) return { key, ...known };
+  // A dependency with another prefix keyword (`#trace`) is a dependency with that keyword.
+  return { key, label: `#${key}`, short: key.slice(0, 4), token: "dependency", traceability: true };
+}
+
+/** `kettle.heater`: a node's name with the chain of nodes it is nested in on the grid. */
+function chainName(projection: Projection, index: number): string {
+  const names: string[] = [];
+  let current: number | null = index;
+  const seen = new Set<number>();
+  while (current !== null && !seen.has(current)) {
+    seen.add(current);
+    const node: ProductNode = projection.nodes[current];
+    names.unshift(node.name ?? `(${keywordOf(node.metaclass)})`);
+    current = node.owner;
+  }
+  return names.join(".");
+}
+
+function entryOf(projection: Projection, index: number): GridEntry {
+  const node = projection.nodes[index];
+  const id = node.shortName ?? null;
+  const name = chainName(projection, index);
+  const keywords = prefixKeywords(projection, index).map((keyword) => `#${keyword} `).join("");
+  return { node: index, id, name, keyword: `${keywords}${keywordOf(node.metaclass)}`, text: id ? `${id} ${name}` : name };
+}
+
+function matrix(input: ViewInput, projection: Extract<Projection, { kind: "grid-view" }>): RelationshipMatrix {
+  const { metadata } = projection;
+  const rows = metadata.rows.map((index) => entryOf(projection, index));
+  const columns = metadata.columns.map((index) => entryOf(projection, index));
+  const rowAt = new Map(metadata.rows.map((node, position) => [node, position]));
+  const columnAt = new Map(metadata.columns.map((node, position) => [node, position]));
+  const cells = new Map<string, GridMark[]>();
+  const counts = new Map<string, number>();
+  for (const cell of metadata.cells) {
+    const row = rowAt.get(cell.row);
+    const column = columnAt.get(cell.column);
+    const edge = projection.edges[cell.edge];
+    if (row === undefined || column === undefined || !edge) continue;
+    const kind = markKind(projection, edge);
+    const key = cellKey(row, column);
+    const marks = cells.get(key) ?? [];
+    marks.push({ edge: cell.edge, kind, forward: edge.source === cell.row, origin: edge.origin });
+    cells.set(key, marks);
+    counts.set(kind, (counts.get(kind) ?? 0) + 1);
+  }
+  const kinds = [...counts.entries()]
+    .map(([key, count]) => ({ ...markKindOf(key), count }))
+    .sort((a, b) => rank(a.key) - rank(b.key) || a.key.localeCompare(b.key));
+  const specification = input.specification;
+  const complete = !!specification && specification.rendering.status === "none" && specification.exposures.length === 2;
+  return { layout: "matrix", rows, columns, cells, kinds, complete };
+}
+
+function rank(key: string): number {
+  const index = ORDER.indexOf(key);
+  return index < 0 ? ORDER.indexOf("bind") : index;
+}
+
+function elementTable(input: ViewInput, projection: Projection): ElementTable {
+  const table = input.product.elementTable!;
+  const columns: ElementTableColumn[] = table.columns.map((column) => {
+    switch (column.kind) {
+      case "identifier":
+        return { title: "ID", role: "id" };
+      case "name":
+        return { title: "Name", role: "name" };
+      case "documentation":
+        return { title: "Text", role: "text" };
+      case "view":
+        return { title: column.name, role: "text" };
+    }
+  });
+  const nodeBySource = new Map<number, number>();
+  projection.nodes.forEach((node, index) => {
+    if (!nodeBySource.has(node.source)) nodeBySource.set(node.source, index);
+  });
+  const rows = table.rows.map((row) => ({
+    node: nodeBySource.get(row.source) ?? null,
+    cells: row.cells.map((cell) => cell ?? ""),
+  }));
+  return { layout: "table", columns, rows };
+}
+
+/** A table of the exposed elements, for a grid without relationships and without a table. */
+function plainTable(projection: Extract<Projection, { kind: "grid-view" }>): ElementTable {
+  return {
+    layout: "table",
+    columns: [
+      { title: "ID", role: "id" },
+      { title: "Name", role: "name" },
+      { title: "Kind", role: "text" },
+    ],
+    rows: projection.metadata.rows.map((index) => {
+      const entry = entryOf(projection, index);
+      return { node: index, cells: [entry.id ?? "", entry.name, entry.keyword] };
+    }),
+  };
+}
+
+/** The table a Grid View's product describes. Throws for a view of another kind. */
+export function buildGrid(input: ViewInput): GridModel {
+  const projection = input.product.projection;
+  if (projection.kind !== "grid-view") throw new Error(`A ${projection.kind} is not a grid.`);
+  const notices: string[] = [];
+  let content: RelationshipMatrix | ElementTable;
+  if (projection.metadata.layout === "relationship-matrix") {
+    const built = matrix(input, projection);
+    if (!built.complete && input.specification?.rendering.status === "none") {
+      notices.push("Rows and columns list only elements with a relationship. Expose two groups, rows first, to see untraced elements.");
+    }
+    content = built;
+  } else if (input.product.elementTable) {
+    content = elementTable(input, projection);
+  } else {
+    content = plainTable(projection);
+  }
+  return { frame: buildFrame(input, notices), content };
+}

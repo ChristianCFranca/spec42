@@ -177,6 +177,8 @@ class ForkViewHost implements vscode.Disposable {
         return this.navigate(message.node);
       case "export":
         return this.exportSvg(message.svg, message.name);
+      case "exportFile":
+        return this.saveFile(message.content, message.name, message.format);
       case "setOrientation": {
         const view = this.views.find((candidate) => candidate.handle === message.handle);
         if (!view) return;
@@ -322,14 +324,18 @@ class ForkViewHost implements vscode.Disposable {
     await vscode.window.showTextDocument(document, { viewColumn: vscode.ViewColumn.One, selection: range, preserveFocus: false });
   }
 
-  private async exportSvg(svg: string, name: string): Promise<void> {
+  private exportSvg(svg: string, name: string): Promise<void> {
+    return this.saveFile(svg, name, "svg");
+  }
+
+  private async saveFile(content: string, name: string, format: "csv" | "svg"): Promise<void> {
     const folder = vscode.workspace.workspaceFolders?.[0]?.uri;
     const file = await vscode.window.showSaveDialog({
-      defaultUri: folder ? vscode.Uri.joinPath(folder, `${name}.svg`) : undefined,
-      filters: { SVG: ["svg"] },
+      defaultUri: folder ? vscode.Uri.joinPath(folder, `${name}.${format}`) : undefined,
+      filters: format === "csv" ? { CSV: ["csv"] } : { SVG: ["svg"] },
     });
     if (!file) return;
-    await vscode.workspace.fs.writeFile(file, new TextEncoder().encode(svg));
+    await vscode.workspace.fs.writeFile(file, new TextEncoder().encode(content));
     void vscode.window.showInformationMessage(`Saved ${vscode.workspace.asRelativePath(file)}.`);
   }
 
@@ -362,10 +368,12 @@ class ForkViewHost implements vscode.Disposable {
   <button id="fv-actual" title="Actual size">1:1</button>
   <button id="fv-orientation" class="fv-icon" title="Switch layout direction" aria-label="Switch layout direction"></button>
   <button id="fv-theme" class="fv-icon" title="Switch theme" aria-label="Switch theme"></button>
+  <button id="fv-csv" title="Export the table as CSV" hidden>CSV</button>
   <button id="fv-export" title="Export SVG with embedded fonts">SVG</button>
 </header>
 <div id="fv-status" class="fv-status" role="status"></div>
 <main id="fv-canvas" class="fv-canvas" tabindex="0"><div id="fv-stage" class="fv-stage"></div></main>
+<main id="fv-grid" hidden></main>
 <div id="fv-popover" class="fv-popover" role="dialog" aria-label="Go to view" hidden>
   <input id="fv-search" class="fv-search" type="search" placeholder="Search views by name, package or kind" aria-controls="fv-list" autocomplete="off" spellcheck="false">
   <div id="fv-follow-note" class="fv-note" hidden></div>

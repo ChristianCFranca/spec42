@@ -1,0 +1,770 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     20,
+     12,
+     20,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     31,
+     21,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     31,
+     24,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     31,
+     27,
+     46
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     31,
+     30,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     49,
+     12,
+     49,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     50,
+     25,
+     50,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     51,
+     21,
+     51,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     51,
+     33,
+     51,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     52,
+     12,
+     52,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     52,
+     24,
+     52,
+     63
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     52,
+     31,
+     52,
+     62
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     54,
+     21,
+     54,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     55,
+     12,
+     55,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     55,
+     24,
+     55,
+     63
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     55,
+     31,
+     55,
+     62
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     85,
+     13,
+     85,
+     32
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements::autoShutOff"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements::heaterPower"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements::noiseLimit"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::SystemRequirements::wallTemperature"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Tests"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Tests::PowerTest"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Tests::powerTest"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Tests::powerTest::objective"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Tests::powerTest::objective::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Tests::shutOffTest"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Tests::shutOffTest::objective"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::Tests::shutOffTest::objective::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleTrace::TraceViews::requirementsToTests"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 10,
+    "ownerQualifiedName": "KettleTrace::Tests::powerTest::objective",
+    "metaclass": "RequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 14,
+    "ownerQualifiedName": "KettleTrace::Tests::shutOffTest::objective",
+    "metaclass": "RequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "verify",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "verifyRequirementTarget",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "verify",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "verifyRequirementTarget",
+    "ordinal": 25
+   }
+  ],
+  "selectedView": {
+   "reference": 13,
+   "kind": "grid-view",
+   "name": "requirementsToTests",
+   "source": 16
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "grid-view",
+   "exposedRoots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+   ],
+   "nodes": [
+    {
+     "reference": 0,
+     "presentationKey": "p:1b58aa9da25b778bc7477ebd95390c4a724e7bc001de4a997313425bfdd74253",
+     "metaclass": "Package",
+     "notationRole": "namespace",
+     "name": "SystemRequirements",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:8e9982fb49e950387d119604124a2380228e22115798cef79628dc55eda4a4e9",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "noiseLimit",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-04",
+     "documentation": [
+      "The kettle shall emit less than 55 dB while heating."
+     ]
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:126cc5ef01729a361fe648f11723ca4e8146431cc48f8e78d50399ec75ff0076",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "autoShutOff",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-02",
+     "documentation": [
+      "The kettle shall switch off within 5 s of boiling."
+     ]
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:5d6fa8765c2923c4347ba20eca0871169be16c409b93c54338da043d7c1e8779",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "heaterPower",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-01",
+     "documentation": [
+      "The heater shall deliver at least 2 kW."
+     ]
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:3f4ea44df76a2d750bcc69fcbaa97b53c0a51272c8efc23353bace72d5ce15c0",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "wallTemperature",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-03",
+     "documentation": [
+      "The outer wall shall stay below 45 °C."
+     ]
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:86421a41eed2114b1aeeb405fc5a9749374774457279bbc2b2360b7160e0f72d",
+     "metaclass": "Package",
+     "notationRole": "namespace",
+     "name": "Tests",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:b3c007c9732bc7cb2bb6e64b7a1d86cb6e41e68627049f1bc06db532e979cde9",
+     "metaclass": "VerificationCaseUsage",
+     "notationRole": "usage",
+     "name": "shutOffTest",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 12,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:1f7c6ed66bbd71f40fca829162e51c57844b53ecc5021bf6298634e2519e1f3e",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "objective",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 13,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 15,
+     "presentationKey": "p:6d82008f0fe94091eae6c177349323853e741fd89f748b166ca7b217fbe1d601",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 14,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:803866c1920a1a413b4410a723b80341a766177f9a1bacf92100176e6d6a5556",
+     "metaclass": "VerificationCaseUsage",
+     "notationRole": "usage",
+     "name": "powerTest",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 6,
+        "label": "PowerTest"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:86e03a1143843be96337df33cb095dbb2a46482e529fb77f4f6c40b3e6123ae7",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "objective",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 9,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:4e268703f222370600cb2f30b49f76a87fa7781f74b30ba8184d7f80439d6367",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 10,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:21363fa5142f5c11b359a000592d133d62bce0448da0237e103fd558a102c431",
+     "metaclass": "VerificationCaseDefinition",
+     "notationRole": "definition",
+     "name": "PowerTest",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 16,
+     "source": 9,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 12
+     },
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 18,
+     "source": 11,
+     "kind": "verifyRequirementTarget",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 20,
+     "source": 8,
+     "kind": "verifyRequirementTarget",
+     "target": {
+      "status": "resolved",
+      "node": 2
+     },
+     "provenance": "authored",
+     "navigation": 15
+    }
+   ],
+   "edges": [
+    {
+     "reference": 16,
+     "source": 9,
+     "target": 12,
+     "origin": 9,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 17,
+     "source": 9,
+     "target": 3,
+     "origin": 11,
+     "kind": "verify",
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 19,
+     "source": 6,
+     "target": 2,
+     "origin": 8,
+     "kind": "verify",
+     "provenance": "authored",
+     "navigation": 14
+    }
+   ],
+   "metadata": {
+    "layout": "relationship-matrix",
+    "rows": [
+     3,
+     2,
+     4,
+     1
+    ],
+    "columns": [
+     12,
+     9,
+     6
+    ],
+    "cells": [
+     {
+      "row": 3,
+      "column": 9,
+      "edge": 1
+     },
+     {
+      "row": 2,
+      "column": 6,
+      "edge": 2
+     }
+    ]
+   },
+   "scene": {
+    "kind": "grid"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "requirementsToTests",
+   "shortName": null,
+   "qualifiedName": "KettleTrace::TraceViews::requirementsToTests",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "range": [
+     85,
+     13,
+     85,
+     32
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GridView",
+    "shortName": "grv",
+    "qualifiedName": "StandardViewDefinitions::GridView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      102,
+      19,
+      102,
+      27
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "SystemRequirements",
+      "shortName": null,
+      "qualifiedName": "KettleTrace::SystemRequirements",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+       "range": [
+        20,
+        12,
+        20,
+        30
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": true,
+    "candidates": 5,
+    "selected": 5,
+    "exposed": 5,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Tests",
+      "shortName": null,
+      "qualifiedName": "KettleTrace::Tests",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+       "range": [
+        49,
+        12,
+        49,
+        17
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": true,
+    "candidates": 6,
+    "selected": 6,
+    "exposed": 6,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 11,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 11
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}
