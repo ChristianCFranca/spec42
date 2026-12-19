@@ -1391,6 +1391,26 @@ impl SemanticModelBuilder {
                     *operator_base = Some(node);
                     true
                 }
+                // KerML 8.2.5.8.3: a FeatureChainExpression's first operand is any
+                // `PrimaryExpression`, so `new A().g` and `F(x).g` chain from the owned result
+                // of the constructor or invocation, typed by what it instantiates
+                // (`checkConstructorExpressionResultSpecialization`, and the callee's result
+                // for an InvocationExpression).
+                Expression::Invocation { callee, .. }
+                    if chain.is_empty()
+                        && operator_base.is_none()
+                        && matches!(
+                            callee.value,
+                            Expression::FeatureRef(_) | Expression::FeatureChainRef(_)
+                        ) =>
+                {
+                    *operator_base = Some(node);
+                    true
+                }
+                Expression::Constructor { .. } if chain.is_empty() && operator_base.is_none() => {
+                    *operator_base = Some(node);
+                    true
+                }
                 _ => false,
             }
         }

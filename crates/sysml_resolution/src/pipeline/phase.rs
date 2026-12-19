@@ -170,15 +170,6 @@ pub(crate) fn resolve_facts(
                 synthesize_transition_feature_specializations(storage)?.implied_relationships,
             );
         }
-        // `checkFeatureValuationSpecialization` (KerML 8.3.3.3.4): a bound, undirected Feature
-        // with no owned specialization subsets its value Expression's result. The edge is owned
-        // by lowering alone, and it is how `attribute f = x.frame;` gives `f.transformation` the
-        // members of `frame`'s type, so name resolution must see it from the first pass. A value
-        // whose result has no settled type leaves the Feature without one; nothing is guessed.
-        relationships.extend(
-            crate::resolve::implied::synthesize_feature_valuation_specializations(storage)?
-                .into_vec(),
-        );
         relationships.sort_by_key(|edge| (edge.kind, edge.source.0, edge.target.0));
         relationships.dedup();
         relationships.into_boxed_slice()
@@ -196,16 +187,24 @@ pub(crate) fn resolve_facts(
         .map(|library| library.expression_relationships.to_vec())
         .unwrap_or_default();
     provisional_relationships.extend(previous_expression_relationships.iter().copied());
+    // `checkFeatureValuationSpecialization` (KerML 8.3.3.3.4) depends on storage alone. A
+    // valued Feature subsets its value Expression's result, so `part h = y;` has the members of
+    // `y`'s types and a chain `x.h.z` hops through them, as for any other subsetting. Its target
+    // is the value's result, typed by the expression-result synthesis below, so both feed back.
+    let valuation_relationships =
+        crate::resolve::implied::synthesize_feature_valuation_specializations(storage)?;
+    provisional_relationships.extend(valuation_relationships.iter().copied());
     provisional_relationships.sort_by_key(|edge| (edge.kind, edge.source.0, edge.target.0));
     provisional_relationships.dedup();
-    let has_expression_roots = storage.references.iter().any(|reference| {
-        reference.member_access_narrowings.iter().any(|narrowing| {
-            matches!(
-                narrowing.target,
-                crate::lower::facts::MemberAccessTarget::ExpressionResult(_)
-            )
-        })
-    });
+    let has_expression_roots = !valuation_relationships.is_empty()
+        || storage.references.iter().any(|reference| {
+            reference.member_access_narrowings.iter().any(|narrowing| {
+                matches!(
+                    narrowing.target,
+                    crate::lower::facts::MemberAccessTarget::ExpressionResult(_)
+                )
+            })
+        });
     // Metadata contributes at most one dependency link per annotation. An expression-result
     // relationship is sourced at the result of one feature-reference, feature-chain or
     // operator expression, and a pass can only add one whose prerequisite settled in the
@@ -219,6 +218,10 @@ pub(crate) fn resolve_facts(
             .len()
             .saturating_add(storage.feature_chain_expressions.len())
             .saturating_add(storage.operator_expressions.len())
+            // A constructor or invocation rooting a chain settles its result typing once its
+            // callee resolves, and an invocation's result redefinition one link later.
+            .saturating_add(storage.constructor_expressions.len())
+            .saturating_add(storage.invocations.len().saturating_mul(2))
     } else {
         0
     };
@@ -436,6 +439,7 @@ pub(crate) fn resolve_facts(
         let mut next_relationships = provisional_library_specializations.to_vec();
         next_relationships.extend(metadata_relationships.iter().copied());
         next_relationships.extend(expression_relationships.iter().copied());
+        next_relationships.extend(valuation_relationships.iter().copied());
         next_relationships.extend(redefinition_relationships.iter().copied());
         next_relationships.sort_by_key(|relationship| {
             (

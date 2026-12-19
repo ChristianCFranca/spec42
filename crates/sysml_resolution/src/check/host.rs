@@ -103,28 +103,18 @@ pub(crate) fn is_state_kind(kind: DeclarationKind) -> bool {
 
 /// Whether a declaration kind states behavior a `perform` or a succession can name.
 ///
-/// The control nodes are included because a succession legitimately sequences them: `first decide
-/// d then merge m;` relates two nodes that are steps, not action usages.
+/// SysML 8.3.16: every ActionUsage or ActionDefinition qualifies, whatever its subclass. That
+/// includes the control nodes (`first decide d then merge m;`), states, calculations, cases and
+/// use cases (`first start;` in a use case names `UseCase::start`, a `ref use case`), and the
+/// KerML Behavior and Step they specialize. The canonical metaclass conformance owns the answer.
 pub(crate) fn is_action_kind(kind: DeclarationKind) -> bool {
-    matches!(
-        kind,
-        DeclarationKind::ActionDefinition
-            | DeclarationKind::ActionUsage
-            | DeclarationKind::AcceptActionUsage
-            | DeclarationKind::SendActionUsage
-            | DeclarationKind::TerminateActionUsage
-            | DeclarationKind::PerformActionUsage
-            | DeclarationKind::Decide
-            | DeclarationKind::Merge
-            | DeclarationKind::Fork
-            | DeclarationKind::Join
-            | DeclarationKind::If
-            | DeclarationKind::While
-            | DeclarationKind::Loop
-            | DeclarationKind::ForLoop
-            | DeclarationKind::KermlBehavior
-            | DeclarationKind::KermlStep
-    )
+    let metaclass = crate::model::element_kind::element_kind(kind);
+    metaclass.conforms_to(crate::ElementKind::ActionUsage)
+        || metaclass.conforms_to(crate::ElementKind::ActionDefinition)
+        || matches!(
+            kind,
+            DeclarationKind::KermlBehavior | DeclarationKind::KermlStep
+        )
 }
 
 /// Whether a declaration kind states a requirement a `satisfy` or a `verify` can name.
@@ -803,15 +793,19 @@ impl<D> SemanticModel<D> {
             let any_port = families
                 .iter()
                 .any(|family| matches!(family, Some((Family::Port, _))));
-            let all_structural = families.iter().all(|family| {
-                matches!(
-                    family,
-                    Some((Family::Part, _))
-                        | Some((Family::Item, _))
-                        | Some((Family::Occurrence, _))
-                )
+            // SysML 7.13.2/8.3.9: a connection links occurrences, so any end conforming to
+            // OccurrenceUsage or OccurrenceDefinition (parts and items, but also actions, states,
+            // constraints and requirements, as the cause-and-effect library connects them) is a
+            // connectable participant. Only a non-occurrence end, such as an attribute, is the
+            // modeling smell this guidance reports.
+            let all_occurrences = settled.iter().all(|(target, _)| {
+                self.storage.declaration(*target).is_some_and(|target| {
+                    let kind = crate::model::element_kind::element_kind(target.kind);
+                    kind.conforms_to(crate::ElementKind::OccurrenceUsage)
+                        || kind.conforms_to(crate::ElementKind::OccurrenceDefinition)
+                })
             });
-            if classified && !any_port && !all_structural {
+            if classified && !any_port && !all_occurrences {
                 diagnostics.push(self.declaration_message_diagnostic(
                     id,
                     DiagnosticCode::ConnectionContextInvalid,
