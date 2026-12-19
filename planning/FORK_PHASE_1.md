@@ -2,7 +2,8 @@
 
 Plano ativo do fork (ver [`FORK.md`](../FORK.md)). Cada frente é um PR contra `main` do fork, com
 a linha de base de conformidade atualizada no mesmo PR. Regra comum: **nenhum PR aumenta
-divergência** (`conformance/README.md`). Números de 2026-12-18, linha de base de `main`.
+divergência** (`conformance/README.md`). Atualizado na rodada 2 (2026-12-19): sobram Xpect 3 FN,
+2 SEV, 6 FP warning; corpus 1 FP erro, 14 FP warning; guia 2 FN, 1 FP warning (9/9 exercícios).
 
 ## A. Validação (podem rodar em paralelo)
 
@@ -12,11 +13,17 @@ snapshots com cláusula da spec) e, quando forem gerais, viram PR também no `el
 
 | Frente | Divergências-alvo | Onde mexe |
 |---|---|---|
-| V1. Tipo do uso | Os SEV restantes do grupo são nomes que não resolvem (`A::a`, V4) e `PathExpressions`; o `include b.uc1` já é julgado pelos tipos do caso de uso incluído | parser (`sysml-v2-parser`) e lowering |
-| V2. Acessibilidade e pontas | Resta 1 FN `validateConnectorTypeFeaturing` no Xpect (`FeaturePath_Invalid:46`, `part g = f::a`: o binding implícito da FeatureReferenceExpression não passa pela checagem de pontas). Fora da contagem: o pilot também acusa `validateConnectorRelatedFeatures` em connection/interface usage sem nenhuma ponta escrita (`interface i : I;`), que o Spec42 ainda aceita. Dívida: o modelo dá TypeFeaturing implícito aos valores de enum (variantes), que o pilot não dá; a General View depende disso para listar os valores, então a checagem de acesso trata a variante à parte até a vista deixar de depender | `check/access.rs`, `check/connection_ends.rs`, `resolve/implied.rs` e a General View |
+| V1. Tipo do uso | Fechada na rodada 2: os SEV que restavam eram nomes que não resolvem e viraram erro com a V4 | — |
+| V2. Acessibilidade e pontas | `FeaturePath_Invalid:46` fechado (`feature_reference_not_accessible`). Fora da contagem: o pilot também acusa `validateConnectorRelatedFeatures` em connection/interface usage sem nenhuma ponta escrita (`interface i : I;`) e `validateConnectorTypeFeaturing` com uma action como ponta (`connect run to device` em part def), que o Spec42 ainda aceita. Dívida: o modelo dá TypeFeaturing implícito aos valores de enum (variantes), que o pilot não dá; a General View depende disso para listar os valores | `check/access.rs`, `check/connection_ends.rs`, `resolve/implied.rs` e a General View |
 | V3. Parser e membros não modelados | Resta: `alias` em view (ViewTest), a semântica de import filtrado (`unsupported_filtered_import`, inclusive `X::*[...]`, plano abaixo) e os FP de orientação: `subsetting_target_not_accessible` no Annex A (4, causa abaixo), `connection_endpoint_not_port` (Annex A:1478, part ligada a porta), `attribute_value_type_mismatch` (15_12:28 como erro; avisos "not proven" em TimeVaryingAttribute:41, CalculationTest:67 e no guia, vindos da tipagem do resultado de operador/função da biblioteca) | parser vendorizado (`vendor/sysml-v2-parser`), lowering e `resolve/names.rs` |
-| V4. Resolução de nomes | FP_WARNING `unresolved_reference`/`unresolved_type_reference` (50 no corpus, 10 no Xpect) e SEV `Linking` (22 no Xpect). Causas que restam no corpus: fins nomeados de `interface`/`connection` (`x ::> a.b`) não viram feature (AHFSequences, Annex A), parâmetro de payload de `accept`/`send` não é declarado (mensagens, sucessão condicional), `include use case` em corpo de part não modelado, cadeias por mensagens/eventos de sequência (ServerSequence*) | lowering de fins e payloads, resolução de cadeias |
+| V4. Resolução de nomes | Fechada nas suítes na rodada 2; `unresolved_*` agora é erro (FORK.md item 8). Fora da contagem: o pilot esconde um membro herdado redefinido por posição (`k3.a` quando `a` foi redefinido por um parâmetro próprio) e o Spec42 ainda o resolve (o índice de herdados só exclui o resultado redefinido; KerML 8.3.3.1.10 `removeRedefinedFeatures`); a síntese de `checkFeatureValuationSpecialization` trata subject/actor/stakeholder como sem direção; uma raiz da biblioteca escondida que não é pacote âncora não entra no closure (`$::ScalarValues::Real` com package `ScalarValues` do usuário) | `resolve/names.rs`, `resolve/implied.rs`, `resolve/library_seed.rs` |
 | V5. Case, requisito, estado, variação, metadata | Resta: SEV `invalidateMetadataFeatureBody` (MetadataUsage_Invalid:83 depende do parser, `x = ~3` sai como `unsupported_attribute_member`; :86 precisa da avaliabilidade em nível de modelo do valor de uma feature de corpo de metadata, hoje derivada só para filtros); os SEV de metadata do guia (BrokenTrace) são nomes que não resolvem (V4). Divergência aceita: FN `validateCase{Usage,Definition}OnlyOneObjective` em CaseSubjectObjective_Invalid:64/77 (ver abaixo) | checagens específicas |
+
+Divergência aceita (V3), corpus `15_12-Compound Value Type.sysml:28`: `hubDiameter : LengthValue =
+18.0['in']` com `attribute def LengthValue :> Real`. O Spec42 dá `attribute_value_type_mismatch`
+(erro): o valor é uma quantidade medida e o tipo esperado é um escalar. O pilot não verifica tipo de
+valor, então o silêncio dele não é evidência de modelo válido; o modelo do corpus está errado (o
+comentário dele mesmo diz que um modelo real usaria os tipos de quantidade da biblioteca).
 
 Divergência aceita (V5), CaseSubjectObjective_Invalid:64/77: quando o caso geral declara dois
 objetivos, `checkRequirementUsageObjectiveRedefinition` (SysML 8.3.21.9) manda o objetivo próprio

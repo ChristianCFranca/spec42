@@ -9,23 +9,14 @@
   "FP_WARNING": {
    "attribute_value_type_mismatch": 1,
    "transition_guard_non_boolean": 1,
-   "unresolved_reference": 1,
-   "unsupported_action_usage_member": 1,
    "unsupported_filtered_import": 2,
-   "unsupported_part_usage_member": 1,
    "unsupported_view_definition_member": 2
   },
   "OWN": {
    "package_shadows_library": 1
   },
   "SEV": {
-   "Linking": 24,
-   "invalidateMetadataFeatureBody": 2,
-   "validateAttributeUsageType_": 2,
-   "validateCalculationUsageType_": 1,
-   "validateOccurrenceUsageType_": 6,
-   "validateRequirementUsageType_": 1,
-   "validateUsageType_": 2
+   "invalidateMetadataFeatureBody": 2
   }
  },
  "divergences": [
@@ -51,20 +42,6 @@
    "message": "extraneous input '}' expecting EOF"
   },
   {
-   "code": "unresolved_reference",
-   "file": "linking/GlobalQualification.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 51,
-   "message": "Feature '$::Parts::parts' does not resolve in 'Parts'."
-  },
-  {
-   "code": "unsupported_action_usage_member",
-   "file": "simpletests/AssignmentTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 100,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
    "code": "attribute_value_type_mismatch",
    "file": "simpletests/CalculationTest.sysml.xt",
    "kind": "FP_WARNING",
@@ -84,13 +61,6 @@
    "kind": "FP_WARNING",
    "line": 88,
    "message": "Filtered import target 'vehicle1_c1::**[@Safetyand(asPartInfo).isMandatory]' is parsed but not semantically supported."
-  },
-  {
-   "code": "unsupported_part_usage_member",
-   "file": "simpletests/FeaturePathTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 70,
-   "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
    "code": "unsupported_view_definition_member",
@@ -114,223 +84,6 @@
    "message": "A transition guard must evaluate to a Boolean."
   },
   {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 42,
-   "message": "Couldn't resolve reference to Namespace 'Vehicle'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 44,
-   "message": "Couldn't resolve reference to Element 'cylinders'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 44,
-   "message": "Couldn't resolve reference to Element 'vehicle_1'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 46,
-   "message": "Couldn't resolve reference to Element 'mass'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 46,
-   "message": "Couldn't resolve reference to Element 'vehicle_1'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 48,
-   "message": "Couldn't resolve reference to Element 'mass'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 48,
-   "message": "Couldn't resolve reference to Element 'vehicle_1a'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 50,
-   "message": "Couldn't resolve reference to Element 'cylinders'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 50,
-   "message": "Couldn't resolve reference to Element 'vehicle_1'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 50,
-   "message": "Couldn't resolve reference to Element 'vehicle_1a'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 50,
-   "message": "Couldn't resolve reference to Type 'Vehicle'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 50,
-   "message": "Couldn't resolve reference to Type 'Vehicle'."
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 50,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
-   "code": "validateUsageType_",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 50,
-   "message": "A usage must be typed by definitions."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 52,
-   "message": "Couldn't resolve reference to Element 'mass'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 52,
-   "message": "Couldn't resolve reference to Type 'Vehicle'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 52,
-   "message": "Couldn't resolve reference to Type 'Vehicle'."
-  },
-  {
-   "code": "Linking",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 52,
-   "message": "Couldn't resolve reference to Type 'Vehicle'."
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 52,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
-   "code": "validateUsageType_",
-   "file": "expression/PathExpressions.sysml.xt",
-   "kind": "SEV",
-   "line": 52,
-   "message": "A usage must be typed by definitions."
-  },
-  {
-   "code": "Linking",
-   "file": "linking/GlobalQualification.sysml.xt",
-   "kind": "SEV",
-   "line": 49,
-   "message": "Couldn't resolve reference to Feature 'Parts::parts'."
-  },
-  {
-   "code": "Linking",
-   "file": "queryx/failing/QPE-Qualifier.sysml.xt",
-   "kind": "SEV",
-   "line": 32,
-   "message": "Couldn't resolve reference to Namespace 'Vehicle'."
-  },
-  {
-   "code": "Linking",
-   "file": "queryx/failing/QPE-Traversal.sysml.xt",
-   "kind": "SEV",
-   "line": 30,
-   "message": "Couldn't resolve reference to Namespace 'Vehicle'."
-  },
-  {
-   "code": "Linking",
-   "file": "queryx/failing/QPE-Wildcard.sysml.xt",
-   "kind": "SEV",
-   "line": 30,
-   "message": "Couldn't resolve reference to Namespace 'Vehicle'."
-  },
-  {
-   "code": "Linking",
-   "file": "validation/invalid/AssignmentActionUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 41,
-   "message": "Couldn't resolve reference to Element 'b'."
-  },
-  {
-   "code": "Linking",
-   "file": "validation/invalid/AssignmentActionUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 43,
-   "message": "Couldn't resolve reference to Element 'c'."
-  },
-  {
-   "code": "validateAttributeUsageType_",
-   "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 48,
-   "message": "An attribute must be typed by attribute definitions."
-  },
-  {
-   "code": "validateAttributeUsageType_",
-   "file": "validation/invalid/AttributeUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 53,
-   "message": "An attribute must be typed by attribute definitions."
-  },
-  {
-   "code": "validateCalculationUsageType_",
-   "file": "validation/invalid/CalculationUsage_Invalid1.sysml.xt",
-   "kind": "SEV",
-   "line": 62,
-   "message": "A calculation must be typed by one calculation definition."
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 58,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 60,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
    "code": "invalidateMetadataFeatureBody",
    "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
    "kind": "SEV",
@@ -343,41 +96,6 @@
    "kind": "SEV",
    "line": 86,
    "message": "Must be model-level evaluable"
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 58,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/PartUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 60,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
-   "code": "validateRequirementUsageType_",
-   "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 81,
-   "message": "A requirement must be typed by one requirement definition."
-  },
-  {
-   "code": "Linking",
-   "file": "validation/invalid/SemanticMetadata_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 68,
-   "message": "Couldn't resolve reference to Feature 'x'."
-  },
-  {
-   "code": "Linking",
-   "file": "validation/invalid/SemanticMetadata_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 75,
-   "message": "Couldn't resolve reference to Feature 'y'."
   }
  ],
  "own_findings": [
@@ -393,11 +111,11 @@
  "summary": {
   "FN": 3,
   "FP_ERROR": 0,
-  "FP_WARNING": 9,
+  "FP_WARNING": 6,
   "OWN": 1,
-  "SEV": 38,
+  "SEV": 2,
   "caught": 251,
-  "caught_as_error": 213,
+  "caught_as_error": 249,
   "files": 128,
   "fp_error_files": 1,
   "pilot_error_files": 45,

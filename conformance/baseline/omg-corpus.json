@@ -6,15 +6,9 @@
   },
   "FP_WARNING": {
    "attribute_value_type_mismatch": 1,
-   "connection_context_invalid": 4,
    "connection_endpoint_not_port": 1,
-   "incompatible_subset_redefine_kind": 1,
    "subsetting_target_not_accessible": 4,
-   "succession_endpoint_invalid": 3,
-   "unresolved_reference": 3,
-   "unsupported_action_usage_member": 1,
    "unsupported_filtered_import": 6,
-   "unsupported_part_usage_member": 1,
    "unsupported_view_definition_member": 2
   },
   "OWN": {
@@ -32,55 +26,6 @@
    "kind": "FP_ERROR",
    "line": 28,
    "message": "The value is a measured quantity, but feature 'hubDiameter' expects '15_12-Compound Value Type'::LengthValue."
-  },
-  {
-   "code": "connection_context_invalid",
-   "file": "examples/Cause and Effect Examples/CauseAndEffectExample.sysml",
-   "kind": "FP_WARNING",
-   "line": 49,
-   "message": "Connected elements must be ports, or a pair of structural parts."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Geometry Examples/VehicleGeometryAndCoordinateFrames.sysml",
-   "kind": "FP_WARNING",
-   "line": 62,
-   "message": "Reference 'lbcf.transformation' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Interaction Sequencing Examples/ServerSequenceOutsideRealization-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 91,
-   "message": "Reference 'server_2.serverBehavior.delivering.effect.sentMessage' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Interaction Sequencing Examples/ServerSequenceRealization-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 96,
-   "message": "Reference 'server_2.serverBehavior.delivering.effect.sentMessage' does not resolve."
-  },
-  {
-   "code": "incompatible_subset_redefine_kind",
-   "file": "examples/Metadata Examples/RequirementMetadataExample.sysml",
-   "kind": "FP_WARNING",
-   "line": 18,
-   "message": "This usage subsets or redefines a feature of an incompatible kind."
-  },
-  {
-   "code": "unsupported_action_usage_member",
-   "file": "examples/Simple Tests/AssignmentTest.sysml",
-   "kind": "FP_WARNING",
-   "line": 50,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_part_usage_member",
-   "file": "examples/Simple Tests/FeaturePathTest.sysml",
-   "kind": "FP_WARNING",
-   "line": 41,
-   "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
    "code": "unsupported_view_definition_member",
@@ -102,27 +47,6 @@
    "kind": "FP_WARNING",
    "line": 41,
    "message": "The value has type ScalarValues::Real, which is not proven to conform to ScalarValues::Integer, as feature 'pwrLevel' expects."
-  },
-  {
-   "code": "succession_endpoint_invalid",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 348,
-   "message": "Succession endpoint 'start' does not resolve to an action."
-  },
-  {
-   "code": "succession_endpoint_invalid",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 381,
-   "message": "Succession endpoint 'start' does not resolve to an action."
-  },
-  {
-   "code": "succession_endpoint_invalid",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 404,
-   "message": "Succession endpoint 'done' does not resolve to an action."
   },
   {
    "code": "subsetting_target_not_accessible",
@@ -200,27 +124,6 @@
    "kind": "FP_WARNING",
    "line": 50,
    "message": "Filtered import target 'vehicle::**[@Safetyand(asSafety).isMandatory]' is parsed but not semantically supported."
-  },
-  {
-   "code": "connection_context_invalid",
-   "file": "validation/14-Language Extensions/14c-Language Extensions.sysml",
-   "kind": "FP_WARNING",
-   "line": 163,
-   "message": "Connected elements must be ports, or a pair of structural parts."
-  },
-  {
-   "code": "connection_context_invalid",
-   "file": "validation/14-Language Extensions/14c-Language Extensions.sysml",
-   "kind": "FP_WARNING",
-   "line": 187,
-   "message": "Connected elements must be ports, or a pair of structural parts."
-  },
-  {
-   "code": "connection_context_invalid",
-   "file": "validation/14-Language Extensions/14c-Language Extensions.sysml",
-   "kind": "FP_WARNING",
-   "line": 188,
-   "message": "Connected elements must be ports, or a pair of structural parts."
   }
  ],
  "own_findings": [
@@ -285,7 +188,7 @@
  "summary": {
   "FN": 0,
   "FP_ERROR": 1,
-  "FP_WARNING": 27,
+  "FP_WARNING": 14,
   "OWN": 8,
   "SEV": 0,
   "caught": 0,
