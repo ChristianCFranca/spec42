@@ -1,9 +1,9 @@
 {
-  "name": "spec42",
-  "displayName": "Spec42 – SysML v2 Editor & Diagrams",
-  "publisher": "Elan8",
+  "name": "spec42-fork",
+  "displayName": "Spec42 Fork – SysML v2 Editor & Views",
+  "publisher": "ChristianCFranca",
   "icon": "logo/logo.png",
-  "description": "SysML v2 and KerML editor with live validation, the eight standard diagram views and the same analysis engine in the editor, CLI and CI. Free, open source and local.",
+  "description": "Fork of Spec42: SysML v2 and KerML editor with live validation, its own view renderer, a traceability Grid View and conformance checks against the OMG pilot. Free, open source and local.",
   "version": "0.65.1",
   "license": "MIT",
   "keywords": [
@@ -27,11 +27,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/elan8/spec42.git"
+    "url": "https://github.com/ChristianCFranca/spec42.git"
   },
-  "homepage": "https://github.com/elan8/spec42#readme",
+  "homepage": "https://github.com/ChristianCFranca/spec42#readme",
   "bugs": {
-    "url": "https://github.com/elan8/spec42/issues"
+    "url": "https://github.com/ChristianCFranca/spec42/issues"
   },
   "engines": {
     "vscode": "^1.106.0"
@@ -880,7 +880,6 @@
     "@vscode/test-electron": "^2.4.1",
     "@vscode/vsce": "^4.1.0",
     "esbuild": "^0.25.12",
-    "pdfjs-dist": "5.7.284",
     "typescript": "~5.6.0",
     "yauzl": "^2.10.0"
   },
