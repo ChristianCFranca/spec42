@@ -2043,14 +2043,15 @@ impl SemanticModelBuilder {
             OccurrenceBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
             }
-            OccurrenceBodyElement::Bind(node) => {
-                // New upstream member kind: kept visible as unsupported rather than dropped.
-                self.push_unsupported(
-                    document,
-                    UnsupportedFamily::OccurrenceDefinitionMember,
-                    node.span,
-                );
-            }
+            // `NonOccurrenceUsageElement` includes `BindingConnectorAsUsage` (SysML 8.2.2.13.2),
+            // so an occurrence body's `bind a = b;` is the same binding connector a part body
+            // owns.
+            OccurrenceBodyElement::Bind(node) => self.lower_bind(
+                document,
+                owner,
+                UnsupportedFamily::OccurrenceDefinitionMember,
+                node,
+            )?,
             OccurrenceBodyElement::Annotating(member) => {
                 self.lower_annotating_member(
                     document,
