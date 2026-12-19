@@ -304,11 +304,11 @@ function clearHover(): void {
   hovered = undefined;
 }
 
-function outline(target: Element, svg: SVGSVGElement): void {
+function outline(target: Element, svg: SVGSVGElement, end = false): void {
   const box = (target as SVGGraphicsElement).getBBox();
   const pad = 3;
   const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-  rect.setAttribute("class", "fv-outline");
+  rect.setAttribute("class", end ? "fv-outline fv-end" : "fv-outline");
   rect.setAttribute("x", String(box.x - pad));
   rect.setAttribute("y", String(box.y - pad));
   rect.setAttribute("width", String(box.width + 2 * pad));
@@ -336,7 +336,8 @@ function setHover(target: Element | undefined): void {
     // name) and the ports or boxes at its two ends, so a small label is not lost in a large view.
     // A box end is outlined only when it is a port's: outlining a whole part is too much.
     for (const end of [edgeEnd(target.getAttribute("data-source")), edgeEnd(target.getAttribute("data-target"))]) {
-      if (end?.classList.contains("vr-port")) outline(end, svg);
+      // The ends are lit lighter than the line, so the connection stays what stands out.
+      if (end?.classList.contains("vr-port")) outline(end, svg, true);
     }
     return;
   }
