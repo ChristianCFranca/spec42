@@ -241,7 +241,7 @@ export async function layoutScene(scene: Scene, registry: Registry, context: Mea
         return {
           port,
           box: portBox,
-          side: sideOf(portBox, box),
+          side: sideOf(portBox, box, defaultSide(port)),
           labelBox: label ? boxOf(label) : undefined,
         };
       }),

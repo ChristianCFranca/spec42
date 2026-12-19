@@ -26,6 +26,7 @@ const FIXTURES = [
   ["general-structure", "vscode/view-renderer/test/models/general", "General::structure"],
   ["general-packages", "vscode/view-renderer/test/models/general", "General::fleet"],
   ["solar-pump-station", "vscode/view-renderer/test/models/interconnection", "SolarPump::stationView"],
+  ["boundary-ports-handover", "vscode/view-renderer/test/models/boundary-ports", "BoundaryPorts::handover"],
   ["states-washer-cycle", "vscode/view-renderer/test/models/states", "States::washerCycle"],
   // Grid Views are tables, not drawings: their fixtures live apart from the drawn ones.
   ["grid/kettle-needs", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::needsToRequirements"],
