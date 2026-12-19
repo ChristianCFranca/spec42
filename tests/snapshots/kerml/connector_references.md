@@ -22,25 +22,25 @@ class A {
   (document "memory://snapshot/connector_references.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 3 12) (end 3 25))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 6 12) (end 6 20))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 7 43) (end 7 51))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 8 37) (end 8 42))

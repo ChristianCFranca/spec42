@@ -21,37 +21,37 @@ class A {
   (document "memory://snapshot/bare_redefines_feature.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 1 31) (end 1 38))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 2 31) (end 2 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 20) (end 3 33))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 36) (end 3 70))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 45) (end 3 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 5 39) (end 5 49))

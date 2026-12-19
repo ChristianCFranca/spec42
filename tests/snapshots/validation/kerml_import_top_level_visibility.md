@@ -29,7 +29,7 @@ public import Lib::Gadget;
   (document "memory://snapshot/kerml_import_top_level_visibility.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "top_level_import_not_private")
         (source "semantic")
         (range (start 9 0) (end 9 26))
@@ -44,7 +44,7 @@ public import Lib::Gadget;
   (document "memory://snapshot/kerml_import_top_level_visibility.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "top_level_import_not_private")
         (source "semantic")
         (range (start 9 0) (end 9 26))

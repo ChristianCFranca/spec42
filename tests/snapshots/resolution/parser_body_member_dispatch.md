@@ -82,7 +82,7 @@ package BodyMemberDispatch {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "requirement_constraint_invalid_owner")
         (source "semantic")
         (range (start 49 8) (end 49 50))

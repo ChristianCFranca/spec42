@@ -33,7 +33,7 @@ package Variations {
   (document "memory://snapshot/sysml_variant_membership_owning_namespace.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variant_outside_variation")
         (source "semantic")
         (range (start 11 16) (end 11 34))
@@ -48,7 +48,7 @@ package Variations {
   (document "memory://snapshot/sysml_variant_membership_owning_namespace.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variant_outside_variation")
         (source "semantic")
         (range (start 11 16) (end 11 34))

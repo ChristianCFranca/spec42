@@ -899,7 +899,7 @@ pub(crate) fn synthesize_implied_redefinitions<R: ResolutionReferenceFact>(
     };
 
     let mut explicitly_redefines: std::collections::BTreeSet<DeclarationId> = Default::default();
-    // The first `References` edge of a perform usage, matching `derive_effective_names`. A later
+    // The first performed-action edge of a perform usage, matching `derive_effective_names`. A later
     // edge is not the name, including when the first edge did not resolve.
     let mut saw_performed_action = vec![false; declarations.len()];
     let mut performed_action_of: Vec<Option<DeclarationId>> = vec![None; declarations.len()];
@@ -907,7 +907,7 @@ pub(crate) fn synthesize_implied_redefinitions<R: ResolutionReferenceFact>(
         if reference.kind() == ReferenceKind::Redefinition {
             explicitly_redefines.insert(reference.source());
         }
-        if reference.kind() != ReferenceKind::References {
+        if !reference.kind().names_performed_action() {
             continue;
         }
         let source_index = reference.source().index();
@@ -1898,7 +1898,7 @@ pub(crate) fn synthesize_transition_feature_specializations(
             continue;
         };
         implied.push(ImpliedRelationship {
-            kind: implied_library_specialization_kind(storage, feature, *library_anchor)?,
+            kind: transition_feature_specialization_kind(storage, feature, *library_anchor)?,
             source: feature,
             target: *library_anchor,
         });
@@ -1923,6 +1923,27 @@ pub(crate) fn synthesize_transition_feature_specializations(
         projections: projections.into_boxed_slice(),
         status,
     })
+}
+
+/// The relationship a transition feature has to its `TransitionAction` role.
+///
+/// SysML 8.4.14.3 (Transition Usages) maps a TransitionUsage onto `Actions::TransitionAction`:
+/// its trigger is `accepter`, its guard `guard` and its effect `effect`, each one *redefined* by
+/// the owned feature (`step efct redefines Actions::TransitionAction::effect`), not merely
+/// subsetted. Redefinition is what makes `t.effect` denote the transition's own effect action, with
+/// that action's members (`t.effect.sentMessage`), instead of the inherited library step. The
+/// abstract-syntax constraints (`checkAcceptActionUsageTriggerActionSpecialization` and kin) only
+/// require *some* specialization; the semantics clause pins it to Redefinition. A non-Feature
+/// source cannot redefine, so it keeps the KerML Table 10 specialization kind.
+fn transition_feature_specialization_kind(
+    storage: &SemanticModelStorage,
+    source: DeclarationId,
+    target: DeclarationId,
+) -> Result<ReferenceKind, ResolutionError> {
+    match implied_library_specialization_kind(storage, source, target)? {
+        ReferenceKind::Subsetting => Ok(ReferenceKind::Redefinition),
+        kind => Ok(kind),
+    }
 }
 
 /// Resolves all three fixed transition-feature anchors in one declaration pass. The corpus builds
@@ -2638,28 +2659,44 @@ pub(crate) fn synthesize_semantic_metadata_specializations(
         });
     };
 
-    // Only values that redefine SemanticMetadata::baseType can supply the projection.
-    // Select them once before testing owner conformance: walking the specialization graph
-    // for every unrelated library feature value, for every annotation, dominates large models.
-    // Preserve feature-value order so the first applicable value remains the canonical choice.
-    let base_type_redefinitions = storage
+    // Only values that redefine SemanticMetadata::baseType, directly or through the baseType of a
+    // more general metadata definition (`metadata def B :> A { :>> baseType = ...; }` where `A`
+    // itself redefines it), can supply the projection. Select them once before testing owner
+    // conformance: walking the specialization graph for every unrelated library feature value,
+    // for every annotation, dominates large models. Preserve feature-value order so the first
+    // applicable value remains the canonical choice.
+    let resolved_redefinitions = storage
         .references
         .iter()
         .enumerate()
+        .filter(|(_, reference)| reference.kind == ReferenceKind::Redefinition)
         .filter_map(|(index, reference)| {
-            (reference.kind == ReferenceKind::Redefinition
-                && AuthoredReferenceId::from_index(index)
-                    .ok()
-                    .is_some_and(|id| {
-                        resolution.outcome(id) == Some(ResolutionStatus::Resolved(base_type))
-                    }))
-            .then_some(reference.source)
+            let id = AuthoredReferenceId::from_index(index).ok()?;
+            match resolution.outcome(id) {
+                Some(ResolutionStatus::Resolved(target)) => Some((reference.source, target)),
+                _ => None,
+            }
         })
-        .collect::<std::collections::BTreeSet<_>>();
+        .collect::<Vec<_>>();
+    let mut base_type_redefinitions =
+        std::collections::BTreeMap::<DeclarationId, DeclarationId>::new();
+    loop {
+        let before = base_type_redefinitions.len();
+        for (source, target) in resolved_redefinitions.iter().copied() {
+            if (target == base_type || base_type_redefinitions.contains_key(&target))
+                && !base_type_redefinitions.contains_key(&source)
+            {
+                base_type_redefinitions.insert(source, target);
+            }
+        }
+        if base_type_redefinitions.len() == before {
+            break;
+        }
+    }
     let base_type_values = storage
         .feature_values
         .iter()
-        .filter(|candidate| base_type_redefinitions.contains(&candidate.declaration))
+        .filter(|candidate| base_type_redefinitions.contains_key(&candidate.declaration))
         .collect::<Vec<_>>();
     let specializations = SettledSpecializationGraph::new(storage, resolution)?;
     let mut projections = Vec::new();
@@ -2701,7 +2738,7 @@ pub(crate) fn synthesize_semantic_metadata_specializations(
                 continue;
             }
         }
-        let mut value = None;
+        let mut applicable = Vec::new();
         for candidate in base_type_values.iter().copied() {
             let Some(owner) = storage
                 .declaration(candidate.declaration)
@@ -2713,10 +2750,24 @@ pub(crate) fn synthesize_semantic_metadata_specializations(
                 specializations.specializes(metadata_type, owner)?,
                 SettledSpecialization::Conforms
             ) {
-                value = Some(candidate);
-                break;
+                applicable.push(candidate);
             }
         }
+        // A value whose baseType another applicable value redefines is hidden by that redefinition
+        // (KerML 7.3.4.6): the metadata definition's own baseType is the most specific one.
+        let mut redefined = std::collections::BTreeSet::new();
+        for candidate in applicable.iter() {
+            let mut current = candidate.declaration;
+            while let Some(target) = base_type_redefinitions.get(&current).copied() {
+                if !redefined.insert(target) {
+                    break;
+                }
+                current = target;
+            }
+        }
+        let value = applicable
+            .into_iter()
+            .find(|candidate| !redefined.contains(&candidate.declaration));
         let Some(value) = value else {
             status = SemanticMetadataProjectionStatus::Unresolved;
             continue;
@@ -3915,6 +3966,9 @@ pub(crate) fn synthesize_access_expression_result_relationships(
         synthesize_operator_expression_result_specializations(storage, resolution)?
             .implied_relationships,
     );
+    relationships.extend(synthesize_instantiation_root_result_typings(
+        storage, resolution,
+    )?);
     relationships.sort_by_key(|relationship| {
         (
             relationship.kind,
@@ -3923,5 +3977,96 @@ pub(crate) fn synthesize_access_expression_result_relationships(
         )
     });
     relationships.dedup();
+    Ok(relationships)
+}
+
+/// The typing of each constructor or invocation result that roots a feature chain
+/// (`new A().g`, `F(x).g`; KerML 8.2.5.8.3 lets any `PrimaryExpression` start a
+/// FeatureChainExpression), settled inside the name-resolution fixed point so the chain's next
+/// hop is looked up in what the expression instantiates.
+///
+/// These are not new facts: they are exactly the relationships the canonical owners
+/// [`synthesize_constructor_expression_result_specializations`],
+/// [`synthesize_invocation_expression_specializations`] and
+/// [`crate::resolve::result_parameters::synthesize_result_redefinitions`] publish after the fixed
+/// point, restricted to the chain roots and their owning expressions. The final publication
+/// re-derives them from the same owners, so the two can only agree.
+fn synthesize_instantiation_root_result_typings(
+    storage: &SemanticModelStorage,
+    resolution: &ResolutionResults,
+) -> Result<Vec<ImpliedRelationship>, ResolutionError> {
+    let roots = storage
+        .references
+        .iter()
+        .flat_map(|reference| reference.member_access_narrowings.iter())
+        .filter_map(|narrowing| match narrowing.target {
+            crate::lower::facts::MemberAccessTarget::ExpressionResult(result) => Some(result),
+            crate::lower::facts::MemberAccessTarget::Reference(_) => None,
+        })
+        .collect::<std::collections::BTreeSet<_>>();
+    let mut relationships = Vec::new();
+    if roots.is_empty() {
+        return Ok(relationships);
+    }
+    if storage
+        .constructor_expressions
+        .iter()
+        .any(|constructor| roots.contains(&constructor.result))
+    {
+        relationships.extend(
+            synthesize_constructor_expression_result_specializations(storage, resolution)?
+                .implied_relationships
+                .iter()
+                .filter(|relationship| roots.contains(&relationship.source))
+                .copied(),
+        );
+    }
+    let invocation_roots = storage
+        .invocations
+        .iter()
+        .filter_map(|invocation| {
+            let result = storage
+                .declaration_facts(invocation.declaration)?
+                .expression_result?;
+            roots
+                .contains(&result)
+                .then_some((invocation.declaration, result))
+        })
+        .collect::<Vec<_>>();
+    if !invocation_roots.is_empty() {
+        let sources = invocation_roots
+            .iter()
+            .flat_map(|(expression, result)| [*expression, *result])
+            .collect::<std::collections::BTreeSet<_>>();
+        let effective_types =
+            crate::resolve::effective_types::derive_effective_types(storage, resolution)?;
+        let invocation_typings = synthesize_invocation_expression_specializations(
+            storage,
+            resolution,
+            &effective_types,
+        )?
+        .implied_relationships
+        .iter()
+        .filter(|relationship| sources.contains(&relationship.source))
+        .copied()
+        .collect::<Vec<_>>();
+        let mut implied = resolution.implied_relationships.to_vec();
+        implied.extend(invocation_typings.iter().copied());
+        let settled = crate::resolve::SettledTypeEdges::collect(
+            &storage.references,
+            &resolution.outcomes,
+            &implied,
+        )?;
+        relationships.extend(invocation_typings);
+        relationships.extend(
+            crate::resolve::result_parameters::synthesize_result_redefinitions(
+                storage,
+                settled.edges,
+                &settled.authored_redefinitions,
+            )?
+            .into_iter()
+            .filter(|relationship| roots.contains(&relationship.source)),
+        );
+    }
     Ok(relationships)
 }

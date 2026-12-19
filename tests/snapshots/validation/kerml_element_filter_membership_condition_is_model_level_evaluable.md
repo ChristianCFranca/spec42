@@ -38,7 +38,7 @@ package Filters {
   (document "memory://snapshot/kerml_element_filter_membership_condition_is_model_level_evaluable.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "filter_condition_not_model_level_evaluable")
         (source "semantic")
         (range (start 16 15) (end 16 27))
@@ -53,7 +53,7 @@ package Filters {
   (document "memory://snapshot/kerml_element_filter_membership_condition_is_model_level_evaluable.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "filter_condition_not_model_level_evaluable")
         (source "semantic")
         (range (start 16 15) (end 16 27))

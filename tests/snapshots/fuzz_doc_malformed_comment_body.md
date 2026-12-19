@@ -15,7 +15,7 @@ alias Foo for Bar {
   (document "memory://snapshot/fuzz_doc_malformed_comment_body.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 0 14) (end 0 17))

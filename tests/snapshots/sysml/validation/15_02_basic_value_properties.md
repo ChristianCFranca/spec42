@@ -43,7 +43,7 @@ package '15_02-Basic Value Properties' {
         (range (start 1 16) (end 1 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 31))
@@ -55,13 +55,13 @@ package '15_02-Basic Value Properties' {
         (range (start 3 33) (end 3 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 13 29) (end 13 35))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 15 25) (end 15 32))

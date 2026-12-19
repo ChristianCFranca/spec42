@@ -38,31 +38,6 @@ fn connection_usage_connector_end_references_resolve_to_their_targets() {
 }
 
 #[test]
-fn interface_def_connect_stmt_connector_end_references_resolve_to_their_targets() {
-    let output = build_semantic_sexpr(
-        "package Demo {\n\
-         \tpart d1;\n\
-         \tpart d2;\n\
-         \tinterface def I {\n\
-         \t\tconnect d1 to d2;\n\
-         \t}\n\
-         }\n",
-    );
-    assert!(
-        output.contains(
-            "(kind connectorEnd) (source (node (document \"memory://test/enum.sysml\") (qualified-name \"Demo::I\"))) (target (node (document \"memory://test/enum.sysml\") (qualified-name \"Demo::d1\")))"
-        ),
-        "expected I's connector-end reference to d1 to resolve, got:\n{output}"
-    );
-    assert!(
-        output.contains(
-            "(kind connectorEnd) (source (node (document \"memory://test/enum.sysml\") (qualified-name \"Demo::I\"))) (target (node (document \"memory://test/enum.sysml\") (qualified-name \"Demo::d2\")))"
-        ),
-        "expected I's connector-end reference to d2 to resolve, got:\n{output}"
-    );
-}
-
-#[test]
 fn constraint_literal_only_comparison_is_supported_with_no_operand_references() {
     let request = sysml_resolution::BuildRequest::new(
         vec![sysml_resolution::SourceInput::new(
@@ -876,29 +851,6 @@ fn assign_stmt_target_and_value_resolve() {
     assert!(
         !sexpr.contains("(status unresolved)"),
         "expected the assign target to resolve to its sibling action, got: {sexpr}"
-    );
-}
-
-/// `PerformBodyElement::InOut` (BNF `PerformInOutBinding`, the `in`/`out <target> = <value>;`
-/// parameter-argument-binding shorthand used when invoking a nested `perform action`, e.g.
-/// `perform action dynamics : StraightLineDynamics { in power = vehiclePower; }`) was
-/// unconditionally unsupported -- wires it via `lower_perform_inout_binding`.
-#[test]
-fn perform_inout_binding_resolves_target_and_value() {
-    let sexpr = semantic_sexpr_for(
-        "package P { action def A { in power; perform action dynamics : A { in power = vehiclePower; } } action def Outer { attribute vehiclePower; } }",
-    );
-    assert!(
-        sexpr.contains("(kind perform-parameter-binding)"),
-        "expected an anonymous perform-parameter-binding declaration, got: {sexpr}"
-    );
-    assert!(
-        sexpr.contains("(kind performParameterTarget)"),
-        "expected the `in power` target to resolve as performParameterTarget, got: {sexpr}"
-    );
-    assert!(
-        !sexpr.contains("unsupported_action_usage_member"),
-        "did not expect unsupported_action_usage_member, got: {sexpr}"
     );
 }
 

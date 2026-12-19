@@ -242,6 +242,8 @@ fn control_node_payload_stmt<'a>(
                 value: None,
                 accept,
                 send,
+                // A control node's kind is `keyword`, not this named-node fact.
+                send_keyword: false,
                 via,
                 to,
                 body,

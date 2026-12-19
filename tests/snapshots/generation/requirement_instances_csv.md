@@ -33,7 +33,7 @@ package VehicleRequirements {
   (document "memory://snapshot/requirement_instances_csv.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 17 35) (end 17 63))

@@ -44,7 +44,7 @@ package Associations {
   (document "memory://snapshot/kerml_association_end_types.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_end_type_not_one")
         (source "semantic")
         (range (start 22 8) (end 22 42))
@@ -59,7 +59,7 @@ package Associations {
   (document "memory://snapshot/kerml_association_end_types.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_end_type_not_one")
         (source "semantic")
         (range (start 22 8) (end 22 42))

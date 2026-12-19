@@ -58,7 +58,7 @@ package '15_06-System of Quantities' {
         (range (start 1 19) (end 1 25))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 19) (end 1 25))

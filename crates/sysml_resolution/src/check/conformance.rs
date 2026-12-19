@@ -377,6 +377,24 @@ impl<D> SemanticModel<D> {
         document: DocumentIdx,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
+        // The redefinitions a metamodel role implies of one exact library feature
+        // (`checkRenderingUsageRedefinition`: `render r[0..*];` redefines
+        // `Views::View::viewRendering[0..1]`). The author names neither the relationship nor its
+        // target, and the role's own check is about the relationship existing, so their
+        // multiplicities are not compared: the Pilot accepts `render r[0..*]` (Xpect
+        // simpletests/ViewTest) and checks multiplicity conformance only where a subsetting is
+        // written.
+        let anchors = &self.resolution.library_specialization_anchors.roles;
+        let role_redefinitions: std::collections::BTreeSet<(DeclarationId, DeclarationId)> =
+            crate::resolve::role_redefinitions::library_role_occupants(&self.storage)?
+                .into_iter()
+                .filter_map(|occupant| match anchors.anchor(occupant.role) {
+                    LibrarySpecializationAnchor::Resolved(anchor) => {
+                        Some((occupant.source, *anchor))
+                    }
+                    _ => None,
+                })
+                .collect();
         for relationship in self.resolution.implied_relationships.iter() {
             if relationship.kind != ReferenceKind::Redefinition {
                 continue;
@@ -421,7 +439,9 @@ impl<D> SemanticModel<D> {
                     DiagnosticSeverity::Error,
                 )?;
             }
-            if self.multiplicity_widens(relationship.source, relationship.target) {
+            if !role_redefinitions.contains(&(relationship.source, relationship.target))
+                && self.multiplicity_widens(relationship.source, relationship.target)
+            {
                 report(
                     DiagnosticCode::RedefinitionMultiplicityWidened,
                     DiagnosticSeverity::Error,

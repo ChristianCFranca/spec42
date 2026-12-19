@@ -34,7 +34,7 @@ package Inheritance {
   (document "memory://snapshot/inheritance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 18 14) (end 18 18))

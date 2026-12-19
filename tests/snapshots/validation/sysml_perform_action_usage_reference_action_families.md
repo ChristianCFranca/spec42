@@ -49,7 +49,7 @@ package PerformFamilies {
   (document "memory://snapshot/sysml_perform_action_usage_reference_action_families.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "perform_target_invalid_kind")
         (source "semantic")
         (range (start 25 16) (end 25 20))
@@ -70,7 +70,7 @@ package PerformFamilies {
   (document "memory://snapshot/sysml_perform_action_usage_reference_action_families.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "perform_target_invalid_kind")
         (source "semantic")
         (range (start 25 16) (end 25 20))

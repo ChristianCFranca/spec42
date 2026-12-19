@@ -24,14 +24,14 @@ package Spelling {
   (document "memory://snapshot/diagnostic_message_spelling.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (message "Type 'My Engine' does not resolve.")
         (range (start 3 22) (end 3 33))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (message "Type 'Missing::Gearbox' does not resolve.")
@@ -54,14 +54,14 @@ package Spelling {
   (document "memory://snapshot/diagnostic_message_spelling.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (message "Type 'My Engine' does not resolve.")
         (range (start 3 22) (end 3 33))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (message "Type 'Missing::Gearbox' does not resolve.")

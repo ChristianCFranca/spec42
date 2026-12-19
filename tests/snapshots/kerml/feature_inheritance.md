@@ -19,7 +19,7 @@ package FeatureInheritance {
   (document "memory://snapshot/feature_inheritance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 2 14) (end 2 30))

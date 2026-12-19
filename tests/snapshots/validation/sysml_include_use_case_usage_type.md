@@ -1,0 +1,328 @@
+# META
+~~~ini
+description=SysML 8.3.25.4 validateUseCaseUsageType_ for a keyword-less include: the IncludeUseCaseUsage references the included use case (8.3.25.2), so it is typed by that use case's types and breaks the rule when they are not one use case definition
+specification=OMG SysML 2.0 Language (formal/26-03-02)
+specification_url=https://www.omg.org/spec/SysML/2.0/Language/PDF
+validation_rule=8.3.25.4 validateUseCaseUsageType_
+source_expectation=accepted
+rule_family=validate
+expectation=diagnostics
+rule_id=sysml-2.0:8.3.25.4:validateUseCaseUsageType_
+type=file
+libraries=standard
+~~~
+# SOURCE
+~~~sysml
+package Service {
+    case def Inspection;
+    use case def Repair;
+
+    part def Garage {
+        // Invalid: a use case typed by a case definition that is not a use case definition.
+        use case inspect : Inspection;
+        // Conforming.
+        use case repair : Repair;
+    }
+    part garage : Garage;
+
+    use case visit {
+        // Invalid: the include usage is typed by the included use case's 'Inspection'.
+        include garage.inspect;
+        // Conforming: the included use case is typed by a use case definition.
+        include garage.repair;
+    }
+}
+~~~
+# EXPECTED DIAGNOSTICS
+~~~sexpr
+(fixture-diagnostics
+  (document "memory://snapshot/sysml_include_use_case_usage_type.md"
+    (diagnostics
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 6 8) (end 6 38))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml_include_use_case_usage_type.md")
+            (range (start 1 4) (end 1 24))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 14 16) (end 14 30))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml_include_use_case_usage_type.md")
+            (range (start 6 8) (end 6 38))
+          )
+        )
+      )
+    )
+  )
+)
+~~~
+# DIAGNOSTICS
+~~~sexpr
+(fixture-diagnostics
+  (document "memory://snapshot/sysml_include_use_case_usage_type.md"
+    (diagnostics
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 6 8) (end 6 38))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml_include_use_case_usage_type.md")
+            (range (start 1 4) (end 1 24))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 14 16) (end 14 30))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml_include_use_case_usage_type.md")
+            (range (start 6 8) (end 6 38))
+          )
+        )
+      )
+    )
+  )
+)
+~~~
+# SMG
+~~~sexpr
+(semantic-model
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a95bcebdfadd2daaf54193c6d63a7928bf3a021d599df2e7eec5b92299fcf785") (admitted (standard-library 94)))
+  (declarations
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service"))) (kind package) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage"))) (kind part-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::inspect"))) (kind use-case) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Inspection")))))
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::repair"))) (kind use-case) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Repair")))))
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Inspection"))) (kind case-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Repair"))) (kind use-case-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::garage"))) (kind part) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Garage")))))
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::visit"))) (kind use-case) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (includeUseCase (reference "garage::inspect")) (includeUseCase (reference "garage::repair")))))
+  )
+  (references
+    (reference (id (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::inspect"))) (kind featureTyping) (ordinal 0))
+      (authored-target "Inspection")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Inspection")))))
+    (reference (id (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::repair"))) (kind featureTyping) (ordinal 0))
+      (authored-target "Repair")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Repair")))))
+    (reference (id (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::garage"))) (kind featureTyping) (ordinal 0))
+      (authored-target "Garage")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage")))))
+    (reference (id (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::visit"))) (kind includeUseCase) (ordinal 0))
+      (authored-target "garage::inspect")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::inspect")))))
+    (reference (id (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::visit"))) (kind includeUseCase) (ordinal 1))
+      (authored-target "garage::repair")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::repair")))))
+  )
+  (relationships
+    (relationship (kind typing) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::inspect"))) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Inspection"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::inspect"))) (kind featureTyping) (ordinal 0)))
+    (relationship (kind typing) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::repair"))) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Repair"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::repair"))) (kind featureTyping) (ordinal 0)))
+    (relationship (kind typing) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::garage"))) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::garage"))) (kind featureTyping) (ordinal 0)))
+    (relationship (kind includeUseCase) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::visit"))) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::inspect"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::visit"))) (kind includeUseCase) (ordinal 0)))
+    (relationship (kind includeUseCase) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::visit"))) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::repair"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::visit"))) (kind includeUseCase) (ordinal 1)))
+    (relationship (kind specialization) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage"))) (target (node (document "memory://snapshot/sysml.library/parts.md") (qualified-name "Parts::Part"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::inspect"))) (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences"))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::inspect"))) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::inspect"))) (target (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::useCases"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::repair"))) (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences"))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::repair"))) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::repair"))) (target (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::useCases"))) (provenance implied))
+    (relationship (kind specialization) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Inspection"))) (target (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::Case"))) (provenance implied))
+    (relationship (kind specialization) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Repair"))) (target (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::UseCase"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::garage"))) (target (node (document "memory://snapshot/sysml.library/parts.md") (qualified-name "Parts::parts"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::visit"))) (target (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::useCases"))) (provenance implied))
+  )
+  (evaluation
+  )
+)
+~~~
+# TYPES
+~~~sexpr
+(types
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage")))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::Item")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/objects.md") (qualified-name "Objects::Object")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/parts.md") (qualified-name "Parts::Part")) (scopes any subclassification))
+      (subtype (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::garage")) (scopes any))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::inspect")))
+      (featured-by (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage")))
+      (type (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Inspection")) (provenance authored))
+      (effective-type (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action")) (source inherited) (from (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::actions"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::Calculation")) (source inherited) (from (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::calculations"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::Case")) (source inherited) (from (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::cases"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::evaluations"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::performances"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::UseCase")) (source inherited) (from (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::useCases"))))
+      (effective-type (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Inspection")) (source direct))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::actions")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::Calculation")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::calculations")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::Case")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::cases")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::evaluations")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::performances")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::UseCase")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::useCases")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Inspection")) (scopes any))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::repair")))
+      (featured-by (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage")))
+      (type (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Repair")) (provenance authored))
+      (effective-type (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action")) (source inherited) (from (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::actions"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::Calculation")) (source inherited) (from (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::calculations"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::Case")) (source inherited) (from (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::cases"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::evaluations"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::performances"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::UseCase")) (source inherited) (from (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::useCases"))))
+      (effective-type (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Repair")) (source direct))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::actions")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::Calculation")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::calculations")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::Case")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::cases")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::evaluations")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::performances")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::UseCase")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::useCases")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Repair")) (scopes any))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Inspection")))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::Calculation")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::Case")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (scopes any subclassification))
+      (subtype (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::inspect")) (scopes any))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Repair")))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::Calculation")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::Case")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::UseCase")) (scopes any subclassification))
+      (subtype (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::repair")) (scopes any))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::garage")))
+      (type (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage")) (provenance authored))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::Item")) (source inherited) (from (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::items"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/objects.md") (qualified-name "Objects::Object")) (source inherited) (from (node (document "memory://snapshot/sysml.library/objects.md") (qualified-name "Objects::objects"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/parts.md") (qualified-name "Parts::Part")) (source inherited) (from (node (document "memory://snapshot/sysml.library/parts.md") (qualified-name "Parts::parts"))))
+      (effective-type (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage")) (source direct))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::Item")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::items")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/objects.md") (qualified-name "Objects::Object")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/objects.md") (qualified-name "Objects::objects")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/parts.md") (qualified-name "Parts::Part")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/parts.md") (qualified-name "Parts::parts")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage")) (scopes any))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::visit")))
+      (effective-type (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action")) (source inherited) (from (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::actions"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::Calculation")) (source inherited) (from (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::calculations"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::Case")) (source inherited) (from (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::cases"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::evaluations"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::performances"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::UseCase")) (source inherited) (from (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::useCases"))))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::actions")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::Calculation")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/calculations.md") (qualified-name "Calculations::calculations")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::Case")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/cases.md") (qualified-name "Cases::cases")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::evaluations")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::performances")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::UseCase")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/use_cases.md") (qualified-name "UseCases::useCases")) (scopes any feature))
+    )
+)
+~~~
+# NAVIGATION
+~~~sexpr
+(navigation
+  (query (document "memory://snapshot/sysml_include_use_case_usage_type.md") (range (start 6 27) (end 6 37)) (probe (position 6 27))
+    (reference (id (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::inspect"))) (kind featureTyping) (ordinal 0) (authored-target "Inspection")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Inspection")))))
+    )
+  )
+  (query (document "memory://snapshot/sysml_include_use_case_usage_type.md") (range (start 8 26) (end 8 32)) (probe (position 8 26))
+    (reference (id (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::repair"))) (kind featureTyping) (ordinal 0) (authored-target "Repair")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Repair")))))
+    )
+  )
+  (query (document "memory://snapshot/sysml_include_use_case_usage_type.md") (range (start 10 18) (end 10 24)) (probe (position 10 18))
+    (reference (id (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::garage"))) (kind featureTyping) (ordinal 0) (authored-target "Garage")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage")))))
+    )
+  )
+  (query (document "memory://snapshot/sysml_include_use_case_usage_type.md") (range (start 14 16) (end 14 30)) (probe (position 14 16))
+    (reference (id (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::visit"))) (kind includeUseCase) (ordinal 0) (authored-target "garage::inspect")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::inspect")))))
+    )
+  )
+  (query (document "memory://snapshot/sysml_include_use_case_usage_type.md") (range (start 16 16) (end 16 29)) (probe (position 16 16))
+    (reference (id (source (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::visit"))) (kind includeUseCase) (ordinal 1) (authored-target "garage::repair")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage::repair")))))
+    )
+  )
+)
+~~~

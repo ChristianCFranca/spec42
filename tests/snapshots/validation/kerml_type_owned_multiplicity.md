@@ -29,7 +29,7 @@ package Multiplicities {
   (document "memory://snapshot/kerml_type_owned_multiplicity.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "type_multiple_multiplicities")
         (source "semantic")
         (range (start 7 8) (end 7 31))
@@ -44,7 +44,7 @@ package Multiplicities {
   (document "memory://snapshot/kerml_type_owned_multiplicity.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "type_multiple_multiplicities")
         (source "semantic")
         (range (start 7 8) (end 7 31))

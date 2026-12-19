@@ -332,8 +332,9 @@ fn cli_and_lsp_publish_the_same_multifile_diagnostics_in_both_orders() {
         )
         .expect("CLI must publish the multi-document workspace");
         assert_eq!(report.summary.document_count, 2);
+        // `Absent` does not resolve, which is reported as an error.
         assert!(
-            report.summary.warning_count > 0,
+            report.summary.error_count > 0,
             "the parity assertion must exercise diagnostics"
         );
         assert!(model.publication().completeness().is_complete());

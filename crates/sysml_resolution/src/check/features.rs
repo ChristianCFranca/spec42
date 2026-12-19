@@ -79,7 +79,7 @@ impl<D> SemanticModel<D> {
                     diagnostics.push(self.declaration_diagnostic(
                         id,
                         DiagnosticCode::VariableFeatureOwnerNotOccurrence,
-                        DiagnosticSeverity::Warning,
+                        DiagnosticSeverity::Error,
                     )?);
                 }
             }
@@ -93,7 +93,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.declaration_diagnostic(
                     id,
                     DiagnosticCode::PortionFeatureIsVariable,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
 
@@ -111,7 +111,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.declaration_diagnostic(
                     id,
                     DiagnosticCode::PortionOwnerNotOccurrence,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
 
@@ -174,7 +174,7 @@ impl<D> SemanticModel<D> {
             let mut diagnostic = self.declaration_diagnostic(
                 value.declaration,
                 DiagnosticCode::FeatureValueOverridesNonDefault,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?;
             diagnostic.related = Box::from([
                 self.related_declaration(*first, crate::check::conformance::RELATED_DECLARED)?
@@ -228,7 +228,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.reference_diagnostic(
                     reference,
                     DiagnosticCode::FeatureChainingSingleOperand,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                     None,
                 )?);
             }
@@ -270,7 +270,7 @@ impl<D> SemanticModel<D> {
                         diagnostics.push(self.reference_diagnostic(
                             reference,
                             DiagnosticCode::FeatureChainingNotFeaturedWithinPrevious,
-                            DiagnosticSeverity::Warning,
+                            DiagnosticSeverity::Error,
                             None,
                         )?);
                     }
@@ -363,7 +363,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.reference_diagnostic(
                     reference,
                     code.clone(),
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                     None,
                 )?);
             }
@@ -405,7 +405,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.declaration_diagnostic(
                 id,
                 DiagnosticCode::OccurrenceMultipleIndividualDefinitions,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         } else if facts.modifiers.individual
             && individual_definitions == 0
@@ -418,7 +418,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.declaration_diagnostic(
                 id,
                 DiagnosticCode::IndividualUsageWithoutIndividualDefinition,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         }
         Ok(())
@@ -453,7 +453,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.declaration_diagnostic(
                 value.declaration,
                 DiagnosticCode::InitialValueFeatureNotVariable,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         }
         Ok(())

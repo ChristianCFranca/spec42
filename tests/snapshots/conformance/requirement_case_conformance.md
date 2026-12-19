@@ -58,7 +58,7 @@ package RequirementsAndCases {
   (document "memory://snapshot/requirement_case_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "satisfy_invalid_endpoint_kind")
         (source "semantic")
         (range (start 13 16) (end 13 23))
@@ -70,7 +70,7 @@ package RequirementsAndCases {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_role_member")
         (source "semantic")
         (range (start 18 8) (end 18 33))
@@ -82,7 +82,7 @@ package RequirementsAndCases {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subject_member_not_first")
         (source "semantic")
         (range (start 23 8) (end 23 33))
@@ -94,7 +94,7 @@ package RequirementsAndCases {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "use_case_include_invalid_target")
         (source "semantic")
         (range (start 31 16) (end 31 23))

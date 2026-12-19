@@ -35,7 +35,7 @@ package Constraints {
         (range (start 3 1) (end 3 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 4 29) (end 4 36))

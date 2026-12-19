@@ -21,8 +21,8 @@
 //   `succession-flow`: dashed with a filled head. Binding connections as the core's `=` line.
 //
 // Not drawn yet: `perform-actions-swimlanes` (the product carries no allocation lanes), loop and
-// if bodies (`loop-body`, `then-body`), the payload name of an accept action and the payload of
-// a send action (the product carries the payload type and the target only).
+// if bodies (`loop-body`, `then-body`) and the payload of a send action (the product carries the
+// payload type and the target only).
 import { edgeElementNodes, edgeId, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, shapeForRole, typeLabels } from "../generic.ts";
 import type { ProductNode } from "../input.ts";
 import type { BuildContext, EdgePainter, MeasureContext, PaintContext, PortPainter, RendererModule, ShapeMetrics, ShapePainter } from "../registry.ts";
@@ -98,7 +98,7 @@ function targetLabel(context: BuildContext, target: BuildContext["projection"]["
 }
 
 /** `to target`, `: Payload via port` or `target :=`: the expression line of a send, accept or assign node. */
-function expressionLine(index: number, node: ProductNode, context: BuildContext): TextLine | undefined {
+function expressionLine(index: number, node: ProductNode, context: BuildContext, payloadName?: string): TextLine | undefined {
   const facts = new Map<string, string>();
   for (const relationship of context.projection.relationships) {
     if (relationship.source !== index || facts.has(relationship.kind)) continue;
@@ -111,7 +111,8 @@ function expressionLine(index: number, node: ProductNode, context: BuildContext)
       if (facts.has("sendTarget")) line.push(run("to ", "keyword"), run(facts.get("sendTarget")!, "type"));
       break;
     case "AcceptActionUsage":
-      if (facts.has("acceptPayloadType")) line.push(run(": ", "type"), run(facts.get("acceptPayloadType")!, "type"));
+      if (payloadName) line.push(run(payloadName, "name"));
+      if (facts.has("acceptPayloadType")) line.push(run(payloadName ? " : " : ": ", "type"), run(facts.get("acceptPayloadType")!, "type"));
       if (facts.has("acceptVia")) line.push(run(line.length > 0 ? " via " : "via ", "keyword"), run(facts.get("acceptVia")!, "type"));
       break;
     case "AssignmentActionUsage":
@@ -189,8 +190,15 @@ export function buildActionFlow(context: BuildContext): SceneContent {
   };
   // A parameter is a named directed feature of an action. Unnamed directed features are the
   // inner parameters of send, accept and assign nodes; their expression line shows them.
+  // `accept name : T` declares the accept's payload parameter, which redefines the library's
+  // `inout payload` (SysML 8.4.12.2 AcceptActionUsage); it is shown on the expression line
+  // (`name : T`) rather than as a pin.
+  const acceptPayload = (owner: number): number | undefined =>
+    nodes[owner]?.metaclass === "AcceptActionUsage"
+      ? (children.get(owner) ?? []).find((child) => nodes[child].name && parameterDirection(nodes[child]) === "inout")
+      : undefined;
   const isParameterOf = (child: number, owner: number) =>
-    flowNodes.has(owner) && !flowNodes.has(child) && !edgeElements.has(child) && nodes[child].metaclass !== "PortUsage" && parameterDirection(nodes[child]) !== undefined;
+    flowNodes.has(owner) && !flowNodes.has(child) && !edgeElements.has(child) && nodes[child].metaclass !== "PortUsage" && parameterDirection(nodes[child]) !== undefined && acceptPayload(owner) !== child;
 
   const drawn = new Map<number, string>();
   /** Boxes that have control ports for successions. */
@@ -254,7 +262,8 @@ export function buildActionFlow(context: BuildContext): SceneContent {
       header.push([run(`«${ACTION_KEYWORDS[node.metaclass] ?? keywordOf(node.metaclass)}»`, "keyword")]);
       const name = actionNameLine(node);
       if (name) header.push(name);
-      const expression = expressionLine(index, node, context);
+      const payload = acceptPayload(index);
+      const expression = expressionLine(index, node, context, payload === undefined ? undefined : nodes[payload].name ?? undefined);
       if (expression) header.push(expression);
       if (node.metaclass === "AcceptActionUsage") shape = "af-accept";
       else if (node.metaclass === "SendActionUsage") shape = "af-send";
@@ -323,7 +332,7 @@ export function buildActionFlow(context: BuildContext): SceneContent {
         title: compartment.kind,
         lines: compartment.members
           // Documentation and comments are annotations, not members drawn in a compartment.
-          .filter((member) => !shown.has(member) && !edgeElements.has(member) && !flowNodes.has(member) && nodes[member].notationRole !== "annotation")
+          .filter((member) => !shown.has(member) && !edgeElements.has(member) && !flowNodes.has(member) && nodes[member].notationRole !== "annotation" && member !== acceptPayload(index))
           .map((member) => memberLine(nodes[member], compartment.provenance === "inherited")),
       }))
       .filter((compartment) => compartment.lines.length > 0);

@@ -335,6 +335,9 @@ pub(crate) fn emit_action_usage(
     if let Some(send) = &usage.send {
         w.push_str(" send ");
         emit_send_payload(w, path, send)?;
+    } else if usage.send_keyword {
+        // `action snd send { ... }`: the empty-payload `SendNodeDeclaration` keeps its keyword.
+        w.push_str(" send");
     }
     if usage.accept.is_none() {
         if let Some(via) = &usage.via {
@@ -1548,9 +1551,12 @@ fn emit_transition(
         w.push_char(' ');
     }
     if let Some(source) = &t.source {
-        // Always emit `first` when a source was parsed; `is_initial` only marks unnamed
-        // `transition first …` forms and must not gate the keyword.
-        w.push_str("first ");
+        // `first` follows a declaration (`transition t first s …`) and marks the unnamed
+        // initial form (`transition first s …`); otherwise the source follows `transition`
+        // directly (`transition s accept e then t;`).
+        if t.name.is_some() || t.short_name.is_some() || t.is_initial {
+            w.push_str("first ");
+        }
         emit_expression(w, &source.value)?;
         w.push_char(' ');
     }
@@ -1841,12 +1847,8 @@ pub(crate) fn emit_occurrence_usage(
     // `ref individual :>> vehicleUnderTest : TestVehicle1` declares no label, so the prefix's
     // trailing space has nothing to separate and the clause below brings its own.
     w.trim_trailing_space();
-    if let Some(ty) = usage.type_name {
-        w.push_str(" : ");
-        if usage.type_is_conjugated {
-            w.push_char('~');
-        }
-        w.push_qualified_reference(path, ty)?;
+    if let Some(typing) = &usage.typing {
+        super::structure::emit_typing_clause(w, &typing.value)?;
     }
     if let Some(mult) = &usage.multiplicity {
         emit_multiplicity(w, &mult.value)?;

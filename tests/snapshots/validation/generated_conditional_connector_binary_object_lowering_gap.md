@@ -37,7 +37,7 @@ package ConnectorBinaryObjectSpecialization {
   (document "memory://snapshot/generated_conditional_connector_binary_object_lowering_gap.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_related_types_insufficient")
         (source "semantic")
         (range (start 2 4) (end 2 28))

@@ -30,7 +30,7 @@ package Inheritance {
   (document "memory://snapshot/inherited_value_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 5 25) (end 5 29))

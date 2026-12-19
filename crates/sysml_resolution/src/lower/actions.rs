@@ -413,7 +413,15 @@ impl SemanticModelBuilder {
         let name = self.intern_declaration_name(document, node.value.name)?;
         let short_name = self.intern_short_name(document, node.value.short_name)?;
         let is_accept_action = node.value.accept.is_some();
-        let is_send_action = node.value.keyword == ActionUsageKeyword::Send;
+        // `action publish send new Publish(...) via port;` is a SendActionUsage too (BNF
+        // `SendNode = OccurrenceUsagePrefix ActionNodeUsageDeclaration? 'send' ...`): the named
+        // form keeps the `action` keyword in the AST, so its `send` payload or `via`/`to` clause
+        // (which the grammar admits only after `send`) is what states the node kind.
+        let is_send_action = node.value.keyword == ActionUsageKeyword::Send
+            || node.value.send.is_some()
+            || node.value.send_keyword
+            || (node.value.accept.is_none()
+                && (node.value.via.is_some() || node.value.to.is_some()));
         let (accept_has_payload_argument, accept_has_receiver_argument) = node
             .value
             .accept
@@ -2168,6 +2176,7 @@ impl SemanticModelBuilder {
             }
             TransitionAccept::Payload(clause, via) => {
                 self.lower_payload_clause_type(document, owner, clause)?;
+                self.lower_accept_payload_parameter(document, owner, clause, span)?;
                 if let Some(via) = via {
                     self.lower_satisfy_operand(
                         document,
@@ -2179,6 +2188,41 @@ impl SemanticModelBuilder {
                 }
             }
         }
+        Ok(())
+    }
+
+    /// Publishes the payload parameter `accept name : Type` names on a standalone accept action
+    /// (SysML `AcceptParameterPart = ownedRelationship += PayloadParameterMember ...`, 8.2.2.17.3):
+    /// an `inout` parameter owned by the accept action, so `trigger.scene` names it and it
+    /// redefines `AcceptAction::payload` by position like every parameter of a Step. The
+    /// payload's type stays the action's authored `AcceptPayloadType` reference (the fact
+    /// diagrams and `accept_payload_incompatible` read); the parameter does not restate it, so
+    /// members of the payload type are not reached through the parameter.
+    fn lower_accept_payload_parameter(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        clause: &sysml_v2_parser::ast::PayloadClause,
+        span: Span,
+    ) -> Result<(), ConstructionError> {
+        let name = self.intern_declaration_name(document, Some(clause.name))?;
+        let parameter = self.push_typed_declaration(
+            document,
+            Some(owner),
+            DeclarationKind::ParameterUsage,
+            name,
+            span,
+            DeclarationFacts {
+                direction: Some(ParameterDirection::InOut),
+                ..DeclarationFacts::none()
+            },
+        )?;
+        self.push_membership(
+            parameter,
+            MembershipKind::Feature,
+            Visibility::Default,
+            span,
+        )?;
         Ok(())
     }
 
@@ -2617,28 +2661,51 @@ impl SemanticModelBuilder {
         Ok(())
     }
 
-    /// Lowers a `perform` usage's `in`/`out <target> = <value>;` parameter-argument binding (BNF
-    /// `PerformInOutBinding`, `ast::structure::PerformInOutBinding`, found only inside
-    /// `PerformBody`) as its own anonymous `DeclarationKind::PerformParameterBinding` feature
-    /// owned by `owner` (the enclosing `perform`'s own declaration), mirroring `lower_bind`'s
-    /// shape: `target` is an authored reference to the invoked action's own declared parameter
-    /// (not a new declared name, unlike `InOutDecl`'s own `in`/`out` shorthand), resolved directly
-    /// as a `PerformParameterTarget` reference since it is already a structured
-    /// `QualifiedReferenceId`; `value` is lowered through the ordinary
-    /// `lower_constraint_expression` machinery, exactly like `Assign`'s RHS. `direction`
-    /// (`in`/`out`/`inout`) is out of scope, matching `Bind`'s own "binding keyword prefix
-    /// ignored" precedent.
+    /// Lowers a `perform` usage's `in`/`out <name> = <value>;` body element (parser
+    /// `PerformInOutBinding`, found only inside `PerformBody`). In SysML it is an ordinary
+    /// `ParameterMember` of the perform's `ActionBody` (8.2.2.17.1): `in fuelCmd = port.fuelCmd;`
+    /// declares the parameter `fuelCmd` with a bound feature value; it does not reference a
+    /// parameter of the performed action. Its link to that action's parameter is the positional
+    /// redefinition every parameter of a Step has (KerML `checkFeatureParameterRedefinition`),
+    /// which resolution derives, so the authored name is the declaration's own name and no
+    /// reference is published for it. The declaration keeps its own
+    /// `DeclarationKind::PerformParameterBinding` (a parameter `ReferenceUsage`), and `value` is
+    /// lowered through the ordinary `lower_constraint_expression` machinery.
+    ///
+    /// The parser stores the name as a qualified reference; a qualified spelling
+    /// (`in a::b = v;`) is not a declaration name, so it is lowered as before, as a
+    /// `PerformParameterTarget` reference sourced at an anonymous declaration.
     pub(crate) fn lower_perform_inout_binding(
         &mut self,
         document: DocumentIdx,
         owner: DeclarationId,
         node: &Node<PerformInOutBinding>,
     ) -> Result<(), ConstructionError> {
+        let (span, simple_name) = {
+            let reference = self.documents[document.index()]
+                .parsed
+                .qualified_reference(node.value.target)
+                .ok_or(ConstructionError::InvalidParserReference)?;
+            let simple_name = match reference.segments.len() {
+                1 => Some(
+                    reference
+                        .segment_decoded_text(0)
+                        .ok_or(ConstructionError::InvalidParserReference)?
+                        .into_owned(),
+                ),
+                _ => None,
+            };
+            (reference.metadata.span, simple_name)
+        };
+        let name = match &simple_name {
+            Some(text) => self.intern_declared_name(text)?,
+            None => None,
+        };
         let declaration = self.push_typed_declaration(
             document,
             Some(owner),
             DeclarationKind::PerformParameterBinding,
-            None,
+            name,
             node.span,
             DeclarationFacts {
                 direction: direction_fact(Some(&node.value.direction)),
@@ -2651,21 +2718,17 @@ impl SemanticModelBuilder {
             Visibility::Default,
             node.span,
         )?;
-        let span = self.documents[document.index()]
-            .parsed
-            .qualified_reference(node.value.target)
-            .ok_or(ConstructionError::InvalidParserReference)?
-            .metadata
-            .span;
-        self.push_reference(PendingReference {
-            source: declaration,
-            kind: ReferenceKind::PerformParameterTarget,
-            document,
-            local: node.value.target,
-            flags: RelationshipFlags::default(),
-            span,
-            import: None,
-        })?;
+        if simple_name.is_none() {
+            self.push_reference(PendingReference {
+                source: declaration,
+                kind: ReferenceKind::PerformParameterTarget,
+                document,
+                local: node.value.target,
+                flags: RelationshipFlags::default(),
+                span,
+                import: None,
+            })?;
+        }
         self.push_evaluation_fact(
             declaration,
             self.constraint_expression_site(document, &node.value.value.value),

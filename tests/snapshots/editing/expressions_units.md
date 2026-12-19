@@ -59,13 +59,13 @@ package Expr {
         (range (start 9 30) (end 9 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 10 22) (end 10 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 11 22) (end 11 25))

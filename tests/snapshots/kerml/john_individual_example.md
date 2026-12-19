@@ -121,7 +121,7 @@ package JohnIndividualExample {
         (range (start 1 16) (end 1 26))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 26))
@@ -139,25 +139,25 @@ package JohnIndividualExample {
         (range (start 11 33) (end 11 50))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 13 16) (end 13 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 15 21) (end 15 29))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 29 21) (end 29 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 41 21) (end 41 32))
@@ -181,13 +181,13 @@ package JohnIndividualExample {
         (range (start 69 38) (end 69 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 74 22) (end 74 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 75 22) (end 75 31))
@@ -199,7 +199,7 @@ package JohnIndividualExample {
         (range (start 86 48) (end 86 65))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 99 21) (end 99 32))

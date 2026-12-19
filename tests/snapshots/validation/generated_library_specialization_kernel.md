@@ -76,13 +76,13 @@ package GeneratedKernel {
   (document "memory://snapshot/generated_library_specialization_kernel.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_related_types_insufficient")
         (source "semantic")
         (range (start 8 4) (end 8 22))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_related_types_insufficient")
         (source "semantic")
         (range (start 9 4) (end 9 38))

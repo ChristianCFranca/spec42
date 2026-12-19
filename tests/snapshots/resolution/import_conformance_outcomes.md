@@ -28,7 +28,7 @@ package Client {
         (range (start 5 19) (end 5 28))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 7 19) (end 7 29))

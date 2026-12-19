@@ -50,7 +50,7 @@ package Client {
   (document "memory://snapshot/qualified_name_private_members.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 8 29) (end 8 40))
@@ -62,7 +62,7 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 19 19) (end 19 30))
@@ -74,7 +74,7 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 21 24) (end 21 35))
@@ -86,7 +86,7 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 26 13) (end 26 24))
@@ -98,7 +98,7 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 27 13) (end 27 29))
@@ -110,7 +110,7 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 28 13) (end 28 33))
@@ -122,7 +122,7 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 29 13) (end 29 25))
@@ -134,13 +134,13 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 31 14) (end 31 38))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 32 14) (end 32 39))
@@ -155,7 +155,7 @@ package Client {
   (document "memory://snapshot/qualified_name_private_members.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 8 29) (end 8 40))
@@ -167,7 +167,7 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 19 19) (end 19 30))
@@ -179,7 +179,7 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 21 24) (end 21 35))
@@ -191,7 +191,7 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 26 13) (end 26 24))
@@ -203,7 +203,7 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 27 13) (end 27 29))
@@ -215,7 +215,7 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 28 13) (end 28 33))
@@ -227,7 +227,7 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 29 13) (end 29 25))
@@ -239,13 +239,13 @@ package Client {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 31 14) (end 31 38))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 32 14) (end 32 39))

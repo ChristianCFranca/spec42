@@ -26,7 +26,7 @@ package 'Documentation Example' {
   (document "memory://snapshot/01_documentation_example.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 18) (end 12 34))

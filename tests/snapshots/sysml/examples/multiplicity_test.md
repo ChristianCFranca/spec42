@@ -31,7 +31,7 @@ package MultiplicityTest {
   (document "memory://snapshot/multiplicity_test.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 3 15) (end 3 36))
@@ -67,7 +67,7 @@ package MultiplicityTest {
         (range (start 12 1) (end 12 14))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 15 15) (end 15 36))

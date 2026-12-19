@@ -32,13 +32,13 @@ part def Camera {
         (range (start 1 16) (end 1 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 34) (end 3 60))
@@ -50,7 +50,7 @@ part def Camera {
         (range (start 5 1) (end 7 2))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 10) (end 6 27))
@@ -62,7 +62,7 @@ part def Camera {
         (range (start 9 1) (end 11 2))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 10 10) (end 10 27))

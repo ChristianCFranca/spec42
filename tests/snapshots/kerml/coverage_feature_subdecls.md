@@ -27,19 +27,19 @@ package FeatureSubDeclCoverage {
   (document "memory://snapshot/coverage_feature_subdecls.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "initial_value_feature_not_variable")
         (source "semantic")
         (range (start 4 4) (end 4 20))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "initial_value_feature_not_variable")
         (source "semantic")
         (range (start 6 4) (end 6 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 7 26) (end 7 27))
@@ -51,7 +51,7 @@ package FeatureSubDeclCoverage {
         (range (start 11 4) (end 11 35))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 19) (end 12 20))
@@ -63,7 +63,7 @@ package FeatureSubDeclCoverage {
         (range (start 13 4) (end 13 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 13 29) (end 13 30))

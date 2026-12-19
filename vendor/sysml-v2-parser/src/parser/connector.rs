@@ -135,7 +135,7 @@ pub(crate) fn end_decl(input: Input<'_>) -> IResult<Input<'_>, Node<EndDecl>> {
             nom::error::ErrorKind::Verify,
         )));
     }
-    let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
+    let (input, body) = crate::parser::attribute::attribute_body(input)?;
     let type_ref_span = header
         .typing
         .as_ref()
@@ -160,6 +160,7 @@ pub(crate) fn end_decl(input: Input<'_>) -> IResult<Input<'_>, Node<EndDecl>> {
                 redefines: header.redefines,
                 crosses: header.crosses,
                 type_ref_span,
+                body,
             },
         ),
     ))

@@ -52,15 +52,21 @@ cada ocorrência no corpus antes.
 | `flow_item_type_incompatible` | `flow of T` com `T` sem relação com o tipo do item na ponta; a spec não tem regra porque item defs não são disjuntos |
 | `duplicate_root_package` | dois packages raiz com o mesmo nome no workspace (KerML 8.2.3.5.4) |
 | `incompatible_unit_dimension`, `incompatible_quantity_dimensions` | dimensão de unidade e de grandeza (ISO 80000 pela biblioteca de Quantities and Units) |
+| `flow_direction_incompatible` | duas portas conectadas que, depois da conjugação de cada uma, só recebem (ou só enviam) o mesmo item; a conexão é válida, mas nada passa por ela |
 
 ## Linha de base
 
 | Suíte | Erros do pilot | Pegos (como erro) | FN | SEV | FP erro | FP warning | Próprias (OWN) | Arquivos calados | Exercícios |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| omg-corpus | 0 | 0 | 0 | 0 | 3 | 80 | 8 | 0 | |
-| xpect | 254 | 236 (146) | 18 | 90 | 5 | 19 | 1 | 0 | |
-| guide | 32 | 28 (14) | 4 | 14 | 0 | 2 | 1 | 2 | 7/9 |
+| omg-corpus | 0 | 0 | 0 | 0 | 1 | 14 | 8 | 0 | |
+| xpect | 254 | 251 (249) | 3 | 2 | 0 | 6 | 1 | 0 | |
+| guide | 32 | 30 (30) | 2 | 0 | 0 | 1 | 2 | 0 | 9/9 |
 | awos | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
+
+Rodada 2 (2026-12-19), antes → depois: Xpect FN 18 → 3, SEV 90 → 2, FP erro 5 → 0, FP warning
+19 → 6; corpus FP erro 3 → 1, FP warning 80 → 14; guia FN 4 → 2, SEV 14 → 0, exercícios 7/9 →
+9/9. O que sobra, e as divergências aceitas de propósito, estão em
+[`planning/FORK_PHASE_1.md`](../planning/FORK_PHASE_1.md).
 
 O `main` do upstream (94f1738) sem os patches dá 259 FP warning no corpus. A diferença para
 menos vem de `(as M).f` em condições de `filter` e de `expose X::**[...]`, que o núcleo do fork

@@ -101,7 +101,7 @@ package Entailment {
         (range (start 26 42) (end 26 47))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 30 37) (end 30 45))

@@ -43,6 +43,18 @@ package MembershipRoleSpecializations {
 (fixture-diagnostics
   (document "memory://snapshot/generated_conditional_membership_role_specializations.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "subject_member_not_first")
+        (source "semantic")
+        (range (start 11 4) (end 13 5))
+        (related-information
+          (related
+            (uri "memory://snapshot/generated_conditional_membership_role_specializations.md")
+            (range (start 12 8) (end 12 36))
+          )
+        )
+      )
     )
   )
 )

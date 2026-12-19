@@ -29,7 +29,7 @@ package P {
   (document "memory://snapshot/subject_specialization_clauses.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 10 28) (end 10 40))
@@ -44,7 +44,7 @@ package P {
   (document "memory://snapshot/subject_specialization_clauses.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 10 28) (end 10 40))

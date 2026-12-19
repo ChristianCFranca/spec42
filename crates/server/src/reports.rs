@@ -538,7 +538,7 @@ mod tests {
         assert_eq!(rule["id"], entry.code);
         assert_eq!(rule["shortDescription"]["text"], entry.meaning);
         assert_eq!(rule["help"]["text"], entry.typical_fix);
-        assert_eq!(rule["defaultConfiguration"]["level"], "warning");
+        assert_eq!(rule["defaultConfiguration"]["level"], "error");
         assert_eq!(rule["properties"]["spec42Alignment"], "spec_constraint");
     }
 

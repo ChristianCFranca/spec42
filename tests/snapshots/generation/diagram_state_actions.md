@@ -68,14 +68,14 @@ package Oven {
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "start")) (anonymous (kind succession) (ordinal 0))))) (kind succession) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (succession (reference "idle")) (succession (reference "baking")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "start")) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "start")) (anonymous (kind ref) (ordinal 0))))) (kind ref) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "start")) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
+    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "start")) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (effective-identification (name "accepter") (short-name absent) (provenance first-redefinition)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "start")) (anonymous (kind parameter) (ordinal 1))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "start")) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Oven::Machine::stop"))) (kind transition) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (transitionSource (reference "baking")) (transitionTarget (reference "idle")) (transitionTrigger (reference "Halt")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "stop")) (anonymous (kind succession) (ordinal 0))))) (kind succession) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (succession (reference "baking")) (succession (reference "idle")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "stop")) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "stop")) (anonymous (kind ref) (ordinal 0))))) (kind ref) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "stop")) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
+    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "stop")) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (effective-identification (name "accepter") (short-name absent) (provenance first-redefinition)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "stop")) (anonymous (kind parameter) (ordinal 1))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "stop")) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Oven::machine"))) (kind view) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "StateTransitionView")))))
@@ -192,6 +192,7 @@ package Oven {
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Oven::Machine::start"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Oven::Machine"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Oven::Machine::start"))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction::stateTransitions"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "start")) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "start")) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "start")) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::transitionLinkSource"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "start")) (anonymous (kind succession) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::happensBeforeLinks"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "start")) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Oven::Machine::start"))) (provenance implied))
@@ -208,6 +209,7 @@ package Oven {
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Oven::Machine::stop"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Oven::Machine"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Oven::Machine::stop"))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction::stateTransitions"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "stop")) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "stop")) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "stop")) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::transitionLinkSource"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "stop")) (anonymous (kind succession) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::happensBeforeLinks"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Oven")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "stop")) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Oven::Machine::stop"))) (provenance implied))
@@ -1413,19 +1415,19 @@ package Oven {
     },
     {
       "kind": "relationship",
-      "ordinal": 52,
+      "ordinal": 53,
       "relationshipKind": "transitionSource",
       "source": 13
     },
     {
       "kind": "relationship",
-      "ordinal": 53,
+      "ordinal": 54,
       "relationshipKind": "transitionTarget",
       "source": 13
     },
     {
       "kind": "relationship",
-      "ordinal": 54,
+      "ordinal": 55,
       "relationshipKind": "transitionTrigger",
       "source": 13
     },
@@ -1437,13 +1439,13 @@ package Oven {
     },
     {
       "kind": "relationship",
-      "ordinal": 64,
+      "ordinal": 65,
       "relationshipKind": "succession",
       "source": 14
     },
     {
       "kind": "relationship",
-      "ordinal": 65,
+      "ordinal": 66,
       "relationshipKind": "succession",
       "source": 14
     },
@@ -1891,7 +1893,7 @@ package Oven {
         "featureDirection": null,
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "accepter",
         "notationRole": "usage",
         "owner": 1,
         "presentationKey": "p:41bce5a153e345e98d1f9e0451082a926a98059228dc147d4e276bb51a4f603a",
@@ -2049,7 +2051,7 @@ package Oven {
         "featureDirection": null,
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "accepter",
         "notationRole": "usage",
         "owner": 8,
         "presentationKey": "p:3311d562745bf9cf9293d9350a6f48eb778656ff713da14d4d15e7b62ef3bd08",

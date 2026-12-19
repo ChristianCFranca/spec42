@@ -40,7 +40,7 @@ package BodyRecovery {
         (range (start 8 8) (end 8 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variant_outside_variation")
         (source "semantic")
         (range (start 9 16) (end 9 30))
@@ -52,7 +52,7 @@ package BodyRecovery {
         (range (start 12 8) (end 13 8))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variant_outside_variation")
         (source "semantic")
         (range (start 13 16) (end 13 27))
@@ -79,7 +79,7 @@ package BodyRecovery {
         (range (start 8 8) (end 8 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variant_outside_variation")
         (source "semantic")
         (range (start 9 16) (end 9 30))
@@ -91,7 +91,7 @@ package BodyRecovery {
         (range (start 12 8) (end 13 8))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variant_outside_variation")
         (source "semantic")
         (range (start 13 16) (end 13 27))

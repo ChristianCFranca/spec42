@@ -25,7 +25,7 @@ use sysml_v2_parser::ast::{
     QualifiedReferenceId, RefRedefinition, ReferenceSeparator, RequirementDef, RequirementDefBody,
     RequirementDefBodyElement, RequirementUsage as ParserRequirementUsage, ReturnRef,
     ReturnRefBody, ReturnRefBodyElement, SatisfiedRequirement, SatisfyRequirementUsage,
-    StakeholderMember, SubjectDecl, UseCaseDef, UseCaseDefBody, UseCaseDefBodyElement,
+    StakeholderMember, SubjectDecl, SubjectRef, UseCaseDef, UseCaseDefBody, UseCaseDefBodyElement,
     UseCaseUsage as ParserUseCaseUsage, VerificationCaseDef,
     VerificationCaseUsage as ParserVerificationCaseUsage, VerifyRequirementMember, ViewpointDef,
     ViewpointUsage as ParserViewpointUsage,
@@ -209,6 +209,35 @@ impl SemanticModelBuilder {
         Ok(())
     }
 
+    /// Lowers the bare `subject;` (BNF `SubjectMember` with an empty `UsageDeclaration`): an
+    /// anonymous `SubjectUsage` owned through a `SubjectMembership` (SysML 8.3.21.11), which
+    /// redefines the inherited subject like any other owned subject. It is the owner's subject
+    /// parameter, so it holds the first input position, and the inherited subject is not left
+    /// for another owned parameter to redefine by position (`concern c : C { subject;
+    /// stakeholder s1; }`).
+    pub(crate) fn lower_subject_ref(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        node: &Node<SubjectRef>,
+    ) -> Result<(), ConstructionError> {
+        let declaration = self.push_typed_declaration(
+            document,
+            Some(owner),
+            DeclarationKind::SubjectUsage,
+            crate::lower::facts::DeclaredName::Absent,
+            node.span,
+            DeclarationFacts::none(),
+        )?;
+        self.push_membership(
+            declaration,
+            MembershipKind::Feature,
+            Visibility::Default,
+            node.span,
+        )?;
+        Ok(())
+    }
+
     /// Lowers a `stakeholder` member found in a requirement/viewpoint def body (BNF
     /// `StakeholderMember`), mirroring `lower_subject_decl`'s typed-declaration shape (ownership,
     /// membership, an optional `FeatureTyping` reference) plus the concern-reference/redefinition
@@ -224,7 +253,33 @@ impl SemanticModelBuilder {
         owner: Option<DeclarationId>,
         node: &Node<StakeholderMember>,
     ) -> Result<(), ConstructionError> {
-        let name = self.intern_declaration_name(document, node.value.declaration_name)?;
+        // `StakeholderMember = MemberPrefix 'stakeholder' StakeholderUsage` with `StakeholderUsage
+        // : PartUsage = ... Usage` (SysML 8.2.2.21.2): `stakeholder s1;` declares the stakeholder
+        // `s1`, it does not reference an element named `s1`. The parser keeps a lone simple name
+        // as the `target` operand, so it is the declaration's name here; only a qualified
+        // spelling, which cannot be a declared name, stays a `StakeholderTarget` reference.
+        let target_as_name = match (node.value.declaration_name, node.value.target) {
+            (None, Some(target)) if !node.value.is_redefinition => {
+                let reference = self.documents[document.index()]
+                    .parsed
+                    .qualified_reference(target)
+                    .ok_or(ConstructionError::InvalidParserReference)?;
+                match reference.segments.len() {
+                    1 => Some(
+                        reference
+                            .segment_decoded_text(0)
+                            .ok_or(ConstructionError::InvalidParserReference)?
+                            .into_owned(),
+                    ),
+                    _ => None,
+                }
+            }
+            _ => None,
+        };
+        let name = match &target_as_name {
+            Some(text) => self.intern_declared_name(text)?.into(),
+            None => self.intern_declaration_name(document, node.value.declaration_name)?,
+        };
         let short_name = self.intern_short_name(document, node.value.short_name)?;
         let declaration = self.push_typed_declaration(
             document,
@@ -261,7 +316,7 @@ impl SemanticModelBuilder {
                 import: None,
             })?;
         }
-        if let Some(target) = node.value.target {
+        if let Some(target) = node.value.target.filter(|_| target_as_name.is_none()) {
             let span = self.documents[document.index()]
                 .parsed
                 .qualified_reference(target)
@@ -411,6 +466,25 @@ impl SemanticModelBuilder {
             Visibility::Default,
             node.span,
         )?;
+        // `frame <path>;` without `concern`: the framed concern usage is the target of the
+        // member's `OwnedReferenceSubsetting` (SysML `FramedConcernUsage`).
+        if let Some(target) = node.value.reference {
+            let span = self.documents[document.index()]
+                .parsed
+                .qualified_reference(target)
+                .ok_or(ConstructionError::InvalidParserReference)?
+                .metadata
+                .span;
+            self.push_reference(PendingReference {
+                source: declaration,
+                kind: ReferenceKind::References,
+                document,
+                local: target,
+                flags: RelationshipFlags::default(),
+                span,
+                import: None,
+            })?;
+        }
         if let Some(typing) = &node.value.typing {
             self.lower_typing_relationship(document, declaration, typing)?;
         }
@@ -979,6 +1053,11 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
+        // `requirement r :>> r { ... }` (SysML `FeatureSpecializationPart`): the redefinition a
+        // `satisfy` body uses to refine a requirement of the satisfied one.
+        if let Some(relationship) = &node.value.redefines {
+            self.lower_subsetting_relationship(document, declaration, relationship)?;
+        }
         self.lower_single_target_subsettings(
             document,
             declaration,
@@ -1086,12 +1165,9 @@ impl SemanticModelBuilder {
             RequirementDefBodyElement::Annotating(member) => {
                 self.lower_annotating_member(document, Some(owner), unsupported, member)?;
             }
-            // `subject;` shorthand: an entirely empty AST node (`ast::requirement::SubjectRef`
-            // has no fields at all) referencing the case-family subject already established
-            // elsewhere -- nothing to lower, so it is recognized and silently ignored rather
-            // than reported as an unsupported member, mirroring `Doc`/`TextualRep`'s inert
-            // handling above.
-            RequirementDefBodyElement::SubjectRef(_) => {}
+            RequirementDefBodyElement::SubjectRef(subject) => {
+                self.lower_subject_ref(document, owner, subject)?;
+            }
             RequirementDefBodyElement::ActorUsage(actor) => {
                 self.lower_actor_usage(document, owner, DeclarationKind::RequirementActor, actor)?;
             }
@@ -1883,10 +1959,9 @@ impl SemanticModelBuilder {
                 UseCaseDefBodyElement::ThenIncludeUseCase(node) => {
                     self.lower_include_use_case(document, owner, &node.value.include)?;
                 }
-                // `subject;` shorthand: see the identical-shape `RequirementDefBodyElement::
-                // SubjectRef` handling in `lower_requirement_shaped_body` -- an entirely empty AST
-                // node with nothing to lower, recognized and silently ignored.
-                UseCaseDefBodyElement::SubjectRef(_) => {}
+                UseCaseDefBodyElement::SubjectRef(subject) => {
+                    self.lower_subject_ref(document, owner, subject)?;
+                }
                 UseCaseDefBodyElement::ActorUsage(node) => {
                     self.lower_actor_usage(document, owner, DeclarationKind::CaseActor, node)?;
                 }

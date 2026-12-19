@@ -59,13 +59,13 @@ package 'Verification Case Definition Example' {
   (document "memory://snapshot/34_verification_case_definition_example.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 20) (end 3 29))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 8 19) (end 8 28))
@@ -77,61 +77,49 @@ package 'Verification Case Definition Example' {
         (range (start 18 17) (end 18 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 18 17) (end 18 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 28 23) (end 28 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 32 22) (end 32 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 33 24) (end 33 33))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 37 23) (end 37 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 38 17) (end 38 28))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 40 4) (end 40 10))
       )
       (diagnostic
-        (severity warning)
-        (code "invocation_argument_redefines_no_parameter")
-        (source "semantic")
-        (range (start 40 57) (end 40 83))
-        (related-information
-          (related
-            (uri "memory://snapshot/34_verification_case_definition_example.md")
-            (range (start 8 2) (end 8 29))
-          )
-        )
-      )
-      (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 43 19) (end 43 30))
@@ -193,7 +181,7 @@ package 'Verification Case Definition Example' {
     (declaration (id (node (document "memory://snapshot/34_verification_case_definition_example.md") (path (named (kind package) (name "Verification Case Definition Example")) (named (kind requirement) (name "vehicleMassRequirement")) (anonymous (kind require-constraint) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0))))) (kind kerml-expression) (membership (kind feature) (visibility default) (role result-expression)) (facts (expression-result (node (document "memory://snapshot/34_verification_case_definition_example.md") (path (named (kind package) (name "Verification Case Definition Example")) (named (kind requirement) (name "vehicleMassRequirement")) (anonymous (kind require-constraint) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))) (authored (membership (kind feature) (visibility default) (role result-expression)) (relationships (expressionOperand (reference "massActual")) (expressionOperand (reference "massActual")) (quantityUnit (reference "SI::kg")) (memberAccessOperand (reference "vehicle::mass")))))
     (declaration (id (node (document "memory://snapshot/34_verification_case_definition_example.md") (path (named (kind package) (name "Verification Case Definition Example")) (named (kind requirement) (name "vehicleMassRequirement")) (anonymous (kind require-constraint) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (kind kerml-feature) (membership (kind feature) (visibility default)) (facts (direction out)))
     (declaration (id (node (document "memory://snapshot/34_verification_case_definition_example.md") (path (named (kind package) (name "Verification Case Definition Example")) (named (kind requirement) (name "vehicleMassRequirement")) (anonymous (kind require-constraint) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-literal-integer) (ordinal 0))))) (kind kerml-literal-integer) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/34_verification_case_definition_example.md") (qualified-name "Verification Case Definition Example::vehicleMassRequirement::massActual"))) (kind default-reference) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (subsetting (reference "ISQ::mass")))))
+    (declaration (id (node (document "memory://snapshot/34_verification_case_definition_example.md") (qualified-name "Verification Case Definition Example::vehicleMassRequirement::massActual"))) (kind default-reference) (membership (kind feature) (visibility default)) (facts (direction in)) (authored (membership (kind feature) (visibility default)) (relationships (subsetting (reference "ISQ::mass")))))
     (declaration (id (node (document "memory://snapshot/34_verification_case_definition_example.md") (qualified-name "Verification Case Definition Example::vehicleMassRequirement::vehicle"))) (kind subject) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Vehicle")))))
   )
   (references

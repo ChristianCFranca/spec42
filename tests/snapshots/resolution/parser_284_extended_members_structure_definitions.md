@@ -54,7 +54,7 @@ package ExtendedOwners {
         (range (start 1 26) (end 1 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "port_owned_usage_composite")
         (source "semantic")
         (range (start 16 8) (end 16 28))
@@ -87,7 +87,7 @@ package ExtendedOwners {
         (range (start 1 26) (end 1 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "port_owned_usage_composite")
         (source "semantic")
         (range (start 16 8) (end 16 28))

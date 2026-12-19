@@ -32,7 +32,7 @@ package States {
   (document "memory://snapshot/sysml_exhibit_state_usage_reference.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "exhibit_target_invalid_kind")
         (source "semantic")
         (range (start 10 16) (end 10 27))
@@ -53,7 +53,7 @@ package States {
   (document "memory://snapshot/sysml_exhibit_state_usage_reference.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "exhibit_target_invalid_kind")
         (source "semantic")
         (range (start 10 16) (end 10 27))

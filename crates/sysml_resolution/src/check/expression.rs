@@ -241,20 +241,27 @@ impl<D> SemanticModel<D> {
     /// Reports an assignment whose referent cannot have time-varying values.
     ///
     /// SysML `validateAssignmentActionUsage` is `referent <> null implies
-    /// referent.featureTarget.isVariable`. The referent is the settled `AssignTarget` reference
-    /// (a qualified or dotted target already resolves to its featureTarget), and `isVariable` is
-    /// the canonical [`crate::index::types::TypeIndex::feature_is_variable`] fact. A target that
-    /// is unresolved, ambiguous, not a Feature, or whose variability depends on an unresolved
-    /// library anchor is left unanswered rather than reported.
+    /// referent.featureTarget.isVariable`. The referent is the assignment's canonical
+    /// [`AssignmentRecord::referent`](crate::lower::facts::AssignmentRecord) reference: the
+    /// `AssignTarget` of a bare or qualified target, the member access of a dotted one
+    /// (`assign i.d := null;`), which reading only `AssignTarget` references skipped. `isVariable`
+    /// is the canonical [`crate::index::types::TypeIndex::feature_is_variable`] fact. A target
+    /// that is unresolved, ambiguous, not a Feature, or whose variability depends on an
+    /// unresolved library anchor is left unanswered rather than reported.
     pub(crate) fn collect_assignment_time_variation(
         &self,
         document: DocumentIdx,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
-        for (index, reference) in self.storage.references.iter().enumerate() {
-            if reference.kind != ReferenceKind::AssignTarget {
+        for assignment in self.storage.assignments.iter() {
+            let Some(id) = assignment.referent else {
                 continue;
-            }
+            };
+            let reference = self
+                .storage
+                .references
+                .get(id.index())
+                .ok_or(ResolutionError::InvalidStorage)?;
             let source = self
                 .storage
                 .declaration(reference.source)
@@ -262,8 +269,6 @@ impl<D> SemanticModel<D> {
             if source.document != document {
                 continue;
             }
-            let id =
-                AuthoredReferenceId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
             let Some(ResolutionStatus::Resolved(target)) = self.resolution.outcome(id) else {
                 continue;
             };
@@ -281,7 +286,7 @@ impl<D> SemanticModel<D> {
                     .describe()
                     .into(),
                 code: DiagnosticCode::AssignmentTargetNotTimeVarying,
-                severity: DiagnosticSeverity::Warning,
+                severity: DiagnosticSeverity::Error,
                 origin: DiagnosticOrigin::Semantic,
                 subject: self.symbol_id(reference.source),
                 location: DiagnosticLocation {
@@ -859,7 +864,8 @@ impl<D> SemanticModel<D> {
                     payload: None,
                     message: code.describe().into(),
                     code,
-                    severity: DiagnosticSeverity::Warning,
+                    // The Pilot's validateElementFilterMembershipIsModelLevelEvaluable is an error.
+                    severity: DiagnosticSeverity::Error,
                     origin: DiagnosticOrigin::Semantic,
                     subject: self.symbol_id(filter.owner),
                     location: DiagnosticLocation {
@@ -876,17 +882,30 @@ impl<D> SemanticModel<D> {
                 FilterForm::PackageImport => DiagnosticCode::InvalidImportFilter,
                 FilterForm::Rendering | FilterForm::Expose => continue,
             };
-            let Some(value) = filter.state.value() else {
-                continue;
+            // validateElementFilterMembershipIsBoolean (KerML 8.3.4.13.2): a condition that folds
+            // to a non-Boolean value, or a constructor whose type is not Boolean (its result is
+            // typed by that type), cannot have a Boolean result.
+            let non_boolean = match filter.state.value() {
+                Some(value) => !matches!(value, EvaluatedScalar::Boolean(_)),
+                None => filter.constructed_type.is_some_and(|constructed| {
+                    self.expressions.anchors.boolean.is_some_and(|boolean| {
+                        !self.types.specialization().reaches(
+                            constructed,
+                            boolean,
+                            crate::index::types::ScopeBits::AnySpecialization,
+                        )
+                    })
+                }),
             };
-            if matches!(value, EvaluatedScalar::Boolean(_)) {
+            if !non_boolean {
                 continue;
             }
             diagnostics.push(Diagnostic {
                 payload: None,
                 message: code.describe().into(),
                 code,
-                severity: DiagnosticSeverity::Warning,
+                // The Pilot's validateElementFilterMembershipIsBoolean is an error.
+                severity: DiagnosticSeverity::Error,
                 origin: DiagnosticOrigin::Semantic,
                 subject: self.symbol_id(filter.owner),
                 location: DiagnosticLocation {
@@ -947,7 +966,7 @@ impl<D> SemanticModel<D> {
             else {
                 continue;
             };
-            let code = if argument.form == InstantiationForm::Invocation
+            let (code, severity) = if argument.form == InstantiationForm::Invocation
                 && !matches!(
                     crate::model::element_kind::effective_direction(
                         self.effective_membership_role(parameter),
@@ -957,15 +976,23 @@ impl<D> SemanticModel<D> {
                     ),
                     Some(ParameterDirection::In) | Some(ParameterDirection::InOut)
                 ) {
-                DiagnosticCode::InvocationArgumentRedefinesNoParameter
+                // Stays a warning: the publication does not yet settle every parameter an
+                // argument can name (OMG corpus `invocation_argument_redefines_no_parameter`
+                // sites the Pilot accepts).
+                (
+                    DiagnosticCode::InvocationArgumentRedefinesNoParameter,
+                    DiagnosticSeverity::Warning,
+                )
             } else if !bound.insert((container, parameter)) {
                 match argument.form {
-                    InstantiationForm::Invocation => {
-                        DiagnosticCode::InvocationDuplicateParameterRedefinition
-                    }
-                    InstantiationForm::Constructor => {
-                        DiagnosticCode::ConstructorDuplicateFeatureRedefinition
-                    }
+                    InstantiationForm::Invocation => (
+                        DiagnosticCode::InvocationDuplicateParameterRedefinition,
+                        DiagnosticSeverity::Error,
+                    ),
+                    InstantiationForm::Constructor => (
+                        DiagnosticCode::ConstructorDuplicateFeatureRedefinition,
+                        DiagnosticSeverity::Error,
+                    ),
                 }
             } else {
                 continue;
@@ -974,7 +1001,7 @@ impl<D> SemanticModel<D> {
                 payload: None,
                 message: code.describe().into(),
                 code,
-                severity: DiagnosticSeverity::Warning,
+                severity,
                 origin: DiagnosticOrigin::Semantic,
                 subject: self.symbol_id(id),
                 location: DiagnosticLocation {
@@ -1025,7 +1052,7 @@ impl<D> SemanticModel<D> {
                     .describe()
                     .into(),
                 code: DiagnosticCode::FeatureReferenceReferentNotFeature,
-                severity: DiagnosticSeverity::Warning,
+                severity: DiagnosticSeverity::Error,
                 origin: DiagnosticOrigin::Semantic,
                 subject: self.symbol_id(reference.source),
                 location: DiagnosticLocation {
@@ -1084,7 +1111,7 @@ impl<D> SemanticModel<D> {
                     .describe()
                     .into(),
                 code: DiagnosticCode::InvocationInstantiatedTypeNotBehavior,
-                severity: DiagnosticSeverity::Warning,
+                severity: DiagnosticSeverity::Error,
                 origin: DiagnosticOrigin::Semantic,
                 subject: self.symbol_id(invocation.declaration),
                 location: DiagnosticLocation {
@@ -1196,7 +1223,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.declaration_diagnostic(
                     trigger.expression,
                     code,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
         }

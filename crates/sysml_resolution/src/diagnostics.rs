@@ -389,6 +389,12 @@ semantic_diagnostic_codes! {
         "This import target does not resolve.";
     UnresolvedReference => "unresolved_reference",
         "This reference does not resolve.";
+    /// A feature chain stops at a member of a Feature that declares no type of its own and gets
+    /// its types only from its value Expression (KerML 8.3.3.3.4
+    /// `checkFeatureValuationSpecialization`). Spec42 could not type that value, so it cannot tell
+    /// a missing member from an unknown type; it keeps this a warning instead of an error.
+    UnresolvedMemberOfUntypedFeature => "unresolved_member_of_untyped_feature",
+        "This member is not found, and the feature before it has no declared type.";
     }
     UnsupportedSemantics {
     UnsupportedFilteredImport => "unsupported_filtered_import",
@@ -478,9 +484,11 @@ semantic_diagnostic_codes! {
     /// An end feature has an authored direction.
     EndFeatureHasDirection => "end_feature_has_direction",
         "An end feature must not have a direction.";
-    /// A feature owned by a metadata feature does not redefine a feature of the metaclass.
+    /// KerML 8.3.4.12.3 `validateMetadataFeatureBody`: a feature owned by a metadata feature
+    /// does not redefine a feature of the metaclass, or a feature nested in a body feature does
+    /// not redefine a feature of that body feature.
     MetadataBodyFeatureInvalid => "metadata_body_feature_invalid",
-        "A feature owned by a metadata feature must redefine a feature of its metaclass.";
+        "A feature in a metadata feature body must redefine a feature of its owning type.";
     /// KerML 8.3.4.12.3 `validateMetadataFeatureAnnotatedElement`.
     MetadataAnnotatedElementIncompatible => "metadata_annotated_element_incompatible",
         "The annotating metaclass does not admit an element of this metaclass.";
@@ -607,6 +615,12 @@ semantic_diagnostic_codes! {
     /// not featured within every featuring type of the connector.
     ConnectorEndOutsideContext => "connector_end_outside_context",
         "A connected feature must be featured within the connector's context; use dot notation from that context.";
+    /// KerML 8.3.4.5.3 `validateConnectorTypeFeaturing` over the BindingConnector a
+    /// FeatureReferenceExpression owns between its referent and its result
+    /// (`checkFeatureReferenceExpressionBindingConnector`, KerML 8.3.4.8.5): the referent is not
+    /// accessible from the expression.
+    FeatureReferenceNotAccessible => "feature_reference_not_accessible",
+        "A referenced feature must be accessible from the expression; use dot notation to reach a nested feature.";
     /// The Pilot's `validateFlowEndSubsetting` / `validateFlowEndImplicitSubsetting`: a flow end
     /// names its feature with dot notation (`part.port`), whose prefix the FlowEnd subsets.
     FlowEndNotIdentified => "flow_end_not_identified",
@@ -740,9 +754,9 @@ semantic_diagnostic_codes! {
         "The flow's payload type is unrelated to the type of the item at this end.";
     }
     Validation {
-    /// Connected elements are neither ports nor a pair of structural parts.
+    /// Connected elements are neither ports nor occurrences.
     ConnectionContextInvalid => "connection_context_invalid",
-        "Connected elements must be ports, or a pair of structural parts.";
+        "Connected elements must be ports, or occurrences such as parts, items and actions.";
     /// An interface end declares no port type.
     InterfaceEndInvalid => "interface_end_invalid",
         "An interface end must declare a port type.";

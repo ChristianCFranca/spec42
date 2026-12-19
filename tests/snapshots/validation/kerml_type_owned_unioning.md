@@ -46,7 +46,7 @@ package Model { classifier Base; classifier Derived unions Base; classifier Part
         (range (start 0 91) (end 0 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 0 91) (end 0 98))

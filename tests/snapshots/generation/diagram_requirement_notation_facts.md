@@ -33,6 +33,30 @@ package Checks {
 (fixture-diagnostics
   (document "memory://snapshot/model.sysml"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "subject_member_not_first")
+        (source "semantic")
+        (range (start 4 4) (end 7 5))
+        (related-information
+          (related
+            (uri "memory://snapshot/model.sysml")
+            (range (start 5 8) (end 5 40))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "subject_member_not_first")
+        (source "semantic")
+        (range (start 9 8) (end 9 40))
+        (related-information
+          (related
+            (uri "memory://snapshot/model.sysml")
+            (range (start 5 8) (end 5 40))
+          )
+        )
+      )
     )
   )
 )

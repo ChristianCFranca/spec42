@@ -181,10 +181,11 @@ impl<D> SemanticModel<D> {
     }
 
     /// KerML 8.3.4.12.3 `validateMetadataFeatureBody`: every feature owned by a metadata feature
-    /// redefines a feature of the metaclass the metadata feature is typed by. As in the Pilot's
-    /// `checkMetadataBodyFeature`, a body member with no redefinition at all fails outright;
-    /// when the metadata feature's own typing is settled, a redefinition whose target's owner the
-    /// metaclass does not specialize fails too. The model-level-evaluability half of the clause
+    /// redefines a feature of the metaclass the metadata feature is typed by, and each of its own
+    /// owned features conforms to the same requirements, with that feature as the owning type.
+    /// As in the Pilot's `checkMetadataBodyFeature`, a body member with no redefinition at all
+    /// fails outright; when the owning type is settled, a redefinition whose target's owner the
+    /// owning type does not specialize fails too. The model-level-evaluability half of the clause
     /// is not decided here.
     fn collect_metadata_body_features(
         &self,
@@ -199,7 +200,20 @@ impl<D> SemanticModel<D> {
             .settled_targets(id, &[ReferenceKind::FeatureTyping])
             .first()
             .copied();
-        for member in self.child_declarations(id).iter().copied() {
+        self.collect_metadata_body_members(id, metaclass, diagnostics)
+    }
+
+    /// The body rule over the owned features of `owner`, a metadata feature or one of its body
+    /// features. `owning_type` is the type whose features they must redefine: the metaclass for
+    /// the metadata feature's own body (`None` when its typing did not settle), and the body
+    /// feature itself one level down, which specializes the feature it redefines.
+    fn collect_metadata_body_members(
+        &self,
+        owner: DeclarationId,
+        owning_type: Option<DeclarationId>,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        for member in self.child_declarations(owner).iter().copied() {
             let Some(member_kind) = self.kind_of(member) else {
                 continue;
             };
@@ -220,26 +234,28 @@ impl<D> SemanticModel<D> {
                 .is_empty();
             // An authored redefinition that did not settle is reported by resolution; deciding
             // the owner half over an unsettled target would report the same defect twice.
-            let redefines_metaclass_feature = has_redefinition
-                && match metaclass {
+            let redefines_owning_type_feature = has_redefinition
+                && match owning_type {
                     None => true,
-                    Some(metaclass) => {
+                    Some(owning_type) => {
                         redefined.is_empty()
                             || redefined.iter().any(|target| {
                                 self.storage
                                     .declaration(*target)
                                     .and_then(|target| target.owner)
-                                    .is_some_and(|owner| conforms(&self.types, metaclass, owner))
+                                    .is_some_and(|owner| conforms(&self.types, owning_type, owner))
                             })
                     }
                 };
-            if !redefines_metaclass_feature {
+            if !redefines_owning_type_feature {
                 diagnostics.push(self.declaration_diagnostic(
                     member,
                     DiagnosticCode::MetadataBodyFeatureInvalid,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
+                continue;
             }
+            self.collect_metadata_body_members(member, Some(member), diagnostics)?;
         }
         Ok(())
     }
@@ -363,7 +379,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.declaration_diagnostic(
                     id,
                     DiagnosticCode::MetadataAnnotatedElementIncompatible,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
                 break;
             }
@@ -403,7 +419,7 @@ impl<D> SemanticModel<D> {
             Some(DiagnosticCode::ResultExpressionMembershipInvalidOwner)
         };
         if let Some(code) = code {
-            diagnostics.push(self.declaration_diagnostic(id, code, DiagnosticSeverity::Warning)?);
+            diagnostics.push(self.declaration_diagnostic(id, code, DiagnosticSeverity::Error)?);
         }
         Ok(())
     }
@@ -436,7 +452,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.declaration_diagnostic(
                 member,
                 DiagnosticCode::TypeMultipleMultiplicities,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         }
         Ok(())
@@ -469,7 +485,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.declaration_diagnostic(
                 member,
                 code.clone(),
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         }
         Ok(())
@@ -485,6 +501,8 @@ impl<D> SemanticModel<D> {
         facts: &DeclarationFacts,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
+        use crate::model::element_kind::element_kind;
+        use sysml_contract::ElementKind;
         if !matches!(
             kind,
             DeclarationKind::StateDefinition
@@ -494,15 +512,20 @@ impl<D> SemanticModel<D> {
         {
             return Ok(());
         }
+        // Every owned transition or succession gives an owned action an incoming or outgoing
+        // transition: an explicit `transition`/`succession`, a target transition written after a
+        // substate (`state a; then b;`) and the entry transition (`entry; then b;`), which the
+        // publication models as `SuccessionAsUsage`s.
         for member in self.child_declarations(id).iter().copied() {
-            if matches!(
-                self.kind_of(member),
-                Some(DeclarationKind::Transition | DeclarationKind::Succession)
-            ) {
+            if self.kind_of(member).is_some_and(|kind| {
+                let metaclass = element_kind(kind);
+                metaclass.conforms_to(ElementKind::TransitionUsage)
+                    || metaclass.conforms_to(ElementKind::SuccessionAsUsage)
+            }) {
                 diagnostics.push(self.declaration_diagnostic(
                     member,
                     DiagnosticCode::ParallelStateSubstateTransition,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
         }
@@ -557,6 +580,7 @@ impl<D> SemanticModel<D> {
         self.collect_control_node_succession_rules(document, diagnostics)?;
         self.collect_end_feature_rules(declared, diagnostics)?;
         self.collect_connector_end_access_rules(document, diagnostics)?;
+        self.collect_feature_reference_access_rules(document, diagnostics)?;
         self.collect_connection_end_rules(declared, diagnostics)?;
         self.collect_feature_rules(document, declared, diagnostics)?;
         Ok(())
@@ -591,7 +615,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.declaration_diagnostic(
                     id,
                     DiagnosticCode::EndFeatureInvalidRestrictions,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
             // KerML 8.3.3.3.4 `validateFeatureEndNoDirection`, reachable through the same SysML
@@ -600,7 +624,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.declaration_diagnostic(
                     id,
                     DiagnosticCode::EndFeatureHasDirection,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
             // KerML 8.3.2.4.2 `validateImportTopLevelVisibility`: an Import whose owning
@@ -615,7 +639,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.declaration_diagnostic(
                     id,
                     DiagnosticCode::TopLevelImportNotPrivate,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
             self.collect_metadata_body_features(id, declaration.kind, diagnostics)?;
@@ -652,7 +676,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.declaration_diagnostic(
                     id,
                     DiagnosticCode::VariantOutsideVariation,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
 
@@ -696,12 +720,11 @@ impl<D> SemanticModel<D> {
                 let owned = self.storage.owned_end_features(id);
                 if declaration.kind == DeclarationKind::FlowDefinition && owned.len() > 2 {
                     for record in &owned[2..] {
-                        let mut diagnostic = self.end_diagnostic(
+                        diagnostics.push(self.end_diagnostic(
                             record.end,
                             DiagnosticCode::InvalidBinaryConnectionLikeEndCount,
-                        )?;
-                        diagnostic.severity = DiagnosticSeverity::Error;
-                        diagnostics.push(diagnostic);
+                            DiagnosticSeverity::Error,
+                        )?);
                     }
                 } else {
                     diagnostics.push(self.declaration_diagnostic(
@@ -852,7 +875,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.reference_diagnostic(
                     reference,
                     DiagnosticCode::VariationSpecializesVariation,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                     Some(target),
                 )?);
             }
@@ -914,15 +937,15 @@ impl<D> SemanticModel<D> {
                         diagnostics.push(self.reference_diagnostic(
                             reference,
                             DiagnosticCode::SubsettingConstantMismatch,
-                            DiagnosticSeverity::Warning,
+                            DiagnosticSeverity::Error,
                             Some(target),
                         )?);
                     }
-                    for code in self.redefinition_structure(reference.source, target) {
+                    for (code, severity) in self.redefinition_structure(reference.source, target) {
                         diagnostics.push(self.reference_diagnostic(
                             reference,
                             code,
-                            DiagnosticSeverity::Warning,
+                            severity,
                             Some(target),
                         )?);
                     }
@@ -941,7 +964,7 @@ impl<D> SemanticModel<D> {
                     diagnostics.push(self.reference_diagnostic(
                         reference,
                         DiagnosticCode::SubsettingConstantMismatch,
-                        DiagnosticSeverity::Warning,
+                        DiagnosticSeverity::Error,
                         Some(target),
                     )?);
                 }
@@ -954,7 +977,7 @@ impl<D> SemanticModel<D> {
                     diagnostics.push(self.reference_diagnostic(
                         reference,
                         DiagnosticCode::SubsettingUniquenessMismatch,
-                        DiagnosticSeverity::Warning,
+                        DiagnosticSeverity::Error,
                         Some(target),
                     )?);
                 }
@@ -992,17 +1015,19 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.declaration_diagnostic(
                     relationship.source,
                     DiagnosticCode::SubsettingConstantMismatch,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
             if relationship.kind != ReferenceKind::Redefinition {
                 continue;
             }
-            for code in self.redefinition_structure(relationship.source, relationship.target) {
+            for (code, severity) in
+                self.redefinition_structure(relationship.source, relationship.target)
+            {
                 diagnostics.push(self.declaration_diagnostic(
                     relationship.source,
                     code,
-                    DiagnosticSeverity::Warning,
+                    severity,
                 )?);
             }
             if let Some(code) = self.featuring_structure(relationship.source, relationship.target) {
@@ -1144,7 +1169,7 @@ impl<D> SemanticModel<D> {
         &self,
         source: DeclarationId,
         target: DeclarationId,
-    ) -> Vec<DiagnosticCode> {
+    ) -> Vec<(DiagnosticCode, DiagnosticSeverity)> {
         let mut codes = Vec::new();
         // KerML 8.3.3.3.8: when the redefining feature is owned by an Association or Connector,
         // redefining an end requires it to remain an end. Other Type owners are deliberately
@@ -1159,7 +1184,10 @@ impl<D> SemanticModel<D> {
             && self.is_end_feature(target)
             && !self.is_end_feature(source)
         {
-            codes.push(DiagnosticCode::RedefinitionEndMismatch);
+            codes.push((
+                DiagnosticCode::RedefinitionEndMismatch,
+                DiagnosticSeverity::Warning,
+            ));
         }
         // Only authored directions are compared, so a feature that inherits its direction rather
         // than declaring one leaves this question unanswered rather than answered from a missing
@@ -1194,7 +1222,10 @@ impl<D> SemanticModel<D> {
         };
         if let (Some(actual), Some(expected)) = (direction(source), expected_direction(target)) {
             if !direction_conforms(actual, expected) {
-                codes.push(DiagnosticCode::RedefinitionDirectionMismatch);
+                codes.push((
+                    DiagnosticCode::RedefinitionDirectionMismatch,
+                    DiagnosticSeverity::Error,
+                ));
             }
         }
         codes
@@ -1282,7 +1313,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.declaration_diagnostic(
                 member,
                 DiagnosticCode::VariationOwnsFeatureMembership,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         }
         Ok(())

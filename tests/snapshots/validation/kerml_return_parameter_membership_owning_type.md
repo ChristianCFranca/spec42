@@ -32,7 +32,7 @@ package Returns {
   (document "memory://snapshot/kerml_return_parameter_membership_owning_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "return_parameter_membership_invalid_owner")
         (source "semantic")
         (range (start 10 8) (end 10 38))
@@ -47,7 +47,7 @@ package Returns {
   (document "memory://snapshot/kerml_return_parameter_membership_owning_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "return_parameter_membership_invalid_owner")
         (source "semantic")
         (range (start 10 8) (end 10 38))

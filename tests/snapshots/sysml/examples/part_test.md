@@ -67,13 +67,13 @@ package PartTest {
   (document "memory://snapshot/part_test.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 9 10) (end 9 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 24 25) (end 24 39))

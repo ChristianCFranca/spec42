@@ -39,7 +39,7 @@ package ConjugatedDirections {
   (document "memory://snapshot/kerml_redefinition_direction_conformance_conjugated_port.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 10 43) (end 10 47))
@@ -51,7 +51,7 @@ package ConjugatedDirections {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 16 44) (end 16 48))
@@ -72,7 +72,7 @@ package ConjugatedDirections {
   (document "memory://snapshot/kerml_redefinition_direction_conformance_conjugated_port.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 10 43) (end 10 47))
@@ -84,7 +84,7 @@ package ConjugatedDirections {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 16 44) (end 16 48))

@@ -50,13 +50,13 @@ package Ends {
         (range (start 8 8) (end 9 4))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_related_types_insufficient")
         (source "semantic")
         (range (start 13 4) (end 15 5))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_related_types_insufficient")
         (source "semantic")
         (range (start 16 4) (end 18 5))

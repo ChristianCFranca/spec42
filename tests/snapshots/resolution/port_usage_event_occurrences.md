@@ -31,7 +31,7 @@ package PortEvents {
   (document "memory://snapshot/port_usage_event_occurrences.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "event_occurrence_reference_not_occurrence")
         (source "semantic")
         (range (start 7 14) (end 7 33))
@@ -86,7 +86,7 @@ package PortEvents {
   (document "memory://snapshot/port_usage_event_occurrences.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "event_occurrence_reference_not_occurrence")
         (source "semantic")
         (range (start 7 14) (end 7 33))

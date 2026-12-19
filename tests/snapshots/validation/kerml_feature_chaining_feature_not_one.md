@@ -33,7 +33,7 @@ package Chains {
   (document "memory://snapshot/kerml_feature_chaining_feature_not_one.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_chaining_single_operand")
         (source "semantic")
         (range (start 11 30) (end 11 35))
@@ -48,7 +48,7 @@ package Chains {
   (document "memory://snapshot/kerml_feature_chaining_feature_not_one.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_chaining_single_operand")
         (source "semantic")
         (range (start 11 30) (end 11 35))

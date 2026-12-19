@@ -31,7 +31,7 @@ package Actions {
   (document "memory://snapshot/sysml_control_node_owning_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "control_node_invalid_owner")
         (source "semantic")
         (range (start 9 8) (end 9 15))
@@ -46,7 +46,7 @@ package Actions {
   (document "memory://snapshot/sysml_control_node_owning_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "control_node_invalid_owner")
         (source "semantic")
         (range (start 9 8) (end 9 15))

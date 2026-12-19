@@ -280,11 +280,8 @@ fn occurrence_usage_tail(
     let (input, early_multiplicity) =
         opt(preceded(ws_and_notes, multiplicity_parser)).parse(input)?;
     let (input, leading_clauses) = specialization_clauses(input)?;
-    let (input, type_name) = optional_typings(input)?;
-    let type_is_conjugated = type_name
-        .as_ref()
-        .is_some_and(|(_, is_conjugated, _, _)| *is_conjugated);
-    let type_name = type_name.and_then(|(_, _, targets, _)| targets.first().copied());
+    let (input, typing) = optional_typings(input)?;
+    let (_, _, typing) = crate::parser::usage::typing_reference_fields_from_result(typing);
     // GH-51: real usage carries a multiplicity here (`causes[1..*]`); see `OccurrenceUsage::
     // multiplicity`'s doc comment.
     let (input, late_multiplicity) =
@@ -330,8 +327,7 @@ fn occurrence_usage_tail(
                 has_occurrence_keyword: head.has_occurrence_keyword,
                 name,
                 occurrence_reference,
-                type_name,
-                type_is_conjugated,
+                typing,
                 multiplicity,
                 subsets,
                 redefines,
@@ -787,11 +783,8 @@ fn assert_constraint_member_inner(
         let (input, target) = reference_path(input)?;
         (input, None, Some(target))
     };
-    let (input, type_name) = opt(preceded(
-        preceded(ws_and_notes, tag(&b":"[..])),
-        preceded(ws_and_notes, qualified_reference),
-    ))
-    .parse(input)?;
+    let (input, typing) = optional_typings(input)?;
+    let (_, _, typing) = crate::parser::usage::typing_reference_fields_from_result(typing);
     let (input, body) = constraint_def_body(input)?;
     Ok((
         input,
@@ -802,7 +795,7 @@ fn assert_constraint_member_inner(
                 declaration_name,
                 short_name,
                 target,
-                type_name,
+                typing,
                 body,
                 is_negated,
                 membership: Membership::feature(visibility, visibility_span),
@@ -856,10 +849,30 @@ mod assert_constraint_name_tests {
         );
         assert_eq!(
             node.value
-                .type_name
-                .and_then(|id| crate::parser::usage::reference_text(source, id))
+                .typing
+                .as_ref()
+                .map(|typing| crate::parser::usage::reference_list_text(
+                    source,
+                    &typing.value.target
+                ))
                 .as_deref(),
             Some("DiscBrakeFitConstraint_Alt")
+        );
+    }
+
+    /// `ConstraintUsageDeclaration = UsageDeclaration ValuePart?`, whose `FeatureTyping` clause
+    /// admits several comma-separated targets: `assert constraint c : A, B;` was cut off after
+    /// `A` and the whole member fell into body recovery (Pilot Xpect
+    /// `ConstraintUsage_Invalid.sysml.xt`, which validates the second type).
+    #[test]
+    fn assert_constraint_keeps_every_typing_target() {
+        let source = input("assert constraint two_types : AConstraint, ABlock;");
+        let (rest, node) = assert_constraint_member(source).expect("multi-typed assert constraint");
+        assert!(rest.fragment().is_empty(), "rest: {:?}", rest.fragment());
+        let typing = node.value.typing.as_ref().expect("typing clause");
+        assert_eq!(
+            crate::parser::usage::reference_list_text(source, &typing.value.target),
+            "AConstraint, ABlock"
         );
     }
 
@@ -953,10 +966,29 @@ mod membership_tests {
         assert_eq!(node.value.membership.visibility, None);
         assert_eq!(
             node.value
-                .type_name
-                .and_then(|id| crate::parser::usage::reference_text(source, id))
+                .typing
+                .as_ref()
+                .map(|typing| crate::parser::usage::reference_list_text(
+                    source,
+                    &typing.value.target
+                ))
                 .as_deref(),
             Some("$::Occurrences::O1")
+        );
+    }
+
+    /// `occurrence x : A, B;` is one `FeatureTyping` clause with two targets (`UsageDeclaration`,
+    /// SysML BNF; Pilot Xpect `OccurrenceUsage_invalid.sysml.xt` validates the second). The usage
+    /// kept only the first target, with no diagnostic.
+    #[test]
+    fn occurrence_usage_keeps_every_typing_target() {
+        let source = input("occurrence twoTypes : PartDef, Real;");
+        let (rest, node) = occurrence_usage(source).expect("multi-typed occurrence usage");
+        assert!(rest.fragment().is_empty(), "rest: {:?}", rest.fragment());
+        let typing = node.value.typing.as_ref().expect("typing clause");
+        assert_eq!(
+            crate::parser::usage::reference_list_text(source, &typing.value.target),
+            "PartDef, Real"
         );
     }
 
@@ -1035,7 +1067,7 @@ mod membership_tests {
         assert!(rest.fragment().is_empty(), "rest: {:?}", rest.fragment());
         assert!(node.value.is_event);
         assert!(node.value.multiplicity.is_some());
-        assert!(node.value.type_name.is_some());
+        assert!(node.value.typing.is_some());
     }
 
     #[test]

@@ -20,7 +20,7 @@ package P {
   (document "memory://snapshot/implicit_redefinition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 2 25) (end 2 29))

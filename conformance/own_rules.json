@@ -36,6 +36,12 @@
    "basis": "Quantity dimensions (ISO 80000 through the Quantities and Units library, SysML 9.8): the pilot does not check them.",
    "fixture": "tests/snapshots/resolution/quantity_expression_dimensions.md",
    "evidence": "omg-corpus examples/Analysis Examples/Dynamics.sysml:9 subtracts a speed term from a power."
+  },
+  {
+   "code": "flow_direction_incompatible",
+   "basis": "Modeling guidance (SysML 8.3.12 port conjugation and directed features): when the two connected ports, after their own conjugation, both only accept (or both only offer) the same directed item, nothing can flow between them. SysML has no validation constraint for it; the connection is legal but carries nothing.",
+   "fixture": "tests/snapshots/conformance/port_direction_mirror.md",
+   "evidence": "No instance in omg-corpus or xpect. The local guide suite has one case, checked by hand: a controller output port typed by the same unconjugated port definition as the receiving port, so both ends declare the item as `in`."
   }
  ]
 }

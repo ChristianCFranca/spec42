@@ -14,7 +14,7 @@ package Broken { /* é😀 */ part missing : Absent; }
   (document "memory://snapshot/unicode_editor_positions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 1 42) (end 1 48))
@@ -34,7 +34,7 @@ probe unicode_editor_positions.md 0 53 hover
   (document "memory://snapshot/unicode_editor_positions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 1 42) (end 1 48))

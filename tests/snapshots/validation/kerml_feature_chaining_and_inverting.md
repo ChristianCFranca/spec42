@@ -47,7 +47,7 @@ package Model {
   (document "memory://snapshot/kerml_feature_chaining_and_inverting.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_chaining_single_operand")
         (source "semantic")
         (range (start 5 28) (end 5 32))

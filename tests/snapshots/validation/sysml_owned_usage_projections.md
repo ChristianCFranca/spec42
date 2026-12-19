@@ -41,13 +41,13 @@ package Projections {
   (document "memory://snapshot/sysml_owned_usage_projections.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 5 17) (end 5 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 5 27) (end 5 33))

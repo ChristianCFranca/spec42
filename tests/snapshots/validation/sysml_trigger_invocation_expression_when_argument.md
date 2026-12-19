@@ -28,7 +28,7 @@ package Triggers {
   (document "memory://snapshot/sysml_trigger_invocation_expression_when_argument.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "trigger_when_argument_not_boolean")
         (source "semantic")
         (range (start 6 8) (end 6 22))
@@ -43,7 +43,7 @@ package Triggers {
   (document "memory://snapshot/sysml_trigger_invocation_expression_when_argument.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "trigger_when_argument_not_boolean")
         (source "semantic")
         (range (start 6 8) (end 6 22))

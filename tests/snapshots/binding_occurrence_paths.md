@@ -30,7 +30,7 @@ package Paths {
   (document "memory://snapshot/binding_occurrence_paths.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 15 20) (end 15 28))

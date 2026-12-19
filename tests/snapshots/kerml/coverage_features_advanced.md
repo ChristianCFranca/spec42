@@ -66,7 +66,7 @@ package FeatureAdvancedCoverage {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 17 5) (end 17 11))

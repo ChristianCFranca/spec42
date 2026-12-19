@@ -15,13 +15,13 @@ package P {
   (document "memory://snapshot/fuzz_binding_name_before_mult.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 1 21) (end 1 22))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 1 25) (end 1 26))

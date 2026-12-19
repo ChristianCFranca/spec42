@@ -158,7 +158,7 @@ package '7b-Variant Configurations' {
         (range (start 1 16) (end 1 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 4 16) (end 4 40))

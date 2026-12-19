@@ -33,7 +33,7 @@ package Bindings {
   (document "memory://snapshot/kerml_binding_connector_is_binary.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "binding_connector_not_binary")
         (source "semantic")
         (range (start 11 8) (end 11 90))
@@ -48,7 +48,7 @@ package Bindings {
   (document "memory://snapshot/kerml_binding_connector_is_binary.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "binding_connector_not_binary")
         (source "semantic")
         (range (start 11 8) (end 11 90))

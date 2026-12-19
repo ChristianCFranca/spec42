@@ -62,6 +62,9 @@ pub(crate) fn emit_requirement_usage(
     if let Some(subsets) = &usage.subsets {
         emit_subsetting_clause(w, &subsets.value)?;
     }
+    if let Some(redefines) = &usage.redefines {
+        emit_subsetting_clause(w, &redefines.value)?;
+    }
     super::structure::emit_single_target_subsettings(
         w,
         crate::ast::SubsettingKind::References,
@@ -235,6 +238,9 @@ fn emit_requirement_body_element(
             w.push_str("frame ");
             if f.value.has_concern_keyword {
                 w.push_str("concern ");
+            }
+            if let Some(reference) = f.value.reference {
+                w.push_qualified_reference(&format!("{path}/frame/reference"), reference)?;
             }
             w.push_short_name_prefix(&format!("{path}/frame/short_name"), f.value.short_name)?;
             if let Some(name) = f.value.name {

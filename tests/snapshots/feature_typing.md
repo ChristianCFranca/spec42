@@ -13,7 +13,7 @@ feature x : Integer;
   (document "memory://snapshot/feature_typing.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 0 12) (end 0 19))

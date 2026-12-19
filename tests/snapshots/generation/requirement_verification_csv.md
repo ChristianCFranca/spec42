@@ -29,7 +29,7 @@ package Verification {
   (document "memory://snapshot/requirement_verification_csv.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_role_member")
         (source "semantic")
         (range (start 8 8) (end 8 64))

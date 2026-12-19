@@ -39,7 +39,7 @@ package Expressions {
   (document "memory://snapshot/kerml_expression_result_parameter_membership.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "expression_result_parameter_count")
         (source "semantic")
         (range (start 17 8) (end 17 38))
@@ -54,7 +54,7 @@ package Expressions {
   (document "memory://snapshot/kerml_expression_result_parameter_membership.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "expression_result_parameter_count")
         (source "semantic")
         (range (start 17 8) (end 17 38))

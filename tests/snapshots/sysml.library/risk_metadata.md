@@ -118,7 +118,7 @@ standard library package RiskMetadata {
         (range (start 6 16) (end 6 34))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 6 16) (end 6 34))
@@ -136,13 +136,13 @@ standard library package RiskMetadata {
         (range (start 14 2) (end 14 51))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 14 22) (end 14 26))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 14 38) (end 14 42))

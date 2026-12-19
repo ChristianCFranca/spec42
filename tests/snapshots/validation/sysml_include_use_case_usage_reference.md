@@ -35,7 +35,7 @@ package UseCases {
   (document "memory://snapshot/sysml_include_use_case_usage_reference.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "use_case_include_invalid_target")
         (source "semantic")
         (range (start 13 16) (end 13 30))
@@ -56,7 +56,7 @@ package UseCases {
   (document "memory://snapshot/sysml_include_use_case_usage_reference.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "use_case_include_invalid_target")
         (source "semantic")
         (range (start 13 16) (end 13 30))

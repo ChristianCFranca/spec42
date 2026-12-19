@@ -634,6 +634,12 @@ impl SemanticModelBuilder {
             PartUsageBodyElement::Allocate(node) => {
                 self.lower_allocate(document, owner, family, node)?;
             }
+            PartUsageBodyElement::AllocationDef(allocation_def) => {
+                self.lower_allocation_def(document, Some(owner), allocation_def)?;
+            }
+            PartUsageBodyElement::AllocationUsage(node) => {
+                self.lower_allocation_usage(document, Some(owner), node)?;
+            }
             PartUsageBodyElement::Bind(node) => {
                 self.lower_bind(document, owner, family, node)?;
             }
@@ -1239,6 +1245,9 @@ impl SemanticModelBuilder {
             AttributeBodyElement::ConstraintUsage(node) => {
                 self.lower_constraint_usage(document, Some(owner), node)?;
             }
+            AttributeBodyElement::ActionUsage(node) => {
+                self.lower_action_usage(document, Some(owner), node)?;
+            }
             AttributeBodyElement::CalcDef(node) => {
                 self.lower_calc_def(document, Some(owner), node)?;
             }
@@ -1509,6 +1518,9 @@ impl SemanticModelBuilder {
             node.span,
             DeclarationFacts {
                 multiplicity: multiplicity_facts(node.value.multiplicity.as_ref()),
+                // `RefPrefix::direction`: `in x;` in a requirement body is a directed
+                // DefaultReferenceUsage, so it is one of the type's input parameters.
+                direction: direction_node_fact(node.value.prefix.direction.as_ref()),
                 ..DeclarationFacts::none()
             },
         )?;
@@ -2034,14 +2046,15 @@ impl SemanticModelBuilder {
             OccurrenceBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
             }
-            OccurrenceBodyElement::Bind(node) => {
-                // New upstream member kind: kept visible as unsupported rather than dropped.
-                self.push_unsupported(
-                    document,
-                    UnsupportedFamily::OccurrenceDefinitionMember,
-                    node.span,
-                );
-            }
+            // `NonOccurrenceUsageElement` includes `BindingConnectorAsUsage` (SysML 8.2.2.13.2),
+            // so an occurrence body's `bind a = b;` is the same binding connector a part body
+            // owns.
+            OccurrenceBodyElement::Bind(node) => self.lower_bind(
+                document,
+                owner,
+                UnsupportedFamily::OccurrenceDefinitionMember,
+                node,
+            )?,
             OccurrenceBodyElement::Annotating(member) => {
                 self.lower_annotating_member(
                     document,
@@ -2116,10 +2129,8 @@ impl SemanticModelBuilder {
 
     /// Lowers a package/definition/usage-level `occurrence` feature member (BNF OccurrenceUsage),
     /// e.g. `occurrence o;` or `occurrence o : SomeOccurrence;`, mirroring `lower_port_usage`.
-    /// `type_name` is a bare `QualifiedReferenceId` (like `ItemUsage`/`MetadataUsage`), not a
-    /// structured `TypingRelationship`, but does carry an independent `type_is_conjugated` flag
-    /// (mirrored as an explicit `RelationshipFlags::conjugated` fact on the pushed `FeatureTyping`
-    /// reference, the same convention `lower_typing_relationship` uses for `PortUsage`). Individual/
+    /// Every target of the structured `typing` clause becomes a `FeatureTyping` reference through
+    /// `lower_typing_relationship` (a `~` target keeps its `conjugated` flag). Individual/
     /// event/portion-of-life prefixes retain their occurrence facts. The `event path` shorthand
     /// owns a ReferenceSubsetting to the referenced occurrence. Owned members use the shared
     /// `lower_occurrence_body_element` dispatcher.
@@ -2169,25 +2180,8 @@ impl SemanticModelBuilder {
         if let Some(feature_value) = &node.value.value {
             self.record_feature_value(document, declaration, feature_value)?;
         }
-        if let Some(type_name) = node.value.type_name {
-            let span = self.documents[document.index()]
-                .parsed
-                .qualified_reference(type_name)
-                .ok_or(ConstructionError::InvalidParserReference)?
-                .metadata
-                .span;
-            self.push_reference(PendingReference {
-                source: declaration,
-                kind: ReferenceKind::FeatureTyping,
-                document,
-                local: type_name,
-                flags: RelationshipFlags {
-                    conjugated: node.value.type_is_conjugated,
-                    ..RelationshipFlags::default()
-                },
-                span,
-                import: None,
-            })?;
+        if let Some(typing) = &node.value.typing {
+            self.lower_typing_relationship(document, declaration, typing)?;
         }
         if let Some(relationship) = &node.value.subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;

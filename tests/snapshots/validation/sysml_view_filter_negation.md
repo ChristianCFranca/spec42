@@ -71,7 +71,7 @@ package Predicates {
   (document "memory://snapshot/sysml_view_filter_negation.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 11 51) (end 11 58))

@@ -36,7 +36,7 @@ package Actions {
   (document "memory://snapshot/sysml_perform_action_usage_reference.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "perform_target_invalid_kind")
         (source "semantic")
         (range (start 14 16) (end 14 29))
@@ -57,7 +57,7 @@ package Actions {
   (document "memory://snapshot/sysml_perform_action_usage_reference.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "perform_target_invalid_kind")
         (source "semantic")
         (range (start 14 16) (end 14 29))

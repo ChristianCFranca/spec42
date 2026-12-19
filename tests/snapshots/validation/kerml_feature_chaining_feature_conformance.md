@@ -45,7 +45,7 @@ package Chains {
   (document "memory://snapshot/kerml_feature_chaining_feature_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_chaining_not_featured_within_previous")
         (source "semantic")
         (range (start 23 27) (end 23 42))
@@ -60,7 +60,7 @@ package Chains {
   (document "memory://snapshot/kerml_feature_chaining_feature_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_chaining_not_featured_within_previous")
         (source "semantic")
         (range (start 23 27) (end 23 42))

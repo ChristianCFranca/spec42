@@ -48,7 +48,7 @@ describe("action flow view", () => {
     expect(byName(view, "check").header.map(text)).toEqual(["«action»", "check"]);
     expect(byName(view, "express").header.map(text)).toEqual(["«perform action»", "express : Ship"]);
     const accept = [...walkNodes(view.nodes)].find((node) => node.shape === "af-accept");
-    expect(accept?.header.map(text)).toEqual(["«accept action»", ": Order"]);
+    expect(accept?.header.map(text)).toEqual(["«accept action»", "orderPlaced : Order"]);
   });
 
   it("puts parameters on the action's border: in left, out right", () => {

@@ -60,13 +60,13 @@ package '17b-Sequence-Modeling' {
         (range (start 1 16) (end 1 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 6 24) (end 6 30))
@@ -78,7 +78,7 @@ package '17b-Sequence-Modeling' {
         (range (start 7 6) (end 7 26))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 11 21) (end 11 27))
@@ -90,7 +90,7 @@ package '17b-Sequence-Modeling' {
         (range (start 21 2) (end 23 3))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 22 9) (end 22 36))
@@ -102,19 +102,19 @@ package '17b-Sequence-Modeling' {
         (range (start 27 2) (end 31 3))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 28 9) (end 28 38))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 29 14) (end 29 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 30 14) (end 30 41))
@@ -126,13 +126,13 @@ package '17b-Sequence-Modeling' {
         (range (start 36 2) (end 39 3))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 37 9) (end 37 38))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 38 14) (end 38 41))

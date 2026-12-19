@@ -263,7 +263,7 @@ fn gh89_5_named_assert_without_constraint_keyword() {
     let assert_member = assert_member.expect("expected an AssertConstraint element");
     assert!(assert_member.declaration_name.is_none());
     assert!(assert_member.target.is_some());
-    assert!(assert_member.type_name.is_none());
+    assert!(assert_member.typing.is_none());
     assert!(!assert_member.is_negated);
 }
 

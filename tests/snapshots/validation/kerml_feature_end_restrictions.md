@@ -34,13 +34,13 @@ package Ends {
   (document "memory://snapshot/kerml_feature_end_restrictions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "end_feature_invalid_restrictions")
         (source "semantic")
         (range (start 11 8) (end 11 39))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "end_feature_invalid_restrictions")
         (source "semantic")
         (range (start 12 8) (end 12 41))
@@ -55,13 +55,13 @@ package Ends {
   (document "memory://snapshot/kerml_feature_end_restrictions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "end_feature_invalid_restrictions")
         (source "semantic")
         (range (start 11 8) (end 11 39))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "end_feature_invalid_restrictions")
         (source "semantic")
         (range (start 12 8) (end 12 41))

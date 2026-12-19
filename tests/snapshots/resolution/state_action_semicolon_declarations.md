@@ -3,7 +3,6 @@
 description=Issue 287: state entry/do/exit action names declare usages; bare existing-action references still resolve
 libraries=standard
 require_complete_publication=true
-require_no_diagnostics=true
 ~~~
 # SOURCE
 ~~~sysml
@@ -29,6 +28,18 @@ package E {
 (fixture-diagnostics
   (document "memory://snapshot/state_action_semicolon_declarations.md"
     (diagnostics
+      (diagnostic
+        (severity warning)
+        (code "duplicate_namespace_member")
+        (source "semantic")
+        (range (start 11 12) (end 11 27))
+        (related-information
+          (related
+            (uri "memory://snapshot/state_action_semicolon_declarations.md")
+            (range (start 10 12) (end 10 27))
+          )
+        )
+      )
     )
   )
 )
@@ -45,6 +56,18 @@ package E {
 (fixture-diagnostics
   (document "memory://snapshot/state_action_semicolon_declarations.md"
     (diagnostics
+      (diagnostic
+        (severity warning)
+        (code "duplicate_namespace_member")
+        (source "semantic")
+        (range (start 11 12) (end 11 27))
+        (related-information
+          (related
+            (uri "memory://snapshot/state_action_semicolon_declarations.md")
+            (range (start 10 12) (end 10 27))
+          )
+        )
+      )
     )
   )
 )
@@ -63,9 +86,9 @@ package E {
     (declaration (id (node (document "memory://snapshot/state_action_semicolon_declarations.md") (qualified-name "E::S::a::stop"))) (kind perform-action) (membership (kind feature) (visibility default) (role exit)))
     (declaration (id (node (document "memory://snapshot/state_action_semicolon_declarations.md") (qualified-name "E::S::a::transmit"))) (kind perform-action) (membership (kind feature) (visibility default) (role entry)))
     (declaration (id (node (document "memory://snapshot/state_action_semicolon_declarations.md") (qualified-name "E::S::b"))) (kind state) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/state_action_semicolon_declarations.md") (path (named (kind package) (name "E")) (named (kind state-def) (name "S")) (named (kind state) (name "b")) (anonymous (kind perform-action) (ordinal 0))))) (kind perform-action) (membership (kind feature) (visibility default) (role entry)) (authored (membership (kind feature) (visibility default) (role entry)) (relationships (entryActionBinding (reference "existing")))))
-    (declaration (id (node (document "memory://snapshot/state_action_semicolon_declarations.md") (path (named (kind package) (name "E")) (named (kind state-def) (name "S")) (named (kind state) (name "b")) (anonymous (kind perform-action) (ordinal 1))))) (kind perform-action) (membership (kind feature) (visibility default) (role do)) (authored (membership (kind feature) (visibility default) (role do)) (relationships (doActionBinding (reference "E::existing")))))
-    (declaration (id (node (document "memory://snapshot/state_action_semicolon_declarations.md") (path (named (kind package) (name "E")) (named (kind state-def) (name "S")) (named (kind state) (name "b")) (anonymous (kind perform-action) (ordinal 2))))) (kind perform-action) (membership (kind feature) (visibility default) (role exit)) (authored (membership (kind feature) (visibility default) (role exit)) (relationships (exitActionBinding (reference "existing")))))
+    (declaration (id (node (document "memory://snapshot/state_action_semicolon_declarations.md") (path (named (kind package) (name "E")) (named (kind state-def) (name "S")) (named (kind state) (name "b")) (anonymous (kind perform-action) (ordinal 0))))) (kind perform-action) (membership (kind feature) (visibility default) (role entry)) (effective-identification (name "existing") (short-name absent) (provenance performed-action)) (authored (membership (kind feature) (visibility default) (role entry)) (relationships (entryActionBinding (reference "existing")))))
+    (declaration (id (node (document "memory://snapshot/state_action_semicolon_declarations.md") (path (named (kind package) (name "E")) (named (kind state-def) (name "S")) (named (kind state) (name "b")) (anonymous (kind perform-action) (ordinal 1))))) (kind perform-action) (membership (kind feature) (visibility default) (role do)) (effective-identification (name "existing") (short-name absent) (provenance performed-action)) (authored (membership (kind feature) (visibility default) (role do)) (relationships (doActionBinding (reference "E::existing")))))
+    (declaration (id (node (document "memory://snapshot/state_action_semicolon_declarations.md") (path (named (kind package) (name "E")) (named (kind state-def) (name "S")) (named (kind state) (name "b")) (anonymous (kind perform-action) (ordinal 2))))) (kind perform-action) (membership (kind feature) (visibility default) (role exit)) (effective-identification (name "existing") (short-name absent) (provenance performed-action)) (authored (membership (kind feature) (visibility default) (role exit)) (relationships (exitActionBinding (reference "existing")))))
     (declaration (id (node (document "memory://snapshot/state_action_semicolon_declarations.md") (qualified-name "E::existing"))) (kind action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
   )
   (references

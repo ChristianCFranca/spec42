@@ -35,13 +35,13 @@ package Demo {
   (document "memory://snapshot/calculation_redefinition_target_scope.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 5 15) (end 5 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 30) (end 12 35))
@@ -65,13 +65,13 @@ package Demo {
   (document "memory://snapshot/calculation_redefinition_target_scope.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 5 15) (end 5 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 30) (end 12 35))
