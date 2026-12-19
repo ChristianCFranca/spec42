@@ -2638,28 +2638,44 @@ pub(crate) fn synthesize_semantic_metadata_specializations(
         });
     };
 
-    // Only values that redefine SemanticMetadata::baseType can supply the projection.
-    // Select them once before testing owner conformance: walking the specialization graph
-    // for every unrelated library feature value, for every annotation, dominates large models.
-    // Preserve feature-value order so the first applicable value remains the canonical choice.
-    let base_type_redefinitions = storage
+    // Only values that redefine SemanticMetadata::baseType, directly or through the baseType of a
+    // more general metadata definition (`metadata def B :> A { :>> baseType = ...; }` where `A`
+    // itself redefines it), can supply the projection. Select them once before testing owner
+    // conformance: walking the specialization graph for every unrelated library feature value,
+    // for every annotation, dominates large models. Preserve feature-value order so the first
+    // applicable value remains the canonical choice.
+    let resolved_redefinitions = storage
         .references
         .iter()
         .enumerate()
+        .filter(|(_, reference)| reference.kind == ReferenceKind::Redefinition)
         .filter_map(|(index, reference)| {
-            (reference.kind == ReferenceKind::Redefinition
-                && AuthoredReferenceId::from_index(index)
-                    .ok()
-                    .is_some_and(|id| {
-                        resolution.outcome(id) == Some(ResolutionStatus::Resolved(base_type))
-                    }))
-            .then_some(reference.source)
+            let id = AuthoredReferenceId::from_index(index).ok()?;
+            match resolution.outcome(id) {
+                Some(ResolutionStatus::Resolved(target)) => Some((reference.source, target)),
+                _ => None,
+            }
         })
-        .collect::<std::collections::BTreeSet<_>>();
+        .collect::<Vec<_>>();
+    let mut base_type_redefinitions =
+        std::collections::BTreeMap::<DeclarationId, DeclarationId>::new();
+    loop {
+        let before = base_type_redefinitions.len();
+        for (source, target) in resolved_redefinitions.iter().copied() {
+            if (target == base_type || base_type_redefinitions.contains_key(&target))
+                && !base_type_redefinitions.contains_key(&source)
+            {
+                base_type_redefinitions.insert(source, target);
+            }
+        }
+        if base_type_redefinitions.len() == before {
+            break;
+        }
+    }
     let base_type_values = storage
         .feature_values
         .iter()
-        .filter(|candidate| base_type_redefinitions.contains(&candidate.declaration))
+        .filter(|candidate| base_type_redefinitions.contains_key(&candidate.declaration))
         .collect::<Vec<_>>();
     let specializations = SettledSpecializationGraph::new(storage, resolution)?;
     let mut projections = Vec::new();
@@ -2701,7 +2717,7 @@ pub(crate) fn synthesize_semantic_metadata_specializations(
                 continue;
             }
         }
-        let mut value = None;
+        let mut applicable = Vec::new();
         for candidate in base_type_values.iter().copied() {
             let Some(owner) = storage
                 .declaration(candidate.declaration)
@@ -2713,10 +2729,24 @@ pub(crate) fn synthesize_semantic_metadata_specializations(
                 specializations.specializes(metadata_type, owner)?,
                 SettledSpecialization::Conforms
             ) {
-                value = Some(candidate);
-                break;
+                applicable.push(candidate);
             }
         }
+        // A value whose baseType another applicable value redefines is hidden by that redefinition
+        // (KerML 7.3.4.6): the metadata definition's own baseType is the most specific one.
+        let mut redefined = std::collections::BTreeSet::new();
+        for candidate in applicable.iter() {
+            let mut current = candidate.declaration;
+            while let Some(target) = base_type_redefinitions.get(&current).copied() {
+                if !redefined.insert(target) {
+                    break;
+                }
+                current = target;
+            }
+        }
+        let value = applicable
+            .into_iter()
+            .find(|candidate| !redefined.contains(&candidate.declaration));
         let Some(value) = value else {
             status = SemanticMetadataProjectionStatus::Unresolved;
             continue;
