@@ -2757,6 +2757,18 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
         scratch
             .candidates
             .extend_from_slice(indexes.exported_names.candidates(None, segments[0]));
+        // Global qualification (KerML 8.2.3.5; SysML 7.5.5 Root Namespaces): `$::` starts in the
+        // global namespace, which holds the top-level elements of every root namespace, the model
+        // libraries included. A workspace package `Parts` therefore does not remove the library's
+        // `Parts` from it. When more segments follow, every homonymous root is a candidate
+        // owner: `$::Parts::parts` resolves when exactly one of them has `parts` and is ambiguous
+        // when more than one does. The bare `$::Parts` keeps the workspace root, as unqualified
+        // lookup does, since naming the package alone cannot tell the roots apart.
+        if segments.len() > 1 {
+            scratch
+                .candidates
+                .extend(indexes.exported_names.shadowed_root_candidates(segments[0]));
+        }
     } else {
         // When the first segment is also the last (a plain unqualified reference), the winning
         // precedence tier's candidates *are* the final resolution target, so domain compatibility

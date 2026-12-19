@@ -69,6 +69,11 @@ pub(crate) struct NameIndex {
     pub(crate) keys: Box<[NameKey]>,
     pub(crate) ranges: Box<[CandidateRange]>,
     pub(crate) candidates: Box<[DeclarationId]>,
+    /// Standard-library roots a workspace root of the same name shadows, by name, sorted. They
+    /// are not ordinary candidates (see [`build_direct_name_index`]); only a global qualification
+    /// `$::Name::member` reaches them, and only through a member (see
+    /// [`NameIndex::shadowed_root_candidates`]).
+    pub(crate) shadowed_roots: Box<[(NameId, DeclarationId)]>,
 }
 
 /// Effective member enumeration for every lexical scope, including the root scope.
@@ -231,7 +236,23 @@ impl NameIndex {
                 entries.push((*key, *candidate));
             }
         }
-        Self::build(entries)
+        let mut merged = Self::build(entries)?;
+        merged.shadowed_roots = self.shadowed_roots;
+        Ok(merged)
+    }
+
+    /// The shadowed standard-library roots named `name`. The global namespace holds every root
+    /// namespace's top-level elements (SysML 7.5.5), so a workspace package `Parts` and the
+    /// library's `Parts` are both global members; ordinary lookup sees only the workspace one.
+    pub(crate) fn shadowed_root_candidates(
+        &self,
+        name: NameId,
+    ) -> impl Iterator<Item = DeclarationId> + '_ {
+        let start = self.shadowed_roots.partition_point(|(key, _)| *key < name);
+        let end = self.shadowed_roots.partition_point(|(key, _)| *key <= name);
+        self.shadowed_roots[start..end]
+            .iter()
+            .map(|(_, root)| *root)
     }
 
     pub(crate) fn build(
@@ -268,6 +289,7 @@ impl NameIndex {
             keys: keys.into_boxed_slice(),
             ranges: ranges.into_boxed_slice(),
             candidates: candidates.into_boxed_slice(),
+            shadowed_roots: Box::default(),
         })
     }
 
@@ -586,6 +608,7 @@ pub(crate) fn build_direct_name_index(
     excluded: &[DeclarationId],
 ) -> Result<NameIndex, ResolutionError> {
     let mut entries = Vec::new();
+    let mut shadowed_roots = Vec::new();
     entries
         .try_reserve(declarations.len())
         .map_err(|_| ResolutionError::Capacity)?;
@@ -596,6 +619,9 @@ pub(crate) fn build_direct_name_index(
             continue;
         }
         if excluded.binary_search(&declaration_id).is_ok() {
+            if let (None, Some(name)) = (declaration.owner, declaration.name.resolved()) {
+                shadowed_roots.push((name, declaration_id));
+            }
             continue;
         }
         if let Some(name) = declaration.name.resolved() {
@@ -639,7 +665,11 @@ pub(crate) fn build_direct_name_index(
             }
         }
     }
-    NameIndex::build(entries)
+    let mut index = NameIndex::build(entries)?;
+    shadowed_roots.sort_unstable();
+    shadowed_roots.dedup();
+    index.shadowed_roots = shadowed_roots.into_boxed_slice();
+    Ok(index)
 }
 
 /// The names an import can reach, from the previous fixed-point iteration. An ordinary import
