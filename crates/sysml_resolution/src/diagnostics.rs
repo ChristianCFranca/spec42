@@ -746,9 +746,10 @@ semantic_diagnostic_codes! {
     /// Two connected ports are typed by unrelated definitions.
     PortTypeMismatch => "port_type_mismatch",
         "These connected ports are typed by unrelated definitions.";
-    /// Two connected ports mirror the same direction, so nothing can flow between them.
+    /// Two connected ports mirror the same direction, so nothing can flow between them. Modeling
+    /// guidance of this fork: SysML has no validation constraint for it.
     FlowDirectionIncompatible => "flow_direction_incompatible",
-        "These connected ports mirror the same direction, so nothing can flow between them.";
+        "These connected ports mirror the same direction, so nothing can flow between them (modeling guidance: SysML allows the connection).";
     /// A flow's payload type is unrelated to the type of the item feature at one of its ends.
     FlowItemTypeIncompatible => "flow_item_type_incompatible",
         "The flow's payload type is unrelated to the type of the item at this end.";
