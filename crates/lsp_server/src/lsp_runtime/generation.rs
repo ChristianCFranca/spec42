@@ -148,7 +148,18 @@ pub(crate) struct DiagramViewChoice {
     pub(crate) reference: DiagramReferenceChoice,
     pub(crate) name: String,
     pub(crate) namespace: Option<String>,
+    /// The named namespaces that own the view, outermost first, ending with `namespace`: what a
+    /// picker groups views by. Empty for a default view.
+    pub(crate) namespaces: Vec<DiagramNamespaceChoice>,
     pub(crate) source: DiagramViewSourceChoice,
+}
+
+/// A namespace that owns a view: its name and its qualified name, which identifies it.
+#[derive(Debug, ts_rs::TS, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct DiagramNamespaceChoice {
+    pub(crate) name: String,
+    pub(crate) qualified_name: String,
 }
 
 #[derive(Debug, ts_rs::TS, Serialize)]
@@ -281,6 +292,7 @@ pub(crate) fn diagram_presentation_typescript() -> String {
         DiagramRangeChoice::decl(&config),
         DiagramReferenceChoice::decl(&config),
         DiagramViewSourceChoice::decl(&config),
+        DiagramNamespaceChoice::decl(&config),
         DiagramViewChoice::decl(&config),
         NonstandardViewChoice::decl(&config),
         DiagramSelection::decl(&config),
@@ -313,6 +325,31 @@ fn diagram_source_domain(value: generator_api::DiagramSourceDomain) -> String {
         generator_api::DiagramSourceDomain::External => "external",
     }
     .to_owned()
+}
+
+/// The named namespaces that own an element, outermost first, from its canonical owner chain.
+/// The chain stops at the first owner without a name: the root namespace of a document.
+fn owning_namespaces(
+    model: &GeneratorModelView,
+    owner: Option<&generator_api::ElementSummary>,
+) -> Result<Vec<DiagramNamespaceChoice>, String> {
+    let mut namespaces = Vec::new();
+    let mut next = owner.cloned();
+    while let Some(summary) = next {
+        let Some(name) = summary.name.clone() else {
+            break;
+        };
+        next = model
+            .element(&summary.handle)
+            .map_err(|error| error.to_string())?
+            .owner;
+        namespaces.push(DiagramNamespaceChoice {
+            name,
+            qualified_name: summary.qualified_name,
+        });
+    }
+    namespaces.reverse();
+    Ok(namespaces)
 }
 
 fn diagram_reference(value: DiagramSemanticReference) -> DiagramReferenceChoice {
@@ -773,6 +810,7 @@ impl GeneratorService {
                         reference: diagram_reference(view.reference),
                         name: view.name,
                         namespace: None,
+                        namespaces: Vec::new(),
                         source: DiagramViewSourceChoice {
                             uri: view.source.uri,
                             range: DiagramRangeChoice {
@@ -789,12 +827,14 @@ impl GeneratorService {
                 let detail = model
                     .element(&view.handle)
                     .map_err(|error| error.to_string())?;
+                let namespaces = owning_namespaces(model, detail.owner.as_ref())?;
                 Ok(DiagramViewChoice {
                     handle: view.handle,
                     kind: view.kind,
                     reference: diagram_reference(view.reference),
                     name: view.name,
                     namespace: detail.owner.map(|owner| owner.qualified_name),
+                    namespaces,
                     source: DiagramViewSourceChoice {
                         uri: detail.source_uri,
                         range: DiagramRangeChoice {

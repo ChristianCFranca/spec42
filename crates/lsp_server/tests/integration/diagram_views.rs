@@ -2154,3 +2154,67 @@ fn diagram_presentation_reports_a_view_no_standard_view_definition_types() {
         "{response}"
     );
 }
+
+#[test]
+fn diagram_presentation_lists_the_namespaces_that_own_each_view() {
+    let stdlib = tempfile::tempdir().unwrap();
+    standard_library_fixture(stdlib.path());
+    let workspace = tempfile::tempdir().unwrap();
+    let root = workspace.path().canonicalize().unwrap();
+    std::fs::write(
+        root.join("model.sysml"),
+        concat!(
+            "package Outer {\n",
+            "    part def Car;\n",
+            "    package 'Inner Views' {\n",
+            "        view nested : StandardViewDefinitions::GeneralView { expose Outer::Car; }\n",
+            "    }\n",
+            "    view top : StandardViewDefinitions::GeneralView { expose Car; }\n",
+            "}\n",
+        ),
+    )
+    .unwrap();
+    let uri = url::Url::from_file_path(root.join("model.sysml"))
+        .unwrap()
+        .to_string();
+    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+    session.initialize_with_root(
+        "diagram-view-namespaces-test",
+        &url::Url::from_directory_path(&root).unwrap(),
+    );
+    let response = session.diagram_presentation_when_ready(serde_json::json!({
+        "projectUri": uri, "selection": null, "preferredDocumentUri": uri,
+        "expanded": [], "knownProduct": null,
+    }));
+    let views = response["result"]["views"]
+        .as_array()
+        .unwrap_or_else(|| panic!("views: {response}"));
+    let owners = |name: &str| {
+        let view = views
+            .iter()
+            .find(|view| view["name"] == name)
+            .unwrap_or_else(|| panic!("view {name}: {response}"));
+        (view["namespace"].clone(), view["namespaces"].clone())
+    };
+    // Outermost first, ending with the view's own owner. The qualified name does not quote
+    // `Inner Views`, so only this list says where its segments start.
+    assert_eq!(
+        owners("nested"),
+        (
+            serde_json::json!("Outer::Inner Views"),
+            serde_json::json!([
+                { "name": "Outer", "qualifiedName": "Outer" },
+                { "name": "Inner Views", "qualifiedName": "Outer::Inner Views" },
+            ])
+        ),
+        "{response}"
+    );
+    assert_eq!(
+        owners("top"),
+        (
+            serde_json::json!("Outer"),
+            serde_json::json!([{ "name": "Outer", "qualifiedName": "Outer" }])
+        ),
+        "{response}"
+    );
+}
