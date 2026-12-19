@@ -983,8 +983,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "subject_member_not_first",
         severity: "error",
-        meaning: "A subject role member appears after another input role member.",
-        typical_fix: "Move the `subject` declaration before actor or stakeholder role members.",
+        meaning: "A subject role member appears after another input role member, or the first input parameter of a requirement or case is not its subject because an owned parameter takes the position of the inherited subject and redefines it.",
+        typical_fix: "Move the `subject` declaration before actor or stakeholder role members. When the subject is inherited, declare it first (`subject;` or `subject :>> s;`) so other parameters do not take its position.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {

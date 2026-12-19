@@ -178,6 +178,8 @@ pub(crate) fn supports_subject_role(kind: DeclarationKind) -> bool {
             | DeclarationKind::UseCaseUsage
             | DeclarationKind::ViewpointDefinition
             | DeclarationKind::ViewpointUsage
+            // `frame concern c { ... }` declares a ConcernUsage (SysML 8.3.21.5).
+            | DeclarationKind::Frame
     )
 }
 
@@ -1778,26 +1780,30 @@ impl<D> SemanticModel<D> {
         self.collect_subject_position(id, diagnostics)
     }
 
-    /// SysML 8.3.22.2/8.3.22.3 and 8.3.24.2/8.3.24.3 `validate{Case,Requirement}{Definition,
+    /// SysML 8.3.22.2/8.3.22.3 and 8.3.21.8/8.3.21.9 `validate{Case,Requirement}{Definition,
     /// Usage}SubjectParameterPosition`: `subjectParameter <> null implies input->notEmpty() and
     /// input->first() = subjectParameter`. Both sides range over `Type::featureMembership`, the
     /// owned memberships in order and then the inherited ones, so an owned input ahead of an
     /// inherited subject (`use case u : D { actor :>> a; }`) violates the rule as much as an
     /// owned one ahead of an owned subject. An owned subject is reported at itself; an inherited
     /// one at the declaration whose inputs put another parameter first.
+    ///
+    /// An owned input that takes the inherited subject's position redefines that subject
+    /// (KerML 8.3.3.3.4 `checkFeatureParameterRedefinition`), so the declaration is left with no
+    /// subject and a non-subject first input (`include use case i : U { actor :>> a; }`, whose
+    /// actor sits at position 0). The Pilot reports that too: its check is `input->first()` is a
+    /// subject parameter, without the `subjectParameter <> null` guard, because a requirement or
+    /// case always has a subject, declared or inherited from the library's `subj`.
     fn collect_subject_position(
         &self,
         id: DeclarationId,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
         let features = self.feature_members(id);
-        let Some(subject) = features
+        let subject = features
             .iter()
             .copied()
-            .find(|member| self.kind_of(*member) == Some(DeclarationKind::SubjectUsage))
-        else {
-            return Ok(());
-        };
+            .find(|member| self.kind_of(*member) == Some(DeclarationKind::SubjectUsage));
         let Some(first_input) = features.iter().copied().find(|member| {
             // `Type::input`: the subject, actor and stakeholder parameters, and every other
             // feature directed `in` or `inout` (`in ref part other : P;`).
@@ -1814,21 +1820,51 @@ impl<D> SemanticModel<D> {
         }) else {
             return Ok(());
         };
-        if first_input == subject {
+        if Some(first_input) == subject {
             return Ok(());
         }
-        let owned_subject = self
-            .storage
-            .declaration(subject)
-            .is_some_and(|declaration| declaration.owner == Some(id));
+        // With no subject left, the rule applies only when a feature redefined the inherited
+        // subject away (the first input, an `out` parameter at its position, or a parameter that
+        // did so in a general); a declaration that never had a subject (no library loaded) has
+        // nothing to place first.
+        let redefined_subject = if subject.is_none() {
+            let Some(redefinition) = features.iter().copied().find_map(|feature| {
+                let mut redefined = std::collections::BTreeSet::new();
+                self.collect_redefined_members(feature, &mut redefined);
+                redefined
+                    .into_iter()
+                    .find(|target| self.kind_of(*target) == Some(DeclarationKind::SubjectUsage))
+                    .map(|target| (feature, target))
+            }) else {
+                return Ok(());
+            };
+            Some(redefinition)
+        } else {
+            None
+        };
+        let owned_subject = subject.filter(|subject| {
+            self.storage
+                .declaration(*subject)
+                .is_some_and(|declaration| declaration.owner == Some(id))
+        });
         let mut diagnostic = self.declaration_message_diagnostic(
-            if owned_subject { subject } else { id },
+            owned_subject.unwrap_or(id),
             DiagnosticCode::SubjectMemberNotFirst,
             DiagnosticSeverity::Error,
-            Some(format!(
-                "Subject member of '{}' must precede its other input role members.",
-                self.display_name(id)
-            )),
+            Some(match redefined_subject {
+                None => format!(
+                    "Subject member of '{}' must precede its other input role members.",
+                    self.display_name(id)
+                ),
+                Some((redefining, redefined)) => format!(
+                    "The first input parameter of '{}' must be its subject, but '{}' takes the \
+                     position of the inherited subject '{}' and redefines it.",
+                    self.display_name(id),
+                    self.effective_name(redefining)
+                        .unwrap_or_else(|| self.display_name(redefining)),
+                    self.display_name(redefined)
+                ),
+            }),
         )?;
         diagnostic.related =
             Box::from([self.related_declaration(first_input, RELATED_FIRST_DECLARATION)?]);

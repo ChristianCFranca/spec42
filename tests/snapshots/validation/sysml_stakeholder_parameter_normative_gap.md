@@ -49,6 +49,54 @@ package Stakeholders {
 (fixture-diagnostics
   (document "memory://snapshot/sysml_stakeholder_parameter_normative_gap.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "subject_member_not_first")
+        (source "semantic")
+        (range (start 2 4) (end 4 5))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml_stakeholder_parameter_normative_gap.md")
+            (range (start 3 8) (end 3 34))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "subject_member_not_first")
+        (source "semantic")
+        (range (start 5 4) (end 7 5))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml_stakeholder_parameter_normative_gap.md")
+            (range (start 6 8) (end 6 38))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "subject_member_not_first")
+        (source "semantic")
+        (range (start 9 8) (end 11 9))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml_stakeholder_parameter_normative_gap.md")
+            (range (start 10 12) (end 10 42))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "subject_member_not_first")
+        (source "semantic")
+        (range (start 14 8) (end 16 9))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml_stakeholder_parameter_normative_gap.md")
+            (range (start 15 12) (end 15 42))
+          )
+        )
+      )
     )
   )
 )
