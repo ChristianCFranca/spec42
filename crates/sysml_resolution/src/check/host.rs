@@ -1668,38 +1668,65 @@ impl<D> SemanticModel<D> {
     }
 
     /// SysML 8.3.22.2/8.3.22.3 `validateCase{Definition,Usage}OnlyOneObjective`: at most one
-    /// featureMembership is an ObjectiveMembership. Each owned objective after the first, in
-    /// source order, is reported with the first as related information, as the Pilot's
-    /// `checkAtMostOne` does.
+    /// featureMembership is an ObjectiveMembership. `featureMembership` includes the inherited
+    /// memberships that no owned objective redefines (`checkRequirementUsageObjectiveRedefinition`
+    /// makes each owned objective redefine its generals' objective), so `case def C1 :> C`
+    /// violates the rule when `C` declares two objectives, or when `C1` adds one beside an
+    /// inherited objective it does not redefine. The Pilot's `checkAtMostOne` counts the
+    /// inherited memberships ahead of the owned ones: each owned objective after the first of
+    /// that sequence is reported at itself, with the first as related information. A second
+    /// inherited objective is reported at the declaration that inherits it, when that declaration
+    /// owns no objective: an owned objective redefines its generals' `objectiveRequirement`, which
+    /// is not settled when they offer two (`resolve::objective_redefinitions`), so how many of
+    /// them it leaves inherited is not settled either.
     pub(crate) fn collect_objective_roles(
         &self,
         id: DeclarationId,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
-        let mut objectives = self
+        let is_objective = |member: &DeclarationId| {
+            self.effective_membership_role(*member) == Some(crate::MembershipRole::Objective)
+        };
+        let mut owned = self
             .child_declarations(id)
             .iter()
             .copied()
-            .filter(|child| {
-                self.effective_membership_role(*child) == Some(crate::MembershipRole::Objective)
-            })
+            .filter(is_objective)
             .collect::<Vec<_>>();
-        objectives.sort_by_key(|child| self.declaration_range(*child));
-        let Some((first, rest)) = objectives.split_first() else {
+        owned.sort_by_key(|child| self.declaration_range(*child));
+        let inherited = self
+            .inherited_feature_members(id)
+            .into_iter()
+            .filter(is_objective)
+            .collect::<Vec<_>>();
+        let mut objectives = inherited.iter().chain(owned.iter()).copied();
+        let Some(first) = objectives.next() else {
             return Ok(());
         };
-        for objective in rest {
+        let message = format!(
+            "'{}' declares more than one objective member.",
+            self.display_name(id)
+        );
+        if inherited.len() > 1 && owned.is_empty() {
+            let mut diagnostic = self.declaration_message_diagnostic(
+                id,
+                DiagnosticCode::DuplicateRoleMember,
+                DiagnosticSeverity::Error,
+                Some(message.clone()),
+            )?;
+            diagnostic.related =
+                Box::from([self.related_declaration(first, RELATED_FIRST_DECLARATION)?]);
+            diagnostics.push(diagnostic);
+        }
+        for objective in owned.iter().filter(|objective| **objective != first) {
             let mut diagnostic = self.declaration_message_diagnostic(
                 *objective,
                 DiagnosticCode::DuplicateRoleMember,
                 DiagnosticSeverity::Error,
-                Some(format!(
-                    "'{}' declares more than one objective member.",
-                    self.display_name(id)
-                )),
+                Some(message.clone()),
             )?;
             diagnostic.related =
-                Box::from([self.related_declaration(*first, RELATED_FIRST_DECLARATION)?]);
+                Box::from([self.related_declaration(first, RELATED_FIRST_DECLARATION)?]);
             diagnostics.push(diagnostic);
         }
         Ok(())
@@ -1748,22 +1775,64 @@ impl<D> SemanticModel<D> {
                 Box::from([self.related_declaration(subjects[0], RELATED_FIRST_DECLARATION)?]);
             diagnostics.push(diagnostic);
         }
-        if let (Some(first), Some(subject)) = (roles.first(), subjects.first()) {
-            if first.1 != DeclarationKind::SubjectUsage {
-                let mut diagnostic = self.declaration_message_diagnostic(
-                    *subject,
-                    DiagnosticCode::SubjectMemberNotFirst,
-                    DiagnosticSeverity::Error,
-                    Some(format!(
-                        "Subject member of '{}' must precede its other input role members.",
-                        self.display_name(id)
-                    )),
-                )?;
-                diagnostic.related =
-                    Box::from([self.related_declaration(first.0, RELATED_FIRST_DECLARATION)?]);
-                diagnostics.push(diagnostic);
-            }
+        self.collect_subject_position(id, diagnostics)
+    }
+
+    /// SysML 8.3.22.2/8.3.22.3 and 8.3.24.2/8.3.24.3 `validate{Case,Requirement}{Definition,
+    /// Usage}SubjectParameterPosition`: `subjectParameter <> null implies input->notEmpty() and
+    /// input->first() = subjectParameter`. Both sides range over `Type::featureMembership`, the
+    /// owned memberships in order and then the inherited ones, so an owned input ahead of an
+    /// inherited subject (`use case u : D { actor :>> a; }`) violates the rule as much as an
+    /// owned one ahead of an owned subject. An owned subject is reported at itself; an inherited
+    /// one at the declaration whose inputs put another parameter first.
+    fn collect_subject_position(
+        &self,
+        id: DeclarationId,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        let features = self.feature_members(id);
+        let Some(subject) = features
+            .iter()
+            .copied()
+            .find(|member| self.kind_of(*member) == Some(DeclarationKind::SubjectUsage))
+        else {
+            return Ok(());
+        };
+        let Some(first_input) = features.iter().copied().find(|member| {
+            // `Type::input`: the subject, actor and stakeholder parameters, and every other
+            // feature directed `in` or `inout` (`in ref part other : P;`).
+            self.kind_of(*member).is_some_and(is_input_role_member)
+                || self
+                    .storage
+                    .declaration_facts(*member)
+                    .is_some_and(|facts| {
+                        matches!(
+                            facts.direction,
+                            Some(ParameterDirection::In) | Some(ParameterDirection::InOut)
+                        )
+                    })
+        }) else {
+            return Ok(());
+        };
+        if first_input == subject {
+            return Ok(());
         }
+        let owned_subject = self
+            .storage
+            .declaration(subject)
+            .is_some_and(|declaration| declaration.owner == Some(id));
+        let mut diagnostic = self.declaration_message_diagnostic(
+            if owned_subject { subject } else { id },
+            DiagnosticCode::SubjectMemberNotFirst,
+            DiagnosticSeverity::Error,
+            Some(format!(
+                "Subject member of '{}' must precede its other input role members.",
+                self.display_name(id)
+            )),
+        )?;
+        diagnostic.related =
+            Box::from([self.related_declaration(first_input, RELATED_FIRST_DECLARATION)?]);
+        diagnostics.push(diagnostic);
         Ok(())
     }
 
