@@ -241,20 +241,27 @@ impl<D> SemanticModel<D> {
     /// Reports an assignment whose referent cannot have time-varying values.
     ///
     /// SysML `validateAssignmentActionUsage` is `referent <> null implies
-    /// referent.featureTarget.isVariable`. The referent is the settled `AssignTarget` reference
-    /// (a qualified or dotted target already resolves to its featureTarget), and `isVariable` is
-    /// the canonical [`crate::index::types::TypeIndex::feature_is_variable`] fact. A target that
-    /// is unresolved, ambiguous, not a Feature, or whose variability depends on an unresolved
-    /// library anchor is left unanswered rather than reported.
+    /// referent.featureTarget.isVariable`. The referent is the assignment's canonical
+    /// [`AssignmentRecord::referent`](crate::lower::facts::AssignmentRecord) reference: the
+    /// `AssignTarget` of a bare or qualified target, the member access of a dotted one
+    /// (`assign i.d := null;`), which reading only `AssignTarget` references skipped. `isVariable`
+    /// is the canonical [`crate::index::types::TypeIndex::feature_is_variable`] fact. A target
+    /// that is unresolved, ambiguous, not a Feature, or whose variability depends on an
+    /// unresolved library anchor is left unanswered rather than reported.
     pub(crate) fn collect_assignment_time_variation(
         &self,
         document: DocumentIdx,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
-        for (index, reference) in self.storage.references.iter().enumerate() {
-            if reference.kind != ReferenceKind::AssignTarget {
+        for assignment in self.storage.assignments.iter() {
+            let Some(id) = assignment.referent else {
                 continue;
-            }
+            };
+            let reference = self
+                .storage
+                .references
+                .get(id.index())
+                .ok_or(ResolutionError::InvalidStorage)?;
             let source = self
                 .storage
                 .declaration(reference.source)
@@ -262,8 +269,6 @@ impl<D> SemanticModel<D> {
             if source.document != document {
                 continue;
             }
-            let id =
-                AuthoredReferenceId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
             let Some(ResolutionStatus::Resolved(target)) = self.resolution.outcome(id) else {
                 continue;
             };
