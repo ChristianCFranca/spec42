@@ -35,13 +35,13 @@ package Chains {
   (document "memory://snapshot/primary_rooted_feature_chains.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 16 43) (end 16 47))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 17 42) (end 17 46))
@@ -56,13 +56,13 @@ package Chains {
   (document "memory://snapshot/primary_rooted_feature_chains.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 16 43) (end 16 47))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 17 42) (end 17 46))
