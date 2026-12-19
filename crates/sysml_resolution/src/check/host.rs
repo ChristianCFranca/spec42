@@ -1630,6 +1630,7 @@ impl<D> SemanticModel<D> {
                 DiagnosticSeverity::Error,
                 diagnostics,
             )?;
+            self.collect_include_use_case_types(id, diagnostics)?;
         }
         Ok(())
     }

@@ -262,7 +262,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "invalid_usage_type",
         severity: "error",
-        meaning: "A usage's types are not of the metaclass its kind requires (an attribute by data types, an occurrence, item or part by classes, a port by port definitions, an action or state by behaviors, ...), or it has more than the one type a requirement, constraint, calculation, case, view, viewpoint, rendering, enumeration or metadata usage admits. Types inherited through subsetting and redefinition count.",
+        meaning: "A usage's types are not of the metaclass its kind requires (an attribute by data types, an occurrence, item or part by classes, a port by port definitions, an action or state by behaviors, ...), or it has more than the one type a requirement, constraint, calculation, case, view, viewpoint, rendering, enumeration or metadata usage admits. Types inherited through subsetting and redefinition count, and an `include` of a use case counts the included use case's types.",
         typical_fix: "Type the usage by one definition of its own kind, or change the usage keyword to match the definition. Check what the features it subsets or redefines are typed by.",
         editor_quick_fixes: None,
     },
