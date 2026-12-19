@@ -335,6 +335,9 @@ pub(crate) fn emit_action_usage(
     if let Some(send) = &usage.send {
         w.push_str(" send ");
         emit_send_payload(w, path, send)?;
+    } else if usage.send_keyword {
+        // `action snd send { ... }`: the empty-payload `SendNodeDeclaration` keeps its keyword.
+        w.push_str(" send");
     }
     if usage.accept.is_none() {
         if let Some(via) = &usage.via {

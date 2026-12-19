@@ -2730,6 +2730,7 @@ pub(crate) fn action_usage(input: Input<'_>) -> IResult<Input<'_>, Node<ActionUs
                 value: value.map(Box::new),
                 accept,
                 send,
+                send_keyword: saw_send_keyword,
                 via,
                 to,
                 body,

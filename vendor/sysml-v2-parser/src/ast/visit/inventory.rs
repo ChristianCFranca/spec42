@@ -5636,7 +5636,8 @@ macro_rules! ast_traversal {
         pub fn walk_action_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<ActionUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let ActionUsage { keyword, is_abstract, is_variation, is_reference, is_individual, name, short_name, type_name, typing, multiplicity, multiplicity_modifiers, subsets, redefines, references, value, accept, send, via, to, body, type_ref_span, membership } = &$($mutability)? node.value;
+            let ActionUsage { keyword, is_abstract, is_variation, is_reference, is_individual, name, short_name, type_name, typing, multiplicity, multiplicity_modifiers, subsets, redefines, references, value, accept, send, send_keyword, via, to, body, type_ref_span, membership } = &$($mutability)? node.value;
+            let _ = send_keyword;
             visitor.visit_action_usage_keyword(keyword);
             let _ = is_abstract;
             let _ = is_variation;
