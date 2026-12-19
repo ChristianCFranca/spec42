@@ -3,17 +3,13 @@
   "FN": {
    "Syntax": 1,
    "validateCaseDefinitionOnlyOneObjective": 1,
-   "validateCaseUsageOnlyOneObjective": 1,
-   "validateUseCaseUsageType_": 1
+   "validateCaseUsageOnlyOneObjective": 1
   },
-  "FP_ERROR": {
-   "non_converged_resolution": 1
-  },
+  "FP_ERROR": {},
   "FP_WARNING": {
    "attribute_value_type_mismatch": 1,
-   "duplicate_namespace_member": 1,
    "transition_guard_non_boolean": 1,
-   "unresolved_reference": 4,
+   "unresolved_reference": 1,
    "unsupported_action_usage_member": 1,
    "unsupported_filtered_import": 2,
    "unsupported_part_usage_member": 1,
@@ -48,13 +44,6 @@
    "message": "Only one objective is allowed."
   },
   {
-   "code": "validateUseCaseUsageType_",
-   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 102,
-   "message": "A use case must be typed by one use case definition."
-  },
-  {
    "code": "Syntax",
    "file": "validation/invalid/Import_Visibility_Invalid.sysml.xt",
    "kind": "FN",
@@ -62,39 +51,11 @@
    "message": "extraneous input '}' expecting EOF"
   },
   {
-   "code": "non_converged_resolution",
-   "file": "validation/valid/Redefinition_OwningType_Cyclic_Gen.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 35,
-   "message": "Resolution did not converge for reference 'B::a'."
-  },
-  {
    "code": "unresolved_reference",
    "file": "linking/GlobalQualification.sysml.xt",
    "kind": "FP_WARNING",
    "line": 51,
    "message": "Feature '$::Parts::parts' does not resolve in 'Parts'."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "simpletests/ActionTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 90,
-   "message": "Reference 'Time::Iso8601DateTime' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "simpletests/ActionTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 104,
-   "message": "Reference 'snd1.receiver' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "simpletests/ActionTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 106,
-   "message": "Feature 'payload' does not resolve in 'snd1'."
   },
   {
    "code": "unsupported_action_usage_member",
@@ -151,13 +112,6 @@
    "kind": "FP_WARNING",
    "line": 58,
    "message": "A transition guard must evaluate to a Boolean."
-  },
-  {
-   "code": "duplicate_namespace_member",
-   "file": "validation/valid/Redefinition_OwningType_Cyclic_Gen.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 35,
-   "message": "'C' has indistinguishable memberships named 'a'."
   },
   {
    "code": "Linking",
@@ -437,15 +391,15 @@
  ],
  "suite": "xpect",
  "summary": {
-  "FN": 4,
-  "FP_ERROR": 1,
-  "FP_WARNING": 13,
+  "FN": 3,
+  "FP_ERROR": 0,
+  "FP_WARNING": 9,
   "OWN": 1,
   "SEV": 38,
-  "caught": 250,
-  "caught_as_error": 212,
+  "caught": 251,
+  "caught_as_error": 213,
   "files": 128,
-  "fp_error_files": 2,
+  "fp_error_files": 1,
   "pilot_error_files": 45,
   "pilot_errors": 254,
   "silent_files": 0

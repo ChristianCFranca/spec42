@@ -11,7 +11,7 @@
    "incompatible_subset_redefine_kind": 1,
    "subsetting_target_not_accessible": 4,
    "succession_endpoint_invalid": 3,
-   "unresolved_reference": 5,
+   "unresolved_reference": 3,
    "unsupported_action_usage_member": 1,
    "unsupported_filtered_import": 6,
    "unsupported_part_usage_member": 1,
@@ -67,20 +67,6 @@
    "kind": "FP_WARNING",
    "line": 18,
    "message": "This usage subsets or redefines a feature of an incompatible kind."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Simple Tests/ActionTest.sysml",
-   "kind": "FP_WARNING",
-   "line": 33,
-   "message": "Reference 'snd.receiver' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Simple Tests/ActionTest.sysml",
-   "kind": "FP_WARNING",
-   "line": 35,
-   "message": "Feature 'payload' does not resolve in 'snd'."
   },
   {
    "code": "unsupported_action_usage_member",
@@ -299,7 +285,7 @@
  "summary": {
   "FN": 0,
   "FP_ERROR": 1,
-  "FP_WARNING": 29,
+  "FP_WARNING": 27,
   "OWN": 8,
   "SEV": 0,
   "caught": 0,
