@@ -165,7 +165,8 @@
       }
     ],
     "commands": [
-      { "command": "spec42.forkView.open", "title": "Open View (Fork Renderer)", "category": "Spec42" },
+      { "command": "spec42.forkView.open", "title": "Open Views (Fork Renderer)", "category": "Spec42" },
+      { "command": "spec42.forkView.openInEditor", "title": "Open View in Editor (Fork Renderer)", "category": "Spec42", "icon": "$(link-external)" },
       { "command": "spec42.doc42.install", "title": "Install Doc42", "category": "Spec42" },
       { "command": "spec42.doc42.installationGuide", "title": "Open Doc42 Installation Guide", "category": "Spec42" },
       { "command": "spec42.elan8Tools.enterApiToken", "title": "Enter Elan8 API Token", "category": "Spec42" },
@@ -426,6 +427,11 @@
           "group": "navigation"
         },
         {
+          "command": "spec42.forkView.openInEditor",
+          "when": "view == spec42ForkView",
+          "group": "navigation@0"
+        },
+        {
           "command": "spec42.diagram.addViewToModel",
           "when": "view == spec42DiagramView && spec42.diagram.canAddView",
           "group": "navigation@0"
@@ -647,9 +653,16 @@
       "sysmlInspectorContainer": [
         {
           "type": "webview",
-          "id": "spec42DiagramView",
+          "id": "spec42ForkView",
           "name": "Views",
           "contextualTitle": "Spec42 Views"
+        },
+        {
+          "type": "webview",
+          "id": "spec42DiagramView",
+          "name": "Views (upstream Spec42)",
+          "contextualTitle": "Upstream Spec42 Views",
+          "when": "config.spec42.views.showOriginal"
         },
         {
           "type": "webview",
@@ -807,6 +820,18 @@
           "type": "boolean",
           "default": false,
           "description": "⚠️ Development only, significant performance impact. Include configured library paths (spec42.libraryPaths, spec42.kparLibraryPaths) in the background workspace-wide diagnostics sweep that runs on a debounce after every edit, instead of only the currently open file. Every edit anywhere then revalidates the entire library corpus, which can be much slower on large libraries. Enable this only while actively developing or debugging a library through a local override; leave disabled otherwise."
+        },
+        "spec42.views.theme": {
+          "type": "string",
+          "enum": ["auto", "light", "dark"],
+          "enumDescriptions": ["Follow the editor's color theme.", "Always draw views in the light theme.", "Always draw views in the dark theme."],
+          "default": "auto",
+          "description": "Theme of the views drawn by the fork's renderer. The theme button in the Views toolbar switches between light and dark."
+        },
+        "spec42.views.showOriginal": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also show upstream Spec42's Views in the side bar and open them from Open Views and Show View. Off: the fork's Views are used."
         },
         "spec42.statusBar.enabled": {
           "type": "boolean",

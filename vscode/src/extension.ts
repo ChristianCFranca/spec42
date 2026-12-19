@@ -121,8 +121,7 @@ export function activate(context: vscode.ExtensionContext): void {
     examplesViewProvider,
   );
   registerLibraryCommands(context, libraryWebviewProvider, handles);
-  registerDiagramViewer(context, handles);
-  registerForkView(context, handles);
+  registerDiagramViewer(context, handles, registerForkView(context, handles));
   registerElan8Tools(context);
 
   registerRestartServerCommand(context, handles, {
