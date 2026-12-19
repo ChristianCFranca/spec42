@@ -13,7 +13,7 @@ function ready(name = "first", version = "1"): DiagramPresentationResult {
   return {
     state: "ready", semanticStateVersion: version, modelDigest: "model", selectedHandle: name,
     selection: { kind: "general-view", reference: reference(name) }, durationUs: 10, expanded: [], nonstandardViews: [],
-    views: ["first", "second"].map((name) => ({ handle: name, kind: "general-view", reference: reference(name), name, namespace: "P", source: { uri, range: { startLine: 0, startCharacter: 0, endLine: 0, endCharacter: 10 } } })),
+    views: ["first", "second"].map((name) => ({ handle: name, kind: "general-view", reference: reference(name), name, namespace: "P", namespaces: [{ name: "P", qualifiedName: "P" }], source: { uri, range: { startLine: 0, startCharacter: 0, endLine: 0, endCharacter: 10 } } })),
     productJson: JSON.stringify({
       schemaVersion: DIAGRAM_PRODUCT_SCHEMA_VERSION, modelDigest: "model",
       documents: [{ uri, sourceDomain: "workspace" }], sources: [{ document: 0, range: [0, 0, 0, 10] }],
@@ -58,7 +58,13 @@ class Harness {
         return this.handler(params);
       },
     };
-    this.provider = new DiagramViewProvider({} as vscode.ExtensionContext, { client: this.client } as unknown as LspClientHandles);
+    this.provider = new DiagramViewProvider({} as vscode.ExtensionContext, {
+      client: this.client,
+      onAnalysisStatusChanged: (listener: () => void) => {
+        this.notifications.set(ANALYSIS_STATUS_CHANGED_METHOD, listener);
+        return { dispose: () => undefined };
+      },
+    } as unknown as LspClientHandles);
     this.host = this.provider as unknown as {
       view: vscode.WebviewView; webviewReady: boolean;
       resolveAnchorUri(): Promise<string>; requestRefresh(): void; onWebviewMessage(message: unknown): void;
@@ -217,7 +223,7 @@ describe("diagram view title actions", () => {
       return {
         ...result, selectedHandle: "default",
         selection: { kind: "general-view", reference },
-        views: [...result.views, { handle: "default", kind: "general-view", reference, name: "General View", namespace: null, source: result.views[0].source }],
+        views: [...result.views, { handle: "default", kind: "general-view", reference, name: "General View", namespace: null, namespaces: [], source: result.views[0].source }],
         productJson: JSON.stringify(product),
       };
     };

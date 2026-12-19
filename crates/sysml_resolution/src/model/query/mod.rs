@@ -27,6 +27,7 @@ use crate::connection_query::ConnectorKind;
 use crate::connection_query::PublishedConnectionGraph;
 use crate::connection_query::PublishedConnector;
 use crate::connection_query::PublishedConnectorEnd;
+use crate::connection_query::PublishedFlow;
 use crate::diagnose::valid_identifier;
 use crate::index::bindings as binding;
 use crate::index::documents::leaf_ranges_containing;
@@ -5900,6 +5901,55 @@ impl<D> SemanticModel<D> {
     /// root-scoped: every connector, each with the same resolved ends `connection_graph` reports.
     pub(crate) fn all_connectors(&self) -> Box<[PublishedConnector]> {
         self.projected_connectors(|_| true)
+    }
+
+    /// Every workspace flow (`flow a to b`, `succession flow a to b`) with its source and target
+    /// ends, canonically ordered. A flow is a connector, but not one of the `connect` /
+    /// `interface` connectors [`Self::all_connectors`] reports; a view that draws connectors
+    /// between exposed elements reads both lists.
+    pub(crate) fn all_flows(&self) -> Box<[PublishedFlow]> {
+        let mut flows = self
+            .storage
+            .declarations
+            .iter()
+            .enumerate()
+            .filter(|(_, declaration)| {
+                matches!(
+                    declaration.kind,
+                    DeclarationKind::Flow | DeclarationKind::SuccessionFlow
+                )
+            })
+            .filter_map(|(index, declaration)| {
+                let id = DeclarationId::from_index(index).ok()?;
+                if self.storage.document(declaration.document)?.role != SourceRole::Workspace {
+                    return None;
+                }
+                let end = |wanted: ReferenceKind| {
+                    self.outgoing_reference_ids(id)
+                        .iter()
+                        .copied()
+                        .find(|reference_id| {
+                            self.storage
+                                .references
+                                .get(reference_id.index())
+                                .is_some_and(|reference| reference.kind == wanted)
+                        })
+                        .map(|reference_id| self.connector_endpoint(reference_id))
+                };
+                Some(PublishedFlow {
+                    identity: self.symbol_id(id)?,
+                    source: end(ReferenceKind::FlowSource)?,
+                    target: end(ReferenceKind::FlowTarget)?,
+                    location: self.source_location(id)?,
+                })
+            })
+            .collect::<Vec<_>>();
+        flows.sort_by(|left, right| {
+            self.document_order(left.location.document, right.location.document)
+                .then_with(|| left.location.range.cmp(&right.location.range))
+                .then_with(|| left.identity.cmp(&right.identity))
+        });
+        flows.into_boxed_slice()
     }
 
     /// Projects every connector declaration that `keep` admits, in canonical order.

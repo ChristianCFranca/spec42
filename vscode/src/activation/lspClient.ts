@@ -56,6 +56,10 @@ export type LspClientHandles = {
   missingLibraryPaths: string[];
   workspaceRoot: string;
   readSysandStatus: () => Promise<SysandStatusViewModel>;
+  /** The server's analysis status changed: a wake to read current state. Subscribe here, not
+   * with `client.onNotification`, which keeps one handler per method, so a second registration
+   * would silently replace (and its disposal remove) every other surface's. */
+  onAnalysisStatusChanged: vscode.Event<void>;
 };
 
 let client: LanguageClient | undefined;
@@ -467,8 +471,13 @@ export function startLanguageClient(
     })
   );
 
+  const analysisStatusChanged = new vscode.EventEmitter<void>();
   context.subscriptions.push(
-    client.onNotification(ANALYSIS_STATUS_CHANGED_METHOD, () => updateStatusBar(context)),
+    analysisStatusChanged,
+    client.onNotification(ANALYSIS_STATUS_CHANGED_METHOD, () => {
+      updateStatusBar(context);
+      analysisStatusChanged.fire();
+    }),
     client.onNotification("spec42/publicationChanged", () => updateStatusBar(context))
   );
   const clientReadyPromise = client.start().then(() => {
@@ -509,6 +518,7 @@ export function startLanguageClient(
     missingLibraryPaths,
     workspaceRoot,
     readSysandStatus,
+    onAnalysisStatusChanged: analysisStatusChanged.event,
   };
 }
 

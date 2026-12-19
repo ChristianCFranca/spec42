@@ -1537,42 +1537,68 @@ impl PublishedResolution {
                 .keys()
                 .map(|occurrence| occurrence.semantic_path.as_ref())
                 .collect::<Vec<_>>();
-            let incident = self
-                .model
-                .all_connectors()
+            let shows_end = |endpoint: &ConnectorEndpoint| match endpoint {
+                ConnectorEndpoint::Feature(RelationshipTarget::Resolved(target)) => {
+                    represented_paths
+                        .iter()
+                        .any(|path| path.last() == Some(target))
+                }
+                ConnectorEndpoint::FeatureChain { path, .. } => {
+                    let resolved = path
+                        .iter()
+                        .map(|segment| match segment {
+                            RelationshipTarget::Resolved(id) => Some(*id),
+                            _ => None,
+                        })
+                        .collect::<Option<Vec<_>>>();
+                    resolved.is_some_and(|resolved| {
+                        represented_paths.iter().any(|shown| {
+                            shown.len() >= 2
+                                && (shown.ends_with(&resolved) || resolved.ends_with(shown))
+                        })
+                    })
+                }
+                _ => false,
+            };
+            // SysML 8.2.3.13: a flow between features of two ports is drawn on the line
+            // between those ports, so a flow end is shown when the port on its path is: the
+            // longest leading part of the chain (`a.p` of `a.p.x`) that is drawn.
+            let shows_flow_end = |endpoint: &ConnectorEndpoint| {
+                shows_end(endpoint)
+                    || matches!(endpoint, ConnectorEndpoint::FeatureChain { path, .. }
+                    if (2..path.len()).rev().any(|length| {
+                        shows_end(&ConnectorEndpoint::FeatureChain {
+                            root: path[0].clone(),
+                            terminal: path[length - 1].clone(),
+                            authored: "".into(),
+                            path: path[..length].into(),
+                        })
+                    }))
+            };
+            let not_drawn = |identity: SymbolId| {
+                workspace.contains(&identity)
+                    && !occurrences.values().any(|(id, _)| *id == identity)
+            };
+            let connectors = self.model.all_connectors();
+            let flows = self.model.all_flows();
+            let incident = connectors
                 .iter()
                 .filter(|connector| {
-                    workspace.contains(&connector.identity)
-                        && !occurrences
-                            .values()
-                            .any(|(id, _)| *id == connector.identity)
+                    not_drawn(connector.identity)
                         && connector.ends.len() >= 2
-                        && connector.ends.iter().all(|end| match &end.endpoint {
-                            ConnectorEndpoint::Feature(RelationshipTarget::Resolved(target)) => {
-                                represented_paths
-                                    .iter()
-                                    .any(|path| path.last() == Some(target))
-                            }
-                            ConnectorEndpoint::FeatureChain { path, .. } => {
-                                let resolved = path
-                                    .iter()
-                                    .map(|segment| match segment {
-                                        RelationshipTarget::Resolved(id) => Some(*id),
-                                        _ => None,
-                                    })
-                                    .collect::<Option<Vec<_>>>();
-                                resolved.is_some_and(|resolved| {
-                                    represented_paths.iter().any(|shown| {
-                                        shown.len() >= 2
-                                            && (shown.ends_with(&resolved)
-                                                || resolved.ends_with(shown))
-                                    })
-                                })
-                            }
-                            _ => false,
-                        })
+                        && connector.ends.iter().all(|end| shows_end(&end.endpoint))
                 })
                 .map(|connector| connector.identity)
+                .chain(
+                    flows
+                        .iter()
+                        .filter(|flow| {
+                            not_drawn(flow.identity)
+                                && shows_flow_end(&flow.source)
+                                && shows_flow_end(&flow.target)
+                        })
+                        .map(|flow| flow.identity),
+                )
                 .collect::<Vec<_>>();
             for identity in incident {
                 if !self.diagram_view_selects(&view_entry, identity, &mut reasons) {

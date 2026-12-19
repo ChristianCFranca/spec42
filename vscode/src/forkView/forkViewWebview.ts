@@ -22,16 +22,20 @@ import {
   type ThemeName,
 } from "../../view-renderer/src/index.ts";
 import { GridTable } from "./gridTable.ts";
-import type { ForkViewHostMessage, ForkViewInput, ForkViewOption, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
+import type { ForkViewHostMessage, ForkViewInput, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
+import { createViewPicker, type PickerState } from "./viewPickerUi";
 
-declare function acquireVsCodeApi(): { postMessage(message: ForkViewWebviewMessage): void };
+declare function acquireVsCodeApi(): {
+  postMessage(message: ForkViewWebviewMessage): void;
+  getState(): unknown;
+  setState(state: unknown): void;
+};
 
 const vscode = acquireVsCodeApi();
 const registry = createDefaultRegistry();
 const fontBase = document.body.dataset.fonts ?? "";
 const fontUrl = (key: FontKey, extension: "woff" | "woff2") => `${fontBase}/${FONT_FILES[key][1]}.${extension}`;
 
-const select = document.getElementById("fv-views") as HTMLSelectElement;
 const status = document.getElementById("fv-status") as HTMLDivElement;
 const canvas = document.getElementById("fv-canvas") as HTMLElement;
 const stage = document.getElementById("fv-stage") as HTMLDivElement;
@@ -146,22 +150,6 @@ function showStatus(text: string, busy: boolean): void {
   status.classList.toggle("fv-busy", busy);
 }
 
-function fillViews(views: ForkViewOption[], selected: string): void {
-  select.replaceChildren();
-  const groups = new Map<string, HTMLOptGroupElement>();
-  for (const option of views) {
-    let group = groups.get(option.group);
-    if (!group) {
-      group = document.createElement("optgroup");
-      group.label = option.group;
-      groups.set(option.group, group);
-      select.appendChild(group);
-    }
-    const element = new Option(option.label, option.handle, false, option.handle === selected);
-    group.appendChild(element);
-  }
-}
-
 /** Keeps part of the drawing on screen: it cannot be dragged or zoomed out of reach. */
 function clampView(): void {
   if (!rendered) return;
@@ -226,8 +214,8 @@ function paint(): void {
 }
 
 async function render(message: Extract<ForkViewHostMessage, { type: "render" }>): Promise<void> {
-  fillViews(message.views, message.selectedHandle);
-  viewName = message.views.find((option) => option.handle === message.selectedHandle)?.label ?? "view";
+  picker.setCatalog(message.catalog, message.selectedHandle);
+  viewName = message.catalog.views.find((option) => option.handle === message.selectedHandle)?.name ?? "view";
   await draw({ handle: message.selectedHandle, input: message.input, orientation: message.orientation ?? undefined });
 }
 
@@ -420,7 +408,13 @@ canvas.addEventListener("keydown", (event) => {
 // The canvas fills the panel; a resize fits again while the reader has not moved the view.
 new ResizeObserver(() => (fitted ? fit() : applyTransform())).observe(canvas);
 
-select.addEventListener("change", () => vscode.postMessage({ type: "select", handle: select.value }));
+const picker = createViewPicker({
+  select: (handle) => vscode.postMessage({ type: "select", handle }),
+  pin: (key, pinned) => vscode.postMessage({ type: "pin", key, pinned }),
+  setFollow: (enabled) => vscode.postMessage({ type: "setFollow", enabled }),
+  loadState: () => (vscode.getState() as { picker?: PickerState } | undefined)?.picker,
+  saveState: (state) => vscode.setState({ ...(vscode.getState() as object | undefined), picker: state }),
+});
 document.getElementById("fv-fit")?.addEventListener("click", fit);
 document.getElementById("fv-actual")?.addEventListener("click", () => {
   const bounds = canvas.getBoundingClientRect();
@@ -451,6 +445,8 @@ new MutationObserver(() => {
 window.addEventListener("message", (event: MessageEvent<ForkViewHostMessage>) => {
   const message = event.data;
   if (message.type === "render") void render(message);
+  else if (message.type === "catalog") picker.setCatalog(message.catalog);
+  else if (message.type === "follow") picker.setFollow(message.follow);
   else if (message.type === "theme") {
     if (message.theme === themePreference) return;
     themePreference = message.theme;
