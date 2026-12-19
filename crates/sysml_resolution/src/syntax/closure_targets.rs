@@ -90,6 +90,57 @@ pub(crate) fn collect_type_reference_targets_from_root(document: &ParsedRoot, ou
             _ => {}
         }
     }
+    push_qualified_references(document, out, |visitor| {
+        for element in &document.elements {
+            sysml_v2_parser::ast::visit::Visitor::visit_root_element(visitor, element);
+        }
+    });
+}
+
+/// Appends every qualified name the walked subtree authors (`A::B`, `$::A::B`) that the
+/// declaration walk above did not already report, in traversal order.
+///
+/// The declaration walk only descends where a declaration names a type or a value; a qualified
+/// name in any other position -- an action body's `accept at new Time::Iso8601DateTime(...)`, a
+/// constructor, an index or a collection-operator body -- names its package just the same, and a
+/// root namespace may name any top-level element of another root namespace (SysML 7.5.1, the
+/// global namespace). The parser's structural visitor owns the inventory of reference positions,
+/// so no shape is left out. Unqualified names are not added: they reach a library package's
+/// members only through an import, which already seeds the closure.
+fn push_qualified_references(
+    document: &ParsedRoot,
+    out: &mut RefSink,
+    walk: impl FnOnce(&mut QualifiedReferences<'_>),
+) {
+    let mut visitor = QualifiedReferences {
+        document,
+        seen: out.targets.iter().cloned().collect(),
+        found: Vec::new(),
+    };
+    walk(&mut visitor);
+    for target in visitor.found {
+        push_type_reference(&target, out);
+    }
+}
+
+struct QualifiedReferences<'a> {
+    document: &'a ParsedRoot,
+    seen: HashSet<String>,
+    found: Vec<String>,
+}
+
+impl sysml_v2_parser::ast::visit::Visitor for QualifiedReferences<'_> {
+    fn visit_qualified_reference(&mut self, reference: &sysml_v2_parser::QualifiedReferenceId) {
+        let Some(view) = self.document.qualified_reference(*reference) else {
+            return;
+        };
+        // `$::A::B` names the same root-namespace member `A::B` does.
+        let text = view.authored_text().trim();
+        let text = text.strip_prefix("$::").unwrap_or(text);
+        if text.contains("::") && self.seen.insert(text.to_string()) {
+            self.found.push(text.to_string());
+        }
+    }
 }
 
 pub(crate) fn collect_type_reference_targets_from_package_body(
@@ -787,6 +838,9 @@ pub(super) fn closure_facts(document: &ParsedRoot) -> super::SyntaxClosureFacts 
             body,
             &mut package_type_references,
         );
+        push_qualified_references(document, &mut package_type_references, |visitor| {
+            sysml_v2_parser::ast::visit::Visitor::visit_package_body(visitor, body);
+        });
         packages.push(PackageTargets {
             qualified_name,
             import_targets: collect_import_targets_from_package_body(document, body),

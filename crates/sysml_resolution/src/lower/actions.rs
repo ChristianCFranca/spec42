@@ -419,6 +419,7 @@ impl SemanticModelBuilder {
         // (which the grammar admits only after `send`) is what states the node kind.
         let is_send_action = node.value.keyword == ActionUsageKeyword::Send
             || node.value.send.is_some()
+            || node.value.send_keyword
             || (node.value.accept.is_none()
                 && (node.value.via.is_some() || node.value.to.is_some()));
         let (accept_has_payload_argument, accept_has_receiver_argument) = node
