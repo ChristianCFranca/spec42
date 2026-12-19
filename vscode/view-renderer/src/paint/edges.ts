@@ -60,7 +60,9 @@ export function paintLabels(labels: readonly PlacedLabel[], context: PaintContex
 }
 
 export function edgeGroup(placed: PlacedEdge, body: string): string {
-  return `<g ${attrs({ class: `vr-edge vr-edge-${placed.edge.style}`, "data-id": placed.edge.id, "data-node": placed.edge.ref?.node })}>${body}</g>`;
+  // The ends' scene ids let a viewer light the ports or boxes an edge joins together with it.
+  const { id, source, target, style, ref } = placed.edge;
+  return `<g ${attrs({ class: `vr-edge vr-edge-${style}`, "data-id": id, "data-node": ref?.node, "data-source": source, "data-target": target })}>${body}</g>`;
 }
 
 interface LineStyle {

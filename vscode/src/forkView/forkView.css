@@ -88,3 +88,4 @@ body { position: relative; }
   stroke: var(--fv-highlight); stroke-width: 2.25px;
 }
 .fv-stage .vr-edge.fv-hot text { font-weight: 600; }
+.fv-stage .vr-edge.fv-hot rect { stroke: var(--fv-highlight); stroke-width: 1.5px; }
