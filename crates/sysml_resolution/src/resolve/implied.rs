@@ -899,7 +899,7 @@ pub(crate) fn synthesize_implied_redefinitions<R: ResolutionReferenceFact>(
     };
 
     let mut explicitly_redefines: std::collections::BTreeSet<DeclarationId> = Default::default();
-    // The first `References` edge of a perform usage, matching `derive_effective_names`. A later
+    // The first performed-action edge of a perform usage, matching `derive_effective_names`. A later
     // edge is not the name, including when the first edge did not resolve.
     let mut saw_performed_action = vec![false; declarations.len()];
     let mut performed_action_of: Vec<Option<DeclarationId>> = vec![None; declarations.len()];
@@ -907,7 +907,7 @@ pub(crate) fn synthesize_implied_redefinitions<R: ResolutionReferenceFact>(
         if reference.kind() == ReferenceKind::Redefinition {
             explicitly_redefines.insert(reference.source());
         }
-        if reference.kind() != ReferenceKind::References {
+        if !reference.kind().names_performed_action() {
             continue;
         }
         let source_index = reference.source().index();
