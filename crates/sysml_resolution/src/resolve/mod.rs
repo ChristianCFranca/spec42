@@ -2799,6 +2799,15 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
             // `things::that` on the usage itself. Starting at the owning Type would skip that
             // Feature-only membership.
             Some(reference.source())
+        } else if matches!(
+            source.kind,
+            DeclarationKind::Package | DeclarationKind::LibraryPackage
+        ) {
+            // Only an expression the package owns is sourced at the package itself: the
+            // condition of a package-level `filter` (KerML 8.3.4.13 ElementFilterMembership).
+            // Its names resolve in the package, so `filter @A;` and `filter (as A).z;` see a
+            // metadata def `A` declared beside them.
+            Some(reference.source())
         } else if (reference.kind() == ReferenceKind::ConnectorEnd
             || reference.kind() == ReferenceKind::References)
             && source.owner.is_some_and(|owner| {

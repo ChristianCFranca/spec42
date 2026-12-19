@@ -269,6 +269,9 @@ pub(crate) struct SettledFilter {
     /// What the condition's model-level evaluability depends on; decided by
     /// [`model_level_evaluability`].
     pub(crate) evaluability: EvaluabilityInputs,
+    /// The settled type a constructor condition (`filter new A(...);`) instantiates, which types
+    /// its result.
+    pub(crate) constructed_type: Option<DeclarationId>,
 }
 
 /// The inputs KerML model-level evaluability (8.3.4.8, `Expression::modelLevelEvaluable`) of one
@@ -286,6 +289,10 @@ pub(crate) enum EvaluabilityInputs {
     /// function's `isModelLevelEvaluable` is not published), or a shape outside the classified
     /// slice.
     Undecided,
+    /// The tree has a node whose function is not a model-level evaluable Kernel Function Library
+    /// function: the `~` operator, or an invocation of a function declared outside the standard
+    /// library.
+    NotEvaluable,
 }
 
 /// Whether an expression is model-level evaluable.
@@ -305,8 +312,10 @@ pub(crate) fn model_level_evaluability(
     anchors: &LibraryAnchors,
     inputs: &EvaluabilityInputs,
 ) -> ModelLevelEvaluability {
-    let EvaluabilityInputs::Composed { referents } = inputs else {
-        return ModelLevelEvaluability::Undecided;
+    let referents = match inputs {
+        EvaluabilityInputs::Composed { referents } => referents,
+        EvaluabilityInputs::NotEvaluable => return ModelLevelEvaluability::NotEvaluable,
+        EvaluabilityInputs::Undecided => return ModelLevelEvaluability::Undecided,
     };
     let mut result = ModelLevelEvaluability::Evaluable;
     for referent in referents.iter() {

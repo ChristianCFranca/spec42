@@ -499,7 +499,9 @@ impl SemanticModelBuilder {
             Expression::LiteralInteger(_)
             | Expression::LiteralReal(_)
             | Expression::LiteralBoolean(_)
-            | Expression::LiteralString(_) => self
+            | Expression::LiteralString(_)
+            | Expression::LiteralInfinity
+            | Expression::Null => self
                 .lower_leaf_expression(document, declaration, node)
                 .map(drop),
             Expression::Bracket { base, operands, .. } => {
@@ -628,7 +630,9 @@ impl SemanticModelBuilder {
                 }
                 self.push_meta_cast_target_reference(document, declaration, *metaclass)
             }
-            Expression::UnaryOp { op, operand } if is_unary_operator(op) => {
+            // `~x` and `+x` name their operand like `not x` does. The evaluator does not fold
+            // them, so the condition stays unevaluated, but its names still resolve.
+            Expression::UnaryOp { operand, .. } => {
                 self.lower_filter_expression(document, declaration, operand)
             }
             _ => {

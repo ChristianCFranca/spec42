@@ -864,7 +864,8 @@ impl<D> SemanticModel<D> {
                     payload: None,
                     message: code.describe().into(),
                     code,
-                    severity: DiagnosticSeverity::Warning,
+                    // The Pilot's validateElementFilterMembershipIsModelLevelEvaluable is an error.
+                    severity: DiagnosticSeverity::Error,
                     origin: DiagnosticOrigin::Semantic,
                     subject: self.symbol_id(filter.owner),
                     location: DiagnosticLocation {
@@ -881,17 +882,30 @@ impl<D> SemanticModel<D> {
                 FilterForm::PackageImport => DiagnosticCode::InvalidImportFilter,
                 FilterForm::Rendering | FilterForm::Expose => continue,
             };
-            let Some(value) = filter.state.value() else {
-                continue;
+            // validateElementFilterMembershipIsBoolean (KerML 8.3.4.13.2): a condition that folds
+            // to a non-Boolean value, or a constructor whose type is not Boolean (its result is
+            // typed by that type), cannot have a Boolean result.
+            let non_boolean = match filter.state.value() {
+                Some(value) => !matches!(value, EvaluatedScalar::Boolean(_)),
+                None => filter.constructed_type.is_some_and(|constructed| {
+                    self.expressions.anchors.boolean.is_some_and(|boolean| {
+                        !self.types.specialization().reaches(
+                            constructed,
+                            boolean,
+                            crate::index::types::ScopeBits::AnySpecialization,
+                        )
+                    })
+                }),
             };
-            if matches!(value, EvaluatedScalar::Boolean(_)) {
+            if !non_boolean {
                 continue;
             }
             diagnostics.push(Diagnostic {
                 payload: None,
                 message: code.describe().into(),
                 code,
-                severity: DiagnosticSeverity::Warning,
+                // The Pilot's validateElementFilterMembershipIsBoolean is an error.
+                severity: DiagnosticSeverity::Error,
                 origin: DiagnosticOrigin::Semantic,
                 subject: self.symbol_id(filter.owner),
                 location: DiagnosticLocation {

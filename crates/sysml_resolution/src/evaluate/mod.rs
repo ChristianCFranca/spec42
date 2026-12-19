@@ -245,7 +245,7 @@ pub(crate) fn compute_evaluation(
                 .collect(),
             filters: {
                 let operand_targets = operand_targets(storage, resolution);
-                settled_filters(storage, |condition| {
+                settled_filters(storage, resolution, |condition| {
                     let shape = classify_authored(sources, &condition.expression, units);
                     (
                         skipped(&shape),
@@ -383,7 +383,7 @@ pub(crate) fn compute_evaluation(
     // Filter conditions settle after the declaration fixed point, against its result. They are
     // read-only consumers of it: a condition defines no declaration's value, so nothing can depend
     // on one, and folding them here cannot change what any declaration evaluated to.
-    let filters = settled_filters(storage, |condition| {
+    let filters = settled_filters(storage, resolution, |condition| {
         let mut shape = classify_authored(sources, &condition.expression, units);
         bind_callees(&mut shape, condition.expression.document, &callees);
         (
@@ -412,15 +412,18 @@ pub(crate) fn compute_evaluation(
 /// that could not produce a state for every condition broke it by publishing none.
 pub(crate) fn settled_filters(
     storage: &SemanticModelStorage,
+    resolution: &ResolutionResults,
     mut settle: impl FnMut(
         &AuthoredFilterCondition,
     ) -> (EvaluationState, expression::EvaluabilityInputs),
 ) -> Box<[expression::SettledFilter]> {
+    let instantiated = instantiated_types(storage, resolution);
     storage
         .filter_conditions
         .iter()
         .map(|condition| {
             let (state, evaluability) = settle(condition);
+            let structure = FilterStructure::of(storage, &instantiated, condition);
             expression::SettledFilter {
                 owner: condition.owner,
                 document: condition.document,
@@ -428,10 +431,151 @@ pub(crate) fn settled_filters(
                 span: condition.span,
                 state,
                 predicate: condition.predicate.clone(),
-                evaluability,
+                evaluability: if structure.outside_model_level_library {
+                    expression::EvaluabilityInputs::NotEvaluable
+                } else {
+                    evaluability
+                },
+                constructed_type: structure.constructed_type,
             }
         })
         .collect()
+}
+
+/// The settled type each authored invocation or constructor instantiates, keyed by the end of its
+/// callee spelling in its document (the same key the numerical intrinsics bind by).
+type InstantiatedTypes = std::collections::BTreeMap<(DocumentIdx, usize), DeclarationId>;
+
+fn instantiated_types(
+    storage: &SemanticModelStorage,
+    resolution: &ResolutionResults,
+) -> InstantiatedTypes {
+    let mut types = InstantiatedTypes::new();
+    for (index, reference) in storage.references.iter().enumerate() {
+        if reference.kind != ReferenceKind::InvocationCallee {
+            continue;
+        }
+        let (Some(end), Ok(id)) = (
+            reference.span.offset.checked_add(reference.span.len),
+            AuthoredReferenceId::from_index(index),
+        ) else {
+            continue;
+        };
+        let (Some(ResolutionStatus::Resolved(target)), Some(source)) = (
+            resolution.outcome(id),
+            storage.declaration(reference.source),
+        ) else {
+            continue;
+        };
+        types.insert((source.document, end), target);
+    }
+    types
+}
+
+/// What a filter condition's tree says about its ElementFilterMembership rules before any value
+/// is folded.
+#[derive(Default)]
+struct FilterStructure {
+    /// KerML 8.3.4.8 `Expression::modelLevelEvaluable` requires every node's function to be a
+    /// model-level evaluable Kernel Function Library function (the Pilot's
+    /// `ModelLevelLibraryFunctionFactory`). `~` (`DataFunctions::'~'`) is not one, and a function
+    /// declared outside the standard library cannot be one, so either makes the whole condition
+    /// not model-level evaluable.
+    outside_model_level_library: bool,
+    /// The settled type of a condition that is a constructor expression, whose result that type
+    /// types (KerML 8.3.4.8.2 `ConstructorExpression`).
+    constructed_type: Option<DeclarationId>,
+}
+
+impl FilterStructure {
+    fn of(
+        storage: &SemanticModelStorage,
+        instantiated: &InstantiatedTypes,
+        condition: &AuthoredFilterCondition,
+    ) -> Self {
+        use sysml_v2_parser::ast::visit::{self, Visitor};
+        use sysml_v2_parser::ast::{Expression, Node, UnaryOperator};
+        struct Walk<'a> {
+            storage: &'a SemanticModelStorage,
+            instantiated: &'a InstantiatedTypes,
+            document: DocumentIdx,
+            outside: bool,
+        }
+        impl Visitor for Walk<'_> {
+            fn visit_expression(&mut self, node: &Node<Expression>) {
+                match &node.value {
+                    Expression::UnaryOp {
+                        op: UnaryOperator::BitNot,
+                        ..
+                    } => self.outside = true,
+                    Expression::Invocation { callee, .. } => {
+                        let function = callee
+                            .span
+                            .offset
+                            .checked_add(callee.span.len)
+                            .and_then(|end| self.instantiated.get(&(self.document, end)))
+                            .and_then(|target| self.storage.declaration(*target));
+                        if function.is_some_and(|function| {
+                            let kind = crate::model::element_kind::element_kind(function.kind);
+                            (kind.conforms_to(sysml_contract::ElementKind::Function)
+                                || kind.conforms_to(sysml_contract::ElementKind::Expression))
+                                && self
+                                    .storage
+                                    .documents
+                                    .get(function.document.index())
+                                    .is_some_and(|document| {
+                                        document.role
+                                            != source_identity::SourceRole::StandardLibrary
+                                    })
+                        }) {
+                            self.outside = true;
+                        }
+                    }
+                    _ => {}
+                }
+                visit::walk_expression(self, node);
+            }
+        }
+        let root = Node::new(condition.span, condition.expression.node.clone());
+        let mut walk = Walk {
+            storage,
+            instantiated,
+            document: condition.expression.document,
+            outside: false,
+        };
+        walk.visit_expression(&root);
+        let mut top = &root;
+        while let Expression::Sequence { operands, .. } = &top.value {
+            match operands.value.elements.as_slice() {
+                [only] => top = &only.expression,
+                _ => break,
+            }
+        }
+        // A constructor is minted as its own element spanning the expression, and its type is
+        // that element's `InvocationCallee` reference.
+        let constructed_type = match &top.value {
+            Expression::Constructor { .. } => storage
+                .references
+                .iter()
+                .filter(|reference| reference.kind == ReferenceKind::InvocationCallee)
+                .find(|reference| {
+                    storage.declaration(reference.source).is_some_and(|source| {
+                        source.document == condition.expression.document && source.span == top.span
+                    })
+                })
+                .and_then(|reference| {
+                    let end = reference.span.offset.checked_add(reference.span.len)?;
+                    instantiated
+                        .get(&(condition.expression.document, end))
+                        .copied()
+                }),
+            _ => None,
+        };
+        Self {
+            outside_model_level_library: walk.outside,
+            constructed_type,
+        }
+    }
 }
 
 /// Each evaluation operand occurrence's canonical resolved target. Plain references use their
