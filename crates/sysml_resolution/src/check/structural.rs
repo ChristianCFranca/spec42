@@ -485,6 +485,8 @@ impl<D> SemanticModel<D> {
         facts: &DeclarationFacts,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
+        use crate::model::element_kind::element_kind;
+        use sysml_contract::ElementKind;
         if !matches!(
             kind,
             DeclarationKind::StateDefinition
@@ -494,11 +496,16 @@ impl<D> SemanticModel<D> {
         {
             return Ok(());
         }
+        // Every owned transition or succession gives an owned action an incoming or outgoing
+        // transition: an explicit `transition`/`succession`, a target transition written after a
+        // substate (`state a; then b;`) and the entry transition (`entry; then b;`), which the
+        // publication models as `SuccessionAsUsage`s.
         for member in self.child_declarations(id).iter().copied() {
-            if matches!(
-                self.kind_of(member),
-                Some(DeclarationKind::Transition | DeclarationKind::Succession)
-            ) {
+            if self.kind_of(member).is_some_and(|kind| {
+                let metaclass = element_kind(kind);
+                metaclass.conforms_to(ElementKind::TransitionUsage)
+                    || metaclass.conforms_to(ElementKind::SuccessionAsUsage)
+            }) {
                 diagnostics.push(self.declaration_diagnostic(
                     member,
                     DiagnosticCode::ParallelStateSubstateTransition,
