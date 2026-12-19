@@ -31,7 +31,7 @@ package Metadata {
   (document "memory://snapshot/kerml_metadata_feature_body.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "metadata_body_feature_invalid")
         (source "semantic")
         (range (start 9 8) (end 9 30))
@@ -46,7 +46,7 @@ package Metadata {
   (document "memory://snapshot/kerml_metadata_feature_body.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "metadata_body_feature_invalid")
         (source "semantic")
         (range (start 9 8) (end 9 30))

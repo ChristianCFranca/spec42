@@ -478,9 +478,11 @@ semantic_diagnostic_codes! {
     /// An end feature has an authored direction.
     EndFeatureHasDirection => "end_feature_has_direction",
         "An end feature must not have a direction.";
-    /// A feature owned by a metadata feature does not redefine a feature of the metaclass.
+    /// KerML 8.3.4.12.3 `validateMetadataFeatureBody`: a feature owned by a metadata feature
+    /// does not redefine a feature of the metaclass, or a feature nested in a body feature does
+    /// not redefine a feature of that body feature.
     MetadataBodyFeatureInvalid => "metadata_body_feature_invalid",
-        "A feature owned by a metadata feature must redefine a feature of its metaclass.";
+        "A feature in a metadata feature body must redefine a feature of its owning type.";
     /// KerML 8.3.4.12.3 `validateMetadataFeatureAnnotatedElement`.
     MetadataAnnotatedElementIncompatible => "metadata_annotated_element_incompatible",
         "The annotating metaclass does not admit an element of this metaclass.";

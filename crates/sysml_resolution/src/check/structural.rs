@@ -181,10 +181,11 @@ impl<D> SemanticModel<D> {
     }
 
     /// KerML 8.3.4.12.3 `validateMetadataFeatureBody`: every feature owned by a metadata feature
-    /// redefines a feature of the metaclass the metadata feature is typed by. As in the Pilot's
-    /// `checkMetadataBodyFeature`, a body member with no redefinition at all fails outright;
-    /// when the metadata feature's own typing is settled, a redefinition whose target's owner the
-    /// metaclass does not specialize fails too. The model-level-evaluability half of the clause
+    /// redefines a feature of the metaclass the metadata feature is typed by, and each of its own
+    /// owned features conforms to the same requirements, with that feature as the owning type.
+    /// As in the Pilot's `checkMetadataBodyFeature`, a body member with no redefinition at all
+    /// fails outright; when the owning type is settled, a redefinition whose target's owner the
+    /// owning type does not specialize fails too. The model-level-evaluability half of the clause
     /// is not decided here.
     fn collect_metadata_body_features(
         &self,
@@ -199,7 +200,20 @@ impl<D> SemanticModel<D> {
             .settled_targets(id, &[ReferenceKind::FeatureTyping])
             .first()
             .copied();
-        for member in self.child_declarations(id).iter().copied() {
+        self.collect_metadata_body_members(id, metaclass, diagnostics)
+    }
+
+    /// The body rule over the owned features of `owner`, a metadata feature or one of its body
+    /// features. `owning_type` is the type whose features they must redefine: the metaclass for
+    /// the metadata feature's own body (`None` when its typing did not settle), and the body
+    /// feature itself one level down, which specializes the feature it redefines.
+    fn collect_metadata_body_members(
+        &self,
+        owner: DeclarationId,
+        owning_type: Option<DeclarationId>,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        for member in self.child_declarations(owner).iter().copied() {
             let Some(member_kind) = self.kind_of(member) else {
                 continue;
             };
@@ -220,26 +234,28 @@ impl<D> SemanticModel<D> {
                 .is_empty();
             // An authored redefinition that did not settle is reported by resolution; deciding
             // the owner half over an unsettled target would report the same defect twice.
-            let redefines_metaclass_feature = has_redefinition
-                && match metaclass {
+            let redefines_owning_type_feature = has_redefinition
+                && match owning_type {
                     None => true,
-                    Some(metaclass) => {
+                    Some(owning_type) => {
                         redefined.is_empty()
                             || redefined.iter().any(|target| {
                                 self.storage
                                     .declaration(*target)
                                     .and_then(|target| target.owner)
-                                    .is_some_and(|owner| conforms(&self.types, metaclass, owner))
+                                    .is_some_and(|owner| conforms(&self.types, owning_type, owner))
                             })
                     }
                 };
-            if !redefines_metaclass_feature {
+            if !redefines_owning_type_feature {
                 diagnostics.push(self.declaration_diagnostic(
                     member,
                     DiagnosticCode::MetadataBodyFeatureInvalid,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
+                continue;
             }
+            self.collect_metadata_body_members(member, Some(member), diagnostics)?;
         }
         Ok(())
     }

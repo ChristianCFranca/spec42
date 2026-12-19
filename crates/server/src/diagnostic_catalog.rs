@@ -1073,8 +1073,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "metadata_body_feature_invalid",
-        severity: "warning",
-        meaning: "A feature declared in a metadata feature body does not redefine a feature of the annotating metaclass (KerML validateMetadataFeatureBody).",
+        severity: "error",
+        meaning: "A feature declared in a metadata feature body does not redefine a feature of the annotating metaclass, or a feature nested in such a body feature does not redefine a feature of the body feature it is nested in (KerML validateMetadataFeatureBody).",
         typical_fix: "Write the body member as a redefinition of a metaclass feature, e.g. `name = value;`.",
         editor_quick_fixes: None,
     },
