@@ -60,3 +60,12 @@ describe("user-defined keywords (8.2.3.6, 8.2.3.7)", () => {
     expect(text(pilot!.header[0])).toBe("«ref part»");
   });
 });
+
+describe("an exposed package in an interconnection view (8.2.3.5)", () => {
+  it("carries its name in the tab when its members are drawn inside it", () => {
+    const scene = buildScene(fixture("lighting-wiring"), registry);
+    const wiring = scene.nodes.find((node) => node.header.some((line) => text(line) === "Wiring"));
+    expect(wiring?.shape).toBe("package-with-name-in-tab");
+    expect(wiring?.header.map(text)).toEqual(["Wiring"]);
+  });
+});

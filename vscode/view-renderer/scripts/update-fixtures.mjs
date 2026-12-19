@@ -31,6 +31,7 @@ const FIXTURES = [
   ["lighting-airfield", "vscode/view-renderer/test/models/lighting", "Lighting::airfield"],
   ["lighting-take-picture", "vscode/view-renderer/test/models/lighting", "Lighting::takePicture"],
   ["lighting-structure", "vscode/view-renderer/test/models/lighting", "Lighting::structure"],
+  ["lighting-wiring", "vscode/view-renderer/test/models/lighting", "Lighting::wiring"],
   // Grid Views are tables, not drawings: their fixtures live apart from the drawn ones.
   ["grid/kettle-needs", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::needsToRequirements"],
   ["grid/kettle-design", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementsToDesign"],

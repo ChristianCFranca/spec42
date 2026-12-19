@@ -294,6 +294,11 @@ export function genericContent(context: BuildContext, options: GenericOptions): 
           .map((member) => memberLine(nodes[member], compartment.provenance === "inherited", prefixKeywords(projection, member))),
       }))
       .filter((compartment) => compartment.lines.length > 0);
+    // A package whose members are drawn inside it carries its name in the tab (8.2.3.5).
+    if (node.notationRole === "namespace" && draft.children.length > 0) {
+      draft.shape = "package-with-name-in-tab";
+      draft.header = [node.metaclass === "Package" ? [run(node.name ?? "", "name")] : [...draft.header[0], run(" ", "keyword"), ...draft.header[1]]];
+    }
     const decorated = decorate(draft, index);
     siblings.push(decorated, ...beside);
     return decorated;

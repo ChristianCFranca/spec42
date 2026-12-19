@@ -69,6 +69,13 @@ package Lighting {
         succession s1 first aim then fire;
     }
 
+    package Wiring {
+        part supply : PowerGrid;
+        part lamps : RunwayLights;
+        connect supply.powerOut to lamps.powerIn;
+    }
+
+    view wiring : StandardViewDefinitions::InterconnectionView { expose Wiring; }
     view airfield : StandardViewDefinitions::InterconnectionView { expose AirfieldLightingContext; }
     view takePicture : StandardViewDefinitions::ActionFlowView { expose TakePicture; }
     view structure : StandardViewDefinitions::GeneralView { expose LightingController; expose RunwayLights; expose AircraftRadio; }
