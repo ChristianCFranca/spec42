@@ -38,6 +38,18 @@ package Visibility {
   (document "memory://snapshot/recursive_import_inherited_visibility.md"
     (diagnostics
       (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 10 23) (end 10 30))
+        (related-information
+          (related
+            (uri "memory://snapshot/recursive_import_inherited_visibility.md")
+            (range (start 2 8) (end 2 26))
+          )
+        )
+      )
+      (diagnostic
         (severity warning)
         (code "unresolved_reference")
         (source "semantic")
@@ -48,6 +60,30 @@ package Visibility {
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 33) (end 12 40))
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 16 29) (end 16 35))
+        (related-information
+          (related
+            (uri "memory://snapshot/recursive_import_inherited_visibility.md")
+            (range (start 3 8) (end 3 33))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 17 38) (end 17 45))
+        (related-information
+          (related
+            (uri "memory://snapshot/recursive_import_inherited_visibility.md")
+            (range (start 4 8) (end 4 36))
+          )
+        )
       )
       (diagnostic
         (severity warning)
@@ -65,6 +101,18 @@ package Visibility {
   (document "memory://snapshot/recursive_import_inherited_visibility.md"
     (diagnostics
       (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 10 23) (end 10 30))
+        (related-information
+          (related
+            (uri "memory://snapshot/recursive_import_inherited_visibility.md")
+            (range (start 2 8) (end 2 26))
+          )
+        )
+      )
+      (diagnostic
         (severity warning)
         (code "unresolved_reference")
         (source "semantic")
@@ -75,6 +123,30 @@ package Visibility {
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 33) (end 12 40))
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 16 29) (end 16 35))
+        (related-information
+          (related
+            (uri "memory://snapshot/recursive_import_inherited_visibility.md")
+            (range (start 3 8) (end 3 33))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_reference_not_accessible")
+        (source "semantic")
+        (range (start 17 38) (end 17 45))
+        (related-information
+          (related
+            (uri "memory://snapshot/recursive_import_inherited_visibility.md")
+            (range (start 4 8) (end 4 36))
+          )
+        )
       )
       (diagnostic
         (severity warning)
