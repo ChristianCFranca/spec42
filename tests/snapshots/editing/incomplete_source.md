@@ -46,7 +46,7 @@ package C {
   (document "memory://snapshot/a.sysml"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 3 17) (end 3 21))
@@ -62,7 +62,7 @@ package C {
   (document "memory://snapshot/b.sysml"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 3 17) (end 3 21))
@@ -78,7 +78,7 @@ package C {
   (document "memory://snapshot/c.sysml"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 3 17) (end 3 21))

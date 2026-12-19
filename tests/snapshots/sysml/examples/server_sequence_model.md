@@ -60,13 +60,13 @@ package ServerSequenceModel {
         (range (start 1 16) (end 1 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 6 24) (end 6 30))
@@ -78,7 +78,7 @@ package ServerSequenceModel {
         (range (start 7 6) (end 7 26))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 11 21) (end 11 27))

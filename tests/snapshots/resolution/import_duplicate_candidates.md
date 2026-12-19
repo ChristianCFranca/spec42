@@ -24,13 +24,13 @@ probe model.sysml 3 18 imports=Mot fix-imports
   (document "memory://snapshot/model.sysml"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 3 18) (end 3 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 4 17) (end 4 22))

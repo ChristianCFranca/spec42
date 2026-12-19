@@ -44,7 +44,11 @@ spec42 explain-diagnostic --code unresolved_type_reference --path model
 
 Common next checks are to correct a type or package path, include the defining file in the workspace, or configure the library that owns an external type. The editor can also offer a relevant quick fix when one is available.
 
-Unresolved type references are warnings. The current workspace may be missing a defining file or library, and Spec42 can still analyse the parts of the model that resolve. Ambiguous references are errors because several candidates are visible and resolution cannot choose one. Reference messages include the target as written. Value type mismatch messages identify the receiving feature and include the value and expected types when available.
+A name that does not resolve is an error: `unresolved_type_reference`, `unresolved_import_target` and `unresolved_reference` identify no element, so the relationship they author cannot exist (KerML 8.2.3.5 name resolution; the OMG pilot reports these as errors too). Spec42 still analyses the parts of the model that resolve. If the cause is a missing defining file or library, add it to the workspace or configure the library rather than suppressing the error. Ambiguous references are errors because several candidates are visible and resolution cannot choose one. `unresolved_specializes_reference` and `view_expose_unresolved` remain warnings.
+
+One unresolved form stays a warning on purpose: `unresolved_member_of_untyped_feature`. It is reported when a feature chain such as `f.transformation` stops at a member of a feature that declares no type and is bound to a value (`attribute f = bolts#(i).frame;`). Such a feature takes its types only from the result of its value expression (KerML 8.3.3.3.4 `checkFeatureValuationSpecialization`), and Spec42 does not type every expression, so it cannot tell a missing member from an unknown type. Declare the feature's type to get a definite answer.
+
+A global qualification `$::A::b` starts in the global namespace, which holds every root namespace, the model libraries included (SysML 7.5.5). When a workspace package has the name of a library package (`package Parts`), both are global members: `$::Parts::b` resolves when exactly one of them has `b` and is an ambiguous reference when both do. The bare `$::Parts`, like the simple name `Parts`, names the workspace package. Reference messages include the target as written. Value type mismatch messages identify the receiving feature and include the value and expected types when available.
 
 ## Quantity diagnostics
 

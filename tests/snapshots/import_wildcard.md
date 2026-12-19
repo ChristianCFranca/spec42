@@ -19,7 +19,7 @@ private import ScalarValues::*;
         (range (start 0 15) (end 0 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 0 15) (end 0 30))

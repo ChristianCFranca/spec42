@@ -33,19 +33,19 @@ package 'State Exhibition Example' {
         (range (start 1 16) (end 1 39))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 39))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 3 16) (end 3 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 5 27) (end 5 44))

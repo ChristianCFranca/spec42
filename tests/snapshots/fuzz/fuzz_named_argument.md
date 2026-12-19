@@ -17,43 +17,43 @@ package P {
   (document "memory://snapshot/fuzz_named_argument.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 1 24) (end 1 25))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 2 20) (end 2 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 2 31) (end 2 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 22) (end 3 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 24) (end 3 25))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 28) (end 3 29))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 31) (end 3 32))

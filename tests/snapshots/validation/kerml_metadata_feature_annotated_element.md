@@ -34,7 +34,7 @@ package Metadata {
   (document "memory://snapshot/kerml_metadata_feature_annotated_element.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "metadata_annotated_element_incompatible")
         (source "semantic")
         (range (start 12 4) (end 12 54))
@@ -49,7 +49,7 @@ package Metadata {
   (document "memory://snapshot/kerml_metadata_feature_annotated_element.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "metadata_annotated_element_incompatible")
         (source "semantic")
         (range (start 12 4) (end 12 54))

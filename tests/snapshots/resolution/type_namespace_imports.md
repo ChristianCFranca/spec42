@@ -81,13 +81,13 @@ package Model {
         (range (start 7 22) (end 7 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 20 39) (end 20 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 21 38) (end 21 52))

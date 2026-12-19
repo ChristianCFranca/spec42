@@ -35,7 +35,7 @@ package Roles {
   (document "memory://snapshot/sysml_case_usage_only_one_objective.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_role_member")
         (source "semantic")
         (range (start 13 8) (end 13 25))
@@ -56,7 +56,7 @@ package Roles {
   (document "memory://snapshot/sysml_case_usage_only_one_objective.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_role_member")
         (source "semantic")
         (range (start 13 8) (end 13 25))

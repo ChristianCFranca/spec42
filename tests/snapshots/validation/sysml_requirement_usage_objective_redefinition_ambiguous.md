@@ -29,6 +29,30 @@ package Redefinition {
 (fixture-diagnostics
   (document "memory://snapshot/sysml_requirement_usage_objective_redefinition_ambiguous.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "duplicate_role_member")
+        (source "semantic")
+        (range (start 3 4) (end 3 35))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml_requirement_usage_objective_redefinition_ambiguous.md")
+            (range (start 1 21) (end 1 46))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "duplicate_role_member")
+        (source "semantic")
+        (range (start 4 32) (end 4 60))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml_requirement_usage_objective_redefinition_ambiguous.md")
+            (range (start 1 21) (end 1 46))
+          )
+        )
+      )
     )
   )
 )

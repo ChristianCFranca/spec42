@@ -44,13 +44,13 @@ package Associations {
   (document "memory://snapshot/kerml_association_related_types.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_related_types_insufficient")
         (source "semantic")
         (range (start 15 4) (end 17 5))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_related_types_insufficient")
         (source "semantic")
         (range (start 23 4) (end 23 41))
@@ -65,13 +65,13 @@ package Associations {
   (document "memory://snapshot/kerml_association_related_types.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_related_types_insufficient")
         (source "semantic")
         (range (start 15 4) (end 17 5))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_related_types_insufficient")
         (source "semantic")
         (range (start 23 4) (end 23 41))

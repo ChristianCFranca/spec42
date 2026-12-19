@@ -32,13 +32,13 @@ package IndexedErrors {
   (document "memory://snapshot/indexed_member_access_errors.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 7 43) (end 7 50))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 41) (end 12 48))
@@ -69,13 +69,13 @@ package IndexedErrors {
   (document "memory://snapshot/indexed_member_access_errors.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 7 43) (end 7 50))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 41) (end 12 48))

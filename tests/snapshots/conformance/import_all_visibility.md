@@ -51,7 +51,7 @@ package NoAll {
   (document "memory://snapshot/import_all_visibility.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 28 19) (end 28 37))
@@ -63,13 +63,13 @@ package NoAll {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 29 13) (end 29 17))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 33 13) (end 33 19))
@@ -84,7 +84,7 @@ package NoAll {
   (document "memory://snapshot/import_all_visibility.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 28 19) (end 28 37))
@@ -96,13 +96,13 @@ package NoAll {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 29 13) (end 29 17))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 33 13) (end 33 19))

@@ -31,7 +31,7 @@ package Ends {
   (document "memory://snapshot/kerml_end_feature_direction.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "end_feature_has_direction")
         (source "semantic")
         (range (start 9 8) (end 9 32))
@@ -46,7 +46,7 @@ package Ends {
   (document "memory://snapshot/kerml_end_feature_direction.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "end_feature_has_direction")
         (source "semantic")
         (range (start 9 8) (end 9 32))

@@ -41,7 +41,7 @@ package Ports {
   (document "memory://snapshot/sysml_port_definition_owned_usages_not_composite.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "port_owned_usage_composite")
         (source "semantic")
         (range (start 19 8) (end 19 31))
@@ -56,7 +56,7 @@ package Ports {
   (document "memory://snapshot/sysml_port_definition_owned_usages_not_composite.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "port_owned_usage_composite")
         (source "semantic")
         (range (start 19 8) (end 19 31))

@@ -37,7 +37,7 @@ probe model.sysml 4 18 imports=B fix-imports
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 5 16) (end 5 20))

@@ -26,7 +26,7 @@ package Classifications {
         (range (start 4 6) (end 4 11))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 12) (end 6 26))

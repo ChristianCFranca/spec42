@@ -34,7 +34,7 @@ package Roles {
   (document "memory://snapshot/sysml_requirement_constraint_membership_owning_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "requirement_constraint_invalid_owner")
         (source "semantic")
         (range (start 12 8) (end 12 41))
@@ -49,7 +49,7 @@ package Roles {
   (document "memory://snapshot/sysml_requirement_constraint_membership_owning_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "requirement_constraint_invalid_owner")
         (source "semantic")
         (range (start 12 8) (end 12 41))

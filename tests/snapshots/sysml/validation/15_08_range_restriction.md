@@ -37,19 +37,19 @@ package '15_08-Range Restriction' {
         (range (start 1 16) (end 1 22))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 22))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 2 16) (end 2 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 3 16) (end 3 63))
@@ -61,7 +61,7 @@ package '15_08-Range Restriction' {
         (range (start 9 42) (end 9 57))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 10 47) (end 10 51))

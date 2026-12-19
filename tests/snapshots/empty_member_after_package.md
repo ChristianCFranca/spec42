@@ -19,7 +19,7 @@ package MyPkg { }; in newX : Real;
         (range (start 0 17) (end 0 18))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 0 29) (end 0 33))

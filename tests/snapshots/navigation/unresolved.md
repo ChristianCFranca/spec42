@@ -15,7 +15,7 @@ package P {
   (document "memory://snapshot/unresolved.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 1 18) (end 1 31))

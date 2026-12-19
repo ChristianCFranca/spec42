@@ -47,7 +47,7 @@ package 'Control Structures Example' {
         (range (start 1 16) (end 1 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 31))
@@ -65,19 +65,19 @@ package 'Control Structures Example' {
         (range (start 6 1) (end 6 18))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 8 42) (end 8 46))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 9 36) (end 9 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 26 7) (end 26 11))

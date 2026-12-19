@@ -107,7 +107,7 @@ standard library package Base {
   (document "memory://snapshot/base.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 56 28) (end 56 49))

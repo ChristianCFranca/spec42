@@ -51,17 +51,17 @@ package Shorthand {
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind succession) (ordinal 0))))) (kind succession) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (succession (reference "b")))))
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind ref) (ordinal 0))))) (kind ref) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
+    (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (effective-identification (name "accepter") (short-name absent) (provenance first-redefinition)))
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind parameter) (ordinal 1))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 1)) (anonymous (kind succession) (ordinal 0))))) (kind succession) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (succession (reference "c")))))
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 1)) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 1)) (anonymous (kind ref) (ordinal 0))))) (kind ref) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 1)) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
+    (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 1)) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (effective-identification (name "accepter") (short-name absent) (provenance first-redefinition)))
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 1)) (anonymous (kind parameter) (ordinal 1))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 2)) (anonymous (kind succession) (ordinal 0))))) (kind succession) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (succession (reference "c")))))
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 2)) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 2)) (anonymous (kind ref) (ordinal 0))))) (kind ref) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 2)) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
+    (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 2)) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (effective-identification (name "accepter") (short-name absent) (provenance first-redefinition)))
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 2)) (anonymous (kind parameter) (ordinal 1))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)))
     (declaration (id (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 1)) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)))
@@ -149,6 +149,9 @@ package Shorthand {
     (relationship (kind subsetting) (source (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 1)) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 2)) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 1)) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 2)) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::transitionLinkSource"))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 1)) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::transitionLinkSource"))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/transition_shorthand.md") (path (named (kind package) (name "Shorthand")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 2)) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::transitionLinkSource"))) (provenance implied))
@@ -1319,7 +1322,7 @@ package Shorthand {
     },
     {
       "kind": "relationship",
-      "ordinal": 76,
+      "ordinal": 79,
       "relationshipKind": "initialState",
       "source": 2
     },
@@ -1331,13 +1334,13 @@ package Shorthand {
     },
     {
       "kind": "relationship",
-      "ordinal": 38,
+      "ordinal": 39,
       "relationshipKind": "transitionTarget",
       "source": 2
     },
     {
       "kind": "relationship",
-      "ordinal": 59,
+      "ordinal": 61,
       "relationshipKind": "transitionTarget",
       "source": 2
     },
@@ -1349,13 +1352,13 @@ package Shorthand {
     },
     {
       "kind": "relationship",
-      "ordinal": 39,
+      "ordinal": 40,
       "relationshipKind": "transitionTrigger",
       "source": 2
     },
     {
       "kind": "relationship",
-      "ordinal": 60,
+      "ordinal": 62,
       "relationshipKind": "transitionTrigger",
       "source": 2
     },
@@ -1385,13 +1388,13 @@ package Shorthand {
     },
     {
       "kind": "relationship",
-      "ordinal": 49,
+      "ordinal": 50,
       "relationshipKind": "succession",
       "source": 3
     },
     {
       "kind": "relationship",
-      "ordinal": 70,
+      "ordinal": 72,
       "relationshipKind": "succession",
       "source": 3
     },
@@ -1865,7 +1868,7 @@ package Shorthand {
         "featureDirection": null,
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "accepter",
         "notationRole": "usage",
         "owner": 1,
         "presentationKey": "p:f448800cc84c2c1fbc207d56408552d6b7cd70319d1dfca71955008215284e91",
@@ -2023,7 +2026,7 @@ package Shorthand {
         "featureDirection": null,
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "accepter",
         "notationRole": "usage",
         "owner": 8,
         "presentationKey": "p:2b097519b4325c2abd1c1d8021426d9b870b368f1d59b01c0839af30eef6150e",
@@ -2181,7 +2184,7 @@ package Shorthand {
         "featureDirection": null,
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "accepter",
         "notationRole": "usage",
         "owner": 15,
         "presentationKey": "p:e04206c508357e2651030bf983820834de7762d72df33d580b68f7be2e2ca6e9",

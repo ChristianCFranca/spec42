@@ -70,7 +70,7 @@ package FuncSpec {
         (range (start 6 47) (end 6 54))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 47) (end 6 54))
@@ -82,19 +82,19 @@ package FuncSpec {
         (range (start 7 29) (end 7 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 7 48) (end 7 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 7 57) (end 7 64))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 8 16) (end 8 17))

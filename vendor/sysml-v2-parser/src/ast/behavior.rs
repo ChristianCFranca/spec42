@@ -481,6 +481,14 @@ pub struct ActionUsage {
     /// For standalone `send` control-node statements: `send param : Type` or a general
     /// expression payload (`send new Publish(x, y)`, GH-86).
     pub send: Option<SendPayload>,
+    /// Whether a named `action <name> send ...` node wrote the `send` keyword (BNF
+    /// `SendNodeDeclaration = ActionNodeUsageDeclaration? 'send' (ActionBodyParameterMember |
+    /// EmptyParameterMember) SenderReceiverPart?`). The payload is optional (the
+    /// `EmptyParameterMember` alternative), so `action snd send { in :>> payload = s; }` (Simple
+    /// Tests/ActionTest.sysml) is a `SendActionUsage` with [`Self::send`], [`Self::via`] and
+    /// [`Self::to`] all absent: this keyword is then the only syntactic fact stating its kind.
+    /// Always `false` for the standalone control nodes, whose kind is [`Self::keyword`].
+    pub send_keyword: bool,
     /// Optional `via <expr>` targeting clause on a `send` control-node statement (BNF
     /// `SenderReceiverPart`, GH-86), e.g. `send new Publish(someTopic, somePublication) via
     /// publicationPort;`. Accept `via` targets are retained inside [`Self::accept`].
@@ -521,6 +529,7 @@ impl PartialEq for ActionUsage {
             && self.value == other.value
             && self.accept == other.accept
             && self.send == other.send
+            && self.send_keyword == other.send_keyword
             && self.via == other.via
             && self.to == other.to
             && self.body == other.body
@@ -1349,7 +1358,9 @@ pub struct Transition {
     pub name: Option<DeclarationName>,
     /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
     pub short_name: Option<DeclarationName>,
-    /// If omitted, form is `transition name then target;`.
+    /// The source written after `first`, or directly after `transition` when no declaration
+    /// precedes it (`transition initial then off;`). Omitted only by a target transition
+    /// (`accept a then b;`), whose source is the preceding state.
     pub source: Option<Node<Expression>>,
     /// When `first` is present on a transition, the source state is also an initial state.
     pub is_initial: bool,

@@ -43,7 +43,7 @@ package 'Variation Usages' {
         (range (start 1 16) (end 1 42))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 42))
@@ -61,7 +61,7 @@ package 'Variation Usages' {
         (range (start 6 1) (end 6 28))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 9 16) (end 9 29))
@@ -73,13 +73,13 @@ package 'Variation Usages' {
         (range (start 16 2) (end 21 3))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 17 14) (end 17 34))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 19 14) (end 19 34))

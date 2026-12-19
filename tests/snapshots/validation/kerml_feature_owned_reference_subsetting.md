@@ -32,7 +32,7 @@ package References {
   (document "memory://snapshot/kerml_feature_owned_reference_subsetting.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_multiple_reference_subsettings")
         (source "semantic")
         (range (start 10 50) (end 10 56))
@@ -47,7 +47,7 @@ package References {
   (document "memory://snapshot/kerml_feature_owned_reference_subsetting.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_multiple_reference_subsettings")
         (source "semantic")
         (range (start 10 50) (end 10 56))

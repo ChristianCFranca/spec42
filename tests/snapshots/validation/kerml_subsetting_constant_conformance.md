@@ -31,7 +31,7 @@ package Subsettings {
   (document "memory://snapshot/kerml_subsetting_constant_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subsetting_constant_mismatch")
         (source "semantic")
         (range (start 9 42) (end 9 46))
@@ -52,7 +52,7 @@ package Subsettings {
   (document "memory://snapshot/kerml_subsetting_constant_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subsetting_constant_mismatch")
         (source "semantic")
         (range (start 9 42) (end 9 46))

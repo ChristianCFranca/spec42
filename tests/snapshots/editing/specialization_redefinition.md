@@ -60,13 +60,13 @@ package Spec {
         (range (start 3 4) (end 3 20))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 10 17) (end 10 22))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 11 22) (end 11 27))
@@ -84,7 +84,7 @@ package Spec {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 20 19) (end 20 20))

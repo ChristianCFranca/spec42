@@ -31,7 +31,7 @@ package Occurrences {
   (document "memory://snapshot/sysml_occurrence_usage_individual_usage.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "individual_usage_without_individual_definition")
         (source "semantic")
         (range (start 8 8) (end 8 42))
@@ -46,7 +46,7 @@ package Occurrences {
   (document "memory://snapshot/sysml_occurrence_usage_individual_usage.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "individual_usage_without_individual_definition")
         (source "semantic")
         (range (start 8 8) (end 8 42))

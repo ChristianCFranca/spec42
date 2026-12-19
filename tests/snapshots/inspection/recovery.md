@@ -31,7 +31,7 @@ probe recovery.md 6 18
         (range (start 5 4) (end 6 4))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 6 18) (end 6 23))

@@ -47,13 +47,13 @@ package BehaviorCoverage {
   (document "memory://snapshot/coverage_behaviors.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 10 32) (end 10 39))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 15 25) (end 15 32))

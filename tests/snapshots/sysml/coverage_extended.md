@@ -23,7 +23,7 @@ package ExtendedExamples {
   (document "memory://snapshot/coverage_extended.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 1 5) (end 1 14))
@@ -41,7 +41,7 @@ package ExtendedExamples {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 2 5) (end 2 14))
@@ -53,25 +53,25 @@ package ExtendedExamples {
         (range (start 2 30) (end 2 34))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 14) (end 3 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 4 5) (end 4 20))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 4 22) (end 4 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 5 5) (end 5 14))
@@ -83,19 +83,19 @@ package ExtendedExamples {
         (range (start 5 29) (end 5 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 5) (end 6 14))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 7 5) (end 7 14))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 7 19) (end 7 20))
@@ -113,19 +113,19 @@ package ExtendedExamples {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 8 5) (end 8 14))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 8 19) (end 8 20))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 9 15) (end 9 24))

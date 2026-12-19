@@ -22,13 +22,13 @@ package RationalFunctionsInvocation {
   (document "memory://snapshot/rational_functions_qualified_invocation.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 4 30) (end 4 61))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 7 31) (end 7 56))
@@ -43,13 +43,13 @@ package RationalFunctionsInvocation {
   (document "memory://snapshot/rational_functions_qualified_invocation.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 4 30) (end 4 61))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 7 31) (end 7 56))

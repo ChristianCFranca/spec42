@@ -40,7 +40,7 @@ package NotAUnit {
   (document "memory://snapshot/quantity_unit_scope.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 9 28) (end 9 29))

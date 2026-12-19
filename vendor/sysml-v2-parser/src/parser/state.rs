@@ -1,5 +1,5 @@
 use crate::ast::{
-    DeclarationName, DoAction, EntryAction, ExitAction, Membership, Node, RefDecl,
+    DeclarationName, DoAction, EntryAction, ExitAction, Expression, Membership, Node, RefDecl,
     StateBodyModifier, StateDef, StateDefBody, StateDefBodyElement, StateUsage, ThenStmt,
     Transition, TransitionEffect,
 };
@@ -874,7 +874,7 @@ pub(crate) fn transition(input: Input<'_>) -> IResult<Input<'_>, Node<Transition
     // `TransitionUsage = 'transition' ( UsageDeclaration 'first' )? ...`: the declaration's
     // `Identification` may carry a short name, with or without a declared name.
     let (input, short_name) = crate::parser::lex::short_name_prefix(input)?;
-    let (input, n) = {
+    let (input, n, source) = {
         let (peek, _) = ws_and_notes(input)?;
         if starts_with_keyword(peek.fragment(), b"first")
             || starts_with_keyword(peek.fragment(), b"accept")
@@ -882,13 +882,21 @@ pub(crate) fn transition(input: Input<'_>) -> IResult<Input<'_>, Node<Transition
             || starts_with_keyword(peek.fragment(), b"do")
             || starts_with_keyword(peek.fragment(), b"then")
         {
-            (input, None)
+            (input, None, None)
         } else {
-            let (input, n) = preceded(ws_and_notes, name).parse(input)?;
-            (input, Some(n))
+            let (after_name, n) = preceded(ws_and_notes, name).parse(input)?;
+            let (peek, _) = ws_and_notes(after_name)?;
+            if short_name.is_some() || starts_with_keyword(peek.fragment(), b"first") {
+                (after_name, Some(n), None)
+            } else {
+                // Without `first`, the name is not a declaration: it is the transition's source
+                // (`FeatureChainMember`), as in `transition initial then off;`.
+                let (input, source) = preceded(ws_and_notes, expression).parse(input)?;
+                (input, None, Some(source))
+            }
         }
     };
-    transition_tail(start, input, short_name, n)
+    transition_tail(start, input, short_name, n, source)
 }
 
 /// Shorthand transition without the `transition` keyword (validation `05-2`):
@@ -907,7 +915,7 @@ fn transition_shorthand(input: Input<'_>) -> IResult<Input<'_>, Node<Transition>
         )));
     }
     // Bare `do … then …` is uncommon and would fight `do_action`; omit that starter here.
-    transition_tail(start, input, None, None)
+    transition_tail(start, input, None, None, None)
 }
 
 fn transition_tail<'a>(
@@ -915,19 +923,25 @@ fn transition_tail<'a>(
     input: Input<'a>,
     short_name: Option<DeclarationName>,
     name: Option<DeclarationName>,
+    leading_source: Option<Node<Expression>>,
 ) -> IResult<Input<'a>, Node<Transition>> {
-    // Optional: `first` source with optional `accept` trigger.
-    let (input, first_clause) = opt((
-        preceded(ws_and_notes, tag(&b"first"[..])),
-        ws1,
-        expression,
-        opt(transition_accept),
-    ))
-    .parse(input)?;
+    // Optional: `first` source with optional `accept` trigger. A source already read without
+    // `first` (`transition s accept ... then t;`) takes its place.
+    let (input, first_clause) = if leading_source.is_some() {
+        (input, None)
+    } else {
+        opt((
+            preceded(ws_and_notes, tag(&b"first"[..])),
+            ws1,
+            expression,
+            opt(transition_accept),
+        ))
+        .parse(input)?
+    };
     let (source, accept_from_first, is_initial) = match first_clause {
         // Named transitions use `first` for the source state; only unnamed transitions are initial.
         Some((_, _, src, acc)) => (Some(src), acc, name.is_none() && short_name.is_none()),
-        None => (None, None, false),
+        None => (leading_source, None, false),
     };
     // Shorthand may start with a top-level `accept` (no `first` source).
     let (input, accept) = if accept_from_first.is_some() {

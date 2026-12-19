@@ -112,7 +112,7 @@ package ProductSelection_OwnedEnds {
         (range (start 36 37) (end 36 54))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 39 38) (end 39 44))
@@ -124,7 +124,7 @@ package ProductSelection_OwnedEnds {
         (range (start 41 17) (end 41 50))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 43 44) (end 43 50))

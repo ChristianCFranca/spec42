@@ -55,7 +55,7 @@ package Negative {
   (document "memory://snapshot/alias_names_its_member_element.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 22) (end 6 35))
@@ -67,7 +67,7 @@ package Negative {
         (range (start 9 18) (end 9 28))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 41 13) (end 41 19))

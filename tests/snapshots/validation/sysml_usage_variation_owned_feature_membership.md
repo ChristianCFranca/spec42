@@ -35,7 +35,7 @@ package Variations {
   (document "memory://snapshot/sysml_usage_variation_owned_feature_membership.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variation_owns_feature_membership")
         (source "semantic")
         (range (start 12 12) (end 12 30))
@@ -50,7 +50,7 @@ package Variations {
   (document "memory://snapshot/sysml_usage_variation_owned_feature_membership.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variation_owns_feature_membership")
         (source "semantic")
         (range (start 12 12) (end 12 30))

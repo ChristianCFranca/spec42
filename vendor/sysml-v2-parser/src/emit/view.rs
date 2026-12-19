@@ -795,9 +795,8 @@ pub(crate) fn emit_assert_constraint(
     if let Some(name) = assert.declaration_name {
         w.push_declaration_name(&format!("{path}/name"), name)?;
     }
-    if let Some(ty) = assert.type_name {
-        w.push_str(" : ");
-        w.push_qualified_reference(path, ty)?;
+    if let Some(typing) = &assert.typing {
+        super::structure::emit_typing_clause(w, &typing.value)?;
     }
     emit_constraint_body(w, path, &assert.body)
 }

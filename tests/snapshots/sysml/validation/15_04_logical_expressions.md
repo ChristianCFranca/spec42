@@ -48,13 +48,13 @@ package '15_04-Logical Expressions' {
         (range (start 1 16) (end 1 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 12 31) (end 12 38))

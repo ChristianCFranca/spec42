@@ -33,7 +33,7 @@ package Beta {
   (document "memory://snapshot/beta.kerml"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_reference_referent_not_feature")
         (source "semantic")
         (range (start 9 22) (end 9 27))

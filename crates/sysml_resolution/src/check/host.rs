@@ -103,28 +103,18 @@ pub(crate) fn is_state_kind(kind: DeclarationKind) -> bool {
 
 /// Whether a declaration kind states behavior a `perform` or a succession can name.
 ///
-/// The control nodes are included because a succession legitimately sequences them: `first decide
-/// d then merge m;` relates two nodes that are steps, not action usages.
+/// SysML 8.3.16: every ActionUsage or ActionDefinition qualifies, whatever its subclass. That
+/// includes the control nodes (`first decide d then merge m;`), states, calculations, cases and
+/// use cases (`first start;` in a use case names `UseCase::start`, a `ref use case`), and the
+/// KerML Behavior and Step they specialize. The canonical metaclass conformance owns the answer.
 pub(crate) fn is_action_kind(kind: DeclarationKind) -> bool {
-    matches!(
-        kind,
-        DeclarationKind::ActionDefinition
-            | DeclarationKind::ActionUsage
-            | DeclarationKind::AcceptActionUsage
-            | DeclarationKind::SendActionUsage
-            | DeclarationKind::TerminateActionUsage
-            | DeclarationKind::PerformActionUsage
-            | DeclarationKind::Decide
-            | DeclarationKind::Merge
-            | DeclarationKind::Fork
-            | DeclarationKind::Join
-            | DeclarationKind::If
-            | DeclarationKind::While
-            | DeclarationKind::Loop
-            | DeclarationKind::ForLoop
-            | DeclarationKind::KermlBehavior
-            | DeclarationKind::KermlStep
-    )
+    let metaclass = crate::model::element_kind::element_kind(kind);
+    metaclass.conforms_to(crate::ElementKind::ActionUsage)
+        || metaclass.conforms_to(crate::ElementKind::ActionDefinition)
+        || matches!(
+            kind,
+            DeclarationKind::KermlBehavior | DeclarationKind::KermlStep
+        )
 }
 
 /// Whether a declaration kind states a requirement a `satisfy` or a `verify` can name.
@@ -178,6 +168,8 @@ pub(crate) fn supports_subject_role(kind: DeclarationKind) -> bool {
             | DeclarationKind::UseCaseUsage
             | DeclarationKind::ViewpointDefinition
             | DeclarationKind::ViewpointUsage
+            // `frame concern c { ... }` declares a ConcernUsage (SysML 8.3.21.5).
+            | DeclarationKind::Frame
     )
 }
 
@@ -801,15 +793,19 @@ impl<D> SemanticModel<D> {
             let any_port = families
                 .iter()
                 .any(|family| matches!(family, Some((Family::Port, _))));
-            let all_structural = families.iter().all(|family| {
-                matches!(
-                    family,
-                    Some((Family::Part, _))
-                        | Some((Family::Item, _))
-                        | Some((Family::Occurrence, _))
-                )
+            // SysML 7.13.2/8.3.9: a connection links occurrences, so any end conforming to
+            // OccurrenceUsage or OccurrenceDefinition (parts and items, but also actions, states,
+            // constraints and requirements, as the cause-and-effect library connects them) is a
+            // connectable participant. Only a non-occurrence end, such as an attribute, is the
+            // modeling smell this guidance reports.
+            let all_occurrences = settled.iter().all(|(target, _)| {
+                self.storage.declaration(*target).is_some_and(|target| {
+                    let kind = crate::model::element_kind::element_kind(target.kind);
+                    kind.conforms_to(crate::ElementKind::OccurrenceUsage)
+                        || kind.conforms_to(crate::ElementKind::OccurrenceDefinition)
+                })
             });
-            if classified && !any_port && !all_structural {
+            if classified && !any_port && !all_occurrences {
                 diagnostics.push(self.declaration_message_diagnostic(
                     id,
                     DiagnosticCode::ConnectionContextInvalid,
@@ -1315,7 +1311,7 @@ impl<D> SemanticModel<D> {
                         diagnostics.push(self.reference_message_diagnostic(
                             reference,
                             DiagnosticCode::PerformTargetInvalidKind,
-                            DiagnosticSeverity::Warning,
+                            DiagnosticSeverity::Error,
                             format!(
                                 "Performed behavior '{}' does not resolve to an action.",
                                 self.display_name(target)
@@ -1614,6 +1610,7 @@ impl<D> SemanticModel<D> {
                         &[ReferenceKind::VerifyRequirementTarget],
                         is_requirement_kind,
                         DiagnosticCode::VerifiedRequirementInvalidTarget,
+                        DiagnosticSeverity::Warning,
                         diagnostics,
                     )?;
                 }
@@ -1624,8 +1621,10 @@ impl<D> SemanticModel<D> {
                 &[ReferenceKind::IncludeUseCase],
                 is_use_case_kind,
                 DiagnosticCode::UseCaseIncludeInvalidTarget,
+                DiagnosticSeverity::Error,
                 diagnostics,
             )?;
+            self.collect_include_use_case_types(id, diagnostics)?;
         }
         Ok(())
     }
@@ -1637,6 +1636,7 @@ impl<D> SemanticModel<D> {
         kinds: &[ReferenceKind],
         accepts: impl Fn(DeclarationKind) -> bool,
         code: DiagnosticCode,
+        severity: DiagnosticSeverity,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
         for (reference_id, reference) in self.authored_references(id, kinds) {
@@ -1652,7 +1652,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.reference_message_diagnostic(
                 reference,
                 code.clone(),
-                DiagnosticSeverity::Warning,
+                severity,
                 format!(
                     "{} It resolved to '{}'.",
                     code.describe(),
@@ -1665,38 +1665,65 @@ impl<D> SemanticModel<D> {
     }
 
     /// SysML 8.3.22.2/8.3.22.3 `validateCase{Definition,Usage}OnlyOneObjective`: at most one
-    /// featureMembership is an ObjectiveMembership. Each owned objective after the first, in
-    /// source order, is reported with the first as related information, as the Pilot's
-    /// `checkAtMostOne` does.
+    /// featureMembership is an ObjectiveMembership. `featureMembership` includes the inherited
+    /// memberships that no owned objective redefines (`checkRequirementUsageObjectiveRedefinition`
+    /// makes each owned objective redefine its generals' objective), so `case def C1 :> C`
+    /// violates the rule when `C` declares two objectives, or when `C1` adds one beside an
+    /// inherited objective it does not redefine. The Pilot's `checkAtMostOne` counts the
+    /// inherited memberships ahead of the owned ones: each owned objective after the first of
+    /// that sequence is reported at itself, with the first as related information. A second
+    /// inherited objective is reported at the declaration that inherits it, when that declaration
+    /// owns no objective: an owned objective redefines its generals' `objectiveRequirement`, which
+    /// is not settled when they offer two (`resolve::objective_redefinitions`), so how many of
+    /// them it leaves inherited is not settled either.
     pub(crate) fn collect_objective_roles(
         &self,
         id: DeclarationId,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
-        let mut objectives = self
+        let is_objective = |member: &DeclarationId| {
+            self.effective_membership_role(*member) == Some(crate::MembershipRole::Objective)
+        };
+        let mut owned = self
             .child_declarations(id)
             .iter()
             .copied()
-            .filter(|child| {
-                self.effective_membership_role(*child) == Some(crate::MembershipRole::Objective)
-            })
+            .filter(is_objective)
             .collect::<Vec<_>>();
-        objectives.sort_by_key(|child| self.declaration_range(*child));
-        let Some((first, rest)) = objectives.split_first() else {
+        owned.sort_by_key(|child| self.declaration_range(*child));
+        let inherited = self
+            .inherited_feature_members(id)
+            .into_iter()
+            .filter(is_objective)
+            .collect::<Vec<_>>();
+        let mut objectives = inherited.iter().chain(owned.iter()).copied();
+        let Some(first) = objectives.next() else {
             return Ok(());
         };
-        for objective in rest {
+        let message = format!(
+            "'{}' declares more than one objective member.",
+            self.display_name(id)
+        );
+        if inherited.len() > 1 && owned.is_empty() {
+            let mut diagnostic = self.declaration_message_diagnostic(
+                id,
+                DiagnosticCode::DuplicateRoleMember,
+                DiagnosticSeverity::Error,
+                Some(message.clone()),
+            )?;
+            diagnostic.related =
+                Box::from([self.related_declaration(first, RELATED_FIRST_DECLARATION)?]);
+            diagnostics.push(diagnostic);
+        }
+        for objective in owned.iter().filter(|objective| **objective != first) {
             let mut diagnostic = self.declaration_message_diagnostic(
                 *objective,
                 DiagnosticCode::DuplicateRoleMember,
-                DiagnosticSeverity::Warning,
-                Some(format!(
-                    "'{}' declares more than one objective member.",
-                    self.display_name(id)
-                )),
+                DiagnosticSeverity::Error,
+                Some(message.clone()),
             )?;
             diagnostic.related =
-                Box::from([self.related_declaration(*first, RELATED_FIRST_DECLARATION)?]);
+                Box::from([self.related_declaration(first, RELATED_FIRST_DECLARATION)?]);
             diagnostics.push(diagnostic);
         }
         Ok(())
@@ -1735,7 +1762,7 @@ impl<D> SemanticModel<D> {
             let mut diagnostic = self.declaration_message_diagnostic(
                 subjects[1],
                 DiagnosticCode::DuplicateRoleMember,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
                 Some(format!(
                     "'{}' declares more than one subject member.",
                     self.display_name(id)
@@ -1745,22 +1772,98 @@ impl<D> SemanticModel<D> {
                 Box::from([self.related_declaration(subjects[0], RELATED_FIRST_DECLARATION)?]);
             diagnostics.push(diagnostic);
         }
-        if let (Some(first), Some(subject)) = (roles.first(), subjects.first()) {
-            if first.1 != DeclarationKind::SubjectUsage {
-                let mut diagnostic = self.declaration_message_diagnostic(
-                    *subject,
-                    DiagnosticCode::SubjectMemberNotFirst,
-                    DiagnosticSeverity::Warning,
-                    Some(format!(
-                        "Subject member of '{}' must precede its other input role members.",
-                        self.display_name(id)
-                    )),
-                )?;
-                diagnostic.related =
-                    Box::from([self.related_declaration(first.0, RELATED_FIRST_DECLARATION)?]);
-                diagnostics.push(diagnostic);
-            }
+        self.collect_subject_position(id, diagnostics)
+    }
+
+    /// SysML 8.3.22.2/8.3.22.3 and 8.3.21.8/8.3.21.9 `validate{Case,Requirement}{Definition,
+    /// Usage}SubjectParameterPosition`: `subjectParameter <> null implies input->notEmpty() and
+    /// input->first() = subjectParameter`. Both sides range over `Type::featureMembership`, the
+    /// owned memberships in order and then the inherited ones, so an owned input ahead of an
+    /// inherited subject (`use case u : D { actor :>> a; }`) violates the rule as much as an
+    /// owned one ahead of an owned subject. An owned subject is reported at itself; an inherited
+    /// one at the declaration whose inputs put another parameter first.
+    ///
+    /// An owned input that takes the inherited subject's position redefines that subject
+    /// (KerML 8.3.3.3.4 `checkFeatureParameterRedefinition`), so the declaration is left with no
+    /// subject and a non-subject first input (`include use case i : U { actor :>> a; }`, whose
+    /// actor sits at position 0). The Pilot reports that too: its check is `input->first()` is a
+    /// subject parameter, without the `subjectParameter <> null` guard, because a requirement or
+    /// case always has a subject, declared or inherited from the library's `subj`.
+    fn collect_subject_position(
+        &self,
+        id: DeclarationId,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        let features = self.feature_members(id);
+        let subject = features
+            .iter()
+            .copied()
+            .find(|member| self.kind_of(*member) == Some(DeclarationKind::SubjectUsage));
+        let Some(first_input) = features.iter().copied().find(|member| {
+            // `Type::input`: the subject, actor and stakeholder parameters, and every other
+            // feature directed `in` or `inout` (`in ref part other : P;`).
+            self.kind_of(*member).is_some_and(is_input_role_member)
+                || self
+                    .storage
+                    .declaration_facts(*member)
+                    .is_some_and(|facts| {
+                        matches!(
+                            facts.direction,
+                            Some(ParameterDirection::In) | Some(ParameterDirection::InOut)
+                        )
+                    })
+        }) else {
+            return Ok(());
+        };
+        if Some(first_input) == subject {
+            return Ok(());
         }
+        // With no subject left, the rule applies only when a feature redefined the inherited
+        // subject away (the first input, an `out` parameter at its position, or a parameter that
+        // did so in a general); a declaration that never had a subject (no library loaded) has
+        // nothing to place first.
+        let redefined_subject = if subject.is_none() {
+            let Some(redefinition) = features.iter().copied().find_map(|feature| {
+                let mut redefined = std::collections::BTreeSet::new();
+                self.collect_redefined_members(feature, &mut redefined);
+                redefined
+                    .into_iter()
+                    .find(|target| self.kind_of(*target) == Some(DeclarationKind::SubjectUsage))
+                    .map(|target| (feature, target))
+            }) else {
+                return Ok(());
+            };
+            Some(redefinition)
+        } else {
+            None
+        };
+        let owned_subject = subject.filter(|subject| {
+            self.storage
+                .declaration(*subject)
+                .is_some_and(|declaration| declaration.owner == Some(id))
+        });
+        let mut diagnostic = self.declaration_message_diagnostic(
+            owned_subject.unwrap_or(id),
+            DiagnosticCode::SubjectMemberNotFirst,
+            DiagnosticSeverity::Error,
+            Some(match redefined_subject {
+                None => format!(
+                    "Subject member of '{}' must precede its other input role members.",
+                    self.display_name(id)
+                ),
+                Some((redefining, redefined)) => format!(
+                    "The first input parameter of '{}' must be its subject, but '{}' takes the \
+                     position of the inherited subject '{}' and redefines it.",
+                    self.display_name(id),
+                    self.effective_name(redefining)
+                        .unwrap_or_else(|| self.display_name(redefining)),
+                    self.display_name(redefined)
+                ),
+            }),
+        )?;
+        diagnostic.related =
+            Box::from([self.related_declaration(first_input, RELATED_FIRST_DECLARATION)?]);
+        diagnostics.push(diagnostic);
         Ok(())
     }
 
@@ -1795,6 +1898,7 @@ impl<D> SemanticModel<D> {
                 &[ReferenceKind::SatisfyTarget],
                 is_viewpoint_kind,
                 DiagnosticCode::ViewpointConformanceInvalidTargetKind,
+                DiagnosticSeverity::Warning,
                 diagnostics,
             ),
             (true, false) => self.collect_target_kind(
@@ -1802,6 +1906,7 @@ impl<D> SemanticModel<D> {
                 &[ReferenceKind::SatisfySource],
                 is_viewpoint_kind,
                 DiagnosticCode::ViewpointConformanceInvalidTargetKind,
+                DiagnosticSeverity::Warning,
                 diagnostics,
             ),
             // SysML 8.3.21.10 `validateSatisfyRequirementUsageReference`: the satisfied feature
@@ -1816,6 +1921,7 @@ impl<D> SemanticModel<D> {
                             .conforms_to(sysml_contract::ElementKind::RequirementUsage)
                     },
                     DiagnosticCode::SatisfyInvalidEndpointKind,
+                    DiagnosticSeverity::Error,
                     diagnostics,
                 )?;
                 let sources = self.settled_targets(id, &[ReferenceKind::SatisfySource]);
@@ -1914,6 +2020,7 @@ impl<D> SemanticModel<D> {
                             )
                         },
                         DiagnosticCode::ViewRenderingInvalidTarget,
+                        DiagnosticSeverity::Warning,
                         diagnostics,
                     )?;
                     if self.effective_membership_role(id)
@@ -1972,7 +2079,7 @@ impl<D> SemanticModel<D> {
                     diagnostics.push(self.declaration_diagnostic(
                         extra,
                         DiagnosticCode::ViewMultipleRenderings,
-                        DiagnosticSeverity::Warning,
+                        DiagnosticSeverity::Error,
                     )?);
                 }
             }
@@ -2106,26 +2213,33 @@ impl<D> SemanticModel<D> {
                     matches!(bound, MultiplicityBound::Literal(value) if value < 0)
                         || bound == MultiplicityBound::NonIntegerLiteral
                 };
-                let code = if not_natural(multiplicity.lower) || not_natural(multiplicity.upper) {
-                    DiagnosticCode::MultiplicityBoundInvalid
-                } else if let (
-                    MultiplicityBound::Literal(lower),
-                    MultiplicityBound::Literal(upper),
-                ) = (multiplicity.lower, multiplicity.upper)
-                {
-                    if upper < lower {
-                        DiagnosticCode::InvalidMultiplicity
+                let (code, severity) =
+                    if not_natural(multiplicity.lower) || not_natural(multiplicity.upper) {
+                        (
+                            DiagnosticCode::MultiplicityBoundInvalid,
+                            DiagnosticSeverity::Error,
+                        )
+                    } else if let (
+                        MultiplicityBound::Literal(lower),
+                        MultiplicityBound::Literal(upper),
+                    ) = (multiplicity.lower, multiplicity.upper)
+                    {
+                        if upper < lower {
+                            (
+                                DiagnosticCode::InvalidMultiplicity,
+                                DiagnosticSeverity::Warning,
+                            )
+                        } else {
+                            continue;
+                        }
                     } else {
                         continue;
-                    }
-                } else {
-                    continue;
-                };
+                    };
                 diagnostics.push(Diagnostic {
                     payload: None,
                     message: code.describe().into(),
                     code,
-                    severity: DiagnosticSeverity::Warning,
+                    severity,
                     origin: DiagnosticOrigin::Semantic,
                     subject: self.symbol_id(id),
                     location: DiagnosticLocation {
@@ -2166,7 +2280,7 @@ impl<D> SemanticModel<D> {
                     payload: None,
                     message: code.describe().into(),
                     code,
-                    severity: DiagnosticSeverity::Warning,
+                    severity: DiagnosticSeverity::Error,
                     origin: DiagnosticOrigin::Semantic,
                     subject: self.symbol_id(owner),
                     location: DiagnosticLocation {

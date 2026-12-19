@@ -31,7 +31,7 @@ package Events {
   (document "memory://snapshot/sysml_event_occurrence_usage_reference.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "event_occurrence_reference_not_occurrence")
         (source "semantic")
         (range (start 9 40) (end 9 47))
@@ -64,7 +64,7 @@ package Events {
   (document "memory://snapshot/sysml_event_occurrence_usage_reference.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "event_occurrence_reference_not_occurrence")
         (source "semantic")
         (range (start 9 40) (end 9 47))

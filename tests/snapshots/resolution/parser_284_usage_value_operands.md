@@ -22,13 +22,13 @@ package UsageValues {
   (document "memory://snapshot/parser_284_usage_value_operands.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 30) (end 3 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 35) (end 6 49))
@@ -49,13 +49,13 @@ package UsageValues {
   (document "memory://snapshot/parser_284_usage_value_operands.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 30) (end 3 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 35) (end 6 49))

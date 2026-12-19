@@ -25,7 +25,7 @@ package StateValues {
   (document "memory://snapshot/parser_284_state_action_values.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 35) (end 6 42))
@@ -46,7 +46,7 @@ package StateValues {
   (document "memory://snapshot/parser_284_state_action_values.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 35) (end 6 42))

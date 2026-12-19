@@ -1045,6 +1045,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_item_prefix(&mut first)?;
                             self.writer.write_str("(frame (concern-keyword ")?;
                             write!(self.writer, "{}", frame.value.has_concern_keyword)?;
+                            self.writer.write_str(") (reference ")?;
+                            if let Some(reference) = frame.value.reference {
+                                self.write_reference(reference)?;
+                            } else {
+                                self.writer.write_str("none")?;
+                            }
                             self.writer.write_str(") (name ")?;
                             self.write_optional_name(frame.value.name)?;
                             self.writer.write_str(") (short-name ")?;
@@ -4755,6 +4761,13 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         super::PartUsageBodyElement::Allocate(_member) => {
                             self.write_marker(&mut first, "allocate")?;
                         }
+                        super::PartUsageBodyElement::AllocationDef(_definition) => {
+                            self.write_marker(&mut first, "allocation-def")?;
+                        }
+                        super::PartUsageBodyElement::AllocationUsage(usage) => {
+                            self.write_item_prefix(&mut first)?;
+                            self.write_allocation_usage(&usage.value)?;
+                        }
                         super::PartUsageBodyElement::Satisfy(usage) => {
                             self.write_item_prefix(&mut first)?;
                             self.write_satisfy_requirement_usage(&usage.value)?;
@@ -5151,6 +5164,9 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             super::AttributeBodyElement::ConstraintUsage(usage) => {
                 self.write_item_prefix(first)?;
                 self.write_constraint_usage(&usage.value)?;
+            }
+            super::AttributeBodyElement::ActionUsage(_usage) => {
+                self.write_marker(first, "action-usage")?;
             }
             super::AttributeBodyElement::VariantUsage(usage) => {
                 self.write_item_prefix(first)?;
@@ -5562,6 +5578,11 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.write_optional_subsetting("redefines", end.redefines.as_ref())?;
         self.writer.write_char(' ')?;
         self.write_single_target_subsettings("crosses", &end.crosses)?;
+        // Written only for a braced body, so `end x : T;` keeps its projection.
+        if let super::AttributeBody::Brace { .. } = &end.body {
+            self.writer.write_char(' ')?;
+            self.write_attribute_body(&end.body)?;
+        }
         self.writer.write_char(')')
     }
 
@@ -5895,7 +5916,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 prefix,
                 name,
                 short_name,
-                interface_type,
+                typing,
                 multiplicity,
                 multiplicity_modifiers,
                 references,
@@ -5910,7 +5931,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                     Some((
                         *name,
                         *short_name,
-                        *interface_type,
+                        typing,
                         multiplicity,
                         multiplicity_modifiers,
                         references,
@@ -5930,7 +5951,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 prefix,
                 name,
                 short_name,
-                interface_type,
+                typing,
                 multiplicity,
                 multiplicity_modifiers,
                 references,
@@ -5944,7 +5965,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                     Some((
                         *name,
                         *short_name,
-                        *interface_type,
+                        typing,
                         multiplicity,
                         multiplicity_modifiers,
                         references,
@@ -5957,23 +5978,16 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         };
         self.writer.write_str(") ")?;
         self.write_occurrence_usage_prefix(prefix)?;
-        if let Some((
-            name,
-            short_name,
-            interface_type,
-            multiplicity,
-            modifiers,
-            references,
-            value,
-        )) = declaration
+        if let Some((name, short_name, typing, multiplicity, modifiers, references, value)) =
+            declaration
         {
             self.writer.write_str(" (name ")?;
             self.write_optional_name(name)?;
             self.writer.write_str(") (short-name ")?;
             self.write_optional_name(short_name)?;
             self.writer.write_str(") (type ")?;
-            match interface_type {
-                Some(reference) => self.write_reference(reference)?,
+            match typing {
+                Some(typing) => self.write_typing(&typing.value)?,
                 None => self.writer.write_str("none")?,
             }
             self.writer.write_str(") (multiplicity ")?;
@@ -6244,6 +6258,13 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             self.writer.write_str("none")?;
         }
         self.writer.write_str(") ")?;
+        // Written only when authored, so untyped occurrences keep their projection; a typed one
+        // shows every target of its `FeatureTyping` clause.
+        if let Some(typing) = &occurrence.typing {
+            self.writer.write_str("(type ")?;
+            self.write_typing(&typing.value)?;
+            self.writer.write_str(") ")?;
+        }
         self.write_occurrence_usage_body(&occurrence.body)?;
         self.writer.write_char(')')
     }
@@ -6531,6 +6552,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_char(' ')?;
         self.write_optional_subsetting("subsets", usage.subsets.as_ref())?;
         self.writer.write_char(' ')?;
+        // Written only when authored, so the projection of every other requirement usage is
+        // unchanged by the field's addition.
+        if let Some(redefines) = usage.redefines.as_ref() {
+            self.write_optional_subsetting("redefines", Some(redefines))?;
+            self.writer.write_char(' ')?;
+        }
         self.write_single_target_subsettings("references", &usage.references)?;
         self.writer.write_char(' ')?;
         self.write_requirement_body(&usage.body)?;

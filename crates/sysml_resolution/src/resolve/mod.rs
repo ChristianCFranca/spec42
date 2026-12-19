@@ -296,6 +296,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             membership_records,
             references,
             &outcomes,
+            provisional_relationships,
         )?
     };
     let mut direct_names = build_direct_name_index(
@@ -412,12 +413,34 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
     // `intersects` clause and `FeatureInverting` (`inverse of`) all name a feature through the
     // same lexical lookup a `subsets` clause uses, so they share this pass; each keeps its own
     // `ReferenceKind` so the published relationship never collapses into a plain subsetting.
+    // A declared end (`end e ::> target { ... }`, `connect e references target to ...`) owns its
+    // `ConnectorEnd` reference: KerML 8.3.4.6 makes that reference the end's
+    // ownedReferenceSubsetting, a Subsetting and therefore a Specialization, so the end inherits
+    // the referenced feature's members (KerML 8.3.3.1 `inheritedMemberships`). Its body
+    // (`attribute :>> sourceOutput :>> output.voltage;`) names those members, so a non-dotted
+    // declared-end reference settles in this pass beside `references` instead of after it. A bare
+    // connector end sources its reference at the Connector itself, which subsets nothing.
+    let declared_ends: std::collections::BTreeSet<DeclarationId> = declaration_facts
+        .map(|facts| {
+            facts
+                .iter()
+                .enumerate()
+                .filter(|(_, facts)| facts.positional_end.is_some())
+                .filter_map(|(index, _)| DeclarationId::from_index(index).ok())
+                .collect()
+        })
+        .unwrap_or_default();
+    let is_declared_end_reference = |reference: &R| {
+        reference.kind() == ReferenceKind::ConnectorEnd
+            && !reference.flags().dotted
+            && declared_ends.contains(&reference.source())
+    };
     let subsetting_slots: Vec<usize> = references
         .iter()
         .enumerate()
         .filter(|(index, _)| *index >= settled)
         .filter_map(|(index, reference)| {
-            (matches!(
+            ((matches!(
                 reference.kind(),
                 ReferenceKind::Subsetting
                     | ReferenceKind::References
@@ -425,7 +448,8 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     | ReferenceKind::Intersects
                     | ReferenceKind::FeatureInverting
             ) && !reference.flags().dotted)
-                .then_some(index)
+                || is_declared_end_reference(reference))
+            .then_some(index)
         })
         .collect();
     let redefinition_slots: Vec<usize> = references
@@ -460,7 +484,9 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
         .enumerate()
         .filter(|(index, _)| *index >= settled)
         .filter_map(|(index, reference)| {
-            (reference.kind() == ReferenceKind::ConnectorEnd).then_some(index)
+            (reference.kind() == ReferenceKind::ConnectorEnd
+                && !is_declared_end_reference(reference))
+            .then_some(index)
         })
         .collect();
     // A succession end (`first`/`then` in a `FirstStmt`) can reference any owned action feature
@@ -628,10 +654,23 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
     // and `satisfy R by x { requirement r :>> r { attribute :>> massActual = ...; } }` redefines
     // them. An undotted target joins the relationship fixed point for the same reason a dotted
     // one does.
-    let satisfied_requirement_slots: Vec<usize> = state_binding_slots
+    //
+    // A state's `entry`/`do`/`exit a { ... }` is likewise a `PerformActionUsage` whose
+    // ownedReferenceSubsetting is `a` (SysML BNF `StatePerformActionUsage`): it inherits `a`'s
+    // members and is named by it (`PerformActionUsage::namingFeature`), so the binding joins the
+    // same fixed point that settles effective names.
+    let reference_subsetting_binding_slots: Vec<usize> = state_binding_slots
         .iter()
         .copied()
-        .filter(|index| references[*index].kind() == ReferenceKind::SatisfySource)
+        .filter(|index| {
+            matches!(
+                references[*index].kind(),
+                ReferenceKind::SatisfySource
+                    | ReferenceKind::EntryActionBinding
+                    | ReferenceKind::DoActionBinding
+                    | ReferenceKind::ExitActionBinding
+            )
+        })
         .collect();
     let mut work = ResolutionWork {
         direct_index_entries: u64::try_from(direct_names.candidates.len())
@@ -773,14 +812,11 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
         // Subclassification and Conjugation outcomes above, as its own bounded fixed point:
         // diamond ancestry (Left -> Base and Right -> Base) is visited once per declaration
         // because the closure is a set, and a specialization cycle is detected explicitly rather
-        // than looped forever. Cyclic ancestry stays subclassification-only; conjugation is an
-        // inheritance source, not a specialization cycle.
-        let (_, cyclic_ancestry) = build_ancestor_closures_with_implied(
-            declarations,
-            references,
-            &outcomes,
-            provisional_relationships,
-        )?;
+        // than looped forever. A Type on a specialization cycle still has a well-defined inherited
+        // scope: KerML 8.3.3.1.10 `Type::inheritedMemberships(excluded)` excludes the Type itself
+        // (and every Type already visited), which is how the closure below omits a declaration
+        // from its own ancestors. So the references such a Type owns resolve against that scope
+        // like any other, rather than being published as non-converged.
         let (inheritance_closures, _) = build_member_inheritance_closures(
             declarations,
             references,
@@ -800,10 +836,6 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .checked_add(1)
                 .ok_or(ResolutionError::Capacity)?;
             let reference = &references[index];
-            if owner_chain_is_cyclic(declarations, reference.source(), &cyclic_ancestry)? {
-                outcomes[index] = ResolutionStatus::NonConverged;
-                continue;
-            }
             outcomes[index] = resolve_reference(
                 declarations,
                 paths,
@@ -832,10 +864,6 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .checked_add(1)
                 .ok_or(ResolutionError::Capacity)?;
             let reference = &references[index];
-            if owner_chain_is_cyclic(declarations, reference.source(), &cyclic_ancestry)? {
-                outcomes[index] = ResolutionStatus::NonConverged;
-                continue;
-            }
             outcomes[index] = resolve_reference(
                 declarations,
                 paths,
@@ -914,7 +942,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             .chain(&redefinition_slots)
             .chain(&typing_slots)
             .chain(&dotted_specialization_slots)
-            .chain(&satisfied_requirement_slots)
+            .chain(&reference_subsetting_binding_slots)
             .map(|index| references[*index].source())
             .collect::<std::collections::BTreeSet<_>>();
         let mut relationship_typing_slots = Vec::new();
@@ -950,7 +978,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             .chain(&redefinition_slots)
             .chain(&relationship_typing_slots)
             .chain(&dotted_specialization_slots)
-            .chain(&satisfied_requirement_slots)
+            .chain(&reference_subsetting_binding_slots)
         {
             let mut owner = declarations
                 .get(references[*index].source().index())
@@ -1000,7 +1028,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             .chain(&redefinition_slots)
             .chain(&relationship_typing_slots)
             .chain(&dotted_specialization_slots)
-            .chain(&satisfied_requirement_slots)
+            .chain(&reference_subsetting_binding_slots)
         {
             let (segments, _) = paths
                 .get(references[*index].path())
@@ -1017,7 +1045,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             variant_reference_members(declarations, membership_records)?;
         for reference in references.iter().filter(|reference| {
             reference.kind() == ReferenceKind::Redefinition
-                || (reference.kind() == ReferenceKind::References
+                || (reference.kind().names_performed_action()
                     && declarations
                         .get(reference.source().index())
                         .is_some_and(|source| source.kind == DeclarationKind::PerformActionUsage))
@@ -1067,7 +1095,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .chain(&alias_slots)
                 .chain(&relationship_typing_slots)
                 .chain(&dotted_specialization_slots)
-                .chain(&satisfied_requirement_slots)
+                .chain(&reference_subsetting_binding_slots)
                 .filter_map(|index| match outcomes[*index] {
                     ResolutionStatus::Resolved(target) => Some((
                         references[*index].source(),
@@ -1116,6 +1144,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 &outcomes,
                 &pass_provisional_relationships,
                 feature_type_dependencies,
+                &declared_ends,
             )?;
             let alias_scope_changed = |source: DeclarationId| -> Result<bool, ResolutionError> {
                 let Some(previous) = settled_specialization_closures.as_ref() else {
@@ -1201,7 +1230,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .iter()
                 .chain(&redefinition_slots)
                 .chain(&relationship_typing_slots)
-                .chain(&satisfied_requirement_slots)
+                .chain(&reference_subsetting_binding_slots)
                 .copied()
             {
                 work.downstream_evaluations = work
@@ -1209,10 +1238,6 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     .checked_add(1)
                     .ok_or(ResolutionError::Capacity)?;
                 let reference = &references[index];
-                if owner_chain_is_cyclic(declarations, reference.source(), &cyclic_ancestry)? {
-                    outcomes[index] = ResolutionStatus::NonConverged;
-                    continue;
-                }
                 let domain = if matches!(
                     reference.kind(),
                     ReferenceKind::FeatureTyping | ReferenceKind::TypeFeaturing
@@ -1248,10 +1273,6 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     .checked_add(1)
                     .ok_or(ResolutionError::Capacity)?;
                 let reference = &references[index];
-                if owner_chain_is_cyclic(declarations, reference.source(), &cyclic_ancestry)? {
-                    outcomes[index] = ResolutionStatus::NonConverged;
-                    continue;
-                }
                 outcomes[index] = resolve_member_access_reference(
                     declarations,
                     paths,
@@ -1279,7 +1300,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .chain(&alias_slots)
                 .chain(&relationship_typing_slots)
                 .chain(&dotted_specialization_slots)
-                .chain(&satisfied_requirement_slots)
+                .chain(&reference_subsetting_binding_slots)
                 .filter_map(|index| match outcomes[*index] {
                     ResolutionStatus::Resolved(target) => Some((
                         references[*index].source(),
@@ -1301,6 +1322,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     membership_records,
                     references,
                     &outcomes,
+                    provisional_relationships,
                 )?;
                 if next_effective_names == effective_names {
                     relationships_converged = true;
@@ -1360,10 +1382,6 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     .checked_add(1)
                     .ok_or(ResolutionError::Capacity)?;
                 let reference = &references[index];
-                if owner_chain_is_cyclic(declarations, reference.source(), &cyclic_ancestry)? {
-                    outcomes[index] = ResolutionStatus::NonConverged;
-                    continue;
-                }
                 outcomes[index] = resolve_reference(
                     declarations,
                     paths,
@@ -1402,10 +1420,6 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     .checked_add(1)
                     .ok_or(ResolutionError::Capacity)?;
                 let reference = &references[index];
-                if owner_chain_is_cyclic(declarations, reference.source(), &cyclic_ancestry)? {
-                    outcomes[index] = ResolutionStatus::NonConverged;
-                    continue;
-                }
                 let indexes = ResolutionIndexes {
                     direct_names: &direct_names,
                     exported_names: &exported_names,
@@ -1676,6 +1690,7 @@ fn derive_effective_names<R: ResolutionReferenceFact>(
     membership_records: &[MembershipRecord],
     references: &[R],
     outcomes: &[ResolutionStatus],
+    implied: &[ImpliedRelationship],
 ) -> Result<Vec<EffectiveNameFacts>, ResolutionError> {
     if outcomes.len() != references.len()
         || declaration_facts.is_some_and(|facts| facts.len() != declarations.len())
@@ -1698,6 +1713,31 @@ fn derive_effective_names<R: ResolutionReferenceFact>(
     let mut performed_action = vec![None; declarations.len()];
     let mut variant_reference = vec![None; declarations.len()];
     let variant_members = variant_reference_members(declarations, membership_records)?;
+    // The implied Redefinitions that name their source: a transition's trigger, guard and effect
+    // redefine their `TransitionAction` roles (SysML 8.4.14.3), so an anonymous `do send ...` is
+    // named `effect`. KerML `effectiveName()` reads the first owned Redefinition, implied ones
+    // included; an authored Redefinition, when present, comes first and wins. Other provisional
+    // Redefinitions (positional parameters, feature-chain expression results) are settled by
+    // their own syntheses and do not name their sources here.
+    let mut implied_naming = vec![None; declarations.len()];
+    for relationship in implied {
+        if relationship.kind != ReferenceKind::Redefinition
+            || !declaration_facts
+                .and_then(|facts| facts.get(relationship.source.index()))
+                .is_some_and(|facts| facts.transition_feature_role.is_some())
+            || !declarations
+                .get(relationship.target.index())
+                .is_some_and(|target| is_feature_declaration(target.kind))
+        {
+            continue;
+        }
+        let slot = implied_naming
+            .get_mut(relationship.source.index())
+            .ok_or(ResolutionError::InvalidStorage)?;
+        if slot.is_none() {
+            *slot = Some(relationship.target);
+        }
+    }
     for (reference_index, reference) in references.iter().enumerate() {
         let source = reference.source().index();
         let slot = match reference.kind() {
@@ -1710,8 +1750,8 @@ fn derive_effective_names<R: ResolutionReferenceFact>(
             {
                 variant_reference.get_mut(source)
             }
-            ReferenceKind::References
-                if declarations
+            kind if kind.names_performed_action()
+                && declarations
                     .get(source)
                     .is_some_and(|source| source.kind == DeclarationKind::PerformActionUsage) =>
             {
@@ -1783,6 +1823,16 @@ fn derive_effective_names<R: ResolutionReferenceFact>(
             };
         provenance[index] = naming_provenance;
         let Some(reference_index) = naming_reference else {
+            if let Some(target) = implied_naming[index] {
+                // An implied first Redefinition names the feature exactly as an authored one does
+                // (KerML 8.3.3.3.4); its target is a settled declaration, not a reference outcome.
+                dependency[index] = Some(target.index());
+                dependants
+                    .get_mut(target.index())
+                    .ok_or(ResolutionError::InvalidStorage)?
+                    .push(index);
+                continue;
+            }
             settled[index] = true;
             queue.push_back(index);
             continue;
@@ -1882,7 +1932,7 @@ fn build_ancestor_closures_with_implied<R: ResolutionReferenceFact>(
         implied,
         &[],
         false,
-        |kind| kind == ReferenceKind::Subclassification,
+        |kind, _| kind == ReferenceKind::Subclassification,
     )
 }
 
@@ -1904,12 +1954,17 @@ fn build_ancestor_closures_with_implied<R: ResolutionReferenceFact>(
 /// lookup, and KerML 8.3.3.1 also draws `inheritedMemberships` from the owned conjugator's
 /// `originalType`. The published specialization relation is unchanged, and name lookup uses the
 /// original member; direction facts do not yet reverse for a member inherited this way.
+///
+/// The `entry`/`do`/`exit` binding of a state's perform usage is that usage's
+/// ownedReferenceSubsetting (SysML BNF `StatePerformActionUsage`), so the performed action's
+/// members are inherited by it exactly as through `perform a { ... }`'s `References`.
 fn build_specialization_ancestor_closures<R: ResolutionReferenceFact>(
     declarations: &[Declaration],
     references: &[R],
     outcomes: &[ResolutionStatus],
     implied: &[ImpliedRelationship],
     feature_type_dependencies: &[(DeclarationId, DeclarationId)],
+    declared_ends: &std::collections::BTreeSet<DeclarationId>,
 ) -> Result<AncestorClosures, ResolutionError> {
     build_ancestor_closures_for(
         declarations,
@@ -1918,19 +1973,23 @@ fn build_specialization_ancestor_closures<R: ResolutionReferenceFact>(
         implied,
         feature_type_dependencies,
         true,
-        |kind| {
-            matches!(
-                kind,
-                ReferenceKind::Subclassification
-                    | ReferenceKind::FeatureTyping
-                    | ReferenceKind::Subsetting
-                    | ReferenceKind::Redefinition
-                    | ReferenceKind::References
-                    | ReferenceKind::Crosses
-                    | ReferenceKind::MetadataAnnotation
-                    | ReferenceKind::Conjugation
-                    | ReferenceKind::SatisfySource
-            )
+        |kind, source| {
+            (kind == ReferenceKind::ConnectorEnd && declared_ends.contains(&source))
+                || matches!(
+                    kind,
+                    ReferenceKind::Subclassification
+                        | ReferenceKind::FeatureTyping
+                        | ReferenceKind::Subsetting
+                        | ReferenceKind::Redefinition
+                        | ReferenceKind::References
+                        | ReferenceKind::Crosses
+                        | ReferenceKind::MetadataAnnotation
+                        | ReferenceKind::Conjugation
+                        | ReferenceKind::SatisfySource
+                        | ReferenceKind::EntryActionBinding
+                        | ReferenceKind::DoActionBinding
+                        | ReferenceKind::ExitActionBinding
+                )
         },
     )
 }
@@ -1950,7 +2009,7 @@ fn build_member_inheritance_closures<R: ResolutionReferenceFact>(
         implied,
         &[],
         false,
-        |kind| {
+        |kind, _| {
             matches!(
                 kind,
                 ReferenceKind::Subclassification | ReferenceKind::Conjugation
@@ -1976,7 +2035,7 @@ fn build_ancestor_closures_for<R: ResolutionReferenceFact>(
     implied: &[ImpliedRelationship],
     feature_type_dependencies: &[(DeclarationId, DeclarationId)],
     expand_alias_targets: bool,
-    includes: impl Fn(ReferenceKind) -> bool,
+    includes: impl Fn(ReferenceKind, DeclarationId) -> bool,
 ) -> Result<AncestorClosures, ResolutionError> {
     let mut alias_targets = std::collections::BTreeMap::new();
     if expand_alias_targets {
@@ -1999,7 +2058,7 @@ fn build_ancestor_closures_for<R: ResolutionReferenceFact>(
         }
     }
     for (index, reference) in references.iter().enumerate() {
-        if !includes(reference.kind()) {
+        if !includes(reference.kind(), reference.source()) {
             continue;
         }
         if let ResolutionStatus::Resolved(target) = outcomes[index] {
@@ -2035,7 +2094,7 @@ fn build_ancestor_closures_for<R: ResolutionReferenceFact>(
         }
     }
     for relationship in implied {
-        if !includes(relationship.kind) {
+        if !includes(relationship.kind, relationship.source) {
             continue;
         }
         let slot = direct_parents
@@ -2109,32 +2168,6 @@ fn build_ancestor_closures_for<R: ResolutionReferenceFact>(
         }
     }
     Ok((closures, cyclic))
-}
-
-/// True when `source`'s owning namespace chain passes through a declaration whose Subclassification
-/// ancestry was found to be cyclic. A FeatureTyping reference owned (directly or via an enclosing
-/// scope) by such a declaration cannot have its inherited scope computed and is published as an
-/// explicit `NonConverged` outcome rather than silently falling back to local/import-only lookup or
-/// looping.
-pub(crate) fn owner_chain_is_cyclic(
-    declarations: &[Declaration],
-    source: DeclarationId,
-    cyclic_ancestry: &std::collections::BTreeSet<DeclarationId>,
-) -> Result<bool, ResolutionError> {
-    let mut owner = declarations
-        .get(source.index())
-        .ok_or(ResolutionError::InvalidStorage)?
-        .owner;
-    while let Some(current) = owner {
-        if cyclic_ancestry.contains(&current) {
-            return Ok(true);
-        }
-        owner = declarations
-            .get(current.index())
-            .ok_or(ResolutionError::InvalidStorage)?
-            .owner;
-    }
-    Ok(false)
 }
 
 pub(crate) fn supported_import_domain(
@@ -2381,15 +2414,14 @@ pub(crate) fn is_usage_declaration(kind: DeclarationKind) -> bool {
     )
 }
 
-/// Whether a declaration is a Connector (KerML connector or SysML connection/interface usage).
-/// End-feature `references` and `ConnectorEnd` targets resolve in this declaration's owner.
+/// Whether a declaration is a Connector: its metaclass conforms to KerML `Connector`, which
+/// takes in SysML connection, interface, allocation, flow and binding usages as well as KerML
+/// connectors, bindings and successions. End-feature `references` and `ConnectorEnd` targets
+/// resolve in this declaration's owner (KerML 8.2.3.5.2), so `flow { end ::> source; }` names
+/// the sibling `source`, not the `Transfer::source` the flow inherits.
 pub(crate) fn is_connector_declaration(kind: DeclarationKind) -> bool {
-    matches!(
-        kind,
-        DeclarationKind::KermlConnector
-            | DeclarationKind::ConnectionUsage
-            | DeclarationKind::InterfaceUsage
-    )
+    crate::model::element_kind::element_kind(kind)
+        .conforms_to(sysml_contract::ElementKind::Connector)
 }
 
 /// Whether a lowered declaration is a KerML `Feature` (including every SysML usage). This is the
@@ -2715,7 +2747,7 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
         });
     // The reference that names a perform usage's performed action does not see anonymous perform
     // usages, which are named by what they perform (see `is_anonymous_perform`).
-    let excludes_anonymous_performs = reference.kind() == ReferenceKind::References
+    let excludes_anonymous_performs = reference.kind().names_performed_action()
         && source.kind == DeclarationKind::PerformActionUsage;
     scratch.candidates.clear();
     scratch.next_candidates.clear();
@@ -2725,6 +2757,18 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
         scratch
             .candidates
             .extend_from_slice(indexes.exported_names.candidates(None, segments[0]));
+        // Global qualification (KerML 8.2.3.5; SysML 7.5.5 Root Namespaces): `$::` starts in the
+        // global namespace, which holds the top-level elements of every root namespace, the model
+        // libraries included. A workspace package `Parts` therefore does not remove the library's
+        // `Parts` from it. When more segments follow, every homonymous root is a candidate
+        // owner: `$::Parts::parts` resolves when exactly one of them has `parts` and is ambiguous
+        // when more than one does. The bare `$::Parts` keeps the workspace root, as unqualified
+        // lookup does, since naming the package alone cannot tell the roots apart.
+        if segments.len() > 1 {
+            scratch
+                .candidates
+                .extend(indexes.exported_names.shadowed_root_candidates(segments[0]));
+        }
     } else {
         // When the first segment is also the last (a plain unqualified reference), the winning
         // precedence tier's candidates *are* the final resolution target, so domain compatibility
@@ -2771,6 +2815,15 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
             // A satisfy usage is a Feature, so `by that` names the inherited featuring instance
             // `things::that` on the usage itself. Starting at the owning Type would skip that
             // Feature-only membership.
+            Some(reference.source())
+        } else if matches!(
+            source.kind,
+            DeclarationKind::Package | DeclarationKind::LibraryPackage
+        ) {
+            // Only an expression the package owns is sourced at the package itself: the
+            // condition of a package-level `filter` (KerML 8.3.4.13 ElementFilterMembership).
+            // Its names resolve in the package, so `filter @A;` and `filter (as A).z;` see a
+            // metadata def `A` declared beside them.
             Some(reference.source())
         } else if (reference.kind() == ReferenceKind::ConnectorEnd
             || reference.kind() == ReferenceKind::References)
@@ -2991,10 +3044,19 @@ pub(crate) fn resolve_member_access_reference_with_path<R: ResolutionReferenceFa
     // actually names, and the chain's root segment resolves to the wrong declaration.
     let lexical_scope = if matches!(
         reference.kind(),
-        ReferenceKind::ConnectorEnd | ReferenceKind::MemberAccessOperand
+        ReferenceKind::ConnectorEnd
+            | ReferenceKind::MemberAccessOperand
+            | ReferenceKind::AllocateSource
+            | ReferenceKind::AllocateTarget
+            | ReferenceKind::BindSource
+            | ReferenceKind::BindTarget
     ) && (is_connector_declaration(source.kind)
         || source.kind == DeclarationKind::BareConnect)
     {
+        // `allocate b to c` and `bind b = c` are the two ends of the allocation's or binding's
+        // own Connector, sourced at it like a `connect` end: inside `allocation bc : BC allocate
+        // b to c;` the ends `BC::b`/`BC::c` the allocation inherits must not shadow the sibling
+        // parts `b` and `c` it connects.
         // A dotted endpoint of a `connect` clause is lowered as a `MemberAccessOperand` sourced
         // at the connector, and a bare `connect a.b to c.d;` in a part body is a `BareConnect`.
         // Both resolve in the connector's owning namespace like the `ConnectorEnd` form: starting
@@ -3113,19 +3175,40 @@ pub(crate) fn resolve_member_access_reference_with_path<R: ResolutionReferenceFa
         // name traverses: owned, then inherited (including effective-type members), then the
         // namespace's public imports. Featured-within conformance is a separate rule over the
         // settled hop (`feature_chaining_not_featured_within_previous`), not a lookup filter.
-        let direct = indexes.direct_names.candidates(Some(candidate), *segment);
-        let inherited = indexes
-            .inherited_names
-            .map_or(&[][..], |names| names.candidates(Some(candidate), *segment));
-        if !direct.is_empty() {
-            scratch.next_candidates.extend_from_slice(direct);
-        } else if !inherited.is_empty() {
-            scratch.next_candidates.extend_from_slice(inherited);
-        } else if let Some(imports) = indexes.exported_imports {
-            record_lookup(scratch.work)?;
-            scratch
-                .next_candidates
-                .extend_from_slice(imports.candidates(Some(candidate), *segment));
+        //
+        // Like a qualified name's segment, a hop reaches only visible memberships (KerML
+        // 8.2.3.5.3): a private or protected member is visible from inside the namespace that
+        // owns it, never from a chain written elsewhere (`assign i.b := ...` with `protected
+        // attribute b` in `i`).
+        let visible = |member: &DeclarationId| {
+            member_visible_from(declarations, &indexes, *member, reference.source())
+        };
+        let before = scratch.next_candidates.len();
+        scratch.next_candidates.extend(
+            indexes
+                .direct_names
+                .candidates(Some(candidate), *segment)
+                .iter()
+                .copied()
+                .filter(visible),
+        );
+        if scratch.next_candidates.len() == before {
+            scratch.next_candidates.extend(
+                indexes
+                    .inherited_names
+                    .map_or(&[][..], |names| names.candidates(Some(candidate), *segment))
+                    .iter()
+                    .copied()
+                    .filter(visible),
+            );
+        }
+        if scratch.next_candidates.len() == before {
+            if let Some(imports) = indexes.exported_imports {
+                record_lookup(scratch.work)?;
+                scratch
+                    .next_candidates
+                    .extend_from_slice(imports.candidates(Some(candidate), *segment));
+            }
         }
         scratch.next_candidates.sort_unstable();
         scratch.next_candidates.dedup();
@@ -3138,6 +3221,41 @@ pub(crate) fn resolve_member_access_reference_with_path<R: ResolutionReferenceFa
         }
     }
     status_from_candidates(scratch.candidates, scratch.ambiguous_candidates)
+}
+
+/// Whether `member` is visible to a reference sourced at `source`: a public membership is
+/// visible everywhere, and a private or protected one from inside the namespace that owns it
+/// (KerML 8.2.3.5.3). The canonical effective membership owns the visibility fact.
+fn member_visible_from(
+    declarations: &[Declaration],
+    indexes: &ResolutionIndexes<'_>,
+    member: DeclarationId,
+    source: DeclarationId,
+) -> bool {
+    let public = indexes.memberships.is_none_or(|memberships| {
+        memberships
+            .get(member)
+            .is_none_or(|membership| membership.visibility == EffectiveVisibility::Public)
+    });
+    if public {
+        return true;
+    }
+    let Some(namespace) = declarations
+        .get(member.index())
+        .and_then(|declaration| declaration.owner)
+    else {
+        return true;
+    };
+    let mut scope = Some(source);
+    while let Some(current) = scope {
+        if current == namespace {
+            return true;
+        }
+        scope = declarations
+            .get(current.index())
+            .and_then(|declaration| declaration.owner);
+    }
+    false
 }
 
 /// The members named `segment` that a qualified name reaches through `owner`, appended to `out`.

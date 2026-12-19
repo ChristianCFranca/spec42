@@ -229,6 +229,10 @@ impl SemanticModelBuilder {
     /// (`totalRisk` in `@Risk { totalRisk = 0.3; }`), carries the authored value spelling, and
     /// owns any nested metadata body.
     ///
+    /// SysML 8.2.2.27.2 (`MetadataBodyUsage : ReferenceUsage`): the abstract syntax is a
+    /// ReferenceUsage whatever the redefined feature is, so `risk { ... }` may redefine the
+    /// library's `item risk : Risk` without being judged as an attribute redefining an item.
+    ///
     /// The redefinition target token (`totalRisk`) doubles as this feature's own name: nothing
     /// else in the grammar authors one, but the token is right there in the source, so there is
     /// no reason to publish this declaration as anonymous (empty `name`, a qualified name ending
@@ -256,7 +260,7 @@ impl SemanticModelBuilder {
         let declaration = self.push_typed_declaration(
             document,
             Some(owner),
-            DeclarationKind::AttributeUsage,
+            DeclarationKind::ReferenceUsage,
             name,
             node.span,
             DeclarationFacts::none(),

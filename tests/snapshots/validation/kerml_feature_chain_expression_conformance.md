@@ -37,7 +37,7 @@ package Expressions {
   (document "memory://snapshot/kerml_feature_chain_expression_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 15 22) (end 15 37))
@@ -52,7 +52,7 @@ package Expressions {
   (document "memory://snapshot/kerml_feature_chain_expression_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 15 22) (end 15 37))

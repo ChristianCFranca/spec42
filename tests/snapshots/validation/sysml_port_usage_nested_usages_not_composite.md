@@ -41,7 +41,7 @@ package Ports {
   (document "memory://snapshot/sysml_port_usage_nested_usages_not_composite.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "port_nested_usage_composite")
         (source "semantic")
         (range (start 18 12) (end 18 35))
@@ -56,7 +56,7 @@ package Ports {
   (document "memory://snapshot/sysml_port_usage_nested_usages_not_composite.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "port_nested_usage_composite")
         (source "semantic")
         (range (start 18 12) (end 18 35))

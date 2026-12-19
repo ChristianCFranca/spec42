@@ -35,7 +35,7 @@ package 'Enumeration Definitions-1' {
         (range (start 1 16) (end 1 34))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 34))

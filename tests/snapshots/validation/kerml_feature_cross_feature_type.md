@@ -39,13 +39,13 @@ package Crossings {
   (document "memory://snapshot/kerml_feature_cross_feature_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_end_type_not_one")
         (source "semantic")
         (range (start 16 8) (end 16 43))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "cross_feature_type_mismatch")
         (source "semantic")
         (range (start 16 35) (end 16 42))
@@ -60,13 +60,13 @@ package Crossings {
   (document "memory://snapshot/kerml_feature_cross_feature_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_end_type_not_one")
         (source "semantic")
         (range (start 16 8) (end 16 43))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "cross_feature_type_mismatch")
         (source "semantic")
         (range (start 16 35) (end 16 42))

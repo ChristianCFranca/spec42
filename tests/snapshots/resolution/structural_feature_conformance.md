@@ -119,13 +119,13 @@ package Structural {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 63 8) (end 63 39))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subsetting_uniqueness_mismatch")
         (source "semantic")
         (range (start 71 56) (end 71 60))
@@ -182,13 +182,13 @@ package Structural {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 63 8) (end 63 39))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subsetting_uniqueness_mismatch")
         (source "semantic")
         (range (start 71 56) (end 71 60))

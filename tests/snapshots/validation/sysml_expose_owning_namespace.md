@@ -32,7 +32,7 @@ package Views {
   (document "memory://snapshot/sysml_expose_owning_namespace.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "expose_invalid_owner")
         (source "semantic")
         (range (start 10 8) (end 10 32))
@@ -47,7 +47,7 @@ package Views {
   (document "memory://snapshot/sysml_expose_owning_namespace.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "expose_invalid_owner")
         (source "semantic")
         (range (start 10 8) (end 10 32))

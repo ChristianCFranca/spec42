@@ -135,21 +135,7 @@ impl<D> SemanticModel<D> {
                 // A feature with no featuring type is featured within anything.
                 continue;
             }
-            if variant_members
-                .get(related.index())
-                .copied()
-                .unwrap_or(false)
-                && crate::resolve::usage_composition::expected_featuring_type(
-                    &self.storage,
-                    &variant_members,
-                    related,
-                )
-                .is_none()
-            {
-                // A variant of a variation definition, such as an enumerated value `E::e1`, is
-                // owned through a VariantMembership rather than a FeatureMembership, so the
-                // Pilot gives it no featuring type and it is accessible from anywhere. The
-                // implied TypeFeaturing the model records for it is not consulted here.
+            if self.is_unfeatured_variant(&variant_members, related) {
                 continue;
             }
             match self.can_access(&end_featuring, related) {
@@ -174,6 +160,104 @@ impl<D> SemanticModel<D> {
             }
         }
         Ok(())
+    }
+
+    /// Appends the accessibility diagnostics of every feature reference expression authored in
+    /// `document`.
+    ///
+    /// A FeatureReferenceExpression owns a BindingConnector between its referent and its result
+    /// (KerML 8.3.4.8.5 `checkFeatureReferenceExpressionBindingConnector`), featured by the
+    /// expression, so the referent is held to `validateConnectorTypeFeaturing` (KerML 8.3.4.5.3)
+    /// like any other related feature: `part g = f::a;` inside `A` names `F::a`, which is not
+    /// featured within the expression or any of its enclosing features. The operand is read
+    /// exactly as a connector end's (see [`Self::connector_end_operand`]).
+    ///
+    /// Only the value expression of a feature value is answered, and only outside an expression
+    /// body: its featuring type is then the valued feature's context. The featuring rows of an
+    /// expression nested in another one (an operand of `#`, `.` or an operator, or a member of
+    /// a `{ ... }` body such as a `forAll` argument) are not settled here, so such a referent is
+    /// left unanswered rather than guessed.
+    pub(crate) fn collect_feature_reference_access_rules(
+        &self,
+        document: DocumentIdx,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        let variant_members =
+            crate::resolve::usage_composition::variant_member_flags(&self.storage)?;
+        let value_expressions = self
+            .storage
+            .feature_values
+            .iter()
+            .map(|value| value.value)
+            .collect::<BTreeSet<_>>();
+        for record in self.storage.feature_reference_expressions.iter() {
+            if !value_expressions.contains(&record.expression) {
+                continue;
+            }
+            let expression = self
+                .storage
+                .declaration(record.expression)
+                .ok_or(ResolutionError::InvalidStorage)?;
+            if expression.document != document
+                || !self.featuring_row_is_known(record.expression)
+                || self.is_inside_expression(expression.owner)
+            {
+                continue;
+            }
+            for (id, reference) in
+                self.authored_references(record.expression, &[ReferenceKind::ExpressionOperand])
+            {
+                let Some(related) = self.connector_end_operand(id, reference) else {
+                    continue;
+                };
+                if !self.featuring_row_is_known(related)
+                    || self.types.featuring_types(related).is_empty()
+                    || self.is_unfeatured_variant(&variant_members, related)
+                {
+                    continue;
+                }
+                if self.can_access(&[record.expression], related) == Some(false) {
+                    diagnostics.push(self.reference_diagnostic(
+                        reference,
+                        DiagnosticCode::FeatureReferenceNotAccessible,
+                        DiagnosticSeverity::Error,
+                        Some(related),
+                    )?);
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// Whether `declaration` or one of its owners is an expression.
+    fn is_inside_expression(&self, mut declaration: Option<DeclarationId>) -> bool {
+        while let Some(current) = declaration {
+            let Some(record) = self.storage.declaration(current) else {
+                return false;
+            };
+            if record.kind == DeclarationKind::KermlExpression {
+                return true;
+            }
+            declaration = record.owner;
+        }
+        false
+    }
+
+    /// A variant of a variation definition, such as an enumerated value `E::e1`, is owned through
+    /// a VariantMembership rather than a FeatureMembership, so the Pilot gives it no featuring
+    /// type and it is accessible from anywhere. The implied TypeFeaturing the model records for it
+    /// is not consulted by the accessibility rules.
+    fn is_unfeatured_variant(&self, variant_members: &[bool], related: DeclarationId) -> bool {
+        variant_members
+            .get(related.index())
+            .copied()
+            .unwrap_or(false)
+            && crate::resolve::usage_composition::expected_featuring_type(
+                &self.storage,
+                variant_members,
+                related,
+            )
+            .is_none()
     }
 
     /// How one end reference of `connector` names a flow end.

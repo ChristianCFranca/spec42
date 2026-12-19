@@ -37,7 +37,7 @@ package ConnectorAssociationSpecializations {
   (document "memory://snapshot/generated_conditional_connector_association_specializations.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_related_types_insufficient")
         (source "semantic")
         (range (start 2 4) (end 2 28))

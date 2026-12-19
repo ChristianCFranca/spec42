@@ -141,7 +141,7 @@ standard library package StandardViewDefinitions {
         (range (start 4 18) (end 4 26))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 4 18) (end 4 26))

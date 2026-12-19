@@ -39,6 +39,7 @@
 //! [`KindViolation::TypedByUsage`]: crate::check::conformance::KindViolation::TypedByUsage
 
 use crate::check::conformance::RELATED_DECLARED;
+use crate::check::host::RELATED_TARGET;
 use crate::model::element_kind::element_kind;
 use crate::model::resolver::SemanticModel;
 use crate::model::DeclarationId;
@@ -464,6 +465,52 @@ impl<D> SemanticModel<D> {
                 .collect::<Result<Vec<_>, _>>()?
                 .into_boxed_slice();
             diagnostics.push(diagnostic);
+        }
+        Ok(())
+    }
+
+    /// SysML 8.3.25.4 `validateUseCaseUsageType_` for the keyword-less `include b.uc1;`. That
+    /// form is an `IncludeUseCaseUsage` whose `ReferenceSubsetting` names the included use case
+    /// (8.3.25.2), so its `useCaseDefinition` is the included use case's: when the included use
+    /// case breaks its own type rule, the include usage breaks the same rule. The publication
+    /// lowers the form as an `includeUseCase` reference of the enclosing use case, not as a
+    /// declaration of its own, so the rule is reported here, at the reference. A target of the
+    /// wrong kind is `use_case_include_invalid_target`'s cause, and an unsettled one is reported
+    /// by its own outcome.
+    pub(crate) fn collect_include_use_case_types(
+        &self,
+        id: DeclarationId,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        for (reference_id, reference) in
+            self.authored_references(id, &[ReferenceKind::IncludeUseCase])
+        {
+            let Some(target) = self.settled_target(reference_id) else {
+                continue;
+            };
+            if !self
+                .metaclass(target)?
+                .conforms_to(ElementKind::UseCaseUsage)
+            {
+                continue;
+            }
+            let wrong = match self.usage_type_violation(target)? {
+                Some(UsageTypeViolation::WrongKind(_, wrong)) => wrong,
+                Some(UsageTypeViolation::TooMany(_, types)) => types,
+                _ => continue,
+            };
+            diagnostics.push(self.reference_message_diagnostic(
+                reference,
+                DiagnosticCode::InvalidUsageType,
+                DiagnosticSeverity::Error,
+                format!(
+                    "A use case must be typed by one use case definition, but the included use \
+                     case '{}' is typed by {}.",
+                    self.display_name(target),
+                    self.quoted_names(&wrong),
+                ),
+                Some((target, RELATED_TARGET)),
+            )?);
         }
         Ok(())
     }

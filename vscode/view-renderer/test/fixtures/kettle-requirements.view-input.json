@@ -1104,37 +1104,37 @@
     "kind": "relationship",
     "source": 9,
     "relationshipKind": "containment",
-    "ordinal": 44
+    "ordinal": 48
    },
    {
     "kind": "relationship",
     "source": 9,
     "relationshipKind": "containment",
-    "ordinal": 47
+    "ordinal": 51
    },
    {
     "kind": "relationship",
     "source": 9,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 45
+    "ordinal": 49
    },
    {
     "kind": "relationship",
     "source": 9,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 46
+    "ordinal": 50
    },
    {
     "kind": "relationship",
     "source": 10,
     "relationshipKind": "typing",
-    "ordinal": 119
+    "ordinal": 122
    },
    {
     "kind": "relationship",
     "source": 11,
     "relationshipKind": "typing",
-    "ordinal": 116
+    "ordinal": 119
    },
    {
     "kind": "relationship",
@@ -1206,43 +1206,19 @@
     "kind": "relationship",
     "source": 20,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 26
+    "ordinal": 27
    },
    {
     "kind": "relationship",
     "source": 20,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 28
-   },
-   {
-    "kind": "relationship",
-    "source": 21,
-    "relationshipKind": "connectorEnd",
-    "ordinal": 69
-   },
-   {
-    "kind": "relationship",
-    "source": 21,
-    "relationshipKind": "connectorEnd",
-    "ordinal": 75
-   },
-   {
-    "kind": "relationship",
-    "source": 21,
-    "relationshipKind": "connectorEnd",
-    "ordinal": 81
+    "ordinal": 31
    },
    {
     "kind": "relationship",
     "source": 21,
     "relationshipKind": "containment",
-    "ordinal": 25
-   },
-   {
-    "kind": "relationship",
-    "source": 21,
-    "relationshipKind": "containment",
-    "ordinal": 27
+    "ordinal": 26
    },
    {
     "kind": "relationship",
@@ -1253,8 +1229,56 @@
    {
     "kind": "relationship",
     "source": 21,
+    "relationshipKind": "containment",
+    "ordinal": 30
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "containment",
+    "ordinal": 33
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
     "relationshipKind": "metadataAnnotation",
     "ordinal": 67
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "reference-subsetting",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "reference-subsetting",
+    "ordinal": 28
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "reference-subsetting",
+    "ordinal": 32
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "referenceSubsetting",
+    "ordinal": 69
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "referenceSubsetting",
+    "ordinal": 75
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "referenceSubsetting",
+    "ordinal": 84
    },
    {
     "kind": "relationship",
@@ -1266,91 +1290,85 @@
     "kind": "relationship",
     "source": 22,
     "relationshipKind": "metadataAnnotation",
-    "ordinal": 79
+    "ordinal": 82
    },
    {
     "kind": "relationship",
     "source": 22,
     "relationshipKind": "metadataAnnotation",
-    "ordinal": 85
+    "ordinal": 88
    },
    {
     "kind": "relationship",
     "source": 23,
     "relationshipKind": "containment",
-    "ordinal": 31
+    "ordinal": 35
    },
    {
     "kind": "relationship",
     "source": 23,
     "relationshipKind": "containment",
+    "ordinal": 40
+   },
+   {
+    "kind": "relationship",
+    "source": 23,
+    "relationshipKind": "containment",
+    "ordinal": 42
+   },
+   {
+    "kind": "relationship",
+    "source": 23,
+    "relationshipKind": "containment",
+    "ordinal": 43
+   },
+   {
+    "kind": "relationship",
+    "source": 23,
+    "relationshipKind": "noncomposite-membership",
     "ordinal": 36
    },
    {
     "kind": "relationship",
     "source": 23,
-    "relationshipKind": "containment",
+    "relationshipKind": "noncomposite-membership",
     "ordinal": 38
    },
    {
     "kind": "relationship",
     "source": 23,
-    "relationshipKind": "containment",
-    "ordinal": 39
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 41
    },
    {
     "kind": "relationship",
     "source": 23,
-    "relationshipKind": "noncomposite-membership",
-    "ordinal": 32
-   },
-   {
-    "kind": "relationship",
-    "source": 23,
-    "relationshipKind": "noncomposite-membership",
+    "relationshipKind": "typing",
     "ordinal": 34
    },
    {
     "kind": "relationship",
     "source": 23,
-    "relationshipKind": "noncomposite-membership",
-    "ordinal": 37
-   },
-   {
-    "kind": "relationship",
-    "source": 23,
     "relationshipKind": "typing",
-    "ordinal": 30
-   },
-   {
-    "kind": "relationship",
-    "source": 23,
-    "relationshipKind": "typing",
-    "ordinal": 87
+    "ordinal": 90
    },
    {
     "kind": "relationship",
     "source": 24,
     "relationshipKind": "metadataAnnotation",
-    "ordinal": 89
+    "ordinal": 92
    },
    {
     "kind": "relationship",
     "source": 24,
     "relationshipKind": "redefinition",
-    "ordinal": 33
+    "ordinal": 37
    },
    {
     "kind": "relationship",
     "source": 24,
     "relationshipKind": "redefinition",
-    "ordinal": 35
-   },
-   {
-    "kind": "relationship",
-    "source": 24,
-    "relationshipKind": "redefinition",
-    "ordinal": 91
+    "ordinal": 39
    },
    {
     "kind": "relationship",
@@ -1360,45 +1378,51 @@
    },
    {
     "kind": "relationship",
-    "source": 25,
-    "relationshipKind": "typing",
+    "source": 24,
+    "relationshipKind": "redefinition",
     "ordinal": 97
    },
    {
     "kind": "relationship",
-    "source": 26,
-    "relationshipKind": "containment",
-    "ordinal": 40
+    "source": 25,
+    "relationshipKind": "typing",
+    "ordinal": 100
    },
    {
     "kind": "relationship",
     "source": 26,
     "relationshipKind": "containment",
-    "ordinal": 41
+    "ordinal": 44
    },
    {
     "kind": "relationship",
     "source": 26,
     "relationshipKind": "containment",
-    "ordinal": 43
+    "ordinal": 45
+   },
+   {
+    "kind": "relationship",
+    "source": 26,
+    "relationshipKind": "containment",
+    "ordinal": 47
    },
    {
     "kind": "relationship",
     "source": 26,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 42
+    "ordinal": 46
    },
    {
     "kind": "relationship",
     "source": 27,
     "relationshipKind": "metadataAnnotation",
-    "ordinal": 107
+    "ordinal": 110
    },
    {
     "kind": "relationship",
     "source": 28,
     "relationshipKind": "typing",
-    "ordinal": 109
+    "ordinal": 112
    },
    {
     "kind": "relationship",
@@ -1505,13 +1529,13 @@
    "kind": "general-view",
    "exposedRoots": [
     0,
-    8,
-    12,
-    20,
-    25,
-    31,
-    36,
-    40
+    9,
+    13,
+    21,
+    26,
+    32,
+    37,
+    41
    ],
    "nodes": [
     {
@@ -1532,14 +1556,14 @@
        "members": [
         1,
         3,
-        5
+        6
        ]
       },
       {
        "kind": "metadata",
        "provenance": "direct",
        "members": [
-        7
+        8
        ]
       }
      ],
@@ -1610,6 +1634,13 @@
      "source": 53,
      "compartments": [
       {
+       "kind": "constraints",
+       "provenance": "inherited",
+       "members": [
+        5
+       ]
+      },
+      {
        "kind": "metadata",
        "provenance": "direct",
        "members": [
@@ -1645,6 +1676,27 @@
      "prefixKeyword": "derive"
     },
     {
+     "reference": 41,
+     "presentationKey": "p:8795b3cb1a1da53907930b872e25b22babfe34e65ea212abe50e5754e0e24bff",
+     "metaclass": "ConstraintUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 3,
+     "source": 20,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "requiredConstraintText": "actual <= limit",
+     "requirementConstraintKind": "requirement"
+    },
+    {
      "reference": 46,
      "presentationKey": "p:d2ed8bdb54d123c31be247215eebcbd8b441d85c97614c1cb8ad98165a0707f6",
      "metaclass": "ConnectionUsage",
@@ -1660,7 +1712,7 @@
        "kind": "metadata",
        "provenance": "direct",
        "members": [
-        6
+        7
        ]
       }
      ],
@@ -1680,7 +1732,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 5,
+     "owner": 6,
      "source": 58,
      "compartments": [],
      "multiplicity": null,
@@ -1727,21 +1779,21 @@
        "kind": "subject",
        "provenance": "direct",
        "members": [
-        11
+        12
        ]
       },
       {
        "kind": "stakeholders",
        "provenance": "direct",
        "members": [
-        9
+        10
        ]
       },
       {
        "kind": "members",
        "provenance": "direct",
        "members": [
-        10
+        11
        ]
       }
      ],
@@ -1771,7 +1823,7 @@
        }
       ]
      },
-     "owner": 8,
+     "owner": 9,
      "source": 11,
      "compartments": [],
      "multiplicity": null,
@@ -1790,7 +1842,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 8,
+     "owner": 9,
      "source": 13,
      "compartments": [],
      "multiplicity": null,
@@ -1815,7 +1867,7 @@
        }
       ]
      },
-     "owner": 8,
+     "owner": 9,
      "source": 9,
      "compartments": [],
      "multiplicity": null,
@@ -1847,43 +1899,43 @@
        "kind": "subject",
        "provenance": "direct",
        "members": [
-        15
+        16
        ]
       },
       {
        "kind": "attributes",
        "provenance": "direct",
        "members": [
-        17,
-        18
+        18,
+        19
        ]
       },
       {
        "kind": "constraints",
        "provenance": "direct",
        "members": [
-        14
+        15
        ]
       },
       {
        "kind": "constraints",
        "provenance": "inherited",
        "members": [
-        19
+        20
        ]
       },
       {
        "kind": "metadata",
        "provenance": "direct",
        "members": [
-        16
+        17
        ]
       },
       {
        "kind": "members",
        "provenance": "direct",
        "members": [
-        13
+        14
        ]
       }
      ],
@@ -1907,7 +1959,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 12,
+     "owner": 13,
      "source": 33,
      "compartments": [],
      "multiplicity": null,
@@ -1926,7 +1978,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 12,
+     "owner": 13,
      "source": 38,
      "compartments": [],
      "multiplicity": null,
@@ -1953,7 +2005,7 @@
        }
       ]
      },
-     "owner": 12,
+     "owner": 13,
      "source": 31,
      "compartments": [],
      "multiplicity": null,
@@ -1972,7 +2024,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 12,
+     "owner": 13,
      "source": 27,
      "compartments": [],
      "multiplicity": null,
@@ -1992,7 +2044,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 12,
+     "owner": 13,
      "source": 34,
      "compartments": [],
      "multiplicity": null,
@@ -2011,7 +2063,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 12,
+     "owner": 13,
      "source": 36,
      "compartments": [],
      "multiplicity": null,
@@ -2030,7 +2082,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 12,
+     "owner": 13,
      "source": 20,
      "compartments": [],
      "multiplicity": null,
@@ -2058,28 +2110,28 @@
        "kind": "subject",
        "provenance": "direct",
        "members": [
-        23
+        24
        ]
       },
       {
        "kind": "constraints",
        "provenance": "direct",
        "members": [
-        22
+        23
        ]
       },
       {
        "kind": "metadata",
        "provenance": "direct",
        "members": [
-        24
+        25
        ]
       },
       {
        "kind": "members",
        "provenance": "direct",
        "members": [
-        21
+        22
        ]
       }
      ],
@@ -2103,7 +2155,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 20,
+     "owner": 21,
      "source": 44,
      "compartments": [],
      "multiplicity": null,
@@ -2122,7 +2174,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 20,
+     "owner": 21,
      "source": 45,
      "compartments": [],
      "multiplicity": null,
@@ -2149,7 +2201,7 @@
        }
       ]
      },
-     "owner": 20,
+     "owner": 21,
      "source": 42,
      "compartments": [],
      "multiplicity": null,
@@ -2168,7 +2220,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 20,
+     "owner": 21,
      "source": 39,
      "compartments": [],
      "multiplicity": null,
@@ -2195,21 +2247,21 @@
        "kind": "subject",
        "provenance": "direct",
        "members": [
-        30
+        31
        ]
       },
       {
        "kind": "frames",
        "provenance": "direct",
        "members": [
-        27
+        28
        ]
       },
       {
        "kind": "members",
        "provenance": "direct",
        "members": [
-        26
+        27
        ]
       }
      ],
@@ -2233,7 +2285,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 25,
+     "owner": 26,
      "source": 26,
      "compartments": [],
      "multiplicity": null,
@@ -2258,21 +2310,21 @@
        }
       ]
      },
-     "owner": 25,
+     "owner": 26,
      "source": 24,
      "compartments": [
       {
        "kind": "subject",
        "provenance": "inherited",
        "members": [
-        29
+        30
        ]
       },
       {
        "kind": "stakeholders",
        "provenance": "inherited",
        "members": [
-        28
+        29
        ]
       }
      ],
@@ -2298,7 +2350,7 @@
        }
       ]
      },
-     "owner": 27,
+     "owner": 28,
      "source": 11,
      "compartments": [],
      "multiplicity": null,
@@ -2323,7 +2375,7 @@
        }
       ]
      },
-     "owner": 27,
+     "owner": 28,
      "source": 9,
      "compartments": [],
      "multiplicity": null,
@@ -2348,7 +2400,7 @@
        }
       ]
      },
-     "owner": 25,
+     "owner": 26,
      "source": 22,
      "compartments": [],
      "multiplicity": null,
@@ -2374,22 +2426,22 @@
        "kind": "attributes",
        "provenance": "direct",
        "members": [
-        34,
-        35
+        35,
+        36
        ]
       },
       {
        "kind": "constraints",
        "provenance": "direct",
        "members": [
-        33
+        34
        ]
       },
       {
        "kind": "members",
        "provenance": "direct",
        "members": [
-        32
+        33
        ]
       }
      ],
@@ -2413,7 +2465,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 31,
+     "owner": 32,
      "source": 15,
      "compartments": [],
      "multiplicity": null,
@@ -2432,7 +2484,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 31,
+     "owner": 32,
      "source": 20,
      "compartments": [],
      "multiplicity": null,
@@ -2459,7 +2511,7 @@
        }
       ]
      },
-     "owner": 31,
+     "owner": 32,
      "source": 18,
      "compartments": [],
      "multiplicity": null,
@@ -2484,7 +2536,7 @@
        }
       ]
      },
-     "owner": 31,
+     "owner": 32,
      "source": 16,
      "compartments": [],
      "multiplicity": null,
@@ -2510,14 +2562,14 @@
        "kind": "subject",
        "provenance": "direct",
        "members": [
-        39
+        40
        ]
       },
       {
        "kind": "requirements",
        "provenance": "direct",
        "members": [
-        37
+        38
        ]
       }
      ],
@@ -2537,14 +2589,14 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 36,
+     "owner": 37,
      "source": 69,
      "compartments": [
       {
        "kind": "requirements",
        "provenance": "direct",
        "members": [
-        38
+        39
        ]
       }
      ],
@@ -2564,7 +2616,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 37,
+     "owner": 38,
      "source": 70,
      "compartments": [],
      "multiplicity": null,
@@ -2589,7 +2641,7 @@
        }
       ]
      },
-     "owner": 36,
+     "owner": 37,
      "source": 67,
      "compartments": [],
      "multiplicity": null,
@@ -2621,9 +2673,9 @@
        "kind": "attributes",
        "provenance": "inherited",
        "members": [
-        41,
-        46,
-        47
+        42,
+        47,
+        48
        ]
       }
      ],
@@ -2649,15 +2701,15 @@
        }
       ]
      },
-     "owner": 40,
+     "owner": 41,
      "source": 4,
      "compartments": [
       {
        "kind": "attributes",
        "provenance": "inherited",
        "members": [
-        42,
-        44
+        43,
+        45
        ]
       }
      ],
@@ -2677,14 +2729,14 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 41,
+     "owner": 42,
      "source": 6,
      "compartments": [
       {
        "kind": "attributes",
        "provenance": "inherited",
        "members": [
-        43
+        44
        ]
       }
      ],
@@ -2704,7 +2756,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 42,
+     "owner": 43,
      "source": 6,
      "compartments": [],
      "multiplicity": null,
@@ -2723,14 +2775,14 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 41,
+     "owner": 42,
      "source": 7,
      "compartments": [
       {
        "kind": "attributes",
        "provenance": "inherited",
        "members": [
-        45
+        46
        ]
       }
      ],
@@ -2750,7 +2802,7 @@
      "typing": {
       "status": "absent"
      },
-     "owner": 44,
+     "owner": 45,
      "source": 7,
      "compartments": [],
      "multiplicity": null,
@@ -2775,7 +2827,7 @@
        }
       ]
      },
-     "owner": 40,
+     "owner": 41,
      "source": 0,
      "compartments": [],
      "multiplicity": null,
@@ -2800,7 +2852,7 @@
        }
       ]
      },
-     "owner": 40,
+     "owner": 41,
      "source": 2,
      "compartments": [],
      "multiplicity": null,
@@ -2833,29 +2885,29 @@
    "relationships": [
     {
      "reference": 60,
-     "source": 48,
+     "source": 49,
      "kind": "satisfySource",
      "target": {
       "status": "resolved",
-      "node": 12
+      "node": 13
      },
      "provenance": "authored",
      "navigation": 64
     },
     {
      "reference": 61,
-     "source": 48,
+     "source": 49,
      "kind": "satisfyTarget",
      "target": {
       "status": "resolved",
-      "node": 40
+      "node": 41
      },
      "provenance": "authored",
      "navigation": 65
     },
     {
-     "reference": 127,
-     "source": 40,
+     "reference": 131,
+     "source": 41,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -2866,7 +2918,7 @@
     },
     {
      "reference": 72,
-     "source": 41,
+     "source": 42,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -2877,7 +2929,7 @@
     },
     {
      "reference": 68,
-     "source": 46,
+     "source": 47,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -2888,7 +2940,7 @@
     },
     {
      "reference": 69,
-     "source": 47,
+     "source": 48,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -2898,19 +2950,19 @@
      "navigation": 3
     },
     {
-     "reference": 137,
-     "source": 27,
+     "reference": 141,
+     "source": 28,
      "kind": "typing",
      "target": {
       "status": "resolved",
-      "node": 8
+      "node": 9
      },
      "provenance": "authored",
      "navigation": 25
     },
     {
      "reference": 84,
-     "source": 29,
+     "source": 30,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -2921,7 +2973,7 @@
     },
     {
      "reference": 86,
-     "source": 28,
+     "source": 29,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -2931,8 +2983,8 @@
      "navigation": 12
     },
     {
-     "reference": 133,
-     "source": 30,
+     "reference": 137,
+     "source": 31,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -2943,7 +2995,7 @@
     },
     {
      "reference": 85,
-     "source": 11,
+     "source": 12,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -2954,7 +3006,7 @@
     },
     {
      "reference": 87,
-     "source": 9,
+     "source": 10,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -2965,7 +3017,7 @@
     },
     {
      "reference": 67,
-     "source": 39,
+     "source": 40,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -2976,18 +3028,18 @@
     },
     {
      "reference": 66,
-     "source": 38,
+     "source": 39,
      "kind": "verifyRequirementTarget",
      "target": {
       "status": "resolved",
-      "node": 12
+      "node": 13
      },
      "provenance": "authored",
      "navigation": 71
     },
     {
-     "reference": 98,
-     "source": 7,
+     "reference": 96,
+     "source": 8,
      "kind": "metadataAnnotation",
      "target": {
       "status": "resolved",
@@ -2997,18 +3049,18 @@
      "navigation": 47
     },
     {
-     "reference": 92,
+     "reference": 100,
      "source": 1,
-     "kind": "connectorEnd",
+     "kind": "referenceSubsetting",
      "target": {
       "status": "resolved",
-      "node": 25
+      "node": 26
      },
      "provenance": "authored",
      "navigation": 52
     },
     {
-     "reference": 99,
+     "reference": 103,
      "source": 2,
      "kind": "metadataAnnotation",
      "target": {
@@ -3019,18 +3071,18 @@
      "navigation": 51
     },
     {
-     "reference": 93,
+     "reference": 101,
      "source": 3,
-     "kind": "connectorEnd",
+     "kind": "referenceSubsetting",
      "target": {
       "status": "resolved",
-      "node": 12
+      "node": 13
      },
      "provenance": "authored",
      "navigation": 56
     },
     {
-     "reference": 100,
+     "reference": 104,
      "source": 4,
      "kind": "metadataAnnotation",
      "target": {
@@ -3041,19 +3093,19 @@
      "navigation": 55
     },
     {
-     "reference": 94,
-     "source": 5,
-     "kind": "connectorEnd",
+     "reference": 102,
+     "source": 6,
+     "kind": "referenceSubsetting",
      "target": {
       "status": "resolved",
-      "node": 20
+      "node": 21
      },
      "provenance": "authored",
      "navigation": 60
     },
     {
-     "reference": 101,
-     "source": 6,
+     "reference": 105,
+     "source": 7,
      "kind": "metadataAnnotation",
      "target": {
       "status": "resolved",
@@ -3063,19 +3115,19 @@
      "navigation": 59
     },
     {
-     "reference": 110,
-     "source": 12,
+     "reference": 114,
+     "source": 13,
      "kind": "typing",
      "target": {
       "status": "resolved",
-      "node": 31
+      "node": 32
      },
      "provenance": "authored",
      "navigation": 30
     },
     {
-     "reference": 111,
-     "source": 16,
+     "reference": 115,
+     "source": 17,
      "kind": "metadataAnnotation",
      "target": {
       "status": "resolved",
@@ -3085,30 +3137,30 @@
      "navigation": 28
     },
     {
-     "reference": 114,
-     "source": 17,
+     "reference": 118,
+     "source": 18,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "node": 36
+     },
+     "provenance": "authored",
+     "navigation": 35
+    },
+    {
+     "reference": 119,
+     "source": 19,
      "kind": "redefinition",
      "target": {
       "status": "resolved",
       "node": 35
      },
      "provenance": "authored",
-     "navigation": 35
-    },
-    {
-     "reference": 115,
-     "source": 18,
-     "kind": "redefinition",
-     "target": {
-      "status": "resolved",
-      "node": 34
-     },
-     "provenance": "authored",
      "navigation": 37
     },
     {
-     "reference": 116,
-     "source": 15,
+     "reference": 120,
+     "source": 16,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -3118,8 +3170,8 @@
      "navigation": 32
     },
     {
-     "reference": 121,
-     "source": 24,
+     "reference": 125,
+     "source": 25,
      "kind": "metadataAnnotation",
      "target": {
       "status": "resolved",
@@ -3129,8 +3181,8 @@
      "navigation": 40
     },
     {
-     "reference": 122,
-     "source": 23,
+     "reference": 126,
+     "source": 24,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -3141,7 +3193,7 @@
     },
     {
      "reference": 78,
-     "source": 34,
+     "source": 35,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -3152,7 +3204,7 @@
     },
     {
      "reference": 77,
-     "source": 35,
+     "source": 36,
      "kind": "typing",
      "target": {
       "status": "resolved",
@@ -3164,34 +3216,25 @@
    ],
    "edges": [
     {
-     "reference": 126,
-     "source": 40,
-     "target": 12,
-     "origin": 48,
+     "reference": 130,
+     "source": 41,
+     "target": 13,
+     "origin": 49,
      "kind": "satisfy",
      "provenance": "authored",
      "navigation": 63
     },
     {
-     "reference": 123,
-     "source": 40,
-     "target": 41,
-     "origin": 41,
+     "reference": 127,
+     "source": 41,
+     "target": 42,
+     "origin": 42,
      "kind": "noncomposite-membership",
      "provenance": "implied",
      "navigation": 4
     },
     {
      "reference": 70,
-     "source": 41,
-     "target": 42,
-     "origin": 42,
-     "kind": "noncomposite-membership",
-     "provenance": "implied",
-     "navigation": 6
-    },
-    {
-     "reference": 80,
      "source": 42,
      "target": 43,
      "origin": 43,
@@ -3200,17 +3243,17 @@
      "navigation": 6
     },
     {
-     "reference": 71,
-     "source": 41,
+     "reference": 80,
+     "source": 43,
      "target": 44,
      "origin": 44,
      "kind": "noncomposite-membership",
      "provenance": "implied",
-     "navigation": 7
+     "navigation": 6
     },
     {
-     "reference": 79,
-     "source": 44,
+     "reference": 71,
+     "source": 42,
      "target": 45,
      "origin": 45,
      "kind": "noncomposite-membership",
@@ -3218,153 +3261,162 @@
      "navigation": 7
     },
     {
-     "reference": 124,
-     "source": 40,
+     "reference": 79,
+     "source": 45,
      "target": 46,
      "origin": 46,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 7
+    },
+    {
+     "reference": 128,
+     "source": 41,
+     "target": 47,
+     "origin": 47,
      "kind": "noncomposite-membership",
      "provenance": "implied",
      "navigation": 0
     },
     {
-     "reference": 125,
-     "source": 40,
-     "target": 47,
-     "origin": 47,
+     "reference": 129,
+     "source": 41,
+     "target": 48,
+     "origin": 48,
      "kind": "noncomposite-membership",
      "provenance": "implied",
      "navigation": 2
     },
     {
-     "reference": 128,
-     "source": 25,
-     "target": 26,
-     "origin": 26,
+     "reference": 132,
+     "source": 26,
+     "target": 27,
+     "origin": 27,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 26
     },
     {
-     "reference": 129,
-     "source": 25,
-     "target": 27,
-     "origin": 27,
+     "reference": 133,
+     "source": 26,
+     "target": 28,
+     "origin": 28,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 24
     },
     {
-     "reference": 136,
-     "source": 27,
-     "target": 8,
-     "origin": 27,
+     "reference": 140,
+     "source": 28,
+     "target": 9,
+     "origin": 28,
      "kind": "typing",
      "provenance": "authored",
      "navigation": 25
     },
     {
-     "reference": 135,
-     "source": 27,
-     "target": 29,
-     "origin": 29,
+     "reference": 139,
+     "source": 28,
+     "target": 30,
+     "origin": 30,
      "kind": "noncomposite-membership",
      "provenance": "implied",
      "navigation": 9
     },
     {
-     "reference": 134,
-     "source": 27,
-     "target": 28,
-     "origin": 28,
+     "reference": 138,
+     "source": 28,
+     "target": 29,
+     "origin": 29,
      "kind": "containment",
      "provenance": "implied",
      "navigation": 11
     },
     {
-     "reference": 132,
-     "source": 25,
-     "target": 30,
-     "origin": 30,
+     "reference": 136,
+     "source": 26,
+     "target": 31,
+     "origin": 31,
      "kind": "noncomposite-membership",
      "provenance": "authored",
      "navigation": 22
     },
     {
      "reference": 81,
-     "source": 8,
-     "target": 10,
-     "origin": 10,
+     "source": 9,
+     "target": 11,
+     "origin": 11,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 13
     },
     {
      "reference": 83,
-     "source": 8,
-     "target": 11,
-     "origin": 11,
+     "source": 9,
+     "target": 12,
+     "origin": 12,
      "kind": "noncomposite-membership",
      "provenance": "authored",
      "navigation": 9
     },
     {
      "reference": 82,
-     "source": 8,
-     "target": 9,
-     "origin": 9,
+     "source": 9,
+     "target": 10,
+     "origin": 10,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 11
     },
     {
      "reference": 63,
-     "source": 36,
-     "target": 39,
-     "origin": 39,
+     "source": 37,
+     "target": 40,
+     "origin": 40,
      "kind": "noncomposite-membership",
      "provenance": "authored",
      "navigation": 67
     },
     {
      "reference": 62,
-     "source": 36,
-     "target": 37,
-     "origin": 37,
+     "source": 37,
+     "target": 38,
+     "origin": 38,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 69
     },
     {
      "reference": 65,
-     "source": 37,
-     "target": 38,
-     "origin": 38,
+     "source": 38,
+     "target": 39,
+     "origin": 39,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 70
     },
     {
      "reference": 64,
-     "source": 36,
-     "target": 12,
-     "origin": 38,
+     "source": 37,
+     "target": 13,
+     "origin": 39,
      "kind": "verify",
      "provenance": "authored",
      "navigation": 70
     },
     {
-     "reference": 130,
-     "source": 25,
-     "target": 12,
+     "reference": 134,
+     "source": 26,
+     "target": 13,
      "origin": 0,
      "kind": "derivation",
      "provenance": "authored",
      "navigation": 48
     },
     {
-     "reference": 131,
-     "source": 25,
-     "target": 20,
+     "reference": 135,
+     "source": 26,
+     "target": 21,
      "origin": 0,
      "kind": "derivation",
      "provenance": "authored",
@@ -3373,8 +3425,8 @@
     {
      "reference": 88,
      "source": 0,
-     "target": 7,
-     "origin": 7,
+     "target": 8,
+     "origin": 8,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 46
@@ -3389,7 +3441,16 @@
      "navigation": 49
     },
     {
-     "reference": 95,
+     "reference": 97,
+     "source": 1,
+     "target": 26,
+     "origin": 1,
+     "kind": "reference-subsetting",
+     "provenance": "authored",
+     "navigation": 52
+    },
+    {
+     "reference": 92,
      "source": 1,
      "target": 2,
      "origin": 2,
@@ -3407,7 +3468,25 @@
      "navigation": 53
     },
     {
-     "reference": 96,
+     "reference": 98,
+     "source": 3,
+     "target": 13,
+     "origin": 3,
+     "kind": "reference-subsetting",
+     "provenance": "authored",
+     "navigation": 56
+    },
+    {
+     "reference": 93,
+     "source": 3,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 20
+    },
+    {
+     "reference": 94,
      "source": 3,
      "target": 4,
      "origin": 4,
@@ -3418,179 +3497,188 @@
     {
      "reference": 91,
      "source": 0,
-     "target": 5,
-     "origin": 5,
+     "target": 6,
+     "origin": 6,
      "kind": "noncomposite-membership",
      "provenance": "authored",
      "navigation": 57
     },
     {
-     "reference": 97,
-     "source": 5,
-     "target": 6,
+     "reference": 99,
+     "source": 6,
+     "target": 21,
      "origin": 6,
+     "kind": "reference-subsetting",
+     "provenance": "authored",
+     "navigation": 60
+    },
+    {
+     "reference": 95,
+     "source": 6,
+     "target": 7,
+     "origin": 7,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 58
     },
     {
-     "reference": 109,
-     "source": 12,
-     "target": 31,
-     "origin": 12,
+     "reference": 113,
+     "source": 13,
+     "target": 32,
+     "origin": 13,
      "kind": "typing",
      "provenance": "authored",
      "navigation": 30
     },
     {
-     "reference": 102,
-     "source": 12,
-     "target": 16,
-     "origin": 16,
+     "reference": 106,
+     "source": 13,
+     "target": 17,
+     "origin": 17,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 27
     },
     {
-     "reference": 106,
-     "source": 12,
-     "target": 17,
-     "origin": 17,
+     "reference": 110,
+     "source": 13,
+     "target": 18,
+     "origin": 18,
      "kind": "noncomposite-membership",
      "provenance": "authored",
      "navigation": 34
     },
     {
-     "reference": 112,
-     "source": 17,
-     "target": 35,
-     "origin": 17,
+     "reference": 116,
+     "source": 18,
+     "target": 36,
+     "origin": 18,
      "kind": "redefinition",
      "provenance": "authored",
      "navigation": 35
     },
     {
-     "reference": 107,
-     "source": 12,
-     "target": 18,
-     "origin": 18,
+     "reference": 111,
+     "source": 13,
+     "target": 19,
+     "origin": 19,
      "kind": "noncomposite-membership",
      "provenance": "authored",
      "navigation": 36
     },
     {
-     "reference": 113,
-     "source": 18,
-     "target": 34,
-     "origin": 18,
+     "reference": 117,
+     "source": 19,
+     "target": 35,
+     "origin": 19,
      "kind": "redefinition",
      "provenance": "authored",
      "navigation": 37
     },
     {
-     "reference": 103,
-     "source": 12,
-     "target": 13,
-     "origin": 13,
+     "reference": 107,
+     "source": 13,
+     "target": 14,
+     "origin": 14,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 33
     },
     {
-     "reference": 108,
-     "source": 12,
-     "target": 15,
-     "origin": 15,
+     "reference": 112,
+     "source": 13,
+     "target": 16,
+     "origin": 16,
      "kind": "noncomposite-membership",
      "provenance": "authored",
      "navigation": 31
     },
     {
-     "reference": 104,
-     "source": 12,
-     "target": 14,
-     "origin": 14,
+     "reference": 108,
+     "source": 13,
+     "target": 15,
+     "origin": 15,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 38
     },
     {
-     "reference": 105,
-     "source": 12,
-     "target": 19,
-     "origin": 19,
+     "reference": 109,
+     "source": 13,
+     "target": 20,
+     "origin": 20,
      "kind": "containment",
      "provenance": "implied",
      "navigation": 20
     },
     {
-     "reference": 117,
-     "source": 20,
-     "target": 24,
-     "origin": 24,
+     "reference": 121,
+     "source": 21,
+     "target": 25,
+     "origin": 25,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 39
     },
     {
-     "reference": 118,
-     "source": 20,
-     "target": 21,
-     "origin": 21,
+     "reference": 122,
+     "source": 21,
+     "target": 22,
+     "origin": 22,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 44
     },
     {
-     "reference": 120,
-     "source": 20,
-     "target": 23,
-     "origin": 23,
+     "reference": 124,
+     "source": 21,
+     "target": 24,
+     "origin": 24,
      "kind": "noncomposite-membership",
      "provenance": "authored",
      "navigation": 42
     },
     {
-     "reference": 119,
-     "source": 20,
-     "target": 22,
-     "origin": 22,
+     "reference": 123,
+     "source": 21,
+     "target": 23,
+     "origin": 23,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 45
     },
     {
      "reference": 73,
-     "source": 31,
-     "target": 32,
-     "origin": 32,
+     "source": 32,
+     "target": 33,
+     "origin": 33,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 15
     },
     {
      "reference": 75,
-     "source": 31,
-     "target": 34,
-     "origin": 34,
+     "source": 32,
+     "target": 35,
+     "origin": 35,
      "kind": "noncomposite-membership",
      "provenance": "authored",
      "navigation": 18
     },
     {
      "reference": 76,
-     "source": 31,
-     "target": 35,
-     "origin": 35,
+     "source": 32,
+     "target": 36,
+     "origin": 36,
      "kind": "noncomposite-membership",
      "provenance": "authored",
      "navigation": 16
     },
     {
      "reference": 74,
-     "source": 31,
-     "target": 33,
-     "origin": 33,
+     "source": 32,
+     "target": 34,
+     "origin": 34,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 20
@@ -3599,13 +3687,13 @@
    "metadata": {
     "roots": [
      0,
-     8,
-     12,
-     20,
-     25,
-     31,
-     36,
-     40
+     9,
+     13,
+     21,
+     26,
+     32,
+     37,
+     41
     ]
    },
    "scene": {

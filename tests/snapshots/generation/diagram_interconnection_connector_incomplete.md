@@ -27,7 +27,7 @@ package ConnectorIncomplete {
   (document "memory://snapshot/diagram_interconnection_connector_incomplete.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 25) (end 6 36))
@@ -42,7 +42,7 @@ package ConnectorIncomplete {
   (document "memory://snapshot/diagram_interconnection_connector_incomplete.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 25) (end 6 36))

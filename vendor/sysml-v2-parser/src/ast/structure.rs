@@ -490,6 +490,11 @@ pub enum AttributeBodyElement {
     /// constraint checkedConstraints : ConstraintCheck[0..*] :> ... { ... }`, Systems Library
     /// `Items.sysml`; spec42 Gap 49a).
     ConstraintUsage(Box<Node<ConstraintUsage>>),
+    /// `action` usage: this body is shared with `item` usage bodies, whose `UsageBody =
+    /// DefinitionBody` admits every usage member (Pilot Xpect
+    /// `AssignmentActionUsage_invalid.sysml.xt`, `item i { ... action d; }`). It used to reach
+    /// `unexpected_keyword_in_scope`.
+    ActionUsage(Box<Node<ActionUsage>>),
     /// `variant` member via `DefinitionBodyItem → VariantUsageMember` (SysML textual BNF
     /// 237-252; pinned Pilot `SysML.xtext` 518-531). `AttributeBody` is shared by attribute,
     /// item, and type bodies, so this owns the member once at that grammar boundary.
@@ -842,6 +847,12 @@ pub enum PartUsageBodyElement {
     /// for `ConnectionDefBodyElement`/`OccurrenceBodyElement`; just not dispatched here.
     SuccessionUsage(Node<SuccessionUsage>),
     Allocate(Node<Allocate>),
+    /// `allocation def` and `allocation` usages: `UsageBody = DefinitionBody`, so a part usage
+    /// body admits the allocation family a part definition body already did (Pilot Xpect
+    /// `AllocationUsage_Invalid.sysml.xt`, `allocation bc : BC2 allocate b to c;` inside
+    /// `part p : P { ... }`). They used to reach `unexpected_keyword_in_scope`.
+    AllocationDef(Node<crate::ast::behavior::AllocationDef>),
+    AllocationUsage(Node<crate::ast::behavior::AllocationUsage>),
     /// `SatisfyRequirementUsage` inside a part usage body.
     Satisfy(Box<Node<SatisfyRequirementUsage>>),
     StateUsage(Node<StateUsage>),
@@ -1569,6 +1580,11 @@ pub struct EndDecl {
     pub crosses: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     /// Span of the type/reference target after `:`/`::>`/`references` (for semantic tokens).
     pub type_ref_span: Option<Span>,
+    /// `UsageBody` after the declaration: `;` or `{ ... }`. `DefaultReferenceUsage` ends in a
+    /// `UsageBody` like every usage, so `end ::> battery { attribute :>> sourceOutput :>>
+    /// output.voltage; }` (`EVSample1.sysml`) is legal; the end used to require `;` and the
+    /// braced form fell into body recovery. Same member set as `DefaultReferenceUsage::body`.
+    pub body: crate::ast::AttributeBody,
 }
 
 /// Identity position of a connector end.
@@ -1596,6 +1612,7 @@ impl PartialEq for EndDecl {
             && self.multiplicity == other.multiplicity
             && self.redefines == other.redefines
             && self.crosses == other.crosses
+            && self.body == other.body
     }
 }
 
@@ -2025,8 +2042,10 @@ pub struct OccurrenceUsage {
     pub short_name: Option<DeclarationName>,
     /// Existing occurrence referenced by the shorthand `event path` form.
     pub occurrence_reference: Option<QualifiedReferenceId>,
-    pub type_name: Option<QualifiedReferenceId>,
-    pub type_is_conjugated: bool,
+    /// `FeatureTyping` clause of the `UsageDeclaration` (`:`/`defined by`/`typed by`), with every
+    /// comma-separated target in authored order. Was a single `type_name` plus a separate
+    /// `type_is_conjugated` flag, so `occurrence x : A, B;` silently dropped `B`.
+    pub typing: Option<Node<TypingRelationship>>,
     /// GH-51: `occurrence_usage` previously had no multiplicity support at all, so real usage
     /// like `abstract constant ref occurrence causes[1..*] :>> causes :> participant { ... }`
     /// (Systems Library `Domain Libraries/Cause and Effect/CausationConnections.sysml`) fell
@@ -2060,8 +2079,10 @@ pub struct AssertConstraintMember {
     pub target: Option<QualifiedReferenceId>,
     /// Optional type after `:`, e.g. `DiscBrakeFitConstraint_Alt` in `assert constraint
     /// discBrakeFitConstraint_Alt : DiscBrakeFitConstraint_Alt { ... }` (§6 G22 — the named form
-    /// was closed in G3 but the typed one still fell through to opaque recovery).
-    pub type_name: Option<QualifiedReferenceId>,
+    /// was closed in G3 but the typed one still fell through to opaque recovery). Every
+    /// comma-separated target in authored order: `assert constraint c : A, B;` is one
+    /// `FeatureTyping` clause with two targets (`UsageDeclaration`), not a malformed member.
+    pub typing: Option<Node<TypingRelationship>>,
     pub body: ConstraintDefBody,
     /// `true` for a negated assert: `assert not constraint ...`.
     pub is_negated: bool,
@@ -2319,7 +2340,10 @@ pub enum InterfaceUsage {
         name: Option<DeclarationName>,
         /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
         short_name: Option<DeclarationName>,
-        interface_type: Option<QualifiedReferenceId>,
+        /// `UsageDeclaration`'s `FeatureTyping` clause, every comma-separated target in authored
+        /// order. Was a single `interface_type` reference, so `interface i : A, B connect ...`
+        /// failed after `A` and fell into recovery.
+        typing: Option<Node<TypingRelationship>>,
         /// The `UsageDeclaration`'s multiplicity, before or after the type. Boxed to keep the
         /// enum's variants close in size.
         multiplicity: Option<Box<Node<Multiplicity>>>,
@@ -2363,7 +2387,10 @@ pub enum InterfaceUsage {
         name: Option<DeclarationName>,
         /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
         short_name: Option<DeclarationName>,
-        interface_type: Option<QualifiedReferenceId>,
+        /// `UsageDeclaration`'s `FeatureTyping` clause, every comma-separated target in authored
+        /// order. Was a single `interface_type` reference, so `interface i : A, B connect ...`
+        /// failed after `A` and fell into recovery.
+        typing: Option<Node<TypingRelationship>>,
         /// The `UsageDeclaration`'s multiplicity, before or after the type. Boxed to keep the
         /// enum's variants close in size.
         multiplicity: Option<Box<Node<Multiplicity>>>,

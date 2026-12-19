@@ -31,7 +31,7 @@ package Model {
   (document "memory://snapshot/kerml_feature_crossing_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_related_types_insufficient")
         (source "semantic")
         (range (start 2 4) (end 7 5))

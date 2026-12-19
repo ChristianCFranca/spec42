@@ -31,7 +31,7 @@ package Negative {
   (document "memory://snapshot/sysml_semantic_keyword_unresolved_member.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 8 20) (end 8 27))
@@ -52,7 +52,7 @@ package Negative {
   (document "memory://snapshot/sysml_semantic_keyword_unresolved_member.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 8 20) (end 8 27))

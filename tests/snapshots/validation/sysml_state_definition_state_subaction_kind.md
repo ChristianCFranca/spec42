@@ -33,7 +33,7 @@ package States {
   (document "memory://snapshot/sysml_state_definition_state_subaction_kind.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "state_duplicate_subaction_kind")
         (source "semantic")
         (range (start 11 8) (end 11 34))
@@ -48,7 +48,7 @@ package States {
   (document "memory://snapshot/sysml_state_definition_state_subaction_kind.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "state_duplicate_subaction_kind")
         (source "semantic")
         (range (start 11 8) (end 11 34))

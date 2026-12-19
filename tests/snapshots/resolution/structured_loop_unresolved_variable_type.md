@@ -17,7 +17,7 @@ action def Process {
   (document "memory://snapshot/structured_loop_unresolved_variable_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 1 12) (end 1 23))
@@ -32,7 +32,7 @@ action def Process {
   (document "memory://snapshot/structured_loop_unresolved_variable_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 1 12) (end 1 23))

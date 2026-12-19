@@ -63,31 +63,31 @@ part def Vehicle {
         (range (start 5 20) (end 5 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 8 25) (end 8 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 9 25) (end 9 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 10 31) (end 10 38))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 12 21) (end 12 28))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 13 27) (end 13 34))
@@ -117,7 +117,7 @@ part def Vehicle {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 29 28) (end 29 35))
@@ -129,7 +129,7 @@ part def Vehicle {
         (range (start 36 12) (end 36 25))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variant_outside_variation")
         (source "semantic")
         (range (start 36 12) (end 36 25))
@@ -141,7 +141,7 @@ part def Vehicle {
         (range (start 37 12) (end 37 25))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variant_outside_variation")
         (source "semantic")
         (range (start 37 12) (end 37 25))

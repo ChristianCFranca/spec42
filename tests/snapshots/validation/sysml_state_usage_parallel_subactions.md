@@ -26,6 +26,13 @@ package States {
             state right;
             transition first left then right;
         }
+
+        // Invalid: a target transition written after a substate is a transition from it.
+        state badTarget parallel {
+            state left;
+            then right;
+            state right;
+        }
     }
 }
 ~~~
@@ -35,10 +42,16 @@ package States {
   (document "memory://snapshot/sysml_state_usage_parallel_subactions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "parallel_state_substate_transition")
         (source "semantic")
         (range (start 12 12) (end 12 45))
+      )
+      (diagnostic
+        (severity error)
+        (code "parallel_state_substate_transition")
+        (source "semantic")
+        (range (start 18 12) (end 18 23))
       )
     )
   )
@@ -50,10 +63,16 @@ package States {
   (document "memory://snapshot/sysml_state_usage_parallel_subactions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "parallel_state_substate_transition")
         (source "semantic")
         (range (start 12 12) (end 12 45))
+      )
+      (diagnostic
+        (severity error)
+        (code "parallel_state_substate_transition")
+        (source "semantic")
+        (range (start 18 12) (end 18 23))
       )
     )
   )
@@ -62,7 +81,7 @@ package States {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a20b7d9181b17daf09619e029c819830e095bdf5d2ce7924ca1b64fd2eb3e33a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0dae125fa27046afe42d1aecfeeadd2e25430c9d387d4887683dddefaff4ca9e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder"))) (kind part-def) (membership (kind owning) (visibility default)))
@@ -73,6 +92,10 @@ package States {
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind ref) (ordinal 0))))) (kind ref) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad::left"))) (kind state) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad::right"))) (kind state) (membership (kind feature) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget"))) (kind state) (membership (kind feature) (visibility default)) (facts (modifiers parallel)))
+    (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "badTarget")) (anonymous (kind initial-state) (ordinal 0))))) (kind initial-state) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (initialState (reference "right")))))
+    (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget::left"))) (kind state) (membership (kind feature) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget::right"))) (kind state) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::good"))) (kind state) (membership (kind feature) (visibility default)) (facts (modifiers parallel)))
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::good::left"))) (kind state) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::good::right"))) (kind state) (membership (kind feature) (visibility default)))
@@ -90,18 +113,26 @@ package States {
     (reference (id (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind succession) (ordinal 0))))) (kind succession) (ordinal 1))
       (authored-target "right")
       (outcome (status resolved) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad::right")))))
+    (reference (id (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "badTarget")) (anonymous (kind initial-state) (ordinal 0))))) (kind initialState) (ordinal 0))
+      (authored-target "right")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget::right")))))
   )
   (relationships
     (relationship (kind transitionSource) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0))))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad::left"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0))))) (kind transitionSource) (ordinal 0)))
     (relationship (kind transitionTarget) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0))))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad::right"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0))))) (kind transitionTarget) (ordinal 0)))
     (relationship (kind succession) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind succession) (ordinal 0))))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad::left"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind succession) (ordinal 0))))) (kind succession) (ordinal 0)))
     (relationship (kind succession) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind succession) (ordinal 0))))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad::right"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind succession) (ordinal 0))))) (kind succession) (ordinal 1)))
+    (relationship (kind initialState) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "badTarget")) (anonymous (kind initial-state) (ordinal 0))))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget::right"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "badTarget")) (anonymous (kind initial-state) (ordinal 0))))) (kind initialState) (ordinal 0)))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad"))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0))))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0))))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind ref) (ordinal 0))))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0))))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad::left"))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad::right"))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad"))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget"))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder"))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "badTarget")) (anonymous (kind initial-state) (ordinal 0))))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget"))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget::left"))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget"))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget::right"))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::good"))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::good::left"))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::good"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::good::right"))) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::good"))) (provenance implied))
@@ -130,6 +161,18 @@ package States {
     )
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad::right")))
       (featured-by (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad")))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget")))
+      (featured-by (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder")))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "badTarget")) (anonymous (kind initial-state) (ordinal 0)))))
+      (featured-by (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget")))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget::left")))
+      (featured-by (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget")))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget::right")))
+      (featured-by (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget")))
     )
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::good")))
       (featured-by (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder")))
@@ -163,6 +206,11 @@ package States {
   (query (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (range (start 12 39) (end 12 44)) (probe (position 12 39))
     (reference (id (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "bad")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind succession) (ordinal 0))))) (kind succession) (ordinal 1) (authored-target "right")
       (outcome (status resolved) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::bad::right")))))
+    )
+  )
+  (query (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (range (start 18 17) (end 18 22)) (probe (position 18 17))
+    (reference (id (source (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (path (named (kind package) (name "States")) (named (kind part-def) (name "Holder")) (named (kind state) (name "badTarget")) (anonymous (kind initial-state) (ordinal 0))))) (kind initialState) (ordinal 0) (authored-target "right")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder::badTarget::right")))))
     )
   )
 )

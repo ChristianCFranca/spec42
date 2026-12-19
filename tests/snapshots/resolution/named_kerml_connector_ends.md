@@ -41,7 +41,7 @@ package Demo {
   (document "memory://snapshot/named_kerml_connector_ends.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_related_types_insufficient")
         (source "semantic")
         (range (start 1 4) (end 1 15))

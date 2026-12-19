@@ -43,13 +43,13 @@ package Redefinition {
   (document "memory://snapshot/kerml_feature_end_redefinition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_end_type_not_one")
         (source "semantic")
         (range (start 11 30) (end 11 59))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_end_type_not_one")
         (source "semantic")
         (range (start 11 60) (end 11 89))

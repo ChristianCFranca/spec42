@@ -34,7 +34,7 @@ package Views {
   (document "memory://snapshot/sysml_view_usage_only_one_view_rendering.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "view_multiple_renderings")
         (source "semantic")
         (range (start 12 8) (end 12 41))
@@ -49,7 +49,7 @@ package Views {
   (document "memory://snapshot/sysml_view_usage_only_one_view_rendering.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "view_multiple_renderings")
         (source "semantic")
         (range (start 12 8) (end 12 41))

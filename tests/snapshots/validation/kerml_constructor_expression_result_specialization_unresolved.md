@@ -23,7 +23,7 @@ package Model {
   (document "memory://snapshot/kerml_constructor_expression_result_specialization_unresolved.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 1 21) (end 1 28))

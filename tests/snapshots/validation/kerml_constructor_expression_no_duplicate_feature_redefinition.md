@@ -36,7 +36,7 @@ package Expressions {
   (document "memory://snapshot/kerml_constructor_expression_no_duplicate_feature_redefinition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "constructor_duplicate_feature_redefinition")
         (source "semantic")
         (range (start 14 39) (end 14 44))
@@ -57,7 +57,7 @@ package Expressions {
   (document "memory://snapshot/kerml_constructor_expression_no_duplicate_feature_redefinition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "constructor_duplicate_feature_redefinition")
         (source "semantic")
         (range (start 14 39) (end 14 44))

@@ -1013,16 +1013,19 @@ fn interface_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InterfaceU
     } else {
         (input, ())
     };
-    let (input, named_interface) = opt((
-        name,
-        opt(multiplicity_node),
-        preceded(ws_and_notes, tag(&b":"[..])),
-        preceded(ws_and_notes, qualified_reference),
-    ))
-    .parse(input)?;
-    let (input, iface_name, leading_multiplicity, interface_type) =
-        if let Some((iface_name, multiplicity, _, interface_type)) = named_interface {
-            (input, Some(iface_name), multiplicity, Some(interface_type))
+    // The typing is `UsageDeclaration`'s `FeatureTyping` clause: every comma-separated target
+    // (`interface original : FuelInterface, FuelInterface2 connect ...`, Pilot Xpect
+    // `InterfaceUsage_Invalid.sysml.xt`), not only the first.
+    let (input, named_interface) =
+        opt((name, opt(multiplicity_node), crate::parser::usage::typings)).parse(input)?;
+    let (input, iface_name, leading_multiplicity, typing) =
+        if let Some((iface_name, multiplicity, typing)) = named_interface {
+            (
+                input,
+                Some(iface_name),
+                multiplicity,
+                crate::parser::usage::typing_reference_fields_from_result(Some(typing)).2,
+            )
         } else {
             // GH-85: a bare name with no `: Type` at all, immediately followed by `connect`, e.g.
             // `interface userToFlashlight connect user.onOffCmdPort to
@@ -1075,19 +1078,20 @@ fn interface_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InterfaceU
                 if let Some((iface_name, multiplicity, _)) = declared_name {
                     (input, Some(iface_name), multiplicity, None)
                 } else {
-                    let (input, interface_type) = opt(preceded(
-                        tag(&b":"[..]),
-                        preceded(ws_and_notes, qualified_reference),
-                    ))
-                    .parse(input)?;
-                    (input, None, None, interface_type)
+                    let (input, typing) = opt(crate::parser::usage::typings).parse(input)?;
+                    (
+                        input,
+                        None,
+                        None,
+                        crate::parser::usage::typing_reference_fields_from_result(typing).2,
+                    )
                 }
             }
         };
     // `FeatureSpecializationPart` also admits the `MultiplicityPart` after the typing
     // (`interfaces : Interface[0..*] nonunique :> connections`), and its keyword slots follow
     // the multiplicity in either position.
-    let declared = iface_name.is_some() || interface_type.is_some() || short_name.is_some();
+    let declared = iface_name.is_some() || typing.is_some() || short_name.is_some();
     let (input, multiplicity) = match leading_multiplicity {
         Some(multiplicity) => (input, Some(multiplicity)),
         None if declared => opt(multiplicity_node).parse(input)?,
@@ -1130,7 +1134,7 @@ fn interface_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InterfaceU
                     prefix,
                     name: iface_name,
                     short_name,
-                    interface_type,
+                    typing,
                     multiplicity,
                     multiplicity_modifiers,
                     subsets,
@@ -1176,7 +1180,7 @@ fn interface_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InterfaceU
                 prefix,
                 name: iface_name,
                 short_name,
-                interface_type,
+                typing,
                 multiplicity,
                 multiplicity_modifiers,
                 subsets,
@@ -1715,6 +1719,10 @@ fn part_usage_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PartUsag
                 PartUsageBodyElement::SuccessionUsage,
             ),
             map(allocate_, PartUsageBodyElement::Allocate),
+            // `def` before the usage, for the bare-keyword reason the part definition dispatcher
+            // documents.
+            map(allocation_def, PartUsageBodyElement::AllocationDef),
+            map(allocation_usage, PartUsageBodyElement::AllocationUsage),
             map(variant_usage, PartUsageBodyElement::VariantUsage),
             map(attribute_usage, PartUsageBodyElement::AttributeUsage),
             // Keyword-less `:>> name …` redefinition (GH-12 fallout: previously swallowed via
@@ -2424,18 +2432,34 @@ mod gh16_interface_usage_tests {
         let (rest, node) = interface_usage(source).expect("declaration");
         assert!(rest.fragment().is_empty(), "rest: {:?}", rest.fragment());
         match node.value {
-            InterfaceUsage::Declaration {
-                name,
-                interface_type,
-                ..
-            } => {
+            InterfaceUsage::Declaration { name, typing, .. } => {
                 assert_eq!(
                     name.map(|n| crate::parser::lex::name_bytes(source, n)),
                     Some(&b"hubToRim"[..])
                 );
-                assert!(interface_type.is_some());
+                assert!(typing.is_some());
             }
             other => panic!("expected Declaration, got {other:?}"),
+        }
+    }
+
+    /// `UsageDeclaration`'s typing clause takes every comma-separated target before `connect`:
+    /// `interface original : FuelInterface, FuelInterface2 connect a to b;` (Pilot Xpect
+    /// `InterfaceUsage_Invalid.sysml.xt`) stopped after the first and reported a missing `;`.
+    #[test]
+    fn interface_usage_keeps_every_typing_target_before_connect() {
+        let source = input("interface original : FuelInterface, FuelInterface2 connect a to b;");
+        let (rest, node) = interface_usage(source).expect("multi-typed interface");
+        assert!(rest.fragment().is_empty(), "rest: {:?}", rest.fragment());
+        match node.value {
+            InterfaceUsage::TypedConnect { typing, .. } => {
+                let typing = typing.expect("typing clause");
+                assert_eq!(
+                    crate::parser::usage::reference_list_text(source, &typing.value.target),
+                    "FuelInterface, FuelInterface2"
+                );
+            }
+            other => panic!("expected TypedConnect, got {other:?}"),
         }
     }
 

@@ -27,7 +27,7 @@ package P {
   (document "memory://snapshot/satisfy_requirement_inherited_scope.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 7 26) (end 7 40))
@@ -42,7 +42,7 @@ package P {
   (document "memory://snapshot/satisfy_requirement_inherited_scope.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 7 26) (end 7 40))

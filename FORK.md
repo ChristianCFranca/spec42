@@ -55,6 +55,12 @@ Base: `upstream/main` 94f1738 (v0.65.1, 2026-12-14).
 7. Camada de vistas própria: crate `views` (especificação da vista, `spec42/viewSpecification`,
    `spec42 diagram --format view-input`), `vscode/view-renderer` (ELK + SVG + tokens) e o painel
    `vscode/src/forkView`. Plano das frentes de diagrama em `planning/FORK_PHASE_1.md`.
+8. Nomes que não resolvem são erro: `unresolved_reference`, `unresolved_type_reference` e
+   `unresolved_import_target` passaram de aviso a erro (KerML 8.2.3.5; o pilot também dá erro),
+   depois de zerar os falsos positivos de resolução nas suítes de conformidade. Fica aviso o
+   código novo `unresolved_member_of_untyped_feature`: cadeia que para num membro de uma feature
+   sem tipo declarado, tipada só pelo valor (KerML 8.3.3.3.4), quando o Spec42 não tipa a
+   expressão. Detalhes em `docs/user/VALIDATION.md`.
 
 Arquivos do upstream tocados pelos patches (onde o sync pode conflitar): `diagram_draw`
 (action_flow, behavior_common, catalog, ibd_edges, layout, ortho_route, prepare, sysml_node),

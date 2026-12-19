@@ -35,13 +35,13 @@ package Mult {
         (range (start 5 18) (end 5 24))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "multiplicity_bound_invalid")
         (source "semantic")
         (range (start 8 29) (end 8 34))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "multiplicity_bound_invalid")
         (source "semantic")
         (range (start 9 29) (end 9 36))

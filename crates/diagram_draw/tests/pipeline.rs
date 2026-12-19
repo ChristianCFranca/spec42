@@ -1284,7 +1284,9 @@ fn accepting_features_and_referenced_state_actions_are_visible() {
         .find(|node| node["label"] == "running")
         .unwrap();
     assert_eq!(running["attributes"]["do"], "fullForce");
-    assert_eq!(running["attributes"]["entry"], "Behavior::externalStart");
+    // `entry externalStart;` names the state action by the action it performs
+    // (SysML v2 `PerformActionUsage::namingFeature`).
+    assert_eq!(running["attributes"]["entry"], "externalStart");
     let edges = input["edges"].as_array().unwrap();
     let accepting = edges
         .iter()
@@ -1310,7 +1312,7 @@ fn accepting_features_and_referenced_state_actions_are_visible() {
         "exit stopRun",
         "do rememberLanding",
         "do fullForce",
-        "entry Behavior::externalStart",
+        "entry externalStart",
     ] {
         assert!(texts.contains(&label), "missing visible label {label}");
     }

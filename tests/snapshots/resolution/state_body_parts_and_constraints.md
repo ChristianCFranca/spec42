@@ -25,7 +25,7 @@ package StateMembers {
   (document "memory://snapshot/state_body_parts_and_constraints.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 7 33) (end 7 47))
@@ -56,7 +56,7 @@ package StateMembers {
   (document "memory://snapshot/state_body_parts_and_constraints.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 7 33) (end 7 47))

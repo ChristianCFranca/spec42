@@ -36,7 +36,7 @@ package Crossings {
   (document "memory://snapshot/kerml_cross_subsetting_crossing_feature.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "cross_subsetting_crossing_feature_invalid")
         (source "semantic")
         (range (start 14 41) (end 14 46))
@@ -51,7 +51,7 @@ package Crossings {
   (document "memory://snapshot/kerml_cross_subsetting_crossing_feature.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "cross_subsetting_crossing_feature_invalid")
         (source "semantic")
         (range (start 14 41) (end 14 46))

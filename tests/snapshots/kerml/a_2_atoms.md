@@ -32,7 +32,7 @@ package Atoms {
         (range (start 7 16) (end 7 39))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 7 16) (end 7 39))
@@ -44,7 +44,7 @@ package Atoms {
         (range (start 10 43) (end 10 53))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 11 23) (end 11 40))

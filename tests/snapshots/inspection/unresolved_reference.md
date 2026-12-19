@@ -26,13 +26,13 @@ probe unresolved_reference.md 5 25
   (document "memory://snapshot/unresolved_reference.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 3 19) (end 3 25))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 5 21) (end 5 34))

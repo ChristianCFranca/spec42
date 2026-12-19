@@ -169,10 +169,9 @@ pub(crate) enum DeclarationKind {
     /// structure are lowered.
     OccurrenceDefinition,
     /// A package/definition/usage-level `occurrence` feature member (BNF OccurrenceUsage), e.g.
-    /// `occurrence o;` or `occurrence o : SomeOccurrence;`. Mirrors PortUsage lowering; its `:`
-    /// typing target is a bare `QualifiedReferenceId` (like MetadataUsage/ItemUsage), not a
-    /// structured `TypingRelationship`, but does carry an independent conjugation flag
-    /// (`type_is_conjugated`) analogous to PortUsage's conjugated typing target.
+    /// `occurrence o;` or `occurrence o : SomeOccurrence;`. Mirrors PortUsage lowering: every
+    /// target of its structured `TypingRelationship` is a `FeatureTyping` (`occurrence o : A, B;`
+    /// types `o` by both).
     OccurrenceUsage,
     /// `analysis def` (BNF AnalysisCaseDefinition): a type whose owned members are attribute
     /// usages and nested behavior/case structure, mirroring RequirementDefinition lowering.
@@ -199,9 +198,8 @@ pub(crate) enum DeclarationKind {
     /// `InterfaceDef`'s `specializes: Option<Node<TypingRelationship>>` field carries full parity
     /// with `ConnectionDef`/`ActionDef`/`OccurrenceDef`. `interface` usage lowering
     /// (`DeclarationKind::InterfaceUsage`) is deferred: `ast::InterfaceUsage`'s three variants
-    /// (`TypedConnect`/`Connection`/`Declaration`) carry only a bare `interface_type:
-    /// Option<QualifiedReferenceId>` with no `subsets`/`redefines` fields at all, unlike the
-    /// structurally analogous `ConnectionUsageMember` (see planning/UPSTREAM_PARSER_GAPS.md #6). Interface-
+    /// (`TypedConnect`/`Connection`/`Declaration`) carry a structured `typing` clause with every
+    /// authored target. Interface-
     /// specific semantics beyond declaration/typing/ends (flow/protocol constraints) are out of
     /// scope here.
     InterfaceDefinition,
@@ -1521,6 +1519,20 @@ impl ReferenceKind {
                 | Self::Redefinition
                 | Self::References
                 | Self::Crosses
+        )
+    }
+
+    /// Whether this reference names the `performedAction` of a `PerformActionUsage` source: its
+    /// ownedReferenceSubsetting, `perform a;` in a body (`References`) or `entry`/`do`/`exit a;`
+    /// in a state (SysML BNF `StatePerformActionUsage`, which keeps the state-subaction binding
+    /// kind). SysML `PerformActionUsage::namingFeature` names the usage by that action.
+    pub(crate) const fn names_performed_action(self) -> bool {
+        matches!(
+            self,
+            Self::References
+                | Self::EntryActionBinding
+                | Self::DoActionBinding
+                | Self::ExitActionBinding
         )
     }
 }

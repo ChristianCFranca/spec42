@@ -157,9 +157,21 @@ pub(crate) fn resolve_facts(
         {
             relationships
                 .extend(synthesize_transition_payload_subsettings(storage)?.implied_relationships);
-            relationships.sort_by_key(|edge| (edge.kind, edge.source.0, edge.target.0));
-            relationships.dedup();
         }
+        // A transition's trigger, guard and effect redefine their `TransitionAction` roles (SysML
+        // 8.4.14.3). The edge is owned by lowering and library identity alone, and it names an
+        // anonymous effect `effect`, so `t.effect.sentMessage` must see it from the first pass.
+        if storage
+            .declaration_facts
+            .iter()
+            .any(|facts| facts.transition_feature_role.is_some())
+        {
+            relationships.extend(
+                synthesize_transition_feature_specializations(storage)?.implied_relationships,
+            );
+        }
+        relationships.sort_by_key(|edge| (edge.kind, edge.source.0, edge.target.0));
+        relationships.dedup();
         relationships.into_boxed_slice()
     };
     let shadowed_library_roots = crate::resolve::library_seed::shadowed_library_roots(storage);
@@ -175,16 +187,24 @@ pub(crate) fn resolve_facts(
         .map(|library| library.expression_relationships.to_vec())
         .unwrap_or_default();
     provisional_relationships.extend(previous_expression_relationships.iter().copied());
+    // `checkFeatureValuationSpecialization` (KerML 8.3.3.3.4) depends on storage alone. A
+    // valued Feature subsets its value Expression's result, so `part h = y;` has the members of
+    // `y`'s types and a chain `x.h.z` hops through them, as for any other subsetting. Its target
+    // is the value's result, typed by the expression-result synthesis below, so both feed back.
+    let valuation_relationships =
+        crate::resolve::implied::synthesize_feature_valuation_specializations(storage)?;
+    provisional_relationships.extend(valuation_relationships.iter().copied());
     provisional_relationships.sort_by_key(|edge| (edge.kind, edge.source.0, edge.target.0));
     provisional_relationships.dedup();
-    let has_expression_roots = storage.references.iter().any(|reference| {
-        reference.member_access_narrowings.iter().any(|narrowing| {
-            matches!(
-                narrowing.target,
-                crate::lower::facts::MemberAccessTarget::ExpressionResult(_)
-            )
-        })
-    });
+    let has_expression_roots = !valuation_relationships.is_empty()
+        || storage.references.iter().any(|reference| {
+            reference.member_access_narrowings.iter().any(|narrowing| {
+                matches!(
+                    narrowing.target,
+                    crate::lower::facts::MemberAccessTarget::ExpressionResult(_)
+                )
+            })
+        });
     // Metadata contributes at most one dependency link per annotation. An expression-result
     // relationship is sourced at the result of one feature-reference, feature-chain or
     // operator expression, and a pass can only add one whose prerequisite settled in the
@@ -198,6 +218,10 @@ pub(crate) fn resolve_facts(
             .len()
             .saturating_add(storage.feature_chain_expressions.len())
             .saturating_add(storage.operator_expressions.len())
+            // A constructor or invocation rooting a chain settles its result typing once its
+            // callee resolves, and an invocation's result redefinition one link later.
+            .saturating_add(storage.constructor_expressions.len())
+            .saturating_add(storage.invocations.len().saturating_mul(2))
     } else {
         0
     };
@@ -211,11 +235,28 @@ pub(crate) fn resolve_facts(
         .collect::<Vec<_>>();
     let mut inherited_import_scopes = None;
     let mut effective_import_names = None;
+    // A positional parameter or objective redefinition can make an owner inherit members whose
+    // own parameters then redefine further ones, so each owned parameter is at most one more
+    // dependency link, and so is each objective.
+    let parameter_links = crate::resolve::parameter_positions::owned_parameters(storage)?
+        .iter()
+        .map(Vec::len)
+        .sum::<usize>()
+        .saturating_add(
+            storage
+                .declarations
+                .iter()
+                .filter(|declaration| {
+                    declaration.kind == crate::model::DeclarationKind::ObjectiveRequirement
+                })
+                .count(),
+        );
     let mut relationship_passes_remaining = storage
         .metadata_annotations
         .len()
         .saturating_add(expression_links)
         .saturating_add(import_slots.len())
+        .saturating_add(parameter_links)
         .saturating_add(2);
     // Import shadowing is not monotone. Detect repeated complete feedback states as well as
     // retaining a finite dependency budget; a two-state oscillation must not spend that budget.
@@ -326,6 +367,36 @@ pub(crate) fn resolve_facts(
         } else {
             resolution
         };
+        // `checkFeatureParameterRedefinition`: an owned parameter redefines the parameter at its
+        // position in every Behavior or Step its owner specializes, so `focus.image.x` reaches
+        // `x` through the type that `image` inherits from `Focus::image`; likewise a case
+        // objective inherits the members of the objective it redefines
+        // (`checkRequirementUsageObjectiveRedefinition`, already settled in `implied`). Name
+        // lookup needs these redefinitions as prerequisites; the canonical parameter synthesis
+        // still runs once after this barrier.
+        let redefinition_relationships = if resolution.solver_status == SolverStatus::Converged {
+            let settled = crate::resolve::SettledTypeEdges::collect(
+                &storage.references,
+                &resolution.outcomes,
+                &resolution.implied_relationships,
+            )?;
+            let mut redefinitions =
+                crate::resolve::parameter_positions::synthesize_parameter_redefinitions(
+                    storage,
+                    settled.edges.iter().copied(),
+                    &settled.authored_redefinitions,
+                )?;
+            redefinitions.extend(
+                crate::resolve::objective_redefinitions::synthesize_objective_redefinitions(
+                    storage,
+                    settled.edges,
+                    &settled.authored_redefinitions,
+                )?,
+            );
+            redefinitions
+        } else {
+            Vec::new()
+        };
         let expression_relationships = if has_expression_roots {
             crate::resolve::implied::synthesize_access_expression_result_relationships(
                 storage,
@@ -368,6 +439,8 @@ pub(crate) fn resolve_facts(
         let mut next_relationships = provisional_library_specializations.to_vec();
         next_relationships.extend(metadata_relationships.iter().copied());
         next_relationships.extend(expression_relationships.iter().copied());
+        next_relationships.extend(valuation_relationships.iter().copied());
+        next_relationships.extend(redefinition_relationships.iter().copied());
         next_relationships.sort_by_key(|relationship| {
             (
                 relationship.kind,

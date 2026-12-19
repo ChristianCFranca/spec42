@@ -36,7 +36,7 @@ package Verification {
   (document "memory://snapshot/sysml_requirement_verification_membership_owning_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "verification_membership_invalid_owner")
         (source "semantic")
         (range (start 14 8) (end 14 41))
@@ -51,7 +51,7 @@ package Verification {
   (document "memory://snapshot/sysml_requirement_verification_membership_owning_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "verification_membership_invalid_owner")
         (source "semantic")
         (range (start 14 8) (end 14 41))

@@ -55,7 +55,7 @@ resolve * Architecture::Unbound::latency AttributeUsage
   (document "memory://snapshot/a.sysml"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 17 22) (end 17 36))
