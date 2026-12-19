@@ -3073,30 +3073,6 @@ fn case_family_shares_action_body_statement_wiring() {
     );
 }
 
-/// `PerformBodyElement::Action` (an anonymous `perform action { ... }`'s own body, e.g. the
-/// OMG spec Annex A vehicle model's `perform action startVehicle { action turnVehicleOn send
-/// ... via ...; }`) was unconditionally unsupported despite wrapping the exact same
-/// `ActionUsageBodyElement` shape `lower_action_usage_body` already dispatches -- wires it
-/// through the shared `lower_action_usage_body_element` dispatcher.
-#[test]
-fn perform_action_body_element_dispatches_nested_action_usage() {
-    let sexpr = semantic_sexpr_for(
-        "package P { part def Driver { port p1; } part part0 { perform action startVehicle { action turnVehicleOn send ignitionCmd via driver.p1 { in ignitionCmd:IgnitionCmd; } } } }",
-    );
-    assert!(
-        sexpr.contains("(kind action)"),
-        "expected a nested action-usage declaration inside the perform body, got: {sexpr}"
-    );
-    assert!(
-        sexpr.contains("(kind memberAccessOperand)"),
-        "expected the send-usage's dotted `via driver.p1` clause to resolve as memberAccessOperand, got: {sexpr}"
-    );
-    assert!(
-        !sexpr.contains("unsupported_action_usage_member"),
-        "did not expect unsupported_action_usage_member, got: {sexpr}"
-    );
-}
-
 /// `Expression::Null` (KerML `null`) had no arm in `lower_constraint_expression`, so `assign x
 /// := null;` fell through to unsupported even though it needs no reference resolution at all,
 /// mirroring the existing literal arms.

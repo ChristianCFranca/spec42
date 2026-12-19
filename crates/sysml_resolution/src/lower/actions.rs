@@ -413,7 +413,14 @@ impl SemanticModelBuilder {
         let name = self.intern_declaration_name(document, node.value.name)?;
         let short_name = self.intern_short_name(document, node.value.short_name)?;
         let is_accept_action = node.value.accept.is_some();
-        let is_send_action = node.value.keyword == ActionUsageKeyword::Send;
+        // `action publish send new Publish(...) via port;` is a SendActionUsage too (BNF
+        // `SendNode = OccurrenceUsagePrefix ActionNodeUsageDeclaration? 'send' ...`): the named
+        // form keeps the `action` keyword in the AST, so its `send` payload or `via`/`to` clause
+        // (which the grammar admits only after `send`) is what states the node kind.
+        let is_send_action = node.value.keyword == ActionUsageKeyword::Send
+            || node.value.send.is_some()
+            || (node.value.accept.is_none()
+                && (node.value.via.is_some() || node.value.to.is_some()));
         let (accept_has_payload_argument, accept_has_receiver_argument) = node
             .value
             .accept
@@ -2168,6 +2175,7 @@ impl SemanticModelBuilder {
             }
             TransitionAccept::Payload(clause, via) => {
                 self.lower_payload_clause_type(document, owner, clause)?;
+                self.lower_accept_payload_parameter(document, owner, clause, span)?;
                 if let Some(via) = via {
                     self.lower_satisfy_operand(
                         document,
@@ -2179,6 +2187,41 @@ impl SemanticModelBuilder {
                 }
             }
         }
+        Ok(())
+    }
+
+    /// Publishes the payload parameter `accept name : Type` names on a standalone accept action
+    /// (SysML `AcceptParameterPart = ownedRelationship += PayloadParameterMember ...`, 8.2.2.17.3):
+    /// an `inout` parameter owned by the accept action, so `trigger.scene` names it and it
+    /// redefines `AcceptAction::payload` by position like every parameter of a Step. The
+    /// payload's type stays the action's authored `AcceptPayloadType` reference (the fact
+    /// diagrams and `accept_payload_incompatible` read); the parameter does not restate it, so
+    /// members of the payload type are not reached through the parameter.
+    fn lower_accept_payload_parameter(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        clause: &sysml_v2_parser::ast::PayloadClause,
+        span: Span,
+    ) -> Result<(), ConstructionError> {
+        let name = self.intern_declaration_name(document, Some(clause.name))?;
+        let parameter = self.push_typed_declaration(
+            document,
+            Some(owner),
+            DeclarationKind::ParameterUsage,
+            name,
+            span,
+            DeclarationFacts {
+                direction: Some(ParameterDirection::InOut),
+                ..DeclarationFacts::none()
+            },
+        )?;
+        self.push_membership(
+            parameter,
+            MembershipKind::Feature,
+            Visibility::Default,
+            span,
+        )?;
         Ok(())
     }
 
