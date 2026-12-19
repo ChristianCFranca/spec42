@@ -1844,12 +1844,8 @@ pub(crate) fn emit_occurrence_usage(
     // `ref individual :>> vehicleUnderTest : TestVehicle1` declares no label, so the prefix's
     // trailing space has nothing to separate and the clause below brings its own.
     w.trim_trailing_space();
-    if let Some(ty) = usage.type_name {
-        w.push_str(" : ");
-        if usage.type_is_conjugated {
-            w.push_char('~');
-        }
-        w.push_qualified_reference(path, ty)?;
+    if let Some(typing) = &usage.typing {
+        super::structure::emit_typing_clause(w, &typing.value)?;
     }
     if let Some(mult) = &usage.multiplicity {
         emit_multiplicity(w, &mult.value)?;

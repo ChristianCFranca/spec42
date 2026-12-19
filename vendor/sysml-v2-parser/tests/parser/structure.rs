@@ -21,7 +21,7 @@ fn test_occurrence_usage_parse() {
                 occ.name.and_then(|n| result.declaration_name(n)),
                 Some("sample")
             );
-            assert!(occ.type_name.is_some());
+            assert!(occ.typing.is_some());
         }
         _ => panic!("expected OccurrenceUsage"),
     }
@@ -998,7 +998,7 @@ occurrence occurrenceEvent typed by Mission::Event subsets events redefines oldE
         occ.value.name.and_then(|n| result.declaration_name(n)),
         Some("occurrenceEvent")
     );
-    assert!(occ.value.type_name.is_some());
+    assert!(occ.value.typing.is_some());
     assert_eq!(
         occ.value.subsets.as_ref().map(|n| n.value.target.len()),
         Some(1)

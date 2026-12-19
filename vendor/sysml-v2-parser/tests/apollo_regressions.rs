@@ -349,7 +349,7 @@ fn then_timeslice_and_specialized_snapshot_parse_inside_individual_part() {
         })
         .expect("snapshot should parse in then timeslice body");
     assert!(snapshot.subsets.is_some());
-    assert!(snapshot.type_name.is_some());
+    assert!(snapshot.typing.is_some());
 }
 
 #[test]

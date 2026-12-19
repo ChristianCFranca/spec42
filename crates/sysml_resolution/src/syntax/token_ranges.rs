@@ -710,8 +710,13 @@ fn collect_semantic_ranges_package_body_element(
                 ctx.source,
                 &ou_node.span,
                 ou_node.value.name,
-                ctx.type_text(ou_node.value.type_name),
+                None::<&str>,
                 None,
+                out,
+            );
+            push_view_typing_ranges(
+                ctx,
+                ou_node.value.typing.as_ref().map(|typing| &typing.value),
                 out,
             );
             if let OccurrenceUsageBody::Brace { elements, .. } = &ou_node.value.body {
@@ -999,6 +1004,7 @@ fn collect_semantic_ranges_attribute_body_element(
         | AttributeBodyElement::CalcDef(_)
         | AttributeBodyElement::CalcUsage(_)
         | AttributeBodyElement::ConstraintUsage(_)
+        | AttributeBodyElement::ActionUsage(_)
         | AttributeBodyElement::DefaultReferenceUsage(_)
         | AttributeBodyElement::VariantUsage(_) => {}
     }

@@ -793,8 +793,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "filter_condition_not_model_level_evaluable",
-        severity: "warning",
-        meaning: "A package or view filter condition references a feature whose value depends on an instance, such as a feature featured by a non-metaclass type, so it cannot be evaluated on the model itself (KerML validateElementFilterMembershipConditionIsModelLevelEvaluable).",
+        severity: "error",
+        meaning: "A package or view filter condition cannot be evaluated on the model itself: it references a feature whose value depends on an instance, such as a feature featured by a non-metaclass type, or applies a function that is not a model-level evaluable library function, such as `~` or a calculation declared in the model (KerML validateElementFilterMembershipConditionIsModelLevelEvaluable).",
         typical_fix: "Filter on metadata, literals, or features of a metaclass or metadata feature.",
         editor_quick_fixes: None,
     },
@@ -808,7 +808,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "invalid_import_filter",
         severity: "error",
-        meaning: "An import filter expression is not Boolean-valued.",
+        meaning: "A package filter condition does not have a Boolean result: it evaluates to a non-Boolean value or constructs a non-Boolean type (KerML validateElementFilterMembershipConditionIsBoolean).",
         typical_fix: "Rewrite the filter as a Boolean condition over visible metadata or properties.",
         editor_quick_fixes: None,
     },

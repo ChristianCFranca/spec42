@@ -204,7 +204,7 @@ package Filters {
   (document "memory://snapshot/sysml_view_filter_metadata_values.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "filter_condition_not_model_level_evaluable")
         (source "semantic")
         (range (start 24 42) (end 24 84))
@@ -216,7 +216,7 @@ package Filters {
         (range (start 26 42) (end 26 61))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "filter_condition_not_model_level_evaluable")
         (source "semantic")
         (range (start 26 42) (end 26 81))

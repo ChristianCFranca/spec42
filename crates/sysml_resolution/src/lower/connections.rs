@@ -559,8 +559,8 @@ impl SemanticModelBuilder {
     /// own nested declaration: a normal declared label, a `#original`/`#derive` derivation role,
     /// or the simple name of a leading `:>>` redefinition when the end has no label of its own.
     /// An optional `:` typing relationship, a `:>>` redefinition, and an optional `::>`/
-    /// `references` reference-subsetting relationship are authored references. `crosses` and
-    /// nested usage bodies stay unlowered.
+    /// `references` reference-subsetting relationship are authored references, and a braced
+    /// `UsageBody` lowers its members into the end. `crosses` stays unlowered.
     pub(crate) fn lower_end_decl(
         &mut self,
         document: DocumentIdx,
@@ -643,7 +643,9 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.redefines {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
-        Ok(())
+        // `DefaultReferenceUsage`'s `UsageBody`: `end ::> battery { attribute :>> sourceOutput
+        // :>> output.voltage; }` owns its members like any other usage body.
+        self.lower_attribute_body(document, declaration, &node.value.body)
     }
 
     /// The simple name of a `:>>` target, used when an end has no declaration label of its own
@@ -964,13 +966,13 @@ impl SemanticModelBuilder {
         node: &Node<ParserInterfaceUsage>,
     ) -> Result<(), ConstructionError> {
         let no_multiplicity_modifiers = sysml_v2_parser::ast::MultiplicityModifiers::default();
-        let (prefix, name, short_name, interface_type, multiplicity, multiplicity_modifiers) =
+        let (prefix, name, short_name, typing, multiplicity, multiplicity_modifiers) =
             match &node.value {
                 ParserInterfaceUsage::TypedConnect {
                     prefix,
                     name,
                     short_name,
-                    interface_type,
+                    typing,
                     multiplicity,
                     multiplicity_modifiers,
                     ..
@@ -979,7 +981,7 @@ impl SemanticModelBuilder {
                     prefix,
                     name,
                     short_name,
-                    interface_type,
+                    typing,
                     multiplicity,
                     multiplicity_modifiers,
                     ..
@@ -987,7 +989,7 @@ impl SemanticModelBuilder {
                     prefix,
                     *name,
                     *short_name,
-                    interface_type.as_ref(),
+                    typing.as_ref(),
                     multiplicity.as_deref(),
                     multiplicity_modifiers,
                 ),
@@ -1068,22 +1070,8 @@ impl SemanticModelBuilder {
             node.span,
         )?;
         self.lower_occurrence_prefix_members(document, declaration, prefix)?;
-        if let Some(type_reference) = interface_type {
-            let span = self.documents[document.index()]
-                .parsed
-                .qualified_reference(*type_reference)
-                .ok_or(ConstructionError::InvalidParserReference)?
-                .metadata
-                .span;
-            self.push_reference(PendingReference {
-                source: declaration,
-                kind: ReferenceKind::FeatureTyping,
-                document,
-                local: *type_reference,
-                flags: RelationshipFlags::default(),
-                span,
-                import: None,
-            })?;
+        if let Some(typing) = typing {
+            self.lower_typing_relationship(document, declaration, typing)?;
         }
         if let Some(relationship) = subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
@@ -1152,12 +1140,90 @@ impl SemanticModelBuilder {
                 InterfaceUsageBodyElement::PortUsage(port_usage) => {
                     self.lower_port_usage(document, Some(declaration), port_usage)?;
                 }
-                InterfaceUsageBodyElement::RefRedef { .. } => self.push_unsupported(
+                InterfaceUsageBodyElement::RefRedef {
+                    target,
+                    value,
+                    body,
+                } => self.lower_ref_redefinition(
                     document,
-                    UnsupportedFamily::InterfaceDefinitionMember,
+                    declaration,
                     element.span,
-                ),
+                    *target,
+                    value,
+                    body,
+                )?,
             }
+        }
+        Ok(())
+    }
+
+    /// Lowers `ref :>> target = value { ... }` in an interface usage body: the anonymous
+    /// `ReferenceUsage` it declares (named by its redefined feature, KerML 7.3.4.5), its
+    /// `Redefinition` of `target`, its FeatureValue and its `UsageBody` members, the same shape
+    /// `lower_ref_decl` gives `ref :>> target = value;` elsewhere.
+    fn lower_ref_redefinition(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        span: sysml_v2_parser::Span,
+        target: sysml_v2_parser::ast::QualifiedReferenceId,
+        value: &Node<sysml_v2_parser::ast::Expression>,
+        body: &sysml_v2_parser::ast::RefBody,
+    ) -> Result<(), ConstructionError> {
+        let declaration = self.push_typed_declaration(
+            document,
+            Some(owner),
+            DeclarationKind::ReferenceUsage,
+            None,
+            span,
+            DeclarationFacts::none(),
+        )?;
+        self.push_membership(
+            declaration,
+            MembershipKind::Feature,
+            Visibility::Default,
+            span,
+        )?;
+        let target_span = self.documents[document.index()]
+            .parsed
+            .qualified_reference(target)
+            .ok_or(ConstructionError::InvalidParserReference)?
+            .metadata
+            .span;
+        self.push_reference(PendingReference {
+            source: declaration,
+            kind: ReferenceKind::Redefinition,
+            document,
+            local: target,
+            flags: RelationshipFlags::default(),
+            span: target_span,
+            import: None,
+        })?;
+        // The production spells `=` only, so the value is a binding FeatureValue; its operator
+        // span is not kept, so the value clause is the expression's own span.
+        let feature_value = Node::new(
+            value.span,
+            sysml_v2_parser::ast::FeatureValue {
+                kind: sysml_v2_parser::ast::FeatureValueKind::Bind,
+                is_default: false,
+                has_operator: true,
+                expression: value.clone(),
+                span: value.span,
+            },
+        );
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::ReferenceUsageMember,
+            Some(&feature_value),
+        )?;
+        for element in body.members() {
+            self.lower_part_usage_body_element(
+                document,
+                declaration,
+                UnsupportedFamily::ReferenceUsageMember,
+                element,
+            )?;
         }
         Ok(())
     }

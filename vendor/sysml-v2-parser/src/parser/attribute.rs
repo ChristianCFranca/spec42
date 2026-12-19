@@ -25,6 +25,7 @@ use nom::Parser;
 
 const ATTRIBUTE_BODY_STARTERS: &[&[u8]] = &[
     b"doc",
+    b"action",
     b"metadata",
     b"attribute",
     b"comment",
@@ -377,6 +378,9 @@ pub(crate) fn attribute_body_element(
             }),
             map(crate::parser::constraint::constraint_usage, |n| {
                 AttributeBodyElement::ConstraintUsage(Box::new(n))
+            }),
+            map(crate::parser::action::action_usage, |n| {
+                AttributeBodyElement::ActionUsage(Box::new(n))
             }),
         )),
         map(
@@ -1147,15 +1151,22 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
             .parse(input)?;
     let (input, trailing_clauses) = specialization_clauses(input)?;
     let (input, mods) = feature_modifiers_after(mods, input)?;
-    let redefines = trailing_clauses
-        .redefines
-        .or(leading_clauses.redefines)
-        .or(redefines);
-    let subsets = trailing_clauses
-        .subsets
-        .or(leading_clauses.subsets)
-        .map(|(target, _)| target)
-        .or(head_subsets);
+    // Repeated clauses of one kind accumulate in authored order, as in `specialization_clauses`:
+    // `attribute :>> sourceOutput :>> output.voltage;` (`EVSample1.sysml`) redefines both, and
+    // keeping only the last clause silently dropped the head's `sourceOutput` (and with it the
+    // usage's effective name).
+    use crate::parser::usage::merge_groups;
+    let redefines = merge_groups(
+        merge_groups(redefines, leading_clauses.redefines),
+        trailing_clauses.redefines,
+    );
+    let subsets = merge_groups(
+        merge_groups(
+            head_subsets,
+            leading_clauses.subsets.map(|(target, _)| target),
+        ),
+        trailing_clauses.subsets.map(|(target, _)| target),
+    );
     let references = head_references
         .into_iter()
         .chain(leading_clauses.references)
