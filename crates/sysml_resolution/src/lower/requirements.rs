@@ -25,7 +25,7 @@ use sysml_v2_parser::ast::{
     QualifiedReferenceId, RefRedefinition, ReferenceSeparator, RequirementDef, RequirementDefBody,
     RequirementDefBodyElement, RequirementUsage as ParserRequirementUsage, ReturnRef,
     ReturnRefBody, ReturnRefBodyElement, SatisfiedRequirement, SatisfyRequirementUsage,
-    StakeholderMember, SubjectDecl, UseCaseDef, UseCaseDefBody, UseCaseDefBodyElement,
+    StakeholderMember, SubjectDecl, SubjectRef, UseCaseDef, UseCaseDefBody, UseCaseDefBodyElement,
     UseCaseUsage as ParserUseCaseUsage, VerificationCaseDef,
     VerificationCaseUsage as ParserVerificationCaseUsage, VerifyRequirementMember, ViewpointDef,
     ViewpointUsage as ParserViewpointUsage,
@@ -205,6 +205,35 @@ impl SemanticModelBuilder {
             declaration,
             ReferenceKind::Crosses,
             &node.value.crosses,
+        )?;
+        Ok(())
+    }
+
+    /// Lowers the bare `subject;` (BNF `SubjectMember` with an empty `UsageDeclaration`): an
+    /// anonymous `SubjectUsage` owned through a `SubjectMembership` (SysML 8.3.21.11), which
+    /// redefines the inherited subject like any other owned subject. It is the owner's subject
+    /// parameter, so it holds the first input position, and the inherited subject is not left
+    /// for another owned parameter to redefine by position (`concern c : C { subject;
+    /// stakeholder s1; }`).
+    pub(crate) fn lower_subject_ref(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        node: &Node<SubjectRef>,
+    ) -> Result<(), ConstructionError> {
+        let declaration = self.push_typed_declaration(
+            document,
+            Some(owner),
+            DeclarationKind::SubjectUsage,
+            crate::lower::facts::DeclaredName::Absent,
+            node.span,
+            DeclarationFacts::none(),
+        )?;
+        self.push_membership(
+            declaration,
+            MembershipKind::Feature,
+            Visibility::Default,
+            node.span,
         )?;
         Ok(())
     }
@@ -1117,12 +1146,9 @@ impl SemanticModelBuilder {
             RequirementDefBodyElement::Annotating(member) => {
                 self.lower_annotating_member(document, Some(owner), unsupported, member)?;
             }
-            // `subject;` shorthand: an entirely empty AST node (`ast::requirement::SubjectRef`
-            // has no fields at all) referencing the case-family subject already established
-            // elsewhere -- nothing to lower, so it is recognized and silently ignored rather
-            // than reported as an unsupported member, mirroring `Doc`/`TextualRep`'s inert
-            // handling above.
-            RequirementDefBodyElement::SubjectRef(_) => {}
+            RequirementDefBodyElement::SubjectRef(subject) => {
+                self.lower_subject_ref(document, owner, subject)?;
+            }
             RequirementDefBodyElement::ActorUsage(actor) => {
                 self.lower_actor_usage(document, owner, DeclarationKind::RequirementActor, actor)?;
             }
@@ -1914,10 +1940,9 @@ impl SemanticModelBuilder {
                 UseCaseDefBodyElement::ThenIncludeUseCase(node) => {
                     self.lower_include_use_case(document, owner, &node.value.include)?;
                 }
-                // `subject;` shorthand: see the identical-shape `RequirementDefBodyElement::
-                // SubjectRef` handling in `lower_requirement_shaped_body` -- an entirely empty AST
-                // node with nothing to lower, recognized and silently ignored.
-                UseCaseDefBodyElement::SubjectRef(_) => {}
+                UseCaseDefBodyElement::SubjectRef(subject) => {
+                    self.lower_subject_ref(document, owner, subject)?;
+                }
                 UseCaseDefBodyElement::ActorUsage(node) => {
                     self.lower_actor_usage(document, owner, DeclarationKind::CaseActor, node)?;
                 }
