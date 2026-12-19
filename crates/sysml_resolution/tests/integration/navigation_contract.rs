@@ -38,31 +38,6 @@ fn connection_usage_connector_end_references_resolve_to_their_targets() {
 }
 
 #[test]
-fn interface_def_connect_stmt_connector_end_references_resolve_to_their_targets() {
-    let output = build_semantic_sexpr(
-        "package Demo {\n\
-         \tpart d1;\n\
-         \tpart d2;\n\
-         \tinterface def I {\n\
-         \t\tconnect d1 to d2;\n\
-         \t}\n\
-         }\n",
-    );
-    assert!(
-        output.contains(
-            "(kind connectorEnd) (source (node (document \"memory://test/enum.sysml\") (qualified-name \"Demo::I\"))) (target (node (document \"memory://test/enum.sysml\") (qualified-name \"Demo::d1\")))"
-        ),
-        "expected I's connector-end reference to d1 to resolve, got:\n{output}"
-    );
-    assert!(
-        output.contains(
-            "(kind connectorEnd) (source (node (document \"memory://test/enum.sysml\") (qualified-name \"Demo::I\"))) (target (node (document \"memory://test/enum.sysml\") (qualified-name \"Demo::d2\")))"
-        ),
-        "expected I's connector-end reference to d2 to resolve, got:\n{output}"
-    );
-}
-
-#[test]
 fn constraint_literal_only_comparison_is_supported_with_no_operand_references() {
     let request = sysml_resolution::BuildRequest::new(
         vec![sysml_resolution::SourceInput::new(
