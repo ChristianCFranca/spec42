@@ -17,7 +17,7 @@
 // directed ports fix their sides, a port without a direction sits on the side its connections
 // leave or enter. Every fact (ends, payload, conjugation, direction) is read from the product;
 // a payload is labelled with the last segment of its qualified name, as types are.
-import { genericContent, keywordOf, typeLabels } from "../generic.ts";
+import { drawnEdgeKind, genericContent, keywordOf, typeLabels } from "../generic.ts";
 import type { PlacedEdge, PlacedLabel, Point } from "../geometry.ts";
 import type { ProductNode } from "../input.ts";
 import type { BuildContext, EdgePainter, PaintContext, RendererModule } from "../registry.ts";
@@ -28,6 +28,8 @@ import { TOKENS, type Palette } from "../tokens.ts";
 
 /** The edge style of a connection, interface or bare flow drawn by this module. */
 export const CONNECTION_STYLE = "interconnection.connection";
+/** A bare succession flow: the connection style with a dashed line (8.2.3.16 `succession-flow`). */
+export const SUCCESSION_FLOW_STYLE = "interconnection.succession-flow";
 
 /** One flow node on a connection: its label and which way it points along the drawn route. */
 export interface FlowNode {
@@ -48,8 +50,8 @@ export interface FlowGroupLabel extends SceneEdgeLabel {
 
 const isFlowGroup = (label: SceneEdgeLabel): label is FlowGroupLabel => Array.isArray((label as FlowGroupLabel).flows);
 
-/** Product edge kinds that carry items (8.2.3.16). */
-const FLOW_KINDS: ReadonlySet<string> = new Set(["flow", "successionFlow"]);
+/** Product edge kinds that carry items (8.2.3.16); a succession flow is a `flow` edge too. */
+const FLOW_KINDS: ReadonlySet<string> = new Set(["flow"]);
 
 /** Connectors that bind their ends rather than connect them. */
 const BINDING_METACLASSES: ReadonlySet<string> = new Set(["BindingConnectorAsUsage", "BindingConnector"]);
@@ -137,19 +139,24 @@ function rideFlowsOnConnections(content: SceneContent, context: BuildContext): S
   const drawn: SceneEdge[] = [];
   for (const edge of content.edges) {
     const productEdge = product(edge);
-    if (!productEdge || !FLOW_KINDS.has(productEdge.kind) || (edge.style !== "flow" && edge.style !== "relationship")) {
+    if (!productEdge || !FLOW_KINDS.has(productEdge.kind) || !["flow", "succession-flow", "relationship"].includes(edge.style)) {
       drawn.push(edge);
       continue;
     }
     const flow: FlowNode = { line: flowLabel(context, productEdge.origin), direction: "forward", node: productEdge.origin };
+    const succession = drawnEdgeKind(productEdge, context.projection.nodes) === "successionFlow";
     const carrier = connections.get(key(edge.source, edge.target));
     if (carrier) {
+      // On a connection a succession flow has the flow's glyph (8.2.3.16 `sflow-node`): only its
+      // keyword tells the two apart, so it is always shown there.
+      if (succession && flow.line[0]?.text !== "«succession flow»") flow.line = [run("«succession flow» ", "edgeKeyword"), ...flow.line];
       flow.direction = carrier.source === edge.source ? "forward" : "reverse";
       const list = flowsOn.get(carrier) ?? [];
       list.push(flow);
       flowsOn.set(carrier, list);
     } else {
-      drawn.push({ ...edge, style: CONNECTION_STYLE, labels: [groupLabel([flow])] });
+      const style = succession ? SUCCESSION_FLOW_STYLE : CONNECTION_STYLE;
+      drawn.push({ ...edge, style, labels: [groupLabel([flow])] });
     }
   }
 
@@ -325,20 +332,26 @@ function flowNodes(placed: PlacedLabel, flows: FlowNode[], route: readonly Point
 }
 
 /** A connection, interface or bare flow: one line, its declaration label and its flow nodes. */
-export const connectionStyle: EdgePainter = {
-  id: CONNECTION_STYLE,
-  paint(placed: PlacedEdge, context: PaintContext) {
-    if (placed.points.length < 2) return "";
-    const theme = context.theme;
-    const line = `<path ${attrs({ d: roundedPath(placed.points, context.tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-linejoin": "round" })}/>`;
-    const plain = placed.labels.filter((label) => !isFlowGroup(label.label));
-    const palette = { edgeLabel: theme.edge.label, edgeKeyword: theme.edge.keyword } as Palette;
-    const groups = placed.labels
-      .filter((label) => isFlowGroup(label.label))
-      .map((label) => flowNodes(label, (label.label as FlowGroupLabel).flows, placed.points, context));
-    return edgeGroup(placed, line + paintLabels(plain, context, palette, theme.edge.labelFill) + groups.join(""));
-  },
-};
+function connectionPainter(id: string, dashed: boolean): EdgePainter {
+  return {
+    id,
+    paint(placed: PlacedEdge, context: PaintContext) {
+      if (placed.points.length < 2) return "";
+      const theme = context.theme;
+      const dash = dashed ? context.tokens.dash.succession : undefined;
+      const line = `<path ${attrs({ d: roundedPath(placed.points, context.tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-dasharray": dash, "stroke-linejoin": "round" })}/>`;
+      const plain = placed.labels.filter((label) => !isFlowGroup(label.label));
+      const palette = { edgeLabel: theme.edge.label, edgeKeyword: theme.edge.keyword } as Palette;
+      const groups = placed.labels
+        .filter((label) => isFlowGroup(label.label))
+        .map((label) => flowNodes(label, (label.label as FlowGroupLabel).flows, placed.points, context));
+      return edgeGroup(placed, line + paintLabels(plain, context, palette, theme.edge.labelFill) + groups.join(""));
+    },
+  };
+}
+
+export const connectionStyle = connectionPainter(CONNECTION_STYLE, false);
+export const successionFlowStyle = connectionPainter(SUCCESSION_FLOW_STYLE, true);
 
 export const interconnectionModule: RendererModule = {
   id: "interconnection",
@@ -361,5 +374,5 @@ export const interconnectionModule: RendererModule = {
       },
     },
   ],
-  edgeStyles: [connectionStyle],
+  edgeStyles: [connectionStyle, successionFlowStyle],
 };

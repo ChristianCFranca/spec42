@@ -5,9 +5,18 @@
 // It reads only typed product facts: exposed roots, node ownership, compartments, metaclass,
 // notation role, typing labels and edges. It decides presentation (what is a box, what is a
 // compartment line, where an edge attaches when its end is not drawn), never model meaning.
-import type { ProductEdge, ProductNode } from "./input.ts";
+import type { ProductEdge, ProductNode, Projection } from "./input.ts";
 import type { BuildContext } from "./registry.ts";
 import { run, walkNodes, type SceneCompartment, type SceneContent, type SceneEdge, type SceneNode, type ScenePort, type TextLine } from "./scene.ts";
+
+/**
+ * The kind a product edge is drawn as. The product publishes a `succession flow` as a `flow`
+ * edge whose usage is a `SuccessionFlowUsage`; it is drawn as `successionFlow` (8.2.3.16
+ * `succession-flow`: a dashed line).
+ */
+export function drawnEdgeKind(edge: ProductEdge, nodes: readonly ProductNode[]): string {
+  return edge.kind === "flow" && nodes[edge.origin]?.metaclass === "SuccessionFlowUsage" ? "successionFlow" : edge.kind;
+}
 
 /** Edge kinds that state ownership; the generic builder nests or lists instead of drawing them. */
 export const MEMBERSHIP_EDGE_KINDS: ReadonlySet<string> = new Set(["containment", "noncomposite-membership"]);
@@ -69,6 +78,35 @@ export function keywordOf(metaclass: string): string {
   return words.join(" ");
 }
 
+const childrenCache = new WeakMap<Projection, Map<number, number[]>>();
+
+export function childrenOf(projection: Projection, index: number): number[] {
+  let children = childrenCache.get(projection);
+  if (!children) {
+    children = new Map();
+    projection.nodes.forEach((node, child) => {
+      if (node.owner === null) return;
+      const list = children!.get(node.owner) ?? [];
+      list.push(child);
+      children!.set(node.owner, list);
+    });
+    childrenCache.set(projection, children);
+  }
+  return children.get(index) ?? [];
+}
+
+/** The prefix metadata keywords (`#sysReq`) an element was declared with, in authored order. */
+export function prefixKeywords(projection: Projection, index: number): string[] {
+  return childrenOf(projection, index)
+    .map((child) => projection.nodes[child].prefixKeyword)
+    .filter((keyword): keyword is string => typeof keyword === "string");
+}
+
+/** `«#sysReq requirement»`: the name compartment's keyword line. */
+export function keywordLine(node: ProductNode, keywords: readonly string[]): TextLine {
+  return [run(`«${[...keywords.map((keyword) => `#${keyword}`), keywordOf(node.metaclass)].join(" ")}»`, "keyword")];
+}
+
 /** The labels of a node's resolved types; unsettled typing is said in words, never guessed. */
 export function typeLabels(node: ProductNode): string[] {
   switch (node.typing.status) {
@@ -95,14 +133,20 @@ export function nameLine(node: ProductNode): TextLine {
   return line;
 }
 
-/** `name : Type [m]` as a compartment line; `^` marks an inherited member (8.2.3.4). */
-export function memberLine(node: ProductNode, inherited: boolean): TextLine {
+/**
+ * `name : Type [m]` as a compartment line; `^` marks an inherited member (8.2.3.4). A compartment
+ * element is `el-prefix? UsagePrefix usage-cp`, and `UsagePrefix` ends with the element's user-defined
+ * keywords (`#mop`, its `UsageExtensionKeyword`s): `^in #mop name : Type`.
+ */
+export function memberLine(node: ProductNode, inherited: boolean, keywords: readonly string[] = []): TextLine {
   const types = typeLabels(node);
   const line: TextLine = [];
   if (inherited) line.push(run("^", "memberType"));
   if (node.direction) line.push(run(`${node.direction} `, "memberType"));
+  if (keywords.length > 0) line.push(run(`${keywords.map((keyword) => `#${keyword}`).join(" ")} `, "memberType"));
   line.push(run(node.name ?? keywordOf(node.metaclass), "member"));
-  if (types.length > 0) line.push(run(" : ", "memberType"), run(types.join(", "), "memberType"));
+  // A conjugated port is typed `~P` (8.2.3.12).
+  if (types.length > 0) line.push(run(" : ", "memberType"), run(`${node.conjugated ? "~" : ""}${types.join(", ")}`, "memberType"));
   if (node.multiplicity) line.push(run(` ${node.multiplicity}`, "memberType"));
   return line;
 }
@@ -128,12 +172,24 @@ export function shapeForRole(node: ProductNode): string {
 export const nodeId = (index: number) => `n${index}`;
 export const edgeId = (index: number) => `e${index}`;
 
-/** The draft node for one product node, before any notation decorates it. */
-export function draftNode(node: ProductNode, index: number): SceneNode {
+/**
+ * A prefix metadata annotation (`#mop` in `#mop attribute x`). Its keyword is drawn in its owner's
+ * keyword line or compartment line, so it is not listed as a member of its own.
+ */
+export function isPrefixAnnotation(node: ProductNode): boolean {
+  return typeof node.prefixKeyword === "string";
+}
+
+/**
+ * The draft node for one product node, before any notation decorates it. The name compartment's
+ * keyword line carries the user-defined keywords the element was declared with (8.2.3.6, 8.2.3.7:
+ * `'«' UsagePrefix 'attribute' '»'`, e.g. `«#mop attribute»`; Figure 74 shows `«#Safety»`).
+ */
+export function draftNode(node: ProductNode, index: number, keywords: readonly string[] = []): SceneNode {
   return {
     id: nodeId(index),
     shape: shapeForRole(node),
-    header: [[run(`«${keywordOf(node.metaclass)}»`, "keyword")], nameLine(node)],
+    header: [keywordLine(node, keywords), nameLine(node)],
     compartments: [],
     children: [],
     ports: [],
@@ -198,7 +254,7 @@ export function genericContent(context: BuildContext, options: GenericOptions): 
   /** The box of a product node. Members placed `beside` it are added to `siblings`, after it. */
   const box = (index: number, level: number, siblings: SceneNode[]): SceneNode => {
     const node = nodes[index];
-    const draft = draftNode(node, index);
+    const draft = draftNode(node, index, prefixKeywords(projection, index));
     drawn.set(index, draft.id);
     const nested = new Set<number>();
     const beside: SceneNode[] = [];
@@ -224,8 +280,8 @@ export function genericContent(context: BuildContext, options: GenericOptions): 
         lines: compartment.members
           // Relationship elements (connections, successions, transitions) are drawn as edges,
           // not listed as features.
-          .filter((member) => !nested.has(member) && !edgeElements.has(member))
-          .map((member) => memberLine(nodes[member], compartment.provenance === "inherited")),
+          .filter((member) => !nested.has(member) && !edgeElements.has(member) && !isPrefixAnnotation(nodes[member]))
+          .map((member) => memberLine(nodes[member], compartment.provenance === "inherited", prefixKeywords(projection, member))),
       }))
       .filter((compartment) => compartment.lines.length > 0);
     const decorated = decorate(draft, index);
