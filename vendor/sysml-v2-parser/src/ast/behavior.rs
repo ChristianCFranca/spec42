@@ -1349,7 +1349,9 @@ pub struct Transition {
     pub name: Option<DeclarationName>,
     /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
     pub short_name: Option<DeclarationName>,
-    /// If omitted, form is `transition name then target;`.
+    /// The source written after `first`, or directly after `transition` when no declaration
+    /// precedes it (`transition initial then off;`). Omitted only by a target transition
+    /// (`accept a then b;`), whose source is the preceding state.
     pub source: Option<Node<Expression>>,
     /// When `first` is present on a transition, the source state is also an initial state.
     pub is_initial: bool,

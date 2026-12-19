@@ -1548,9 +1548,12 @@ fn emit_transition(
         w.push_char(' ');
     }
     if let Some(source) = &t.source {
-        // Always emit `first` when a source was parsed; `is_initial` only marks unnamed
-        // `transition first …` forms and must not gate the keyword.
-        w.push_str("first ");
+        // `first` follows a declaration (`transition t first s …`) and marks the unnamed
+        // initial form (`transition first s …`); otherwise the source follows `transition`
+        // directly (`transition s accept e then t;`).
+        if t.name.is_some() || t.short_name.is_some() || t.is_initial {
+            w.push_str("first ");
+        }
         emit_expression(w, &source.value)?;
         w.push_char(' ');
     }
