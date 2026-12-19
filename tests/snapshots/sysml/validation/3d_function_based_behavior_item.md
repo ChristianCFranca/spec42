@@ -101,7 +101,7 @@ package '3d-Function-based Behavior-item' {
         (range (start 1 16) (end 1 34))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 34))
@@ -113,19 +113,19 @@ package '3d-Function-based Behavior-item' {
         (range (start 39 2) (end 80 3))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 70 27) (end 70 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 71 27) (end 71 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 75 25) (end 75 29))

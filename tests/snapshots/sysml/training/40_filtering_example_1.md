@@ -55,13 +55,13 @@ package 'Filtering Example-1' {
         (range (start 1 16) (end 1 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 4 26) (end 4 33))

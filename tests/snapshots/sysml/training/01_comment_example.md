@@ -36,7 +36,7 @@ package 'Comment Example' {
   (document "memory://snapshot/01_comment_example.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 22 18) (end 22 34))

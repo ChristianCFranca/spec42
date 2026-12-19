@@ -66,13 +66,13 @@ package MetadataTest {
         (range (start 5 44) (end 5 65))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 11) (end 12 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 12 30) (end 12 42))

@@ -23,7 +23,7 @@ package ProvenanceExample {
   (document "memory://snapshot/diagram_relationship_provenance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 2 37) (end 2 41))

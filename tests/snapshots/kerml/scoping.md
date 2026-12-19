@@ -58,7 +58,7 @@ package Scoping {
         (range (start 34 23) (end 34 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 35 28) (end 35 38))

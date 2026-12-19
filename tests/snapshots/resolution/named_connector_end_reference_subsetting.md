@@ -49,7 +49,7 @@ package P {
   (document "memory://snapshot/named_connector_end_reference_subsetting.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 24 27) (end 24 32))
@@ -64,7 +64,7 @@ package P {
   (document "memory://snapshot/named_connector_end_reference_subsetting.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 24 27) (end 24 32))

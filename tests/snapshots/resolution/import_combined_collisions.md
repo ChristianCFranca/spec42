@@ -25,19 +25,19 @@ probe model.sysml 3 13 imports=Sa fix-imports
   (document "memory://snapshot/model.sysml"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 3 13) (end 3 17))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 4 13) (end 4 17))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 5 16) (end 5 20))

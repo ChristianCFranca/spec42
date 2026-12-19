@@ -84,19 +84,19 @@ package '11b-Safety and Security Feaure Views' {
         (range (start 0 15) (end 0 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 0 15) (end 0 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 2 16) (end 2 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 6 27) (end 6 34))
@@ -180,13 +180,13 @@ package '11b-Safety and Security Feaure Views' {
         (range (start 27 4) (end 27 58))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 37 10) (end 37 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 61 10) (end 61 24))

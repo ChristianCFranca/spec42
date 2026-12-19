@@ -101,7 +101,7 @@ package P {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 15 41) (end 15 45))
@@ -184,7 +184,7 @@ package P {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 15 41) (end 15 45))

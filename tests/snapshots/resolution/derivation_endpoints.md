@@ -21,13 +21,13 @@ package DerivationCoverage {
   (document "memory://snapshot/derivation_endpoints.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 5) (end 3 15))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 4 13) (end 4 21))
@@ -45,7 +45,7 @@ package DerivationCoverage {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 5 13) (end 5 19))

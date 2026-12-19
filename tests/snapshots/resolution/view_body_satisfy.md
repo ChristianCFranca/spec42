@@ -30,7 +30,7 @@ package ViewCoverage {
   (document "memory://snapshot/view_body_satisfy.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 15 16) (end 15 32))

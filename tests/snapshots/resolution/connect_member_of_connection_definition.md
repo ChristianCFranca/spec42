@@ -38,7 +38,7 @@ package P {
   (document "memory://snapshot/connect_member_of_connection_definition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 20 16) (end 20 17))
@@ -53,7 +53,7 @@ package P {
   (document "memory://snapshot/connect_member_of_connection_definition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 20 16) (end 20 17))

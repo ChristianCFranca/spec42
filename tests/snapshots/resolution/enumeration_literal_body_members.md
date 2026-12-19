@@ -23,7 +23,7 @@ package Demo {
   (document "memory://snapshot/enumeration_literal_body_members.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 2 19) (end 2 25))

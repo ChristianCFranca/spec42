@@ -90,13 +90,13 @@ package StateTest {
         (range (start 6 1) (end 6 8))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 23 19) (end 23 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 23 19) (end 23 23))

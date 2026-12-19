@@ -30,7 +30,7 @@ package P {
   (document "memory://snapshot/member_access_visibility.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 11 17) (end 11 30))
@@ -45,7 +45,7 @@ package P {
   (document "memory://snapshot/member_access_visibility.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 11 17) (end 11 30))

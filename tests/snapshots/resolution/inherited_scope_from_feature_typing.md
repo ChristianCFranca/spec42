@@ -46,7 +46,7 @@ package P {
         (range (start 14 4) (end 16 5))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 15 26) (end 15 35))
@@ -95,7 +95,7 @@ package P {
         (range (start 14 4) (end 16 5))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 15 26) (end 15 35))

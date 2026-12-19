@@ -56,7 +56,7 @@ package 'Transition Actions' {
   (document "memory://snapshot/25_transition_actions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 9 24) (end 9 45))

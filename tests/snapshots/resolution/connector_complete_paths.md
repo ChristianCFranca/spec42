@@ -39,7 +39,7 @@ package Paths {
         (range (start 6 4) (end 11 5))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 10 16) (end 10 35))

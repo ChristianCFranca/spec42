@@ -26,7 +26,7 @@ package P {
   (document "memory://snapshot/qualified_reference_in_action_body_library_closure.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 27) (end 6 49))
@@ -41,7 +41,7 @@ package P {
   (document "memory://snapshot/qualified_reference_in_action_body_library_closure.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 27) (end 6 49))

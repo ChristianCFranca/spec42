@@ -35,7 +35,7 @@ package MetadataAnnotationForms {
   (document "memory://snapshot/metadata_annotation_forms_and_about.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 21 51) (end 21 62))

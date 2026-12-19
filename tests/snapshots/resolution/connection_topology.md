@@ -67,7 +67,7 @@ package ConnectionTopology {
         (range (start 24 4) (end 47 5))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 46 32) (end 46 46))

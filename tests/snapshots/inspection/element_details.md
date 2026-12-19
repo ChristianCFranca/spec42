@@ -48,13 +48,13 @@ probe element_details.md 22 15
   (document "memory://snapshot/element_details.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 18 18) (end 18 25))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 19 24) (end 19 31))

@@ -47,7 +47,7 @@ package Expressions {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 13 30) (end 13 35))
@@ -74,7 +74,7 @@ package Expressions {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 13 30) (end 13 35))

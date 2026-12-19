@@ -56,7 +56,7 @@ package MetadataPrefixedDependencyEdges {
         (range (start 1 19) (end 1 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 26 40) (end 26 51))

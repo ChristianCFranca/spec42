@@ -43,7 +43,7 @@ package Vehicle {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 5 21) (end 5 30))
@@ -61,7 +61,7 @@ package Vehicle {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 12 22) (end 12 53))
@@ -88,7 +88,7 @@ package Vehicle {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 5 21) (end 5 30))
@@ -106,7 +106,7 @@ package Vehicle {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 12 22) (end 12 53))

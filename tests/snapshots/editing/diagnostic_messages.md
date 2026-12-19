@@ -34,21 +34,21 @@ package Vehicles {
   (document "memory://snapshot/diagnostic_messages.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (message "Import target 'Missing::Powertrain::*' does not resolve.")
         (range (start 2 19) (end 2 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (message "Type 'Engine' does not resolve.")
         (range (start 4 22) (end 4 28))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (message "Type 'FuelPort' does not resolve.")
@@ -75,7 +75,7 @@ package Vehicles {
         (range (start 13 27) (end 13 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (message "Feature 'colour' does not resolve in 'car'.")
@@ -91,21 +91,21 @@ package Vehicles {
   (document "memory://snapshot/diagnostic_messages.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (message "Import target 'Missing::Powertrain::*' does not resolve.")
         (range (start 2 19) (end 2 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (message "Type 'Engine' does not resolve.")
         (range (start 4 22) (end 4 28))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (message "Type 'FuelPort' does not resolve.")
@@ -132,7 +132,7 @@ package Vehicles {
         (range (start 13 27) (end 13 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (message "Feature 'colour' does not resolve in 'car'.")

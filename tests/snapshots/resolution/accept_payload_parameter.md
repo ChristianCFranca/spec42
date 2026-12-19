@@ -32,7 +32,7 @@ package P {
   (document "memory://snapshot/accept_payload_parameter.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 28) (end 12 42))
@@ -47,7 +47,7 @@ package P {
   (document "memory://snapshot/accept_payload_parameter.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 28) (end 12 42))

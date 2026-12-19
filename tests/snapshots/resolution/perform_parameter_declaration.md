@@ -31,7 +31,7 @@ package P {
   (document "memory://snapshot/perform_parameter_declaration.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 22) (end 12 36))
@@ -46,7 +46,7 @@ package P {
   (document "memory://snapshot/perform_parameter_declaration.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 22) (end 12 36))

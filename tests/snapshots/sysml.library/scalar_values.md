@@ -40,7 +40,7 @@ standard library package ScalarValues {
         (range (start 7 19) (end 7 34))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 7 19) (end 7 34))

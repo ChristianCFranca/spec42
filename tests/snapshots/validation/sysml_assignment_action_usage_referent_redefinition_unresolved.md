@@ -30,7 +30,7 @@ package Redefinition {
   (document "memory://snapshot/sysml_assignment_action_usage_referent_redefinition_unresolved.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 15) (end 3 22))

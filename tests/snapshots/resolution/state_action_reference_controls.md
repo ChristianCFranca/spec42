@@ -26,7 +26,7 @@ package RefActions {
   (document "memory://snapshot/state_action_reference_controls.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 10 14) (end 10 21))
@@ -41,7 +41,7 @@ package RefActions {
   (document "memory://snapshot/state_action_reference_controls.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 10 14) (end 10 21))

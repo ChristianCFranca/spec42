@@ -210,7 +210,7 @@ package Filters {
         (range (start 24 42) (end 24 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 26 42) (end 26 61))
@@ -222,7 +222,7 @@ package Filters {
         (range (start 26 42) (end 26 81))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 26 46) (end 26 53))

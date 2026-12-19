@@ -51,13 +51,13 @@ package VerificationTest {
   (document "memory://snapshot/verification_test.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 3 6) (end 3 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 20 2) (end 20 27))

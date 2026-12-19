@@ -43,13 +43,13 @@ package Proj {
   (document "memory://snapshot/model_projection.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 5 26) (end 5 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 10 25) (end 10 31))

@@ -181,7 +181,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "unresolved_type_reference",
-        severity: "warning",
+        severity: "error",
         meaning: "A type name on a usage or feature does not resolve to a known definition in the workspace or libraries.",
         typical_fix: "Add or import the missing definition, fix the qualified name, or configure library paths / standard library.",
         editor_quick_fixes: Some(&[
@@ -198,16 +198,23 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "unresolved_import_target",
-        severity: "warning",
+        severity: "error",
         meaning: "An import statement targets a package or namespace that cannot be found.",
         typical_fix: "Fix the import path, add the defining file to the workspace, or index the library root.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
         code: "unresolved_reference",
-        severity: "warning",
+        severity: "error",
         meaning: "This reference does not resolve.",
         typical_fix: "Follow the diagnostic message; use spec42 check for the exact range and related locations.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
+        code: "unresolved_member_of_untyped_feature",
+        severity: "warning",
+        meaning: "A feature chain names a member of a feature that declares no type and is typed only by its value expression, which Spec42 could not type; the member may exist, so this stays a warning instead of an unresolved_reference error.",
+        typical_fix: "Declare the feature's type (`attribute f : Frame = ...;`) so the chain resolves against it, or correct the member name.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
@@ -1389,7 +1396,7 @@ mod tests {
     fn lookup_returns_entry_for_known_code() {
         let entry = lookup("unresolved_type_reference").expect("catalog entry");
         assert_eq!(entry.code, "unresolved_type_reference");
-        assert_eq!(entry.severity, "warning");
+        assert_eq!(entry.severity, "error");
     }
 
     #[test]

@@ -67,7 +67,7 @@ package Use {
         (range (start 1 19) (end 1 28))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 2 17) (end 2 22))

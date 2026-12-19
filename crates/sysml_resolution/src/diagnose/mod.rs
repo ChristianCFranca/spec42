@@ -25,6 +25,8 @@ use sysml_v2_parser::ParsedDocument;
 
 /// The note attached to the non-public member a qualified name failed to reach.
 const RELATED_HIDDEN_MEMBER: &str = "Non-public member the qualified name names.";
+/// The note attached to the untyped Feature a feature chain could not continue from.
+const RELATED_UNTYPED_FEATURE: &str = "Feature with no declared type, typed only by its value.";
 
 impl<D> SemanticModel<D> {
     /// One diagnostic derivation for reporting and source-linked projections, including libraries
@@ -81,6 +83,69 @@ impl<D> SemanticModel<D> {
                 Some(crate::resolve::names::EffectiveVisibility::Public) | None => {}
             }
             segment = owner;
+        }
+        Ok(None)
+    }
+
+    /// The Feature a failed feature chain stopped after, when that Feature declares no type.
+    ///
+    /// The chain's settled hops end at the first segment that did not resolve; the segment before
+    /// it resolved to a Feature. When that Feature authors no owned specialization and is bound to
+    /// a value, its only types are the ones `checkFeatureValuationSpecialization` (KerML 8.3.3.3.4)
+    /// takes from the value Expression's result. Spec42 does not type every Expression (an
+    /// indexing `#(i)` or an invocation result, for example), so a missing member there is an
+    /// unknown, not a proven absence. A Feature with neither a declared type nor a value is typed
+    /// by its library default, which is known, so it does not qualify.
+    fn untyped_chain_segment(
+        &self,
+        reference: AuthoredReferenceId,
+    ) -> Result<Option<crate::model::DeclarationId>, ResolutionError> {
+        let Some(hops) = self.resolution.member_access_paths.get(&reference) else {
+            return Ok(None);
+        };
+        let Some(failed) = hops
+            .iter()
+            .position(|hop| !matches!(hop, ResolutionStatus::Resolved(_)))
+        else {
+            return Ok(None);
+        };
+        if !matches!(hops[failed], ResolutionStatus::Unresolved) {
+            return Ok(None);
+        }
+        let Some(ResolutionStatus::Resolved(previous)) =
+            failed.checked_sub(1).and_then(|index| hops.get(index))
+        else {
+            return Ok(None);
+        };
+        // A subject, actor, stakeholder or other parameter is owned through a ParameterMembership
+        // and so is directed (`in` unless written otherwise); KerML 8.3.3.3.4 leaves a directed
+        // Feature's types to its declaration, not to its value, so its members are known.
+        let directed_parameter = self
+            .storage
+            .declaration(*previous)
+            .is_some_and(|declaration| {
+                matches!(
+                    crate::model::element_kind::membership_role(declaration.kind),
+                    Some(
+                        crate::MembershipRole::Subject
+                            | crate::MembershipRole::Stakeholder
+                            | crate::MembershipRole::Actor
+                            | crate::MembershipRole::Parameter
+                    )
+                )
+            });
+        if directed_parameter {
+            return Ok(None);
+        }
+        for value in self.storage.feature_values.iter() {
+            if value.declaration == *previous
+                && crate::resolve::implied::feature_valuation_specialization_applies(
+                    &self.storage,
+                    value,
+                )?
+            {
+                return Ok(Some(*previous));
+            }
         }
         Ok(None)
     }
@@ -207,10 +272,22 @@ impl<D> SemanticModel<D> {
                     {
                         continue;
                     }
-                    let Some((severity, code)) = reference_diagnostic(reference.kind, status)
+                    let Some((mut severity, mut code)) =
+                        reference_diagnostic(reference.kind, status)
                     else {
                         continue;
                     };
+                    let untyped_owner = if code == DiagnosticCode::UnresolvedReference
+                        && matches!(status, ResolutionStatus::Unresolved)
+                    {
+                        self.untyped_chain_segment(reference_id)?
+                    } else {
+                        None
+                    };
+                    if untyped_owner.is_some() {
+                        severity = DiagnosticSeverity::Warning;
+                        code = DiagnosticCode::UnresolvedMemberOfUntypedFeature;
+                    }
                     let mut related = Vec::new();
                     let authored_target = self.authored_path(reference.path);
                     // The settled outcome decides the diagnostic. Its source span supplies the
@@ -227,6 +304,14 @@ impl<D> SemanticModel<D> {
                         &spelling,
                         source.owner.and_then(|owner| self.effective_name(owner)),
                     );
+                    if let Some(untyped) = untyped_owner {
+                        let name = self.display_name(untyped);
+                        message.push_str(&format!(
+                            " '{name}' declares no type; its type comes only from its value, \
+                             which could not be typed, so the member may exist."
+                        ));
+                        related.push(self.related_declaration(untyped, RELATED_UNTYPED_FEATURE)?);
+                    }
                     if matches!(status, ResolutionStatus::Unresolved) {
                         if let Some((hidden, visibility)) =
                             self.hidden_qualified_segment(reference)?
@@ -457,21 +542,36 @@ pub(crate) fn reference_diagnostic(
 ) -> Option<(DiagnosticSeverity, DiagnosticCode)> {
     match status {
         ResolutionStatus::Resolved(_) => None,
-        ResolutionStatus::Unresolved => Some((
-            DiagnosticSeverity::Warning,
-            match kind {
-                ReferenceKind::FeatureTyping => DiagnosticCode::UnresolvedTypeReference,
-                ReferenceKind::Subclassification => DiagnosticCode::UnresolvedSpecializesReference,
-                ReferenceKind::NamespaceImport | ReferenceKind::MembershipImport => {
-                    DiagnosticCode::UnresolvedImportTarget
-                }
-                // A view names what it shows; an expose target that resolves to nothing means the
-                // view shows nothing, which is a different thing to a reader than an unresolved
-                // name in a declaration.
-                ReferenceKind::ViewExpose => DiagnosticCode::ViewExposeUnresolved,
-                _ => DiagnosticCode::UnresolvedReference,
-            },
-        )),
+        // A name that resolves to nothing identifies no element, so the relationship it authors
+        // cannot exist: KerML 8.2.3.5 name resolution is a well-formedness requirement of the
+        // textual notation, and the pilot reports it as an error. A type, an import target and an
+        // ordinary reference are errors; a specialization target and a view expose keep their
+        // warnings (separate rules, not promoted here).
+        ResolutionStatus::Unresolved => Some(match kind {
+            ReferenceKind::FeatureTyping => (
+                DiagnosticSeverity::Error,
+                DiagnosticCode::UnresolvedTypeReference,
+            ),
+            ReferenceKind::Subclassification => (
+                DiagnosticSeverity::Warning,
+                DiagnosticCode::UnresolvedSpecializesReference,
+            ),
+            ReferenceKind::NamespaceImport | ReferenceKind::MembershipImport => (
+                DiagnosticSeverity::Error,
+                DiagnosticCode::UnresolvedImportTarget,
+            ),
+            // A view names what it shows; an expose target that resolves to nothing means the
+            // view shows nothing, which is a different thing to a reader than an unresolved
+            // name in a declaration.
+            ReferenceKind::ViewExpose => (
+                DiagnosticSeverity::Warning,
+                DiagnosticCode::ViewExposeUnresolved,
+            ),
+            _ => (
+                DiagnosticSeverity::Error,
+                DiagnosticCode::UnresolvedReference,
+            ),
+        }),
         ResolutionStatus::Unsupported => Some((
             DiagnosticSeverity::Warning,
             match kind {
@@ -577,7 +677,9 @@ fn reference_message(
                 None => format!("Feature {target} does not resolve."),
             }
         }
-        DiagnosticCode::UnresolvedReference => format!("Reference {target} does not resolve."),
+        DiagnosticCode::UnresolvedReference | DiagnosticCode::UnresolvedMemberOfUntypedFeature => {
+            format!("Reference {target} does not resolve.")
+        }
         DiagnosticCode::AmbiguousImportTarget => {
             format!("Import target {target} names several elements.")
         }

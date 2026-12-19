@@ -28,7 +28,7 @@ package Model {
   (document "memory://snapshot/sysml_usage_variation_usage_specialization_unresolved.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 4 20) (end 4 27))

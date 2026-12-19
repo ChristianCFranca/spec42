@@ -71,7 +71,7 @@ package JohnIndividualExample {
   (document "memory://snapshot/john_individual_example.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 8 18) (end 8 39))

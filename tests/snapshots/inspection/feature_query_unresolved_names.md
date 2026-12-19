@@ -30,7 +30,7 @@ probe feature_query_unresolved_names.md 3 25 features
         (range (start 1 20) (end 1 34))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 3 34) (end 3 41))

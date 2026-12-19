@@ -30,7 +30,7 @@ in send// nd port for HTT3prin  pq  for y  // nd port for HTT3prin items { }
         (range (start 3 0) (end 4 2))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 4 7) (end 4 9))

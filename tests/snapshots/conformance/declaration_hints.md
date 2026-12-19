@@ -40,7 +40,7 @@ package Declarations {
         (range (start 4 30) (end 4 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 7 28) (end 7 33))

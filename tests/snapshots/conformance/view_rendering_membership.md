@@ -27,7 +27,7 @@ package Views {
   (document "memory://snapshot/view_rendering_membership.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 13 25) (end 13 32))

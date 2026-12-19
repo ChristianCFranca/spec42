@@ -29,7 +29,7 @@ package Redefines {
   (document "memory://snapshot/redefinition_excludes_itself.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 14 30) (end 14 37))

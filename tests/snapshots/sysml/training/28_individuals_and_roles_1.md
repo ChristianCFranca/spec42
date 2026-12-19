@@ -40,7 +40,7 @@ package 'Individuals and Roles' {
         (range (start 1 16) (end 1 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 44))

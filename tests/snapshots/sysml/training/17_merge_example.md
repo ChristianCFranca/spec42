@@ -54,7 +54,7 @@ package 'Merge Example' {
   (document "memory://snapshot/17_merge_example.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 11 8) (end 11 13))

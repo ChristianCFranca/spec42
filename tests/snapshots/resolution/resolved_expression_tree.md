@@ -48,7 +48,7 @@ package Expressions {
         (range (start 16 8) (end 18 9))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 17 36) (end 17 41))
@@ -69,7 +69,7 @@ package Expressions {
         (range (start 16 8) (end 18 9))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 17 36) (end 17 41))

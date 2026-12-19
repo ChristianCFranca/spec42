@@ -54,25 +54,25 @@ probe reference_repairs.md 25 40 repairs
   (document "memory://snapshot/reference_repairs.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 9 17) (end 9 22))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 10 18) (end 10 24))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 11 16) (end 11 20))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 12 18) (end 12 23))
@@ -84,13 +84,13 @@ probe reference_repairs.md 25 40 repairs
         (range (start 13 24) (end 13 29))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 14 17) (end 14 24))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 15 17) (end 15 34))

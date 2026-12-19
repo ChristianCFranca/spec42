@@ -30,7 +30,7 @@ package P {
   (document "memory://snapshot/stakeholder_declaration.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 14) (end 12 18))
@@ -45,7 +45,7 @@ package P {
   (document "memory://snapshot/stakeholder_declaration.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 14) (end 12 18))

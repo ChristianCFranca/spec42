@@ -85,7 +85,7 @@ package QuantityEvaluation {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 32 28) (end 32 43))

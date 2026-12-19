@@ -103,13 +103,13 @@ package '3a-Function-based Behavior-2' {
         (range (start 1 15) (end 1 29))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 5 19) (end 5 35))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 64 9) (end 64 14))

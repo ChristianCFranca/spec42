@@ -69,7 +69,7 @@ package '3c-Function-based Behavior-structure mod-1' {
         (range (start 16 1) (end 49 2))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 41 4) (end 41 32))

@@ -49,13 +49,13 @@ package '14a-Language Extensions' {
         (range (start 1 16) (end 1 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 11) (end 12 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 12 30) (end 12 46))

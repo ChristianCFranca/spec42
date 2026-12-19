@@ -57,7 +57,7 @@ package Bindings {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 6 49) (end 6 56))
@@ -69,7 +69,7 @@ package Bindings {
         (range (start 7 31) (end 7 42))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 28) (end 12 35))

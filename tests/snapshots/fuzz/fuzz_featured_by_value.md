@@ -15,7 +15,7 @@ package P {
   (document "memory://snapshot/fuzz_featured_by_value.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 1 26) (end 1 27))

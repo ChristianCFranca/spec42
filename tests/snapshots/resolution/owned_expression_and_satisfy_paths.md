@@ -40,13 +40,13 @@ package Resolution {
         (range (start 14 23) (end 14 38))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 20 9) (end 20 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 20 31) (end 20 45))

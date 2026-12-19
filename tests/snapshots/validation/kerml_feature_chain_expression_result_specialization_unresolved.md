@@ -27,7 +27,7 @@ package Model {
   (document "memory://snapshot/kerml_feature_chain_expression_result_specialization_unresolved.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 4 23) (end 4 36))

@@ -43,7 +43,7 @@ package P {
   (document "memory://snapshot/objective_redefinition_member_lookup.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 23 46) (end 23 61))
@@ -58,7 +58,7 @@ package P {
   (document "memory://snapshot/objective_redefinition_member_lookup.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 23 46) (end 23 61))

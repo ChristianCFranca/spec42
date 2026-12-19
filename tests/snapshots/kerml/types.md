@@ -84,7 +84,7 @@ package Types {
         (range (start 16 1) (end 16 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 17 29) (end 17 41))

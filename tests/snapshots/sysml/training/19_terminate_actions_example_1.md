@@ -46,13 +46,13 @@ package 'Terminate Actions Example-1' {
         (range (start 1 16) (end 1 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 8 8) (end 8 13))

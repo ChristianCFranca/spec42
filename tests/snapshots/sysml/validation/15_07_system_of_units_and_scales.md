@@ -64,13 +64,13 @@ package '15_07-System of Units and Scales' {
         (range (start 1 19) (end 1 25))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 19) (end 1 25))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 2 19) (end 2 38))

@@ -74,13 +74,13 @@ package '12b-Allocation-1' {
         (range (start 1 16) (end 1 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_import_target")
         (source "semantic")
         (range (start 1 16) (end 1 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 16 44) (end 16 55))

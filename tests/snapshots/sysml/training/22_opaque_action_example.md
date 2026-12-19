@@ -31,7 +31,7 @@ package 'Opaque Action Example' {
   (document "memory://snapshot/22_opaque_action_example.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 3 20) (end 3 41))

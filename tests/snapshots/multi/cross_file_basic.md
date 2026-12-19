@@ -25,7 +25,7 @@ package Usage {
   (document "memory://snapshot/Definitions.sysml"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 2 25) (end 2 43))

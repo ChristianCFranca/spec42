@@ -47,13 +47,13 @@ package MetadataAnnotationBody {
   (document "memory://snapshot/metadata_annotation_body_references.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 32 30) (end 32 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 32 40) (end 32 47))
@@ -68,13 +68,13 @@ package MetadataAnnotationBody {
   (document "memory://snapshot/metadata_annotation_body_references.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 32 30) (end 32 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 32 40) (end 32 47))

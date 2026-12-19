@@ -25,13 +25,13 @@ package CollectionBodyErrors {
   (document "memory://snapshot/collection_expression_body_errors.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 4 72) (end 4 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 9 35) (end 9 40))
@@ -46,13 +46,13 @@ package CollectionBodyErrors {
   (document "memory://snapshot/collection_expression_body_errors.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 4 72) (end 4 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 9 35) (end 9 40))

@@ -43,7 +43,7 @@ package P {
   (document "memory://snapshot/semantic_metadata_inherited_base_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 24 16) (end 24 17))
@@ -58,7 +58,7 @@ package P {
   (document "memory://snapshot/semantic_metadata_inherited_base_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 24 16) (end 24 17))

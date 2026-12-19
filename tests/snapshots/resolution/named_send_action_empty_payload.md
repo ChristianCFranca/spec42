@@ -35,7 +35,7 @@ package P {
   (document "memory://snapshot/named_send_action_empty_payload.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 16 16) (end 16 26))
@@ -50,7 +50,7 @@ package P {
   (document "memory://snapshot/named_send_action_empty_payload.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 16 16) (end 16 26))

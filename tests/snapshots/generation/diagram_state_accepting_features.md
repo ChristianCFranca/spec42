@@ -68,21 +68,21 @@ package Behavior {
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind succession) (ordinal 0))))) (kind succession) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (succession (reference "idle")) (succession (reference "moving")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind ref) (ordinal 0))))) (kind ref) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
+    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (effective-identification (name "accepter") (short-name absent) (provenance first-redefinition)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "CommandFinished") (direction inout)))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (named (kind parameter) (name "d"))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::begin"))) (kind transition) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (transitionSource (reference "idle")) (transitionTarget (reference "moving")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "begin")) (anonymous (kind succession) (ordinal 0))))) (kind succession) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (succession (reference "idle")) (succession (reference "moving")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "begin")) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "begin")) (anonymous (kind ref) (ordinal 0))))) (kind ref) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "begin")) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
+    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "begin")) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (effective-identification (name "accepter") (short-name absent) (provenance first-redefinition)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "begin")) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "InvokeReset") (direction inout)))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::begin::c"))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::brakeStuck"))) (kind transition) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (transitionSource (reference "moving")) (transitionTarget (reference "idle")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind succession) (ordinal 0))))) (kind succession) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (succession (reference "moving")) (succession (reference "idle")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind ref) (ordinal 0))))) (kind ref) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
+    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (effective-identification (name "accepter") (short-name absent) (provenance first-redefinition)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind parameter) (ordinal 1))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0))))) (kind kerml-expression) (membership (kind owning) (visibility default)) (facts (trigger-kind after) (expression-result (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))) (authored (membership (kind owning) (visibility default)) (relationships (expressionOperand (reference "engagementDiscrepancyTime")))))
@@ -95,8 +95,8 @@ package Behavior {
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind succession) (ordinal 0))))) (kind succession) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (succession (reference "moving")) (succession (reference "idle")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind ref) (ordinal 0))))) (kind ref) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind kerml-boolean-expression) (ordinal 0))))) (kind kerml-boolean-expression) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (expressionOperand (reference "ready")))))
-    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
+    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind kerml-boolean-expression) (ordinal 0))))) (kind kerml-boolean-expression) (membership (kind feature) (visibility default)) (effective-identification (name "guard") (short-name absent) (provenance first-redefinition)) (authored (membership (kind feature) (visibility default)) (relationships (expressionOperand (reference "ready")))))
+    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind accept-action) (ordinal 0))))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (effective-identification (name "accepter") (short-name absent) (provenance first-redefinition)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind parameter) (ordinal 1))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction in)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0))))) (kind kerml-expression) (membership (kind owning) (visibility default)) (facts (trigger-kind after) (expression-result (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))) (authored (membership (kind owning) (visibility default)) (relationships (expressionOperand (reference "dwellTime")))))
@@ -296,6 +296,7 @@ package Behavior {
     (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind entry-action-binding) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction::entryAction"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction::stateTransitions"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::transitionLinkSource"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0))))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0)) (anonymous (kind ref) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (anonymous (kind transition) (ordinal 0))))) (provenance implied))
@@ -312,6 +313,7 @@ package Behavior {
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::begin"))) (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::begin"))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction::stateTransitions"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "begin")) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "begin")) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "begin")) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::transitionLinkSource"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "begin")) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::begin"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "begin")) (anonymous (kind ref) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::begin"))) (provenance implied))
@@ -328,6 +330,7 @@ package Behavior {
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::brakeStuck"))) (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::brakeStuck"))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction::stateTransitions"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::transitionLinkSource"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::brakeStuck"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "brakeStuck")) (anonymous (kind ref) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::brakeStuck"))) (provenance implied))
@@ -357,6 +360,7 @@ package Behavior {
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::dwellExpired"))) (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::dwellExpired"))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction::stateTransitions"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::accepter"))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::TransitionAction::transitionLinkSource"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::dwellExpired"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind ref) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Behavior::Machine::dwellExpired"))) (provenance implied))
@@ -368,7 +372,7 @@ package Behavior {
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind kerml-boolean-expression) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::booleanEvaluations"))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind parameter) (ordinal 1))))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateTransitionAction::payload"))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateTransitionAction::transitionLinkSource"))) (provenance implied))
-    (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind kerml-boolean-expression) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/transition_performances.md") (qualified-name "TransitionPerformances::TransitionPerformance::guard"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind kerml-boolean-expression) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/transition_performances.md") (qualified-name "TransitionPerformances::TransitionPerformance::guard"))) (provenance implied))
     (relationship (kind redefinition) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (path (named (kind library-package) (name "Actions")) (named (kind action-def) (name "AcceptMessageAction")) (anonymous (kind parameter) (ordinal 0))))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind parameter) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind accept-action) (ordinal 0))))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Behavior")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "dwellExpired")) (anonymous (kind accept-action) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::evaluations"))) (provenance implied))
@@ -3366,7 +3370,7 @@ package Behavior {
     },
     {
       "kind": "relationship",
-      "ordinal": 54,
+      "ordinal": 55,
       "relationshipKind": "initialState",
       "source": 3
     },
@@ -3402,7 +3406,7 @@ package Behavior {
     },
     {
       "kind": "relationship",
-      "ordinal": 19,
+      "ordinal": 20,
       "relationshipKind": "typing",
       "source": 5
     },
@@ -3438,13 +3442,13 @@ package Behavior {
     },
     {
       "kind": "relationship",
-      "ordinal": 72,
+      "ordinal": 73,
       "relationshipKind": "transitionSource",
       "source": 7
     },
     {
       "kind": "relationship",
-      "ordinal": 73,
+      "ordinal": 74,
       "relationshipKind": "transitionTarget",
       "source": 7
     },
@@ -3456,19 +3460,19 @@ package Behavior {
     },
     {
       "kind": "relationship",
-      "ordinal": 80,
-      "relationshipKind": "succession",
-      "source": 8
-    },
-    {
-      "kind": "relationship",
       "ordinal": 81,
       "relationshipKind": "succession",
       "source": 8
     },
     {
       "kind": "relationship",
-      "ordinal": 87,
+      "ordinal": 82,
+      "relationshipKind": "succession",
+      "source": 8
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 89,
       "relationshipKind": "typing",
       "source": 9
     },
@@ -3504,13 +3508,13 @@ package Behavior {
     },
     {
       "kind": "relationship",
-      "ordinal": 100,
+      "ordinal": 102,
       "relationshipKind": "transitionSource",
       "source": 11
     },
     {
       "kind": "relationship",
-      "ordinal": 101,
+      "ordinal": 103,
       "relationshipKind": "transitionTarget",
       "source": 11
     },
@@ -3522,13 +3526,13 @@ package Behavior {
     },
     {
       "kind": "relationship",
-      "ordinal": 111,
+      "ordinal": 113,
       "relationshipKind": "succession",
       "source": 12
     },
     {
       "kind": "relationship",
-      "ordinal": 112,
+      "ordinal": 114,
       "relationshipKind": "succession",
       "source": 12
     },
@@ -3552,25 +3556,25 @@ package Behavior {
     },
     {
       "kind": "relationship",
-      "ordinal": 120,
+      "ordinal": 123,
       "relationshipKind": "transitionSource",
       "source": 13
     },
     {
       "kind": "relationship",
-      "ordinal": 121,
+      "ordinal": 124,
       "relationshipKind": "transitionTarget",
       "source": 13
     },
     {
       "kind": "relationship",
-      "ordinal": 128,
+      "ordinal": 131,
       "relationshipKind": "succession",
       "source": 14
     },
     {
       "kind": "relationship",
-      "ordinal": 129,
+      "ordinal": 132,
       "relationshipKind": "succession",
       "source": 14
     },
@@ -3606,13 +3610,13 @@ package Behavior {
     },
     {
       "kind": "relationship",
-      "ordinal": 136,
+      "ordinal": 139,
       "relationshipKind": "transitionSource",
       "source": 15
     },
     {
       "kind": "relationship",
-      "ordinal": 137,
+      "ordinal": 140,
       "relationshipKind": "transitionTarget",
       "source": 15
     },
@@ -3624,25 +3628,25 @@ package Behavior {
     },
     {
       "kind": "relationship",
-      "ordinal": 147,
+      "ordinal": 150,
       "relationshipKind": "succession",
       "source": 16
     },
     {
       "kind": "relationship",
-      "ordinal": 148,
+      "ordinal": 151,
       "relationshipKind": "succession",
       "source": 16
     },
     {
       "kind": "relationship",
-      "ordinal": 90,
+      "ordinal": 92,
       "relationshipKind": "typing",
       "source": 17
     },
     {
       "kind": "relationship",
-      "ordinal": 153,
+      "ordinal": 157,
       "relationshipKind": "typing",
       "source": 18
     },
@@ -3732,19 +3736,19 @@ package Behavior {
     },
     {
       "kind": "relationship",
-      "ordinal": 46,
+      "ordinal": 47,
       "relationshipKind": "doActionBinding",
       "source": 22
     },
     {
       "kind": "relationship",
-      "ordinal": 42,
+      "ordinal": 43,
       "relationshipKind": "entryActionBinding",
       "source": 22
     },
     {
       "kind": "relationship",
-      "ordinal": 50,
+      "ordinal": 51,
       "relationshipKind": "exitActionBinding",
       "source": 22
     },
@@ -3762,19 +3766,19 @@ package Behavior {
     },
     {
       "kind": "relationship",
-      "ordinal": 38,
+      "ordinal": 39,
       "relationshipKind": "doActionBinding",
       "source": 24
     },
     {
       "kind": "relationship",
-      "ordinal": 34,
+      "ordinal": 35,
       "relationshipKind": "entryActionBinding",
       "source": 24
     },
     {
       "kind": "relationship",
-      "ordinal": 63,
+      "ordinal": 64,
       "relationshipKind": "typing",
       "source": 25
     }
@@ -4467,7 +4471,7 @@ package Behavior {
         "featureDirection": null,
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "accepter",
         "notationRole": "usage",
         "owner": 1,
         "presentationKey": "p:84fda8930df4c27dc6430ad7fdef131e2d63b1ad391d0f3bbe2f1546c7c38e25",
@@ -4631,7 +4635,7 @@ package Behavior {
         "featureDirection": null,
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "accepter",
         "notationRole": "usage",
         "owner": 8,
         "presentationKey": "p:506e3e138187f88379e04a8b8af963d2cb91b2a2d1f33d89037239a3da8d0c9d",
@@ -4874,7 +4878,7 @@ package Behavior {
         "featureDirection": null,
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "accepter",
         "notationRole": "usage",
         "owner": 19,
         "presentationKey": "p:36eb9a139ab578d1dad0f13a497c309a7e292d880ec862cc32a7bc24016f3de9",
@@ -5032,7 +5036,7 @@ package Behavior {
         "featureDirection": null,
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "accepter",
         "notationRole": "usage",
         "owner": 26,
         "presentationKey": "p:b00070a7309579be9b07785bba3b2eb9b51e4e73655f7adcb22cbca108499a66",

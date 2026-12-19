@@ -43,7 +43,7 @@ package 'Conditional Succession Example-2' {
   (document "memory://snapshot/16_conditional_succession_example_2.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 3 17) (end 3 38))

@@ -56,7 +56,7 @@ package Model {
         (range (start 4 34) (end 4 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 4 34) (end 4 41))

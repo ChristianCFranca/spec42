@@ -36,13 +36,13 @@ package Expressions {
   (document "memory://snapshot/kerml_instantiation_expression_instantiated_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 14 24) (end 14 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 14 32) (end 14 37))
@@ -57,13 +57,13 @@ package Expressions {
   (document "memory://snapshot/kerml_instantiation_expression_instantiated_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 14 24) (end 14 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 14 32) (end 14 37))

@@ -40,7 +40,7 @@ package P {
   (document "memory://snapshot/requirement_usage_redefinition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 21 30) (end 21 35))
@@ -55,7 +55,7 @@ package P {
   (document "memory://snapshot/requirement_usage_redefinition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 21 30) (end 21 35))

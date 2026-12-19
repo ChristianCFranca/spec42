@@ -33,7 +33,7 @@ package P {
   (document "memory://snapshot/positional_parameter_member_lookup.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 14 31) (end 14 60))
@@ -48,7 +48,7 @@ package P {
   (document "memory://snapshot/positional_parameter_member_lookup.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 14 31) (end 14 60))

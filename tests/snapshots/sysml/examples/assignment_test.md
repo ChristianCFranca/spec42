@@ -64,7 +64,7 @@ package AssignmentTest {
   (document "memory://snapshot/assignment_test.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 3 20) (end 3 41))

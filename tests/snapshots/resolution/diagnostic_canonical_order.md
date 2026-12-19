@@ -16,13 +16,13 @@ package P {
   (document "memory://snapshot/diagnostic_canonical_order.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 1 21) (end 1 33))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 2 22) (end 2 35))
