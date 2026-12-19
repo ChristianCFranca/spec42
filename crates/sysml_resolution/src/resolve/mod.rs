@@ -2381,15 +2381,14 @@ pub(crate) fn is_usage_declaration(kind: DeclarationKind) -> bool {
     )
 }
 
-/// Whether a declaration is a Connector (KerML connector or SysML connection/interface usage).
-/// End-feature `references` and `ConnectorEnd` targets resolve in this declaration's owner.
+/// Whether a declaration is a Connector: its metaclass conforms to KerML `Connector`, which
+/// takes in SysML connection, interface, allocation, flow and binding usages as well as KerML
+/// connectors, bindings and successions. End-feature `references` and `ConnectorEnd` targets
+/// resolve in this declaration's owner (KerML 8.2.3.5.2), so `flow { end ::> source; }` names
+/// the sibling `source`, not the `Transfer::source` the flow inherits.
 pub(crate) fn is_connector_declaration(kind: DeclarationKind) -> bool {
-    matches!(
-        kind,
-        DeclarationKind::KermlConnector
-            | DeclarationKind::ConnectionUsage
-            | DeclarationKind::InterfaceUsage
-    )
+    crate::model::element_kind::element_kind(kind)
+        .conforms_to(sysml_contract::ElementKind::Connector)
 }
 
 /// Whether a lowered declaration is a KerML `Feature` (including every SysML usage). This is the
@@ -2991,10 +2990,19 @@ pub(crate) fn resolve_member_access_reference_with_path<R: ResolutionReferenceFa
     // actually names, and the chain's root segment resolves to the wrong declaration.
     let lexical_scope = if matches!(
         reference.kind(),
-        ReferenceKind::ConnectorEnd | ReferenceKind::MemberAccessOperand
+        ReferenceKind::ConnectorEnd
+            | ReferenceKind::MemberAccessOperand
+            | ReferenceKind::AllocateSource
+            | ReferenceKind::AllocateTarget
+            | ReferenceKind::BindSource
+            | ReferenceKind::BindTarget
     ) && (is_connector_declaration(source.kind)
         || source.kind == DeclarationKind::BareConnect)
     {
+        // `allocate b to c` and `bind b = c` are the two ends of the allocation's or binding's
+        // own Connector, sourced at it like a `connect` end: inside `allocation bc : BC allocate
+        // b to c;` the ends `BC::b`/`BC::c` the allocation inherits must not shadow the sibling
+        // parts `b` and `c` it connects.
         // A dotted endpoint of a `connect` clause is lowered as a `MemberAccessOperand` sourced
         // at the connector, and a bare `connect a.b to c.d;` in a part body is a `BareConnect`.
         // Both resolve in the connector's owning namespace like the `ConnectorEnd` form: starting
