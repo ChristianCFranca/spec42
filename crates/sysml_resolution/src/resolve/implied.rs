@@ -3945,6 +3945,9 @@ pub(crate) fn synthesize_access_expression_result_relationships(
         synthesize_operator_expression_result_specializations(storage, resolution)?
             .implied_relationships,
     );
+    relationships.extend(synthesize_instantiation_root_result_typings(
+        storage, resolution,
+    )?);
     relationships.sort_by_key(|relationship| {
         (
             relationship.kind,
@@ -3953,5 +3956,96 @@ pub(crate) fn synthesize_access_expression_result_relationships(
         )
     });
     relationships.dedup();
+    Ok(relationships)
+}
+
+/// The typing of each constructor or invocation result that roots a feature chain
+/// (`new A().g`, `F(x).g`; KerML 8.2.5.8.3 lets any `PrimaryExpression` start a
+/// FeatureChainExpression), settled inside the name-resolution fixed point so the chain's next
+/// hop is looked up in what the expression instantiates.
+///
+/// These are not new facts: they are exactly the relationships the canonical owners
+/// [`synthesize_constructor_expression_result_specializations`],
+/// [`synthesize_invocation_expression_specializations`] and
+/// [`crate::resolve::result_parameters::synthesize_result_redefinitions`] publish after the fixed
+/// point, restricted to the chain roots and their owning expressions. The final publication
+/// re-derives them from the same owners, so the two can only agree.
+fn synthesize_instantiation_root_result_typings(
+    storage: &SemanticModelStorage,
+    resolution: &ResolutionResults,
+) -> Result<Vec<ImpliedRelationship>, ResolutionError> {
+    let roots = storage
+        .references
+        .iter()
+        .flat_map(|reference| reference.member_access_narrowings.iter())
+        .filter_map(|narrowing| match narrowing.target {
+            crate::lower::facts::MemberAccessTarget::ExpressionResult(result) => Some(result),
+            crate::lower::facts::MemberAccessTarget::Reference(_) => None,
+        })
+        .collect::<std::collections::BTreeSet<_>>();
+    let mut relationships = Vec::new();
+    if roots.is_empty() {
+        return Ok(relationships);
+    }
+    if storage
+        .constructor_expressions
+        .iter()
+        .any(|constructor| roots.contains(&constructor.result))
+    {
+        relationships.extend(
+            synthesize_constructor_expression_result_specializations(storage, resolution)?
+                .implied_relationships
+                .iter()
+                .filter(|relationship| roots.contains(&relationship.source))
+                .copied(),
+        );
+    }
+    let invocation_roots = storage
+        .invocations
+        .iter()
+        .filter_map(|invocation| {
+            let result = storage
+                .declaration_facts(invocation.declaration)?
+                .expression_result?;
+            roots
+                .contains(&result)
+                .then_some((invocation.declaration, result))
+        })
+        .collect::<Vec<_>>();
+    if !invocation_roots.is_empty() {
+        let sources = invocation_roots
+            .iter()
+            .flat_map(|(expression, result)| [*expression, *result])
+            .collect::<std::collections::BTreeSet<_>>();
+        let effective_types =
+            crate::resolve::effective_types::derive_effective_types(storage, resolution)?;
+        let invocation_typings = synthesize_invocation_expression_specializations(
+            storage,
+            resolution,
+            &effective_types,
+        )?
+        .implied_relationships
+        .iter()
+        .filter(|relationship| sources.contains(&relationship.source))
+        .copied()
+        .collect::<Vec<_>>();
+        let mut implied = resolution.implied_relationships.to_vec();
+        implied.extend(invocation_typings.iter().copied());
+        let settled = crate::resolve::SettledTypeEdges::collect(
+            &storage.references,
+            &resolution.outcomes,
+            &implied,
+        )?;
+        relationships.extend(invocation_typings);
+        relationships.extend(
+            crate::resolve::result_parameters::synthesize_result_redefinitions(
+                storage,
+                settled.edges,
+                &settled.authored_redefinitions,
+            )?
+            .into_iter()
+            .filter(|relationship| roots.contains(&relationship.source)),
+        );
+    }
     Ok(relationships)
 }
