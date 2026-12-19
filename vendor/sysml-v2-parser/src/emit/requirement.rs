@@ -239,6 +239,9 @@ fn emit_requirement_body_element(
             if f.value.has_concern_keyword {
                 w.push_str("concern ");
             }
+            if let Some(reference) = f.value.reference {
+                w.push_qualified_reference(&format!("{path}/frame/reference"), reference)?;
+            }
             w.push_short_name_prefix(&format!("{path}/frame/short_name"), f.value.short_name)?;
             if let Some(name) = f.value.name {
                 w.push_declaration_name(&format!("{path}/frame/name"), name)?;

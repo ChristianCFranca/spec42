@@ -7013,8 +7013,11 @@ macro_rules! ast_traversal {
         pub fn walk_frame_member<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<FrameMember>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let FrameMember { has_concern_keyword, name, short_name, typing, multiplicity, subsets, redefines, value, body } = &$($mutability)? node.value;
+            let FrameMember { has_concern_keyword, reference, name, short_name, typing, multiplicity, subsets, redefines, value, body } = &$($mutability)? node.value;
             let _ = has_concern_keyword;
+            if let Some(inner) = reference {
+                visitor.visit_qualified_reference(inner);
+            }
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }

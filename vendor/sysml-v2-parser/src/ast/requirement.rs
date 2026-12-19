@@ -556,6 +556,9 @@ pub struct Dependency {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct FrameMember {
     pub has_concern_keyword: bool,
+    /// Without `concern`, the `OwnedReferenceSubsetting` to the framed concern usage
+    /// (`frame 'system breakdown';`); the member then declares no name of its own.
+    pub reference: Option<QualifiedReferenceId>,
     pub name: Option<DeclarationName>,
     pub short_name: Option<DeclarationName>,
     /// Every authored typing target in source order (`Typings`, SysML 8.2.2.6.5).

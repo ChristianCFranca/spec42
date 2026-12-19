@@ -466,6 +466,25 @@ impl SemanticModelBuilder {
             Visibility::Default,
             node.span,
         )?;
+        // `frame <path>;` without `concern`: the framed concern usage is the target of the
+        // member's `OwnedReferenceSubsetting` (SysML `FramedConcernUsage`).
+        if let Some(target) = node.value.reference {
+            let span = self.documents[document.index()]
+                .parsed
+                .qualified_reference(target)
+                .ok_or(ConstructionError::InvalidParserReference)?
+                .metadata
+                .span;
+            self.push_reference(PendingReference {
+                source: declaration,
+                kind: ReferenceKind::References,
+                document,
+                local: target,
+                flags: RelationshipFlags::default(),
+                span,
+                import: None,
+            })?;
+        }
         if let Some(typing) = &node.value.typing {
             self.lower_typing_relationship(document, declaration, typing)?;
         }

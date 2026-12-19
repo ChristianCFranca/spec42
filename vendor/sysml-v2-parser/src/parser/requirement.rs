@@ -646,11 +646,24 @@ fn purpose_member_inner(input: Input<'_>) -> IResult<Input<'_>, Node<PurposeMemb
 }
 
 fn frame_member(input: Input<'_>) -> IResult<Input<'_>, Node<FrameMember>> {
+    crate::parser::span::reference_transaction(input, frame_member_inner)
+}
+
+/// `FramedConcernUsage` (SysML textual BNF): with `concern` the member declares a concern usage
+/// (`frame concern c : C;`); without it, the leading name is an `OwnedReferenceSubsetting` to an
+/// existing concern usage (`frame 'system breakdown';`), not the name of a new one.
+fn frame_member_inner(input: Input<'_>) -> IResult<Input<'_>, Node<FrameMember>> {
     let start = input;
     let (input, _) = preceded(ws_and_notes, tag(&b"frame"[..])).parse(input)?;
     let (input, _) = ws1(input)?;
     let (input, concern_keyword) = opt(preceded(tag(&b"concern"[..]), ws1)).parse(input)?;
-    let (input, ident) = identification(input)?;
+    let (input, reference, name, short_name) = if concern_keyword.is_some() {
+        let (input, ident) = identification(input)?;
+        (input, None, ident.name, ident.short_name)
+    } else {
+        let (input, target) = qualified_reference(input)?;
+        (input, Some(target), None, None)
+    };
     let (input, header) = crate::parser::usage::feature_usage_header(input)?;
     let (input, value) = opt(crate::parser::feature_value::feature_value_part).parse(input)?;
     let (input, body) = requirement_def_body(input)?;
@@ -661,8 +674,9 @@ fn frame_member(input: Input<'_>) -> IResult<Input<'_>, Node<FrameMember>> {
             input,
             FrameMember {
                 has_concern_keyword: concern_keyword.is_some(),
-                name: ident.name,
-                short_name: ident.short_name,
+                reference,
+                name,
+                short_name,
                 typing: header.typing,
                 multiplicity: header.multiplicity,
                 subsets: header.subsets,

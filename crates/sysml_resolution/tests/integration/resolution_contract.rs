@@ -1660,7 +1660,7 @@ fn frame_member_recurses_into_its_nested_body_content() {
         "package Demo {\n\
          \tpart def Driver;\n\
          \trequirement def SafetyRequirement {\n\
-         \t\tframe concernFraming {\n\
+         \t\tframe concern concernFraming {\n\
          \t\t\tstakeholder driver : Driver;\n\
          \t\t}\n\
          \t}\n\

@@ -1045,6 +1045,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_item_prefix(&mut first)?;
                             self.writer.write_str("(frame (concern-keyword ")?;
                             write!(self.writer, "{}", frame.value.has_concern_keyword)?;
+                            self.writer.write_str(") (reference ")?;
+                            if let Some(reference) = frame.value.reference {
+                                self.write_reference(reference)?;
+                            } else {
+                                self.writer.write_str("none")?;
+                            }
                             self.writer.write_str(") (name ")?;
                             self.write_optional_name(frame.value.name)?;
                             self.writer.write_str(") (short-name ")?;
