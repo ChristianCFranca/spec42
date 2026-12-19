@@ -427,15 +427,23 @@ const terminatePainter = controlPainter("af-terminate", square("terminate"), (pl
   );
 });
 
-// The bar stands across the flow: the view flows left to right, so fork and join are vertical.
-const barPainter = controlPainter(
-  "af-bar",
-  (context) => ({ width: context.tokens.actionFlow.barThickness, height: context.tokens.actionFlow.barLength }),
-  (placed, context) => {
-    const { box } = placed;
-    return `<rect ${attrs({ x: box.x, y: box.y, width: box.width, height: box.height, rx: box.width / 3, fill: context.theme.actionFlow.ink })}/>`;
+// The bar stands across the flow: vertical when the view flows left to right, horizontal when
+// it is turned to flow top to bottom.
+const barPainter: ShapePainter = {
+  id: "af-bar",
+  measure: (node, context): ShapeMetrics => {
+    const { barThickness, barLength } = context.tokens.actionFlow;
+    return node.turned
+      ? { width: barLength, height: barThickness, childInset: NO_INSET }
+      : { width: barThickness, height: barLength, childInset: NO_INSET };
   },
-);
+  paint(placed, context) {
+    const { box } = placed;
+    const name = placed.node.header[0]?.map((part) => part.text).join("");
+    const bar = `<rect ${attrs({ x: box.x, y: box.y, width: box.width, height: box.height, rx: Math.min(box.width, box.height) / 3, fill: context.theme.actionFlow.ink })}/>`;
+    return nodeGroup(placed, (name ? `<title>${esc(name)}</title>` : "") + bar);
+  },
+};
 
 const diamondPainter = controlPainter("af-diamond", square("diamond"), (placed, context) => {
   const { box } = placed;

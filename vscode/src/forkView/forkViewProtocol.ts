@@ -16,9 +16,12 @@ export type ForkViewInput = {
 /** `spec42.views.theme`: follow the editor, or draw in one theme whatever the editor uses. */
 export type ForkViewThemePreference = "auto" | "light" | "dark";
 
+/** The reading direction a reader chose for a view; `null` keeps the view kind's own. */
+export type ForkViewOrientation = "horizontal" | "vertical";
+
 /** What the panel tells the webview. */
 export type ForkViewHostMessage =
-  | { type: "render"; views: ForkViewOption[]; selectedHandle: string; input: ForkViewInput }
+  | { type: "render"; views: ForkViewOption[]; selectedHandle: string; input: ForkViewInput; orientation: ForkViewOrientation | null }
   | { type: "status"; text: string; busy: boolean }
   | { type: "theme"; theme: ForkViewThemePreference };
 
@@ -29,4 +32,5 @@ export type ForkViewWebviewMessage =
   | { type: "navigate"; node: number }
   | { type: "export"; svg: string; name: string }
   | { type: "setTheme"; theme: "light" | "dark" }
+  | { type: "setOrientation"; handle: string; orientation: ForkViewOrientation }
   | { type: "error"; text: string };

@@ -25,6 +25,8 @@ export interface SceneRef {
   edge?: number;
 }
 
+import type { Orientation } from "./orientation.ts";
+
 export type Side = "north" | "south" | "east" | "west";
 
 export interface ScenePort {
@@ -59,8 +61,12 @@ export interface SceneNode {
   ref?: SceneRef;
   /** Extra ELK options for this node (for example a fixed port order). */
   layoutOptions?: Record<string, string>;
-  /** At least this tall, beyond what its shape measures (rows of ports, for instance). */
+  /** At least this tall or wide, beyond what its shape measures (rows of ports, for instance). */
   minHeight?: number;
+  minWidth?: number;
+  /** Laid out across the diagonal of its kind's own direction (see orientation.ts): a shape
+   * with a direction of its own, as a fork bar standing across the flow, turns with it. */
+  turned?: boolean;
 }
 
 export interface SceneEdgeLabel {
@@ -101,6 +107,8 @@ export interface SceneContent {
 export interface Scene extends SceneContent {
   kind: ViewKind;
   frame: SceneFrame;
+  /** The direction the view reads in: its kind's own, or the one the reader asked for. */
+  orientation: Orientation;
 }
 
 export function run(text: string, role: TextRole): TextRun {

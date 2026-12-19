@@ -19,7 +19,7 @@ import type { DiagramProduct } from "../generated/diagram-product/DiagramProduct
 import type { ViewSpecificationParams } from "../generated/view-specification/ViewSpecificationParams";
 import type { ViewSpecificationResult } from "../generated/view-specification/ViewSpecificationResult";
 import { VIEW_SPECIFICATION_METHOD } from "../generated/view-specification/schemaVersion";
-import type { ForkViewHostMessage, ForkViewOption, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
+import type { ForkViewHostMessage, ForkViewOption, ForkViewOrientation, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
 
 const PANEL_TYPE = "spec42.forkView";
 /** The fork's "Views" entry in the Spec42 side bar (package.json `views`). */
@@ -29,6 +29,8 @@ const THEME_SECTION = "spec42.views";
 const THEME_KEY = "theme";
 /** `spec42.views.showOriginal`: also list upstream Spec42's views; the fork's are the default. */
 const SHOW_ORIGINAL_KEY = "showOriginal";
+/** Workspace state: the reading direction chosen for each view, by `viewKey`. */
+const ORIENTATION_STATE = "spec42.forkView.orientation";
 /** Refreshes a requested view may wait to be listed, as after Create View declared it. */
 const PENDING_VIEW_REFRESHES = 4;
 const MODEL_GLOB = "**/*.{sysml,kerml}";
@@ -48,6 +50,12 @@ export function productNodeSource(product: DiagramProduct, node: number): { uri:
   const source = entry ? product.sources[entry.source] : undefined;
   const document = source ? product.documents[source.document] : undefined;
   return source && document ? { uri: document.uri, range: source.range } : undefined;
+}
+
+/** Where a view's chosen direction is kept: its qualified name when it has one, so the choice
+ * survives a reload; the session's handle otherwise. */
+function viewKey(view: DiagramViewChoice): string {
+  return view.reference.kind === "qualified-name" ? `${view.kind}:${view.reference.qualifiedName}` : `${view.kind}:${view.handle}`;
 }
 
 function themePreference(): ForkViewThemePreference {
@@ -86,6 +94,7 @@ class ForkViewHost implements vscode.Disposable {
   constructor(
     private readonly surface: ForkViewSurface,
     private readonly extensionUri: vscode.Uri,
+    private readonly state: vscode.Memento,
     private readonly handles: LspClientHandles,
     private readonly onDispose: () => void,
   ) {
@@ -147,6 +156,13 @@ class ForkViewHost implements vscode.Disposable {
         return this.navigate(message.node);
       case "export":
         return this.exportSvg(message.svg, message.name);
+      case "setOrientation": {
+        const view = this.views.find((candidate) => candidate.handle === message.handle);
+        if (!view) return;
+        const chosen = { ...this.state.get<Record<string, ForkViewOrientation>>(ORIENTATION_STATE, {}), [viewKey(view)]: message.orientation };
+        await this.state.update(ORIENTATION_STATE, chosen);
+        return;
+      }
       case "setTheme":
         await vscode.workspace.getConfiguration(THEME_SECTION).update(THEME_KEY, message.theme, vscode.ConfigurationTarget.Global);
         return;
@@ -239,6 +255,7 @@ class ForkViewHost implements vscode.Disposable {
             views: result.views.map(optionOf),
             selectedHandle: result.selectedHandle,
             input: { product, specification: specification.specification, specificationError: specification.error },
+            orientation: this.state.get<Record<string, ForkViewOrientation>>(ORIENTATION_STATE, {})[viewKey(selected)] ?? null,
           });
         }
       }
@@ -293,6 +310,7 @@ class ForkViewHost implements vscode.Disposable {
   <span class="fv-spacer"></span>
   <button id="fv-fit" title="Fit the view to the window">Fit</button>
   <button id="fv-actual" title="Actual size">1:1</button>
+  <button id="fv-orientation" class="fv-icon" title="Switch layout direction" aria-label="Switch layout direction"></button>
   <button id="fv-theme" class="fv-icon" title="Switch theme" aria-label="Switch theme"></button>
   <button id="fv-export" title="Export SVG with embedded fonts">SVG</button>
 </header>
@@ -311,7 +329,7 @@ class ForkSideBarView implements vscode.WebviewViewProvider, vscode.Disposable {
   private host: ForkViewHost | undefined;
   private pendingView: string | undefined;
 
-  constructor(private readonly extensionUri: vscode.Uri, private readonly handles: LspClientHandles) {}
+  constructor(private readonly extensionUri: vscode.Uri, private readonly state: vscode.Memento, private readonly handles: LspClientHandles) {}
 
   resolveWebviewView(view: vscode.WebviewView): void {
     view.webview.options = webviewOptions(this.extensionUri);
@@ -324,7 +342,7 @@ class ForkSideBarView implements vscode.WebviewViewProvider, vscode.Disposable {
       onDidDispose: view.onDidDispose,
       setViewName: (name) => (view.description = name),
     };
-    this.host = new ForkViewHost(surface, this.extensionUri, this.handles, () => (this.host = undefined));
+    this.host = new ForkViewHost(surface, this.extensionUri, this.state, this.handles, () => (this.host = undefined));
     if (this.pendingView) this.host.showView(this.pendingView);
     this.pendingView = undefined;
   }
@@ -346,7 +364,7 @@ class ForkSideBarView implements vscode.WebviewViewProvider, vscode.Disposable {
  * `spec42.forkView.openInEditor` (one editor panel, revealed again when it is open). Returns
  * the side bar, which upstream's view commands open while `spec42.views.showOriginal` is off. */
 export function registerForkView(context: vscode.ExtensionContext, handles: LspClientHandles): { open(qualifiedName?: string): Promise<void> } {
-  const sideBar = new ForkSideBarView(context.extensionUri, handles);
+  const sideBar = new ForkSideBarView(context.extensionUri, context.workspaceState, handles);
   let panel: { reveal(): void; host: ForkViewHost } | undefined;
   context.subscriptions.push(
     sideBar,
@@ -367,7 +385,7 @@ export function registerForkView(context: vscode.ExtensionContext, handles: LspC
         onDidDispose: webviewPanel.onDidDispose,
         setViewName: (name) => (webviewPanel.title = name ? `View: ${name}` : "View"),
       };
-      const host = new ForkViewHost(surface, context.extensionUri, handles, () => {
+      const host = new ForkViewHost(surface, context.extensionUri, context.workspaceState, handles, () => {
         panel = undefined;
         webviewPanel.dispose();
       });

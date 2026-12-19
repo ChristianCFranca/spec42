@@ -8,6 +8,7 @@ body[data-drawing-theme="dark"] { --fv-dot: rgba(231, 235, 241, 0.12); --fv-high
 .fv-toolbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px 8px; }
 .fv-toolbar select { flex: 1 1 10em; min-width: 8em; max-width: 28em; background: var(--vscode-dropdown-background); color: var(--vscode-dropdown-foreground); border: 1px solid var(--vscode-dropdown-border, transparent); padding: 2px 4px; }
 .fv-toolbar button { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border: none; border-radius: 2px; padding: 3px 9px; cursor: pointer; line-height: 16px; }
+.fv-toolbar button:disabled { opacity: 0.5; cursor: default; }
 .fv-toolbar button:hover { background: var(--vscode-button-secondaryHoverBackground); }
 .fv-toolbar button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 1px; }
 .fv-toolbar button.fv-icon { display: inline-flex; align-items: center; justify-content: center; padding: 3px 6px; }

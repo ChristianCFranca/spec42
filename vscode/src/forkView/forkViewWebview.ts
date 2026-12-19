@@ -12,11 +12,12 @@ import {
   renderView,
   TOKENS,
   type FontKey,
+  type Orientation,
   type RenderResult,
   type TextMeasurer,
   type ThemeName,
 } from "../../view-renderer/src/index.ts";
-import type { ForkViewHostMessage, ForkViewOption, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
+import type { ForkViewHostMessage, ForkViewInput, ForkViewOption, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
 
 declare function acquireVsCodeApi(): { postMessage(message: ForkViewWebviewMessage): void };
 
@@ -30,6 +31,7 @@ const status = document.getElementById("fv-status") as HTMLDivElement;
 const canvas = document.getElementById("fv-canvas") as HTMLElement;
 const stage = document.getElementById("fv-stage") as HTMLDivElement;
 const themeButton = document.getElementById("fv-theme") as HTMLButtonElement;
+const orientationButton = document.getElementById("fv-orientation") as HTMLButtonElement;
 
 /** Pan and zoom. The drawing keeps at least this much of itself on screen, in pixels. */
 const KEEP_VISIBLE = 64;
@@ -46,6 +48,9 @@ let measurer: Promise<TextMeasurer> | undefined;
 let rendered: { result: RenderResult; measure: TextMeasurer } | undefined;
 let viewName = "view";
 let drawnHandle: string | undefined;
+/** The last input drawn, its handle and the direction the reader chose for it (`undefined`:
+ * the view kind's own); a direction switch lays it out again. */
+let lastRender: { handle: string; input: ForkViewInput; orientation: Orientation | undefined } | undefined;
 let generation = 0;
 let themePreference: ForkViewThemePreference = parsePreference(document.body.dataset.themePreference);
 const view = { scale: 1, x: 0, y: 0 };
@@ -71,6 +76,19 @@ function drawingTheme(): ThemeName {
 
 const SUN = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 const MOON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+
+const HORIZONTAL = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 8h13M4.5 5 1.5 8l3 3M11.5 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const VERTICAL = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5v13M5 4.5l3-3 3 3M5 11.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/** The direction button shows the direction the view reads in now. */
+function showOrientation(): void {
+  const current = rendered?.result.scene.orientation;
+  orientationButton.disabled = !current;
+  orientationButton.innerHTML = current === "vertical" ? VERTICAL : HORIZONTAL;
+  const next = current === "vertical" ? "left to right" : "top to bottom";
+  orientationButton.title = current ? `Lay out ${next}` : "Switch layout direction";
+  orientationButton.setAttribute("aria-label", orientationButton.title);
+}
 
 /** Canvas colours and the theme button follow the drawing's theme. */
 function applyChromeTheme(): void {
@@ -187,23 +205,30 @@ function paint(): void {
 }
 
 async function render(message: Extract<ForkViewHostMessage, { type: "render" }>): Promise<void> {
-  const ticket = ++generation;
   fillViews(message.views, message.selectedHandle);
   viewName = message.views.find((option) => option.handle === message.selectedHandle)?.label ?? "view";
+  await draw({ handle: message.selectedHandle, input: message.input, orientation: message.orientation ?? undefined });
+}
+
+/** Lays out and paints one view input. A different view, or another direction, starts fitted;
+ * an edit of the same view keeps where the reader is. */
+async function draw(next: NonNullable<typeof lastRender>, refit = false): Promise<void> {
+  const ticket = ++generation;
   try {
-    const input = parseViewInput(message.input);
+    const input = parseViewInput(next.input);
     const measure = await loadMeasurer();
-    const result = await renderView(input, { registry, measure, theme: drawingTheme() });
+    const result = await renderView(input, { registry, measure, theme: drawingTheme(), orientation: next.orientation });
     if (ticket !== generation) return;
-    // A different view starts fitted; an edit of the same view keeps where the reader is.
-    const newView = drawnHandle !== message.selectedHandle;
-    drawnHandle = message.selectedHandle;
+    const newView = drawnHandle !== next.handle;
+    drawnHandle = next.handle;
+    lastRender = next;
     rendered = { result, measure };
     stage.innerHTML = result.svg;
     addEdgeHitAreas();
     hovered = undefined;
     showStatus("", false);
-    if (newView || fitted) fit();
+    showOrientation();
+    if (newView || refit || fitted) fit();
     else applyTransform();
   } catch (error) {
     const text = error instanceof Error ? error.message : String(error);
@@ -357,6 +382,13 @@ themeButton.addEventListener("click", () => {
   vscode.postMessage({ type: "setTheme", theme: themePreference });
 });
 document.getElementById("fv-export")?.addEventListener("click", () => void exportSvg());
+orientationButton.addEventListener("click", () => {
+  const current = rendered?.result.scene.orientation;
+  if (!lastRender || !current) return;
+  const orientation: Orientation = current === "vertical" ? "horizontal" : "vertical";
+  void draw({ ...lastRender, orientation }, true);
+  vscode.postMessage({ type: "setOrientation", handle: lastRender.handle, orientation });
+});
 
 // The editor theme changes the body classes; repaint without a new layout when it decides.
 new MutationObserver(() => {
@@ -375,5 +407,6 @@ window.addEventListener("message", (event: MessageEvent<ForkViewHostMessage>) =>
 
 installFontFaces();
 applyChromeTheme();
+showOrientation();
 showStatus("Loading view…", true);
 vscode.postMessage({ type: "ready" });
