@@ -365,7 +365,15 @@ export const interconnectionModule: RendererModule = {
     {
       kind: "interconnection-view",
       build(context) {
-        const content = genericContent(context, { depth: Number.POSITIVE_INFINITY });
+        // An interconnection view presents exposed features as nodes, nested features as nested
+        // nodes and connections between them as edges (9.2.20.2.6). A definition inside an exposed
+        // package is not a feature, so it is not drawn; an exposed definition (the usual
+        // `expose SystemContext;`) stays the box its features are drawn in.
+        const roots = new Set(context.projection.exposedRoots);
+        const content = genericContent(context, {
+          depth: Number.POSITIVE_INFINITY,
+          omit: (node, index) => node.notationRole === "definition" && !roots.has(index),
+        });
         const edges = rideFlowsOnConnections(content, context);
         const nodes = content.nodes;
         placeUndirectedPorts(nodes, edges);

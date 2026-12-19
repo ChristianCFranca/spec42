@@ -58,71 +58,80 @@
     "document": 0,
     "range": [
      72,
-     13,
+     17,
      72,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     13,
+     73,
      19
     ]
    },
    {
     "document": 0,
     "range": [
-     72,
+     73,
      22,
-     72,
+     73,
      31
     ]
    },
    {
     "document": 0,
     "range": [
-     73,
+     74,
      13,
-     73,
+     74,
      18
     ]
    },
    {
     "document": 0,
     "range": [
-     73,
+     74,
      21,
-     73,
+     74,
      33
     ]
    },
    {
     "document": 0,
     "range": [
-     74,
+     75,
      8,
-     74,
+     75,
      49
     ]
    },
    {
     "document": 0,
     "range": [
-     74,
+     75,
      16,
-     74,
+     75,
      31
     ]
    },
    {
     "document": 0,
     "range": [
-     74,
+     75,
      35,
-     74,
+     75,
      48
     ]
    },
    {
     "document": 0,
     "range": [
-     77,
+     78,
      9,
-     77,
+     78,
      15
     ]
    }
@@ -166,6 +175,11 @@
    {
     "kind": "qualified-name",
     "document": 0,
+    "qualifiedName": "Lighting::Wiring::Fuse"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
     "qualifiedName": "Lighting::Wiring::lamps"
    },
    {
@@ -180,7 +194,7 @@
    },
    {
     "kind": "source-anchor",
-    "source": 9,
+    "source": 10,
     "ownerQualifiedName": "Lighting::Wiring",
     "metaclass": "ConnectionUsage",
     "sourceDomain": "workspace"
@@ -202,6 +216,12 @@
     "source": 4,
     "relationshipKind": "typing",
     "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 6
    },
    {
     "kind": "relationship",
@@ -235,34 +255,34 @@
    },
    {
     "kind": "relationship",
-    "source": 7,
+    "source": 8,
     "relationshipKind": "noncomposite-membership",
     "ordinal": 1
    },
    {
     "kind": "relationship",
-    "source": 7,
+    "source": 8,
     "relationshipKind": "typing",
     "ordinal": 0
    },
    {
     "kind": "relationship",
-    "source": 8,
+    "source": 9,
     "relationshipKind": "noncomposite-membership",
     "ordinal": 3
    },
    {
     "kind": "relationship",
-    "source": 8,
+    "source": 9,
     "relationshipKind": "typing",
     "ordinal": 7
    }
   ],
   "selectedView": {
-   "reference": 9,
+   "reference": 10,
    "kind": "interconnection-view",
    "name": "wiring",
-   "source": 12
+   "source": 13
   },
   "completeness": {
    "status": "complete",
@@ -300,6 +320,13 @@
        "members": [
         1
        ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
       }
      ],
      "multiplicity": null,
@@ -310,7 +337,7 @@
      "featureDirection": null
     },
     {
-     "reference": 10,
+     "reference": 11,
      "presentationKey": "p:9cb23564e7da3f4a9fdb1d5768616d4b090e6f7c8bc601f8cda4e42a0b21436d",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
@@ -319,7 +346,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 9,
+     "source": 10,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -329,7 +356,7 @@
      "featureDirection": null
     },
     {
-     "reference": 7,
+     "reference": 8,
      "presentationKey": "p:78aedda35072977ea0e05975b131dd27a6a25f03b09ca1f33d7bfbaf4b42b5b7",
      "metaclass": "PartUsage",
      "notationRole": "usage",
@@ -344,7 +371,7 @@
       ]
      },
      "owner": 0,
-     "source": 7,
+     "source": 8,
      "compartments": [
       {
        "kind": "ports",
@@ -387,7 +414,7 @@
      "featureDirection": "in"
     },
     {
-     "reference": 8,
+     "reference": 9,
      "presentationKey": "p:24f96120c05c370671ccb1f844b3ade15807dc4ded9c42c4a3f023141b486ae1",
      "metaclass": "PartUsage",
      "notationRole": "usage",
@@ -402,7 +429,7 @@
       ]
      },
      "owner": 0,
-     "source": 5,
+     "source": 6,
      "compartments": [
       {
        "kind": "ports",
@@ -443,11 +470,30 @@
      "stateSubaction": null,
      "successionGuard": null,
      "featureDirection": "out"
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:e8d243c37f78ee55c466dffec96569aa42fc3470a2ad1196b92d126f20d840f8",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "Fuse",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
     }
    ],
    "relationships": [
     {
-     "reference": 20,
+     "reference": 22,
      "source": 2,
      "kind": "typing",
      "target": {
@@ -455,10 +501,10 @@
       "reference": 3
      },
      "provenance": "authored",
-     "navigation": 8
+     "navigation": 9
     },
     {
-     "reference": 13,
+     "reference": 14,
      "source": 3,
      "kind": "typing",
      "target": {
@@ -469,7 +515,7 @@
      "navigation": 1
     },
     {
-     "reference": 22,
+     "reference": 24,
      "source": 4,
      "kind": "typing",
      "target": {
@@ -477,10 +523,10 @@
       "reference": 0
      },
      "provenance": "authored",
-     "navigation": 6
+     "navigation": 7
     },
     {
-     "reference": 12,
+     "reference": 13,
      "source": 5,
      "kind": "typing",
      "target": {
@@ -491,7 +537,7 @@
      "navigation": 3
     },
     {
-     "reference": 17,
+     "reference": 19,
      "source": 1,
      "kind": "memberAccessOperand",
      "target": {
@@ -499,10 +545,10 @@
       "node": 5
      },
      "provenance": "authored",
-     "navigation": 10
+     "navigation": 11
     },
     {
-     "reference": 18,
+     "reference": 20,
      "source": 1,
      "kind": "memberAccessOperand",
      "target": {
@@ -510,21 +556,21 @@
       "node": 3
      },
      "provenance": "authored",
-     "navigation": 11
+     "navigation": 12
     }
    ],
    "edges": [
     {
-     "reference": 14,
+     "reference": 16,
      "source": 0,
      "target": 2,
      "origin": 2,
      "kind": "noncomposite-membership",
      "provenance": "authored",
-     "navigation": 7
+     "navigation": 8
     },
     {
-     "reference": 19,
+     "reference": 21,
      "source": 2,
      "target": 3,
      "origin": 3,
@@ -533,16 +579,16 @@
      "navigation": 0
     },
     {
-     "reference": 15,
+     "reference": 17,
      "source": 0,
      "target": 4,
      "origin": 4,
      "kind": "noncomposite-membership",
      "provenance": "authored",
-     "navigation": 5
+     "navigation": 6
     },
     {
-     "reference": 21,
+     "reference": 23,
      "source": 4,
      "target": 5,
      "origin": 5,
@@ -551,28 +597,38 @@
      "navigation": 2
     },
     {
-     "reference": 16,
+     "reference": 18,
      "source": 0,
      "target": 1,
      "origin": 1,
      "kind": "noncomposite-membership",
      "provenance": "authored",
-     "navigation": 9
+     "navigation": 10
     },
     {
-     "reference": 11,
+     "reference": 12,
      "source": 5,
      "target": 3,
      "origin": 1,
      "kind": "connector",
      "provenance": "authored",
-     "navigation": 10
+     "navigation": 11
+    },
+    {
+     "reference": 15,
+     "source": 0,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 5
     }
    ],
    "metadata": {
     "parts": [
      2,
-     4
+     4,
+     6
     ],
     "ports": [
      3,
@@ -615,9 +671,9 @@
    "source": {
     "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
     "range": [
-     77,
+     78,
      9,
-     77,
+     78,
      15
     ]
    }

@@ -70,6 +70,7 @@ package Lighting {
     }
 
     package Wiring {
+        part def Fuse;
         part supply : PowerGrid;
         part lamps : RunwayLights;
         connect supply.powerOut to lamps.powerIn;

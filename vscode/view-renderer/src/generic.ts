@@ -31,6 +31,8 @@ export interface GenericOptions {
   portMetaclasses?: ReadonlySet<string>;
   /** Draw annotating elements (documentation, comments) as boxes rather than skipping them. */
   annotations?: boolean;
+  /** Members drawn neither as boxes nor as compartment lines (an exposed root is always drawn). */
+  omit?: (node: ProductNode, index: number) => boolean;
 }
 
 const DEFAULT_PORTS: ReadonlySet<string> = new Set(["PortUsage"]);
@@ -270,7 +272,7 @@ export function genericContent(context: BuildContext, options: GenericOptions): 
     const beside: SceneNode[] = [];
     for (const child of children.get(index) ?? []) {
       const childNode = nodes[child];
-      if (edgeElements.has(child) || isAnnotation(childNode)) continue;
+      if (edgeElements.has(child) || isAnnotation(childNode) || options.omit?.(childNode, child)) continue;
       if (placement(child) === "beside") {
         // A member that is also an exposed root is drawn once.
         if (!drawn.has(child)) box(child, level, beside);
@@ -290,7 +292,7 @@ export function genericContent(context: BuildContext, options: GenericOptions): 
         lines: compartment.members
           // Relationship elements (connections, successions, transitions) are drawn as edges,
           // not listed as features.
-          .filter((member) => !nested.has(member) && !edgeElements.has(member) && !isPrefixAnnotation(nodes[member]))
+          .filter((member) => !nested.has(member) && !edgeElements.has(member) && !isPrefixAnnotation(nodes[member]) && !options.omit?.(nodes[member], member))
           .map((member) => memberLine(nodes[member], compartment.provenance === "inherited", prefixKeywords(projection, member))),
       }))
       .filter((compartment) => compartment.lines.length > 0);

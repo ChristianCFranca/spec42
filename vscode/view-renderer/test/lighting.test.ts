@@ -68,4 +68,11 @@ describe("an exposed package in an interconnection view (8.2.3.5)", () => {
     expect(wiring?.shape).toBe("package-with-name-in-tab");
     expect(wiring?.header.map(text)).toEqual(["Wiring"]);
   });
+
+  it("draws the features in the package, not its definitions (9.2.20.2.6)", () => {
+    const scene = buildScene(fixture("lighting-wiring"), registry);
+    const headers = [...walkNodes(scene.nodes)].map((node) => node.header.map(text).join(" "));
+    expect(headers.some((header) => header.includes("Fuse"))).toBe(false);
+    expect(headers.some((header) => header.includes("supply"))).toBe(true);
+  });
 });

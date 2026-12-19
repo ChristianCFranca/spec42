@@ -299,9 +299,9 @@
    {
     "document": 0,
     "range": [
-     80,
+     81,
      9,
-     80,
+     81,
      18
     ]
    }
@@ -1638,9 +1638,9 @@
    "source": {
     "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
     "range": [
-     80,
+     81,
      9,
-     80,
+     81,
      18
     ]
    }
