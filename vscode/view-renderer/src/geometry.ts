@@ -53,7 +53,9 @@ export interface PlacedScene {
   edges: PlacedEdge[];
 }
 
-export function sideOf(port: Box, owner: Box): Side {
+/** The side of `owner` that `port` sits on: the nearest one, or `preferred` (the side the port
+ * was laid out on) when that one is as near, as for a port in a corner. */
+export function sideOf(port: Box, owner: Box, preferred?: Side): Side {
   const cx = port.x + port.width / 2;
   const cy = port.y + port.height / 2;
   const distances: [Side, number][] = [
@@ -63,5 +65,6 @@ export function sideOf(port: Box, owner: Box): Side {
     ["south", Math.abs(cy - (owner.y + owner.height))],
   ];
   distances.sort((a, b) => a[1] - b[1]);
-  return distances[0][0];
+  const wanted = distances.find(([side]) => side === preferred);
+  return wanted && wanted[1] - distances[0][1] < 1 ? wanted[0] : distances[0][0];
 }

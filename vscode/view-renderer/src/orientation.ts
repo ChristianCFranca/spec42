@@ -32,18 +32,20 @@ function mirrorOptions(options: Record<string, string> | undefined): Record<stri
 }
 
 /**
- * Ports of a box drawn with others inside, turned with the flow: in on top, out at the bottom,
- * gathered at the left end of the side so their lines stay clear of the centred name. elkjs
- * 0.12 fails on such a box with ports on its west or east side across a downward flow, and on
- * a fixed port order there, so the ports keep only their sides.
+ * Ports of a box drawn with others inside, turned with the flow: in on top, out at the bottom.
+ * A box that gathers its ports at the start of a side (an action drawn with its flow inside,
+ * whose control ports keep clear of its centred name) keeps them at the left end of the side;
+ * any other box lets ELK spread them along it, in line with what they connect to. elkjs 0.12
+ * fails on such a box with ports on its west or east side across a downward flow, and on a
+ * fixed port order there, so the ports keep only their sides.
  */
 function containerPortOptions(options: Record<string, string> | undefined, offset: string | undefined): Record<string, string> {
-  const { "elk.portConstraints": _constraint, "elk.portAlignment.default": _alignment, "elk.spacing.portsSurrounding": _surrounding, ...rest } = options ?? {};
+  const { "elk.portConstraints": _constraint, "elk.portAlignment.default": alignment, "elk.spacing.portsSurrounding": _surrounding, ...rest } = options ?? {};
   return {
     ...rest,
     "elk.portConstraints": "FIXED_SIDE",
-    "elk.portAlignment.default": "BEGIN",
-    ...(offset ? { "elk.spacing.portsSurrounding": `[top=0,left=${offset},bottom=0,right=0]` } : {}),
+    ...(alignment ? { "elk.portAlignment.default": alignment } : {}),
+    ...(alignment && offset ? { "elk.spacing.portsSurrounding": `[top=0,left=${offset},bottom=0,right=0]` } : {}),
   };
 }
 

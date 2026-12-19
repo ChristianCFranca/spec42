@@ -67,6 +67,22 @@ describe("orientation", () => {
     for (const name of ["rejoin", "notify", "done"]) expect(controlX(named(name)), name).toBeCloseTo(centreX(named("rejoin")), 0);
   });
 
+  it("puts the ports on the border of a box with parts inside on its top and bottom, clear of its corners", async () => {
+    const input = fixture("boundary-ports-handover");
+    const { layout } = await renderView(input, { registry, measure: measurer, theme: "light", orientation: "vertical" });
+    const containers = layout.nodes.flatMap(walk).filter((node) => node.children.length > 0 && node.ports.length > 0);
+    expect(containers).toHaveLength(2);
+    for (const container of containers) {
+      for (const port of container.ports) {
+        // In on top, out at the bottom: the painter turns the port's arrow by this side.
+        expect(port.side, port.port.id).toBe(port.port.direction === "in" ? "north" : "south");
+        const cx = port.box.x + port.box.width / 2;
+        expect(cx - container.box.x, port.port.id).toBeGreaterThan(2 * port.box.width);
+        expect(container.box.x + container.box.width - cx, port.port.id).toBeGreaterThan(2 * port.box.width);
+      }
+    }
+  });
+
   it("matches the reviewed vertical action flow golden", async () => {
     const { svg } = await renderView(fixture("action-flow-fulfilment"), { registry, measure: measurer, theme: "light", orientation: "vertical" });
     const golden = path.join(GOLDEN_DIR, "action-flow-fulfilment.vertical.light.svg");
