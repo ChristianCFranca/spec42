@@ -45,7 +45,7 @@ package Demo {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "perform_target_invalid_kind")
         (source "semantic")
         (range (start 9 12) (end 9 19))
@@ -63,7 +63,7 @@ package Demo {
         (range (start 12 4) (end 12 16))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "satisfy_invalid_endpoint_kind")
         (source "semantic")
         (range (start 13 12) (end 13 18))

@@ -26,7 +26,7 @@ package Results {
   (document "memory://snapshot/kerml_result_expression_membership_owning_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "result_expression_membership_invalid_owner")
         (source "semantic")
         (range (start 5 4) (end 5 23))
@@ -41,7 +41,7 @@ package Results {
   (document "memory://snapshot/kerml_result_expression_membership_owning_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "result_expression_membership_invalid_owner")
         (source "semantic")
         (range (start 5 4) (end 5 23))

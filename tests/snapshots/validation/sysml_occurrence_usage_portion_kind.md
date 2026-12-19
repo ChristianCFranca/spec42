@@ -32,7 +32,7 @@ package Occurrences {
   (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "portion_owner_not_occurrence")
         (source "semantic")
         (range (start 10 8) (end 10 33))
@@ -47,7 +47,7 @@ package Occurrences {
   (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "portion_owner_not_occurrence")
         (source "semantic")
         (range (start 10 8) (end 10 33))

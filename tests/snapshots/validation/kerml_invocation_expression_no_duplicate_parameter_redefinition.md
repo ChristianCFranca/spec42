@@ -37,7 +37,7 @@ package Expressions {
   (document "memory://snapshot/kerml_invocation_expression_no_duplicate_parameter_redefinition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "invocation_duplicate_parameter_redefinition")
         (source "semantic")
         (range (start 15 37) (end 15 45))
@@ -58,7 +58,7 @@ package Expressions {
   (document "memory://snapshot/kerml_invocation_expression_no_duplicate_parameter_redefinition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "invocation_duplicate_parameter_redefinition")
         (source "semantic")
         (range (start 15 37) (end 15 45))

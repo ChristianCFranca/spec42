@@ -48,7 +48,7 @@ package MemberCrossFeatures {
   (document "memory://snapshot/kerml_owned_cross_feature_member_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "cross_feature_specialization_incompatible")
         (source "semantic")
         (range (start 24 35) (end 24 38))
@@ -63,7 +63,7 @@ package MemberCrossFeatures {
   (document "memory://snapshot/kerml_owned_cross_feature_member_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "cross_feature_specialization_incompatible")
         (source "semantic")
         (range (start 24 35) (end 24 38))

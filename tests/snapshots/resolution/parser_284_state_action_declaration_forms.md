@@ -141,7 +141,7 @@ package P {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "invocation_instantiated_type_not_behavior")
         (source "semantic")
         (range (start 15 34) (end 15 37))
@@ -276,7 +276,7 @@ package P {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "invocation_instantiated_type_not_behavior")
         (source "semantic")
         (range (start 15 34) (end 15 37))

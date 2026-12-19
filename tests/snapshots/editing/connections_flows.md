@@ -74,7 +74,7 @@ package Conn {
         (range (start 24 28) (end 24 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 30 26) (end 30 27))

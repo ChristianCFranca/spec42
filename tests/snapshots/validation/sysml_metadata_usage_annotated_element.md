@@ -44,7 +44,7 @@ package Metadata {
   (document "memory://snapshot/sysml_metadata_usage_annotated_element.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "metadata_annotated_element_incompatible")
         (source "semantic")
         (range (start 21 25) (end 21 36))
@@ -59,7 +59,7 @@ package Metadata {
   (document "memory://snapshot/sysml_metadata_usage_annotated_element.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "metadata_annotated_element_incompatible")
         (source "semantic")
         (range (start 21 25) (end 21 36))

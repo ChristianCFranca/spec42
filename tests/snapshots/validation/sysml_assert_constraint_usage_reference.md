@@ -34,7 +34,7 @@ package Constraints {
   (document "memory://snapshot/sysml_assert_constraint_usage_reference.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "assert_target_invalid_kind")
         (source "semantic")
         (range (start 12 15) (end 12 20))
@@ -55,7 +55,7 @@ package Constraints {
   (document "memory://snapshot/sysml_assert_constraint_usage_reference.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "assert_target_invalid_kind")
         (source "semantic")
         (range (start 12 15) (end 12 20))

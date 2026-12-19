@@ -47,19 +47,19 @@ package States {
   (document "memory://snapshot/sysml_state_definition_parallel_subactions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "parallel_state_substate_transition")
         (source "semantic")
         (range (start 11 8) (end 11 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "parallel_state_substate_transition")
         (source "semantic")
         (range (start 17 8) (end 17 19))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "parallel_state_substate_transition")
         (source "semantic")
         (range (start 24 8) (end 24 18))
@@ -74,19 +74,19 @@ package States {
   (document "memory://snapshot/sysml_state_definition_parallel_subactions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "parallel_state_substate_transition")
         (source "semantic")
         (range (start 11 8) (end 11 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "parallel_state_substate_transition")
         (source "semantic")
         (range (start 17 8) (end 17 19))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "parallel_state_substate_transition")
         (source "semantic")
         (range (start 24 8) (end 24 18))

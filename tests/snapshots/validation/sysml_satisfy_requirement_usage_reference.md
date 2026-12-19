@@ -40,7 +40,7 @@ package Requirements {
   (document "memory://snapshot/sysml_satisfy_requirement_usage_reference.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "satisfy_invalid_endpoint_kind")
         (source "semantic")
         (range (start 15 16) (end 15 30))
@@ -52,7 +52,7 @@ package Requirements {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "satisfy_invalid_endpoint_kind")
         (source "semantic")
         (range (start 18 16) (end 18 21))
@@ -73,7 +73,7 @@ package Requirements {
   (document "memory://snapshot/sysml_satisfy_requirement_usage_reference.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "satisfy_invalid_endpoint_kind")
         (source "semantic")
         (range (start 15 16) (end 15 30))
@@ -85,7 +85,7 @@ package Requirements {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "satisfy_invalid_endpoint_kind")
         (source "semantic")
         (range (start 18 16) (end 18 21))

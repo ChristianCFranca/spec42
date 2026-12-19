@@ -50,13 +50,13 @@ package Model {
   (document "memory://snapshot/kerml_cross_feature_and_result.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "cross_feature_type_mismatch")
         (source "semantic")
         (range (start 6 44) (end 6 56))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_chaining_single_operand")
         (source "semantic")
         (range (start 10 28) (end 10 32))

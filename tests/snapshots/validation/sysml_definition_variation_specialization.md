@@ -29,7 +29,7 @@ package Variations {
   (document "memory://snapshot/sysml_definition_variation_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variation_specializes_variation")
         (source "semantic")
         (range (start 8 39) (end 8 43))
@@ -50,7 +50,7 @@ package Variations {
   (document "memory://snapshot/sysml_definition_variation_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variation_specializes_variation")
         (source "semantic")
         (range (start 8 39) (end 8 43))

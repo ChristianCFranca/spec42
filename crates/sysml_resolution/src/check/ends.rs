@@ -135,7 +135,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.reference_diagnostic(
                     reference,
                     DiagnosticCode::CrossSubsettingCrossingFeatureInvalid,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                     None,
                 )?);
             }
@@ -179,7 +179,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.reference_diagnostic(
                     reference,
                     DiagnosticCode::CrossSubsettingCrossedFeatureInvalid,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                     None,
                 )?);
             }
@@ -216,9 +216,9 @@ impl<D> SemanticModel<D> {
             .map(|(_, reference)| reference);
         let report = |code: DiagnosticCode| match crossing {
             Some(reference) => {
-                self.reference_diagnostic(reference, code, DiagnosticSeverity::Warning, None)
+                self.reference_diagnostic(reference, code, DiagnosticSeverity::Error, None)
             }
-            None => self.declaration_diagnostic(cross, code, DiagnosticSeverity::Warning),
+            None => self.declaration_diagnostic(cross, code, DiagnosticSeverity::Error),
         };
 
         let mut redefined = BTreeSet::new();
@@ -276,7 +276,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.declaration_diagnostic(
                     end,
                     DiagnosticCode::AssociationEndTypeNotOne,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
         }
@@ -289,7 +289,7 @@ impl<D> SemanticModel<D> {
                     diagnostics.push(self.declaration_diagnostic(
                         association,
                         DiagnosticCode::AssociationRelatedTypesInsufficient,
-                        DiagnosticSeverity::Warning,
+                        DiagnosticSeverity::Error,
                     )?);
                 }
             }
@@ -299,9 +299,11 @@ impl<D> SemanticModel<D> {
         // any inherited ones positionally. Reported at each end past the second, as the Pilot does.
         if owned.len() > 2 && self.types.specializes_binary_link(association) == Some(true) {
             for record in &owned[2..] {
-                diagnostics.push(
-                    self.end_diagnostic(record.end, DiagnosticCode::BinaryAssociationEndCount)?,
-                );
+                diagnostics.push(self.end_diagnostic(
+                    record.end,
+                    DiagnosticCode::BinaryAssociationEndCount,
+                    DiagnosticSeverity::Error,
+                )?);
             }
         }
         Ok(())
@@ -338,7 +340,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.declaration_diagnostic(
                 connector,
                 DiagnosticCode::BindingConnectorNotBinary,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         }
 
@@ -354,13 +356,15 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.declaration_diagnostic(
                     connector,
                     DiagnosticCode::BinaryConnectorEndCount,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             } else {
                 for record in &owned[2..] {
-                    diagnostics.push(
-                        self.end_diagnostic(record.end, DiagnosticCode::BinaryConnectorEndCount)?,
-                    );
+                    diagnostics.push(self.end_diagnostic(
+                        record.end,
+                        DiagnosticCode::BinaryConnectorEndCount,
+                        DiagnosticSeverity::Error,
+                    )?);
                 }
             }
         }
@@ -415,10 +419,11 @@ impl<D> SemanticModel<D> {
         &self,
         end: OwnedEndFeature,
         code: DiagnosticCode,
+        severity: DiagnosticSeverity,
     ) -> Result<Diagnostic, ResolutionError> {
         match end {
             OwnedEndFeature::Declared(declaration) => {
-                self.declaration_diagnostic(declaration, code, DiagnosticSeverity::Warning)
+                self.declaration_diagnostic(declaration, code, severity)
             }
             OwnedEndFeature::Bare(reference) | OwnedEndFeature::Flow { reference, .. } => self
                 .reference_diagnostic(
@@ -427,7 +432,7 @@ impl<D> SemanticModel<D> {
                         .get(reference.index())
                         .ok_or(ResolutionError::InvalidStorage)?,
                     code,
-                    DiagnosticSeverity::Warning,
+                    severity,
                     None,
                 ),
         }

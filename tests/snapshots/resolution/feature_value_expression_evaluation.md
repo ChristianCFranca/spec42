@@ -88,7 +88,7 @@ package Values {
         (range (start 15 23) (end 15 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "function_result_parameter_count")
         (source "semantic")
         (range (start 16 8) (end 16 47))

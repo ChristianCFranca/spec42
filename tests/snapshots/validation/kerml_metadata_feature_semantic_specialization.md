@@ -44,7 +44,7 @@ package Model {
   (document "memory://snapshot/kerml_metadata_feature_semantic_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "metadata_annotated_element_incompatible")
         (source "semantic")
         (range (start 9 2) (end 9 31))

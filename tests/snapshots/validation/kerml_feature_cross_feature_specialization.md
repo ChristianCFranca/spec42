@@ -39,7 +39,7 @@ package Crossings {
   (document "memory://snapshot/kerml_feature_cross_feature_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "cross_feature_specialization_incompatible")
         (source "semantic")
         (range (start 17 35) (end 17 38))
@@ -54,7 +54,7 @@ package Crossings {
   (document "memory://snapshot/kerml_feature_cross_feature_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "cross_feature_specialization_incompatible")
         (source "semantic")
         (range (start 17 35) (end 17 38))

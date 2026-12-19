@@ -75,7 +75,7 @@ package Behavior {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "perform_target_invalid_kind")
         (source "semantic")
         (range (start 9 31) (end 9 40))
@@ -148,7 +148,7 @@ package Behavior {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "perform_target_invalid_kind")
         (source "semantic")
         (range (start 9 31) (end 9 40))

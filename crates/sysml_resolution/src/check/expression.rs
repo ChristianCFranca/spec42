@@ -281,7 +281,7 @@ impl<D> SemanticModel<D> {
                     .describe()
                     .into(),
                 code: DiagnosticCode::AssignmentTargetNotTimeVarying,
-                severity: DiagnosticSeverity::Warning,
+                severity: DiagnosticSeverity::Error,
                 origin: DiagnosticOrigin::Semantic,
                 subject: self.symbol_id(reference.source),
                 location: DiagnosticLocation {
@@ -886,7 +886,7 @@ impl<D> SemanticModel<D> {
                 payload: None,
                 message: code.describe().into(),
                 code,
-                severity: DiagnosticSeverity::Warning,
+                severity: DiagnosticSeverity::Error,
                 origin: DiagnosticOrigin::Semantic,
                 subject: self.symbol_id(filter.owner),
                 location: DiagnosticLocation {
@@ -947,7 +947,7 @@ impl<D> SemanticModel<D> {
             else {
                 continue;
             };
-            let code = if argument.form == InstantiationForm::Invocation
+            let (code, severity) = if argument.form == InstantiationForm::Invocation
                 && !matches!(
                     crate::model::element_kind::effective_direction(
                         self.effective_membership_role(parameter),
@@ -957,15 +957,23 @@ impl<D> SemanticModel<D> {
                     ),
                     Some(ParameterDirection::In) | Some(ParameterDirection::InOut)
                 ) {
-                DiagnosticCode::InvocationArgumentRedefinesNoParameter
+                // Stays a warning: the publication does not yet settle every parameter an
+                // argument can name (OMG corpus `invocation_argument_redefines_no_parameter`
+                // sites the Pilot accepts).
+                (
+                    DiagnosticCode::InvocationArgumentRedefinesNoParameter,
+                    DiagnosticSeverity::Warning,
+                )
             } else if !bound.insert((container, parameter)) {
                 match argument.form {
-                    InstantiationForm::Invocation => {
-                        DiagnosticCode::InvocationDuplicateParameterRedefinition
-                    }
-                    InstantiationForm::Constructor => {
-                        DiagnosticCode::ConstructorDuplicateFeatureRedefinition
-                    }
+                    InstantiationForm::Invocation => (
+                        DiagnosticCode::InvocationDuplicateParameterRedefinition,
+                        DiagnosticSeverity::Error,
+                    ),
+                    InstantiationForm::Constructor => (
+                        DiagnosticCode::ConstructorDuplicateFeatureRedefinition,
+                        DiagnosticSeverity::Error,
+                    ),
                 }
             } else {
                 continue;
@@ -974,7 +982,7 @@ impl<D> SemanticModel<D> {
                 payload: None,
                 message: code.describe().into(),
                 code,
-                severity: DiagnosticSeverity::Warning,
+                severity,
                 origin: DiagnosticOrigin::Semantic,
                 subject: self.symbol_id(id),
                 location: DiagnosticLocation {
@@ -1025,7 +1033,7 @@ impl<D> SemanticModel<D> {
                     .describe()
                     .into(),
                 code: DiagnosticCode::FeatureReferenceReferentNotFeature,
-                severity: DiagnosticSeverity::Warning,
+                severity: DiagnosticSeverity::Error,
                 origin: DiagnosticOrigin::Semantic,
                 subject: self.symbol_id(reference.source),
                 location: DiagnosticLocation {
@@ -1084,7 +1092,7 @@ impl<D> SemanticModel<D> {
                     .describe()
                     .into(),
                 code: DiagnosticCode::InvocationInstantiatedTypeNotBehavior,
-                severity: DiagnosticSeverity::Warning,
+                severity: DiagnosticSeverity::Error,
                 origin: DiagnosticOrigin::Semantic,
                 subject: self.symbol_id(invocation.declaration),
                 location: DiagnosticLocation {
@@ -1196,7 +1204,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.declaration_diagnostic(
                     trigger.expression,
                     code,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
         }

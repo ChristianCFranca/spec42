@@ -31,7 +31,7 @@ package Subsettings {
   (document "memory://snapshot/kerml_subsetting_uniqueness_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subsetting_uniqueness_mismatch")
         (source "semantic")
         (range (start 9 57) (end 9 61))
@@ -52,7 +52,7 @@ package Subsettings {
   (document "memory://snapshot/kerml_subsetting_uniqueness_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subsetting_uniqueness_mismatch")
         (source "semantic")
         (range (start 9 57) (end 9 61))

@@ -29,7 +29,7 @@ package Metadata {
   (document "memory://snapshot/kerml_metadata_feature_metaclass.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "metadata_type_not_metaclass")
         (source "semantic")
         (range (start 8 4) (end 8 44))
@@ -44,7 +44,7 @@ package Metadata {
   (document "memory://snapshot/kerml_metadata_feature_metaclass.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "metadata_type_not_metaclass")
         (source "semantic")
         (range (start 8 4) (end 8 44))

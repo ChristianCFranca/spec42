@@ -886,7 +886,7 @@ standard library package Actions {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "transition_trigger_source_not_state")
         (source "semantic")
         (range (start 227 3) (end 227 87))

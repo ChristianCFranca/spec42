@@ -40,7 +40,7 @@ package Roles {
   (document "memory://snapshot/sysml_requirement_definition_subject_parameter_position.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subject_member_not_first")
         (source "semantic")
         (range (start 12 8) (end 12 34))
@@ -52,7 +52,7 @@ package Roles {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subject_member_not_first")
         (source "semantic")
         (range (start 18 8) (end 18 34))
@@ -73,7 +73,7 @@ package Roles {
   (document "memory://snapshot/sysml_requirement_definition_subject_parameter_position.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subject_member_not_first")
         (source "semantic")
         (range (start 12 8) (end 12 34))
@@ -85,7 +85,7 @@ package Roles {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subject_member_not_first")
         (source "semantic")
         (range (start 18 8) (end 18 34))

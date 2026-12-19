@@ -33,7 +33,7 @@ package Variables {
   (document "memory://snapshot/kerml_feature_is_variable.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variable_feature_owner_not_occurrence")
         (source "semantic")
         (range (start 10 8) (end 10 37))
@@ -48,7 +48,7 @@ package Variables {
   (document "memory://snapshot/kerml_feature_is_variable.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "variable_feature_owner_not_occurrence")
         (source "semantic")
         (range (start 10 8) (end 10 37))

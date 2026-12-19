@@ -31,7 +31,7 @@ package Multiplicities {
   (document "memory://snapshot/kerml_multiplicity_range_bound_non_integer_expression.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "multiplicity_bound_invalid")
         (source "semantic")
         (range (start 8 22) (end 8 29))
@@ -46,7 +46,7 @@ package Multiplicities {
   (document "memory://snapshot/kerml_multiplicity_range_bound_non_integer_expression.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "multiplicity_bound_invalid")
         (source "semantic")
         (range (start 8 22) (end 8 29))

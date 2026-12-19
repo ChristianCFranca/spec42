@@ -40,7 +40,7 @@ package Model {
   (document "memory://snapshot/semantic_metadata_repeated_annotations.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "metadata_annotated_element_incompatible")
         (source "semantic")
         (range (start 13 2) (end 13 31))

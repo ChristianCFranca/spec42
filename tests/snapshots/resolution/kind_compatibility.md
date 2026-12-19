@@ -225,7 +225,7 @@ package Kinds {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "cross_subsetting_crossing_feature_invalid")
         (source "semantic")
         (range (start 97 43) (end 97 49))

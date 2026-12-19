@@ -43,7 +43,7 @@ package BooleanFilter {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "invalid_import_filter")
         (source "semantic")
         (range (start 14 11) (end 14 12))

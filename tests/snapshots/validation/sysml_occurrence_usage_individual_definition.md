@@ -32,7 +32,7 @@ package IndividualOccurrenceDefinitions {
   (document "memory://snapshot/sysml_occurrence_usage_individual_definition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "occurrence_multiple_individual_definitions")
         (source "semantic")
         (range (start 9 8) (end 9 33))
@@ -47,7 +47,7 @@ package IndividualOccurrenceDefinitions {
   (document "memory://snapshot/sysml_occurrence_usage_individual_definition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "occurrence_multiple_individual_definitions")
         (source "semantic")
         (range (start 9 8) (end 9 33))

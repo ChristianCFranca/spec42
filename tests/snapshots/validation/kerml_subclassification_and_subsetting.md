@@ -60,7 +60,7 @@ package Model {
   (document "memory://snapshot/kerml_subclassification_and_subsetting.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "cross_feature_type_mismatch")
         (source "semantic")
         (range (start 8 44) (end 8 56))

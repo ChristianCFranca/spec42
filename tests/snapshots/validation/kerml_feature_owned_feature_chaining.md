@@ -44,13 +44,13 @@ package Model {
   (document "memory://snapshot/kerml_feature_owned_feature_chaining.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_chaining_single_operand")
         (source "semantic")
         (range (start 3 33) (end 3 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_chaining_single_operand")
         (source "semantic")
         (range (start 4 34) (end 4 41))

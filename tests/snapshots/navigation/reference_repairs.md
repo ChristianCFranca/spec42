@@ -118,7 +118,7 @@ probe reference_repairs.md 25 40 repairs
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_value_overrides_non_default")
         (source "semantic")
         (range (start 26 30) (end 26 52))

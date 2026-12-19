@@ -34,7 +34,7 @@ package Values {
   (document "memory://snapshot/kerml_feature_value_overriding.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_value_overrides_non_default")
         (source "semantic")
         (range (start 12 8) (end 12 33))
@@ -55,7 +55,7 @@ package Values {
   (document "memory://snapshot/kerml_feature_value_overriding.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "feature_value_overrides_non_default")
         (source "semantic")
         (range (start 12 8) (end 12 33))

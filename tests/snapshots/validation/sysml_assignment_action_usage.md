@@ -36,7 +36,7 @@ package Actions {
   (document "memory://snapshot/sysml_assignment_action_usage.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "assignment_target_not_time_varying")
         (source "semantic")
         (range (start 14 8) (end 14 26))
@@ -57,7 +57,7 @@ package Actions {
   (document "memory://snapshot/sysml_assignment_action_usage.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "assignment_target_not_time_varying")
         (source "semantic")
         (range (start 14 8) (end 14 26))

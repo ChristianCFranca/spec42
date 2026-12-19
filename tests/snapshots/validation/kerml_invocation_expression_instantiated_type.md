@@ -35,7 +35,7 @@ package Expressions {
   (document "memory://snapshot/kerml_invocation_expression_instantiated_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "invocation_instantiated_type_not_behavior")
         (source "semantic")
         (range (start 13 24) (end 13 45))
@@ -62,7 +62,7 @@ package Expressions {
   (document "memory://snapshot/kerml_invocation_expression_instantiated_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "invocation_instantiated_type_not_behavior")
         (source "semantic")
         (range (start 13 24) (end 13 45))

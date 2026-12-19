@@ -34,7 +34,7 @@ package Connectors {
   (document "memory://snapshot/kerml_connector_binary_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "binary_connector_end_count")
         (source "semantic")
         (range (start 11 89) (end 11 110))
@@ -49,7 +49,7 @@ package Connectors {
   (document "memory://snapshot/kerml_connector_binary_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "binary_connector_end_count")
         (source "semantic")
         (range (start 11 89) (end 11 110))

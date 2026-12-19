@@ -37,7 +37,7 @@ package Transitions {
   (document "memory://snapshot/sysml_transition_usage_trigger_actions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "transition_trigger_source_not_state")
         (source "semantic")
         (range (start 15 8) (end 15 57))
@@ -52,7 +52,7 @@ package Transitions {
   (document "memory://snapshot/sysml_transition_usage_trigger_actions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "transition_trigger_source_not_state")
         (source "semantic")
         (range (start 15 8) (end 15 57))

@@ -29,7 +29,7 @@ package Portions {
   (document "memory://snapshot/kerml_feature_portion_not_variable.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "portion_feature_is_variable")
         (source "semantic")
         (range (start 7 8) (end 7 45))
@@ -44,7 +44,7 @@ package Portions {
   (document "memory://snapshot/kerml_feature_portion_not_variable.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "portion_feature_is_variable")
         (source "semantic")
         (range (start 7 8) (end 7 45))

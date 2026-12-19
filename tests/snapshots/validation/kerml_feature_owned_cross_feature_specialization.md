@@ -40,7 +40,7 @@ package Crossings {
   (document "memory://snapshot/kerml_feature_owned_cross_feature_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "association_related_types_insufficient")
         (source "semantic")
         (range (start 3 4) (end 7 5))

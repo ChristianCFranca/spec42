@@ -27,13 +27,13 @@ package FeatureSubDeclCoverage {
   (document "memory://snapshot/coverage_feature_subdecls.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "initial_value_feature_not_variable")
         (source "semantic")
         (range (start 4 4) (end 4 20))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "initial_value_feature_not_variable")
         (source "semantic")
         (range (start 6 4) (end 6 27))

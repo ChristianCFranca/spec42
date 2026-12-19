@@ -54,7 +54,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.declaration_diagnostic(
                 id,
                 DiagnosticCode::ExposeInvalidOwner,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         }
         match self.effective_membership_role(id) {
@@ -82,7 +82,7 @@ impl<D> SemanticModel<D> {
                     diagnostics.push(self.declaration_diagnostic(
                         id,
                         DiagnosticCode::VerificationMembershipInvalidOwner,
-                        DiagnosticSeverity::Warning,
+                        DiagnosticSeverity::Error,
                     )?);
                 }
             }
@@ -95,7 +95,7 @@ impl<D> SemanticModel<D> {
                     diagnostics.push(self.declaration_diagnostic(
                         id,
                         DiagnosticCode::RequirementConstraintInvalidOwner,
-                        DiagnosticSeverity::Warning,
+                        DiagnosticSeverity::Error,
                     )?);
                 }
             }
@@ -117,7 +117,7 @@ impl<D> SemanticModel<D> {
                             diagnostics.push(self.declaration_diagnostic(
                                 id,
                                 DiagnosticCode::TransitionTriggerSourceNotState,
-                                DiagnosticSeverity::Warning,
+                                DiagnosticSeverity::Error,
                             )?);
                         }
                     }
@@ -138,7 +138,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.declaration_diagnostic(
                 id,
                 DiagnosticCode::ControlNodeInvalidOwner,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         }
         // KerML 8.3.4.7.8 `validateReturnParameterMembershipOwningType`.
@@ -151,7 +151,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.declaration_diagnostic(
                 id,
                 DiagnosticCode::ReturnParameterMembershipInvalidOwner,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         }
         // KerML 8.3.4.7.4 `validateFunctionResultParameterMembership` and 8.3.4.7.3
@@ -181,7 +181,7 @@ impl<D> SemanticModel<D> {
                         ResultOwner::Function => DiagnosticCode::FunctionResultParameterCount,
                         ResultOwner::Expression => DiagnosticCode::ExpressionResultParameterCount,
                     },
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
         }
@@ -210,7 +210,7 @@ impl<D> SemanticModel<D> {
                     diagnostics.push(self.declaration_diagnostic(
                         member,
                         DiagnosticCode::StateDuplicateSubactionKind,
-                        DiagnosticSeverity::Warning,
+                        DiagnosticSeverity::Error,
                     )?);
                 }
             }
@@ -277,7 +277,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.reference_diagnostic(
                     reference,
                     code.clone(),
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                     Some(target),
                 )?);
             }
@@ -324,7 +324,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.declaration_diagnostic(
                 id,
                 DiagnosticCode::MetadataTypeNotMetaclass,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         }
         let abstract_type = types.iter().any(|target| {
@@ -342,7 +342,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.declaration_diagnostic(
                 id,
                 DiagnosticCode::MetadataMetaclassAbstract,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         }
         Ok(())

@@ -33,7 +33,7 @@ package Redefinitions {
   (document "memory://snapshot/kerml_redefinition_direction_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 11 8) (end 11 34))
@@ -48,7 +48,7 @@ package Redefinitions {
   (document "memory://snapshot/kerml_redefinition_direction_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 11 8) (end 11 34))

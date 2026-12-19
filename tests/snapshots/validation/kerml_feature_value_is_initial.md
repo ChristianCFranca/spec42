@@ -31,7 +31,7 @@ package Values {
   (document "memory://snapshot/kerml_feature_value_is_initial.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "initial_value_feature_not_variable")
         (source "semantic")
         (range (start 9 8) (end 9 40))
@@ -46,7 +46,7 @@ package Values {
   (document "memory://snapshot/kerml_feature_value_is_initial.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "initial_value_feature_not_variable")
         (source "semantic")
         (range (start 9 8) (end 9 40))

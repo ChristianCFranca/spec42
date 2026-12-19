@@ -34,7 +34,7 @@ package Associations {
   (document "memory://snapshot/kerml_association_binary_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "binary_association_end_count")
         (source "semantic")
         (range (start 11 8) (end 11 44))
@@ -49,7 +49,7 @@ package Associations {
   (document "memory://snapshot/kerml_association_binary_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "binary_association_end_count")
         (source "semantic")
         (range (start 11 8) (end 11 44))

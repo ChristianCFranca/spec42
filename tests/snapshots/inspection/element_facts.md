@@ -49,7 +49,7 @@ probe element_facts.md 24 32
   (document "memory://snapshot/element_facts.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "initial_value_feature_not_variable")
         (source "semantic")
         (range (start 24 4) (end 24 44))

@@ -1315,7 +1315,7 @@ impl<D> SemanticModel<D> {
                         diagnostics.push(self.reference_message_diagnostic(
                             reference,
                             DiagnosticCode::PerformTargetInvalidKind,
-                            DiagnosticSeverity::Warning,
+                            DiagnosticSeverity::Error,
                             format!(
                                 "Performed behavior '{}' does not resolve to an action.",
                                 self.display_name(target)
@@ -1614,6 +1614,7 @@ impl<D> SemanticModel<D> {
                         &[ReferenceKind::VerifyRequirementTarget],
                         is_requirement_kind,
                         DiagnosticCode::VerifiedRequirementInvalidTarget,
+                        DiagnosticSeverity::Warning,
                         diagnostics,
                     )?;
                 }
@@ -1624,6 +1625,7 @@ impl<D> SemanticModel<D> {
                 &[ReferenceKind::IncludeUseCase],
                 is_use_case_kind,
                 DiagnosticCode::UseCaseIncludeInvalidTarget,
+                DiagnosticSeverity::Error,
                 diagnostics,
             )?;
         }
@@ -1637,6 +1639,7 @@ impl<D> SemanticModel<D> {
         kinds: &[ReferenceKind],
         accepts: impl Fn(DeclarationKind) -> bool,
         code: DiagnosticCode,
+        severity: DiagnosticSeverity,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
         for (reference_id, reference) in self.authored_references(id, kinds) {
@@ -1652,7 +1655,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.reference_message_diagnostic(
                 reference,
                 code.clone(),
-                DiagnosticSeverity::Warning,
+                severity,
                 format!(
                     "{} It resolved to '{}'.",
                     code.describe(),
@@ -1689,7 +1692,7 @@ impl<D> SemanticModel<D> {
             let mut diagnostic = self.declaration_message_diagnostic(
                 *objective,
                 DiagnosticCode::DuplicateRoleMember,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
                 Some(format!(
                     "'{}' declares more than one objective member.",
                     self.display_name(id)
@@ -1735,7 +1738,7 @@ impl<D> SemanticModel<D> {
             let mut diagnostic = self.declaration_message_diagnostic(
                 subjects[1],
                 DiagnosticCode::DuplicateRoleMember,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
                 Some(format!(
                     "'{}' declares more than one subject member.",
                     self.display_name(id)
@@ -1750,7 +1753,7 @@ impl<D> SemanticModel<D> {
                 let mut diagnostic = self.declaration_message_diagnostic(
                     *subject,
                     DiagnosticCode::SubjectMemberNotFirst,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                     Some(format!(
                         "Subject member of '{}' must precede its other input role members.",
                         self.display_name(id)
@@ -1795,6 +1798,7 @@ impl<D> SemanticModel<D> {
                 &[ReferenceKind::SatisfyTarget],
                 is_viewpoint_kind,
                 DiagnosticCode::ViewpointConformanceInvalidTargetKind,
+                DiagnosticSeverity::Warning,
                 diagnostics,
             ),
             (true, false) => self.collect_target_kind(
@@ -1802,6 +1806,7 @@ impl<D> SemanticModel<D> {
                 &[ReferenceKind::SatisfySource],
                 is_viewpoint_kind,
                 DiagnosticCode::ViewpointConformanceInvalidTargetKind,
+                DiagnosticSeverity::Warning,
                 diagnostics,
             ),
             // SysML 8.3.21.10 `validateSatisfyRequirementUsageReference`: the satisfied feature
@@ -1816,6 +1821,7 @@ impl<D> SemanticModel<D> {
                             .conforms_to(sysml_contract::ElementKind::RequirementUsage)
                     },
                     DiagnosticCode::SatisfyInvalidEndpointKind,
+                    DiagnosticSeverity::Error,
                     diagnostics,
                 )?;
                 let sources = self.settled_targets(id, &[ReferenceKind::SatisfySource]);
@@ -1914,6 +1920,7 @@ impl<D> SemanticModel<D> {
                             )
                         },
                         DiagnosticCode::ViewRenderingInvalidTarget,
+                        DiagnosticSeverity::Warning,
                         diagnostics,
                     )?;
                     if self.effective_membership_role(id)
@@ -1972,7 +1979,7 @@ impl<D> SemanticModel<D> {
                     diagnostics.push(self.declaration_diagnostic(
                         extra,
                         DiagnosticCode::ViewMultipleRenderings,
-                        DiagnosticSeverity::Warning,
+                        DiagnosticSeverity::Error,
                     )?);
                 }
             }
@@ -2106,26 +2113,33 @@ impl<D> SemanticModel<D> {
                     matches!(bound, MultiplicityBound::Literal(value) if value < 0)
                         || bound == MultiplicityBound::NonIntegerLiteral
                 };
-                let code = if not_natural(multiplicity.lower) || not_natural(multiplicity.upper) {
-                    DiagnosticCode::MultiplicityBoundInvalid
-                } else if let (
-                    MultiplicityBound::Literal(lower),
-                    MultiplicityBound::Literal(upper),
-                ) = (multiplicity.lower, multiplicity.upper)
-                {
-                    if upper < lower {
-                        DiagnosticCode::InvalidMultiplicity
+                let (code, severity) =
+                    if not_natural(multiplicity.lower) || not_natural(multiplicity.upper) {
+                        (
+                            DiagnosticCode::MultiplicityBoundInvalid,
+                            DiagnosticSeverity::Error,
+                        )
+                    } else if let (
+                        MultiplicityBound::Literal(lower),
+                        MultiplicityBound::Literal(upper),
+                    ) = (multiplicity.lower, multiplicity.upper)
+                    {
+                        if upper < lower {
+                            (
+                                DiagnosticCode::InvalidMultiplicity,
+                                DiagnosticSeverity::Warning,
+                            )
+                        } else {
+                            continue;
+                        }
                     } else {
                         continue;
-                    }
-                } else {
-                    continue;
-                };
+                    };
                 diagnostics.push(Diagnostic {
                     payload: None,
                     message: code.describe().into(),
                     code,
-                    severity: DiagnosticSeverity::Warning,
+                    severity,
                     origin: DiagnosticOrigin::Semantic,
                     subject: self.symbol_id(id),
                     location: DiagnosticLocation {
@@ -2166,7 +2180,7 @@ impl<D> SemanticModel<D> {
                     payload: None,
                     message: code.describe().into(),
                     code,
-                    severity: DiagnosticSeverity::Warning,
+                    severity: DiagnosticSeverity::Error,
                     origin: DiagnosticOrigin::Semantic,
                     subject: self.symbol_id(owner),
                     location: DiagnosticLocation {

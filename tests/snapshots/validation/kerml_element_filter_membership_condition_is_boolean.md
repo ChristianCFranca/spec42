@@ -30,7 +30,7 @@ package Filters {
   (document "memory://snapshot/kerml_element_filter_membership_condition_is_boolean.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "invalid_import_filter")
         (source "semantic")
         (range (start 8 15) (end 8 16))
@@ -45,7 +45,7 @@ package Filters {
   (document "memory://snapshot/kerml_element_filter_membership_condition_is_boolean.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "invalid_import_filter")
         (source "semantic")
         (range (start 8 15) (end 8 16))

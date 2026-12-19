@@ -33,7 +33,7 @@ package Triggers {
   (document "memory://snapshot/sysml_trigger_invocation_expression_after_argument.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "trigger_after_argument_not_duration")
         (source "semantic")
         (range (start 10 8) (end 10 29))
@@ -48,7 +48,7 @@ package Triggers {
   (document "memory://snapshot/sysml_trigger_invocation_expression_after_argument.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "trigger_after_argument_not_duration")
         (source "semantic")
         (range (start 10 8) (end 10 29))
