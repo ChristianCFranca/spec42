@@ -171,6 +171,10 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
       },
     };
   }
+  // elkjs 0.12 reads the minimum size of a box with children and ports transposed when the scene
+  // is turned to read top to bottom (the box came out narrower than its own name); give it
+  // transposed so the box gets the size asked for.
+  const minimum = node.turned && node.ports.length > 0 ? `(${height},${width})` : `(${width},${height})`;
   return {
     ...base,
     layoutOptions: {
@@ -178,7 +182,7 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
       ...options,
       "elk.padding": `[top=${Math.ceil(metrics.height + inset.top)},left=${inset.left},bottom=${inset.bottom},right=${inset.right}]`,
       "elk.nodeSize.constraints": "MINIMUM_SIZE",
-      "elk.nodeSize.minimum": `(${width},${height})`,
+      "elk.nodeSize.minimum": minimum,
     },
     children: node.children.map((child) => elkNode(child, registry, context, built)),
   };

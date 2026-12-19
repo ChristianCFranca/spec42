@@ -320,7 +320,7 @@ function outline(target: Element, svg: SVGSVGElement): void {
 /** The port or box an edge end names (`data-source` / `data-target`). */
 function edgeEnd(id: string | null): Element | undefined {
   if (!id) return undefined;
-  return [...stage.querySelectorAll(".vr-port, .vr-node")].find((element) => element.getAttribute("data-id") === id);
+  return Array.from(stage.querySelectorAll(".vr-port, .vr-node")).find((element) => element.getAttribute("data-id") === id);
 }
 
 function setHover(target: Element | undefined): void {
