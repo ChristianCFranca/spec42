@@ -100,15 +100,21 @@ export function flowLabel(context: BuildContext, flow: number): TextLine {
   return line;
 }
 
-/** `«interface» name : Type` (8.2.3.13 `connection-label`, 8.2.3.14 `interface-label`), or null. */
-function connectionLabel(node: ProductNode | undefined): TextLine | null {
+/**
+ * The label of a connection or interface (8.2.3.13 `connection-label`, 8.2.3.14
+ * `interface-connection`): the `«interface»` keyword on its own line above the declaration, as the
+ * notation draws it, and `name : Type` with the type set back like a node's type. Null when there
+ * is nothing to say.
+ */
+function connectionLabel(node: ProductNode | undefined): SceneEdgeLabel | null {
   if (!node) return null;
   const types = typeLabels(node);
-  const line: TextLine = [];
-  if (node.metaclass === "InterfaceUsage") line.push(run("«interface»", "edgeKeyword"));
-  const declaration = [node.name ?? "", types.length > 0 ? `${node.name ? " " : ""}: ${types.join(", ")}` : ""].join("");
-  if (declaration) line.push(run(`${line.length > 0 ? " " : ""}${declaration}`, "edgeLabel"));
-  return line.length > 0 ? line : null;
+  const declaration: TextLine = [];
+  if (node.name) declaration.push(run(node.name, "edgeLabel"));
+  if (types.length > 0) declaration.push(run(`${node.name ? " " : ""}: ${types.join(", ")}`, "edgeKeyword"));
+  const keyword: TextLine = node.metaclass === "InterfaceUsage" ? [run("«interface»", "edgeKeyword")] : [];
+  if (keyword.length === 0) return declaration.length > 0 ? { line: declaration, placement: "center" } : null;
+  return { line: keyword, below: declaration.length > 0 ? [declaration] : undefined, placement: "center" };
 }
 
 function groupLabel(flows: FlowNode[]): FlowGroupLabel {
@@ -175,7 +181,7 @@ function rideFlowsOnConnections(content: SceneContent, context: BuildContext): S
       flows = flows.map((flow) => ({ ...flow, direction: flow.direction === "forward" ? "reverse" : "forward" }));
     }
     const labels: SceneEdgeLabel[] = [];
-    if (name) labels.push({ line: name, placement: "center" });
+    if (name) labels.push(name);
     if (flows.length > 0) labels.push(groupLabel(flows));
     // A bare connection keeps the core style; this module's style adds only its labels.
     return labels.length > 0 ? { ...oriented, style: CONNECTION_STYLE, labels } : oriented;

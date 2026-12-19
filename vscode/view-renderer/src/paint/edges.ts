@@ -48,11 +48,13 @@ export const corePort: PortPainter = {
 export function paintLabels(labels: readonly PlacedLabel[], context: PaintContext, palette: Palette, pillFill: string): string {
   return labels
     .map(({ label, box }) => {
-      const line = label.line;
-      return (
-        `<rect ${attrs({ x: box.x, y: box.y, width: box.width, height: box.height, rx: context.tokens.radius.pill, fill: pillFill })}/>` +
-        textLine(line, box.x + box.width / 2, baselineOf(line, box.y + context.tokens.space.edgeLabelPadY, context), context, palette, "middle")
-      );
+      let top = box.y + context.tokens.space.edgeLabelPadY;
+      const lines = [label.line, ...(label.below ?? [])].map((line) => {
+        const text = textLine(line, box.x + box.width / 2, baselineOf(line, top, context), context, palette, "middle");
+        top += context.measure.lineHeightOf(line);
+        return text;
+      });
+      return `<rect ${attrs({ x: box.x, y: box.y, width: box.width, height: box.height, rx: context.tokens.radius.pill, fill: pillFill })}/>` + lines.join("");
     })
     .join("");
 }

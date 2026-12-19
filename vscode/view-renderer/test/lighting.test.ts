@@ -5,7 +5,7 @@ import { fixture } from "./support.ts";
 
 const registry = createDefaultRegistry();
 const text = (line: TextLine) => line.map((part) => part.text).join("");
-const labels = (edge: SceneEdge) => (edge.labels ?? []).map((label) => text(label.line));
+const labels = (edge: SceneEdge) => (edge.labels ?? []).map((label) => [label.line, ...(label.below ?? [])].map(text).join(" "));
 const nodeNamed = (nodes: readonly SceneNode[], name: string) =>
   [...walkNodes(nodes)].find((node) => node.header.some((line) => line.some((part) => part.text === name)));
 
