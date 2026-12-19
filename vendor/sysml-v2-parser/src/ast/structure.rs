@@ -490,6 +490,11 @@ pub enum AttributeBodyElement {
     /// constraint checkedConstraints : ConstraintCheck[0..*] :> ... { ... }`, Systems Library
     /// `Items.sysml`; spec42 Gap 49a).
     ConstraintUsage(Box<Node<ConstraintUsage>>),
+    /// `action` usage: this body is shared with `item` usage bodies, whose `UsageBody =
+    /// DefinitionBody` admits every usage member (Pilot Xpect
+    /// `AssignmentActionUsage_invalid.sysml.xt`, `item i { ... action d; }`). It used to reach
+    /// `unexpected_keyword_in_scope`.
+    ActionUsage(Box<Node<ActionUsage>>),
     /// `variant` member via `DefinitionBodyItem → VariantUsageMember` (SysML textual BNF
     /// 237-252; pinned Pilot `SysML.xtext` 518-531). `AttributeBody` is shared by attribute,
     /// item, and type bodies, so this owns the member once at that grammar boundary.
@@ -842,6 +847,12 @@ pub enum PartUsageBodyElement {
     /// for `ConnectionDefBodyElement`/`OccurrenceBodyElement`; just not dispatched here.
     SuccessionUsage(Node<SuccessionUsage>),
     Allocate(Node<Allocate>),
+    /// `allocation def` and `allocation` usages: `UsageBody = DefinitionBody`, so a part usage
+    /// body admits the allocation family a part definition body already did (Pilot Xpect
+    /// `AllocationUsage_Invalid.sysml.xt`, `allocation bc : BC2 allocate b to c;` inside
+    /// `part p : P { ... }`). They used to reach `unexpected_keyword_in_scope`.
+    AllocationDef(Node<crate::ast::behavior::AllocationDef>),
+    AllocationUsage(Node<crate::ast::behavior::AllocationUsage>),
     /// `SatisfyRequirementUsage` inside a part usage body.
     Satisfy(Box<Node<SatisfyRequirementUsage>>),
     StateUsage(Node<StateUsage>),
@@ -1569,6 +1580,11 @@ pub struct EndDecl {
     pub crosses: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     /// Span of the type/reference target after `:`/`::>`/`references` (for semantic tokens).
     pub type_ref_span: Option<Span>,
+    /// `UsageBody` after the declaration: `;` or `{ ... }`. `DefaultReferenceUsage` ends in a
+    /// `UsageBody` like every usage, so `end ::> battery { attribute :>> sourceOutput :>>
+    /// output.voltage; }` (`EVSample1.sysml`) is legal; the end used to require `;` and the
+    /// braced form fell into body recovery. Same member set as `DefaultReferenceUsage::body`.
+    pub body: crate::ast::AttributeBody,
 }
 
 /// Identity position of a connector end.
@@ -1596,6 +1612,7 @@ impl PartialEq for EndDecl {
             && self.multiplicity == other.multiplicity
             && self.redefines == other.redefines
             && self.crosses == other.crosses
+            && self.body == other.body
     }
 }
 

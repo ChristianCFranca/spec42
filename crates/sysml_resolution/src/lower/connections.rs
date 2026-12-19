@@ -559,8 +559,8 @@ impl SemanticModelBuilder {
     /// own nested declaration: a normal declared label, a `#original`/`#derive` derivation role,
     /// or the simple name of a leading `:>>` redefinition when the end has no label of its own.
     /// An optional `:` typing relationship, a `:>>` redefinition, and an optional `::>`/
-    /// `references` reference-subsetting relationship are authored references. `crosses` and
-    /// nested usage bodies stay unlowered.
+    /// `references` reference-subsetting relationship are authored references, and a braced
+    /// `UsageBody` lowers its members into the end. `crosses` stays unlowered.
     pub(crate) fn lower_end_decl(
         &mut self,
         document: DocumentIdx,
@@ -643,7 +643,9 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.redefines {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
-        Ok(())
+        // `DefaultReferenceUsage`'s `UsageBody`: `end ::> battery { attribute :>> sourceOutput
+        // :>> output.voltage; }` owns its members like any other usage body.
+        self.lower_attribute_body(document, declaration, &node.value.body)
     }
 
     /// The simple name of a `:>>` target, used when an end has no declaration label of its own

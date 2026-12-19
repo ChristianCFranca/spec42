@@ -17,6 +17,7 @@ pub(crate) const PART_BODY_STARTERS: &[&[u8]] = &[
     b"@",
     b"abstract",
     b"allocate",
+    b"allocation",
     // `assert` and `not` both begin a `SatisfyRequirementUsage`
     // (`( 'assert' )? ( 'not' )? 'satisfy' ...`), and `assert` also begins an
     // `AssertConstraintUsage`. Recovery must synchronize on the *first* token of the member, not

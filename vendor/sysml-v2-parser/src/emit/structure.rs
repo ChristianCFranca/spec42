@@ -588,6 +588,12 @@ fn emit_part_usage_body_element(
         PartUsageBodyElement::StateDef(s) => super::behavior::emit_state_def(w, path, &s.value),
         PartUsageBodyElement::StateUsage(s) => super::behavior::emit_state_usage(w, path, &s.value),
         PartUsageBodyElement::Allocate(a) => super::behavior::emit_allocate(w, path, &a.value),
+        PartUsageBodyElement::AllocationDef(a) => {
+            super::behavior::emit_allocation_def(w, path, &a.value)
+        }
+        PartUsageBodyElement::AllocationUsage(a) => {
+            super::behavior::emit_allocation_usage(w, path, &a.value)
+        }
         PartUsageBodyElement::Satisfy(s) => super::requirement::emit_satisfy(w, path, &s.value),
         PartUsageBodyElement::EnumerationUsage(e) => {
             super::requirement::emit_enumeration_usage(w, path, &e.value)
@@ -702,6 +708,9 @@ fn emit_attribute_body_element(
         AttributeBodyElement::CalcUsage(c) => super::view::emit_calc_usage(w, path, &c.value),
         AttributeBodyElement::ConstraintUsage(c) => {
             super::view::emit_constraint_usage(w, path, &c.value)
+        }
+        AttributeBodyElement::ActionUsage(a) => {
+            super::behavior::emit_action_usage(w, path, &a.value)
         }
         AttributeBodyElement::VariantUsage(v) => emit_variant_usage(w, path, &v.value),
         AttributeBodyElement::AttributeDef(a) => emit_attribute_def(w, path, &a.value),
@@ -1143,8 +1152,7 @@ pub(crate) fn emit_end_decl(
         }
     }
     emit_single_target_subsettings(w, crate::ast::SubsettingKind::Crosses, &end.crosses)?;
-    w.push_char(';');
-    Ok(())
+    emit_attribute_body(w, path, &end.body)
 }
 
 fn emit_connect_stmt(

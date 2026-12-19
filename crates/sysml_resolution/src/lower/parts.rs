@@ -634,6 +634,12 @@ impl SemanticModelBuilder {
             PartUsageBodyElement::Allocate(node) => {
                 self.lower_allocate(document, owner, family, node)?;
             }
+            PartUsageBodyElement::AllocationDef(allocation_def) => {
+                self.lower_allocation_def(document, Some(owner), allocation_def)?;
+            }
+            PartUsageBodyElement::AllocationUsage(node) => {
+                self.lower_allocation_usage(document, Some(owner), node)?;
+            }
             PartUsageBodyElement::Bind(node) => {
                 self.lower_bind(document, owner, family, node)?;
             }
@@ -1238,6 +1244,9 @@ impl SemanticModelBuilder {
             }
             AttributeBodyElement::ConstraintUsage(node) => {
                 self.lower_constraint_usage(document, Some(owner), node)?;
+            }
+            AttributeBodyElement::ActionUsage(node) => {
+                self.lower_action_usage(document, Some(owner), node)?;
             }
             AttributeBodyElement::CalcDef(node) => {
                 self.lower_calc_def(document, Some(owner), node)?;

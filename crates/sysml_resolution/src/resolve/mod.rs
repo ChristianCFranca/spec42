@@ -412,12 +412,34 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
     // `intersects` clause and `FeatureInverting` (`inverse of`) all name a feature through the
     // same lexical lookup a `subsets` clause uses, so they share this pass; each keeps its own
     // `ReferenceKind` so the published relationship never collapses into a plain subsetting.
+    // A declared end (`end e ::> target { ... }`, `connect e references target to ...`) owns its
+    // `ConnectorEnd` reference: KerML 8.3.4.6 makes that reference the end's
+    // ownedReferenceSubsetting, a Subsetting and therefore a Specialization, so the end inherits
+    // the referenced feature's members (KerML 8.3.3.1 `inheritedMemberships`). Its body
+    // (`attribute :>> sourceOutput :>> output.voltage;`) names those members, so a non-dotted
+    // declared-end reference settles in this pass beside `references` instead of after it. A bare
+    // connector end sources its reference at the Connector itself, which subsets nothing.
+    let declared_ends: std::collections::BTreeSet<DeclarationId> = declaration_facts
+        .map(|facts| {
+            facts
+                .iter()
+                .enumerate()
+                .filter(|(_, facts)| facts.positional_end.is_some())
+                .filter_map(|(index, _)| DeclarationId::from_index(index).ok())
+                .collect()
+        })
+        .unwrap_or_default();
+    let is_declared_end_reference = |reference: &R| {
+        reference.kind() == ReferenceKind::ConnectorEnd
+            && !reference.flags().dotted
+            && declared_ends.contains(&reference.source())
+    };
     let subsetting_slots: Vec<usize> = references
         .iter()
         .enumerate()
         .filter(|(index, _)| *index >= settled)
         .filter_map(|(index, reference)| {
-            (matches!(
+            ((matches!(
                 reference.kind(),
                 ReferenceKind::Subsetting
                     | ReferenceKind::References
@@ -425,7 +447,8 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     | ReferenceKind::Intersects
                     | ReferenceKind::FeatureInverting
             ) && !reference.flags().dotted)
-                .then_some(index)
+                || is_declared_end_reference(reference))
+            .then_some(index)
         })
         .collect();
     let redefinition_slots: Vec<usize> = references
@@ -460,7 +483,9 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
         .enumerate()
         .filter(|(index, _)| *index >= settled)
         .filter_map(|(index, reference)| {
-            (reference.kind() == ReferenceKind::ConnectorEnd).then_some(index)
+            (reference.kind() == ReferenceKind::ConnectorEnd
+                && !is_declared_end_reference(reference))
+            .then_some(index)
         })
         .collect();
     // A succession end (`first`/`then` in a `FirstStmt`) can reference any owned action feature
@@ -1116,6 +1141,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 &outcomes,
                 &pass_provisional_relationships,
                 feature_type_dependencies,
+                &declared_ends,
             )?;
             let alias_scope_changed = |source: DeclarationId| -> Result<bool, ResolutionError> {
                 let Some(previous) = settled_specialization_closures.as_ref() else {
@@ -1882,7 +1908,7 @@ fn build_ancestor_closures_with_implied<R: ResolutionReferenceFact>(
         implied,
         &[],
         false,
-        |kind| kind == ReferenceKind::Subclassification,
+        |kind, _| kind == ReferenceKind::Subclassification,
     )
 }
 
@@ -1910,6 +1936,7 @@ fn build_specialization_ancestor_closures<R: ResolutionReferenceFact>(
     outcomes: &[ResolutionStatus],
     implied: &[ImpliedRelationship],
     feature_type_dependencies: &[(DeclarationId, DeclarationId)],
+    declared_ends: &std::collections::BTreeSet<DeclarationId>,
 ) -> Result<AncestorClosures, ResolutionError> {
     build_ancestor_closures_for(
         declarations,
@@ -1918,19 +1945,20 @@ fn build_specialization_ancestor_closures<R: ResolutionReferenceFact>(
         implied,
         feature_type_dependencies,
         true,
-        |kind| {
-            matches!(
-                kind,
-                ReferenceKind::Subclassification
-                    | ReferenceKind::FeatureTyping
-                    | ReferenceKind::Subsetting
-                    | ReferenceKind::Redefinition
-                    | ReferenceKind::References
-                    | ReferenceKind::Crosses
-                    | ReferenceKind::MetadataAnnotation
-                    | ReferenceKind::Conjugation
-                    | ReferenceKind::SatisfySource
-            )
+        |kind, source| {
+            (kind == ReferenceKind::ConnectorEnd && declared_ends.contains(&source))
+                || matches!(
+                    kind,
+                    ReferenceKind::Subclassification
+                        | ReferenceKind::FeatureTyping
+                        | ReferenceKind::Subsetting
+                        | ReferenceKind::Redefinition
+                        | ReferenceKind::References
+                        | ReferenceKind::Crosses
+                        | ReferenceKind::MetadataAnnotation
+                        | ReferenceKind::Conjugation
+                        | ReferenceKind::SatisfySource
+                )
         },
     )
 }
@@ -1950,7 +1978,7 @@ fn build_member_inheritance_closures<R: ResolutionReferenceFact>(
         implied,
         &[],
         false,
-        |kind| {
+        |kind, _| {
             matches!(
                 kind,
                 ReferenceKind::Subclassification | ReferenceKind::Conjugation
@@ -1976,7 +2004,7 @@ fn build_ancestor_closures_for<R: ResolutionReferenceFact>(
     implied: &[ImpliedRelationship],
     feature_type_dependencies: &[(DeclarationId, DeclarationId)],
     expand_alias_targets: bool,
-    includes: impl Fn(ReferenceKind) -> bool,
+    includes: impl Fn(ReferenceKind, DeclarationId) -> bool,
 ) -> Result<AncestorClosures, ResolutionError> {
     let mut alias_targets = std::collections::BTreeMap::new();
     if expand_alias_targets {
@@ -1999,7 +2027,7 @@ fn build_ancestor_closures_for<R: ResolutionReferenceFact>(
         }
     }
     for (index, reference) in references.iter().enumerate() {
-        if !includes(reference.kind()) {
+        if !includes(reference.kind(), reference.source()) {
             continue;
         }
         if let ResolutionStatus::Resolved(target) = outcomes[index] {
@@ -2035,7 +2063,7 @@ fn build_ancestor_closures_for<R: ResolutionReferenceFact>(
         }
     }
     for relationship in implied {
-        if !includes(relationship.kind) {
+        if !includes(relationship.kind, relationship.source) {
             continue;
         }
         let slot = direct_parents

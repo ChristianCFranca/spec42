@@ -3094,6 +3094,9 @@ macro_rules! ast_traversal {
                 AttributeBodyElement::ConstraintUsage(field_0) => {
                     visitor.visit_constraint_usage(&$($mutability)? **field_0);
                 }
+                AttributeBodyElement::ActionUsage(field_0) => {
+                    visitor.visit_action_usage(&$($mutability)? **field_0);
+                }
                 AttributeBodyElement::VariantUsage(field_0) => {
                     visitor.visit_variant_usage(field_0);
                 }
@@ -3361,6 +3364,12 @@ macro_rules! ast_traversal {
                 }
                 PartUsageBodyElement::Allocate(field_0) => {
                     visitor.visit_allocate(field_0);
+                }
+                PartUsageBodyElement::AllocationDef(field_0) => {
+                    visitor.visit_allocation_def(field_0);
+                }
+                PartUsageBodyElement::AllocationUsage(field_0) => {
+                    visitor.visit_allocation_usage(field_0);
                 }
                 PartUsageBodyElement::Satisfy(field_0) => {
                     visitor.visit_satisfy_requirement_usage(&$($mutability)? **field_0);
@@ -4011,7 +4020,7 @@ macro_rules! ast_traversal {
         pub fn walk_end_decl<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<EndDecl>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let EndDecl { ref_prefix, extension_keywords, introducer, short_name, identity, typing, references, subsets, multiplicity, redefines, crosses, type_ref_span } = &$($mutability)? node.value;
+            let EndDecl { ref_prefix, extension_keywords, introducer, short_name, identity, typing, references, subsets, multiplicity, redefines, crosses, type_ref_span, body } = &$($mutability)? node.value;
             visitor.visit_ref_prefix(ref_prefix);
             for inner in extension_keywords {
                 visitor.visit_usage_extension_keyword(inner);
@@ -4040,6 +4049,7 @@ macro_rules! ast_traversal {
             if let Some(inner) = type_ref_span {
                 visitor.visit_span(inner);
             }
+            visitor.visit_attribute_body(body);
             visitor.leave_node(&$($mutability)? node.span);
         }
 

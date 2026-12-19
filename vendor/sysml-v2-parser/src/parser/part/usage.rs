@@ -1719,6 +1719,10 @@ fn part_usage_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PartUsag
                 PartUsageBodyElement::SuccessionUsage,
             ),
             map(allocate_, PartUsageBodyElement::Allocate),
+            // `def` before the usage, for the bare-keyword reason the part definition dispatcher
+            // documents.
+            map(allocation_def, PartUsageBodyElement::AllocationDef),
+            map(allocation_usage, PartUsageBodyElement::AllocationUsage),
             map(variant_usage, PartUsageBodyElement::VariantUsage),
             map(attribute_usage, PartUsageBodyElement::AttributeUsage),
             // Keyword-less `:>> name …` redefinition (GH-12 fallout: previously swallowed via

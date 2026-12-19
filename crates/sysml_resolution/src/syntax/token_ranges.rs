@@ -1004,6 +1004,7 @@ fn collect_semantic_ranges_attribute_body_element(
         | AttributeBodyElement::CalcDef(_)
         | AttributeBodyElement::CalcUsage(_)
         | AttributeBodyElement::ConstraintUsage(_)
+        | AttributeBodyElement::ActionUsage(_)
         | AttributeBodyElement::DefaultReferenceUsage(_)
         | AttributeBodyElement::VariantUsage(_) => {}
     }

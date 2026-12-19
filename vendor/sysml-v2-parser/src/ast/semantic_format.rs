@@ -4755,6 +4755,13 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         super::PartUsageBodyElement::Allocate(_member) => {
                             self.write_marker(&mut first, "allocate")?;
                         }
+                        super::PartUsageBodyElement::AllocationDef(_definition) => {
+                            self.write_marker(&mut first, "allocation-def")?;
+                        }
+                        super::PartUsageBodyElement::AllocationUsage(usage) => {
+                            self.write_item_prefix(&mut first)?;
+                            self.write_allocation_usage(&usage.value)?;
+                        }
                         super::PartUsageBodyElement::Satisfy(usage) => {
                             self.write_item_prefix(&mut first)?;
                             self.write_satisfy_requirement_usage(&usage.value)?;
@@ -5151,6 +5158,9 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             super::AttributeBodyElement::ConstraintUsage(usage) => {
                 self.write_item_prefix(first)?;
                 self.write_constraint_usage(&usage.value)?;
+            }
+            super::AttributeBodyElement::ActionUsage(_usage) => {
+                self.write_marker(first, "action-usage")?;
             }
             super::AttributeBodyElement::VariantUsage(usage) => {
                 self.write_item_prefix(first)?;
@@ -5562,6 +5572,11 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.write_optional_subsetting("redefines", end.redefines.as_ref())?;
         self.writer.write_char(' ')?;
         self.write_single_target_subsettings("crosses", &end.crosses)?;
+        // Written only for a braced body, so `end x : T;` keeps its projection.
+        if let super::AttributeBody::Brace { .. } = &end.body {
+            self.writer.write_char(' ')?;
+            self.write_attribute_body(&end.body)?;
+        }
         self.writer.write_char(')')
     }
 
