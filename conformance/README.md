@@ -52,6 +52,7 @@ cada ocorrência no corpus antes.
 | `flow_item_type_incompatible` | `flow of T` com `T` sem relação com o tipo do item na ponta; a spec não tem regra porque item defs não são disjuntos |
 | `duplicate_root_package` | dois packages raiz com o mesmo nome no workspace (KerML 8.2.3.5.4) |
 | `incompatible_unit_dimension`, `incompatible_quantity_dimensions` | dimensão de unidade e de grandeza (ISO 80000 pela biblioteca de Quantities and Units) |
+| `flow_direction_incompatible` | duas portas conectadas que, depois da conjugação de cada uma, só recebem (ou só enviam) o mesmo item; a conexão é válida, mas nada passa por ela |
 
 ## Linha de base
 
