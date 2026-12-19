@@ -82,6 +82,17 @@ pub struct PublishedConnector {
     pub location: SourceLocation,
 }
 
+/// A workspace flow and its two ends, as [`ConnectorEndpoint`]s. The flow's ends are its
+/// `flowSource` and `flowTarget` references; a flow whose source or target does not resolve to
+/// a reference is not reported.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PublishedFlow {
+    pub identity: SymbolId,
+    pub source: ConnectorEndpoint,
+    pub target: ConnectorEndpoint,
+    pub location: SourceLocation,
+}
+
 /// The `connect` / `interface` topology reachable from one root element.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PublishedConnectionGraph {
