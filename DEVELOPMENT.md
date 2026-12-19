@@ -560,9 +560,8 @@ cargo run -p server --no-default-features --bin spec42 -- bundle ../sysml-domain
   --exclude .git --exclude docs --exclude scripts --exclude examples --exclude model/Examples.sysml
 ```
 
-`vscode/.gitignore` ignores `vscode/examples` so duplicate checkouts under `vscode/` are not committed. If you see the same example folders twice in the Spec42 **Examples** view, remove the extra copy under `vscode/examples` and keep the root submodule.
-
-The VS Code **Examples** sidebar lists folders from the canonical root `examples/` only (not both `vscode/examples` and `../examples`). Hidden directories such as `.github` are excluded.
+The root `examples/` submodule holds the models that tests, snapshots and the view renderer's
+fixtures read. The fork's extension does not ship or list it.
 
 ## Testing the Extension Manually
 
