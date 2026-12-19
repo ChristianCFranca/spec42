@@ -3133,19 +3133,40 @@ pub(crate) fn resolve_member_access_reference_with_path<R: ResolutionReferenceFa
         // name traverses: owned, then inherited (including effective-type members), then the
         // namespace's public imports. Featured-within conformance is a separate rule over the
         // settled hop (`feature_chaining_not_featured_within_previous`), not a lookup filter.
-        let direct = indexes.direct_names.candidates(Some(candidate), *segment);
-        let inherited = indexes
-            .inherited_names
-            .map_or(&[][..], |names| names.candidates(Some(candidate), *segment));
-        if !direct.is_empty() {
-            scratch.next_candidates.extend_from_slice(direct);
-        } else if !inherited.is_empty() {
-            scratch.next_candidates.extend_from_slice(inherited);
-        } else if let Some(imports) = indexes.exported_imports {
-            record_lookup(scratch.work)?;
-            scratch
-                .next_candidates
-                .extend_from_slice(imports.candidates(Some(candidate), *segment));
+        //
+        // Like a qualified name's segment, a hop reaches only visible memberships (KerML
+        // 8.2.3.5.3): a private or protected member is visible from inside the namespace that
+        // owns it, never from a chain written elsewhere (`assign i.b := ...` with `protected
+        // attribute b` in `i`).
+        let visible = |member: &DeclarationId| {
+            member_visible_from(declarations, &indexes, *member, reference.source())
+        };
+        let before = scratch.next_candidates.len();
+        scratch.next_candidates.extend(
+            indexes
+                .direct_names
+                .candidates(Some(candidate), *segment)
+                .iter()
+                .copied()
+                .filter(visible),
+        );
+        if scratch.next_candidates.len() == before {
+            scratch.next_candidates.extend(
+                indexes
+                    .inherited_names
+                    .map_or(&[][..], |names| names.candidates(Some(candidate), *segment))
+                    .iter()
+                    .copied()
+                    .filter(visible),
+            );
+        }
+        if scratch.next_candidates.len() == before {
+            if let Some(imports) = indexes.exported_imports {
+                record_lookup(scratch.work)?;
+                scratch
+                    .next_candidates
+                    .extend_from_slice(imports.candidates(Some(candidate), *segment));
+            }
         }
         scratch.next_candidates.sort_unstable();
         scratch.next_candidates.dedup();
@@ -3158,6 +3179,41 @@ pub(crate) fn resolve_member_access_reference_with_path<R: ResolutionReferenceFa
         }
     }
     status_from_candidates(scratch.candidates, scratch.ambiguous_candidates)
+}
+
+/// Whether `member` is visible to a reference sourced at `source`: a public membership is
+/// visible everywhere, and a private or protected one from inside the namespace that owns it
+/// (KerML 8.2.3.5.3). The canonical effective membership owns the visibility fact.
+fn member_visible_from(
+    declarations: &[Declaration],
+    indexes: &ResolutionIndexes<'_>,
+    member: DeclarationId,
+    source: DeclarationId,
+) -> bool {
+    let public = indexes.memberships.is_none_or(|memberships| {
+        memberships
+            .get(member)
+            .is_none_or(|membership| membership.visibility == EffectiveVisibility::Public)
+    });
+    if public {
+        return true;
+    }
+    let Some(namespace) = declarations
+        .get(member.index())
+        .and_then(|declaration| declaration.owner)
+    else {
+        return true;
+    };
+    let mut scope = Some(source);
+    while let Some(current) = scope {
+        if current == namespace {
+            return true;
+        }
+        scope = declarations
+            .get(current.index())
+            .and_then(|declaration| declaration.owner);
+    }
+    false
 }
 
 /// The members named `segment` that a qualified name reaches through `owner`, appended to `out`.
