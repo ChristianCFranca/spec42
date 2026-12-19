@@ -31,7 +31,8 @@ body { position: relative; }
   color: var(--vscode-quickInput-foreground, var(--vscode-foreground));
   border: 1px solid var(--vscode-widget-border, var(--vscode-panel-border, transparent)); border-radius: 6px; box-shadow: 0 4px 16px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.36));
 }
-.fv-popover[hidden] { display: none; }
+/* Author display rules (flex) would otherwise override the hidden attribute. */
+.fv-popover[hidden], .fv-note[hidden], .fv-status[hidden] { display: none; }
 .fv-search {
   box-sizing: border-box; width: 100%; padding: 4px 6px; font: inherit;
   background: var(--vscode-input-background); color: var(--vscode-input-foreground); border: 1px solid var(--vscode-input-border, transparent); border-radius: 2px; outline: none;
