@@ -195,18 +195,50 @@ export function buildActionFlow(context: BuildContext): SceneContent {
   const drawn = new Map<number, string>();
   /** Boxes that have control ports for successions. */
   const controlled = new Set<string>();
+  /** Successions leaving and entering each product node: a fork bar gets one port per branch. */
+  const successionsOut = new Map<number, number>();
+  const successionsIn = new Map<number, number>();
+  for (const edge of projection.edges) {
+    if (edge.kind !== "succession") continue;
+    successionsOut.set(edge.source, (successionsOut.get(edge.source) ?? 0) + 1);
+    successionsIn.set(edge.target, (successionsIn.get(edge.target) ?? 0) + 1);
+  }
+  /** Branch ports of fork and join bars, handed out to successions in model order. */
+  const branchPorts = new Map<string, string[]>();
 
   const controlNode = (index: number, role: ControlRole): SceneNode => {
     const node = nodes[index];
-    drawn.set(index, nodeId(index));
+    const id = nodeId(index);
+    drawn.set(index, id);
+    controlled.add(id);
+    // Successions meet a control node on its centre line, so it sits level with the control
+    // row of the actions around it. A fork takes its one incoming succession at the centre and
+    // spreads its branches along the bar; a join does the reverse.
+    const centre = (end: "in" | "out"): ScenePort => ({ id: controlPort(id, end), shape: "af-control", side: end === "in" ? "west" : "east", ratio: { x: end === "in" ? 0 : 1, y: 0.5 } });
+    const branches = (end: "in" | "out", count: number): ScenePort[] => {
+      const ports = Array.from({ length: Math.max(1, count) }, (_, branch): ScenePort => ({
+        id: `${controlPort(id, end)}:${branch}`,
+        shape: "af-control",
+        side: end === "in" ? "west" : "east",
+        ratio: { x: end === "in" ? 0 : 1, y: (branch + 0.5) / Math.max(1, count) },
+      }));
+      branchPorts.set(controlPort(id, end), ports.map((port) => port.id));
+      return ports;
+    };
+    const ports =
+      role === "fork"
+        ? [centre("in"), ...branches("out", successionsOut.get(index) ?? 0)]
+        : role === "join"
+          ? [...branches("in", successionsIn.get(index) ?? 0), centre("out")]
+          : [centre("in"), centre("out")];
     return {
-      id: nodeId(index),
+      id,
       shape: CONTROL_SHAPES[role],
       // Control nodes have no visible text (8.2.3.17); the name is kept for the hover title.
       header: node.name && role !== "start" && role !== "done" ? [[run(node.name, "name")]] : [],
       compartments: [],
       children: [],
-      ports: [],
+      ports,
       ref: { node: index },
     };
   };
@@ -244,10 +276,32 @@ export function buildActionFlow(context: BuildContext): SceneContent {
         draft.children.push(box(child));
       }
     }
-    if (isAction) {
-      // Successions enter and leave an action at one point near the top of its left and right
-      // sides, whatever parameters it has, so a chain of actions lines up straight. ELK orders a
-      // side's ports clockwise: the east side top to bottom, the west side bottom to top.
+    if (isAction && draft.children.length === 0) {
+      // The action's height is cut into equal rows, enough for its fuller side (and at least
+      // its own text). Successions enter and leave in the middle of the top row, so a chain of
+      // actions and control nodes lines up straight whatever parameters each has; the in and
+      // out parameters take the rows below, in model order. Inout parameters sit on top.
+      const west = draft.ports.filter((port) => port.side === "west");
+      const east = draft.ports.filter((port) => port.side === "east");
+      const north = draft.ports.filter((port) => port.side === "north");
+      const rows = 1 + Math.max(west.length, east.length);
+      const rowY = (row: number) => (row + 0.5) / rows;
+      west.forEach((port, row) => (port.ratio = { x: 0, y: rowY(row + 1) }));
+      east.forEach((port, row) => (port.ratio = { x: 1, y: rowY(row + 1) }));
+      north.forEach((port, column) => (port.ratio = { x: (column + 1) / (north.length + 1), y: 0 }));
+      draft.ports = [
+        { id: controlPort(draft.id, "out"), shape: "af-control", side: "east", ratio: { x: 1, y: rowY(0) } },
+        ...north,
+        ...east,
+        ...[...west].reverse(),
+        { id: controlPort(draft.id, "in"), shape: "af-control", side: "west", ratio: { x: 0, y: rowY(0) } },
+      ];
+      draft.minHeight = rows * TOKENS.actionFlow.portRow;
+      controlled.add(draft.id);
+    } else if (isAction) {
+      // An action drawn with its own flow inside grows with its content (ELK cannot keep port
+      // ratios on it): successions meet it near the top of its sides, parameters follow in
+      // order. ELK orders a side's ports clockwise: east top to bottom, west bottom to top.
       const bySide = (side: Side) => draft.ports.filter((port) => port.side === side);
       draft.ports = [
         { id: controlPort(draft.id, "out"), shape: "af-control", side: "east" },
@@ -301,8 +355,12 @@ export function buildActionFlow(context: BuildContext): SceneContent {
     const draft: SceneEdge = { id: edgeId(index), source, target, style: "relationship", labels: [], ref: { edge: index, node: edge.origin } };
     const style = EDGE_STYLES[edge.kind];
     if (edge.kind === "succession") {
-      if (controlled.has(source)) draft.source = controlPort(source, "out");
-      if (controlled.has(target)) draft.target = controlPort(target, "in");
+      const end = (box: string, side: "in" | "out") => {
+        const branches = branchPorts.get(controlPort(box, side));
+        return branches && branches.length > 0 ? (branches.length > 1 ? branches.shift()! : branches[0]) : controlPort(box, side);
+      };
+      if (controlled.has(source)) draft.source = end(source, "out");
+      if (controlled.has(target)) draft.target = end(target, "in");
     }
     if (style) {
       const origin = nodes[edge.origin];
@@ -369,15 +427,23 @@ const terminatePainter = controlPainter("af-terminate", square("terminate"), (pl
   );
 });
 
-// The bar stands across the flow: the view flows left to right, so fork and join are vertical.
-const barPainter = controlPainter(
-  "af-bar",
-  (context) => ({ width: context.tokens.actionFlow.barThickness, height: context.tokens.actionFlow.barLength }),
-  (placed, context) => {
-    const { box } = placed;
-    return `<rect ${attrs({ x: box.x, y: box.y, width: box.width, height: box.height, rx: box.width / 3, fill: context.theme.actionFlow.ink })}/>`;
+// The bar stands across the flow: vertical when the view flows left to right, horizontal when
+// it is turned to flow top to bottom.
+const barPainter: ShapePainter = {
+  id: "af-bar",
+  measure: (node, context): ShapeMetrics => {
+    const { barThickness, barLength } = context.tokens.actionFlow;
+    return node.turned
+      ? { width: barLength, height: barThickness, childInset: NO_INSET }
+      : { width: barThickness, height: barLength, childInset: NO_INSET };
   },
-);
+  paint(placed, context) {
+    const { box } = placed;
+    const name = placed.node.header[0]?.map((part) => part.text).join("");
+    const bar = `<rect ${attrs({ x: box.x, y: box.y, width: box.width, height: box.height, rx: Math.min(box.width, box.height) / 3, fill: context.theme.actionFlow.ink })}/>`;
+    return nodeGroup(placed, (name ? `<title>${esc(name)}</title>` : "") + bar);
+  },
+};
 
 const diamondPainter = controlPainter("af-diamond", square("diamond"), (placed, context) => {
   const { box } = placed;

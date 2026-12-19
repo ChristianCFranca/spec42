@@ -12,11 +12,12 @@ import {
   renderView,
   TOKENS,
   type FontKey,
+  type Orientation,
   type RenderResult,
   type TextMeasurer,
   type ThemeName,
 } from "../../view-renderer/src/index.ts";
-import type { ForkViewHostMessage, ForkViewOption, ForkViewWebviewMessage } from "./forkViewProtocol";
+import type { ForkViewHostMessage, ForkViewInput, ForkViewOption, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
 
 declare function acquireVsCodeApi(): { postMessage(message: ForkViewWebviewMessage): void };
 
@@ -29,20 +30,75 @@ const select = document.getElementById("fv-views") as HTMLSelectElement;
 const status = document.getElementById("fv-status") as HTMLDivElement;
 const canvas = document.getElementById("fv-canvas") as HTMLElement;
 const stage = document.getElementById("fv-stage") as HTMLDivElement;
+const themeButton = document.getElementById("fv-theme") as HTMLButtonElement;
+const orientationButton = document.getElementById("fv-orientation") as HTMLButtonElement;
+
+/** Pan and zoom. The drawing keeps at least this much of itself on screen, in pixels. */
+const KEEP_VISIBLE = 64;
+const FIT_MARGIN = 16;
+const MIN_SCALE = 0.05;
+const MAX_SCALE = 6;
+/** A press that moves less than this is a click (navigation), more is a drag (pan). */
+const DRAG_THRESHOLD = 4;
+/** Spacing of the canvas dot grid at scale 1. */
+const GRID = 20;
 
 let measurer: Promise<TextMeasurer> | undefined;
 /** The drawn view and the measurer it was laid out with; a theme change repaints it. */
 let rendered: { result: RenderResult; measure: TextMeasurer } | undefined;
 let viewName = "view";
+let drawnHandle: string | undefined;
+/** The last input drawn, its handle and the direction the reader chose for it (`undefined`:
+ * the view kind's own); a direction switch lays it out again. */
+let lastRender: { handle: string; input: ForkViewInput; orientation: Orientation | undefined } | undefined;
 let generation = 0;
+let themePreference: ForkViewThemePreference = parsePreference(document.body.dataset.themePreference);
 const view = { scale: 1, x: 0, y: 0 };
+/** Whether the view still sits as Fit placed it: a resize then fits again. */
+let fitted = true;
 
-/** The editor's theme decides the drawing's: the body classes VS Code sets on the webview. */
+function parsePreference(value: string | undefined): ForkViewThemePreference {
+  return value === "light" || value === "dark" ? value : "auto";
+}
+
+/** The editor's theme: the body classes VS Code sets on the webview. */
 function editorTheme(): ThemeName {
   const classes = document.body.classList;
   return classes.contains("vscode-dark") || classes.contains("vscode-high-contrast") && !classes.contains("vscode-high-contrast-light")
     ? "dark"
     : "light";
+}
+
+/** The drawing's theme: the reader's choice, else the editor's. */
+function drawingTheme(): ThemeName {
+  return themePreference === "auto" ? editorTheme() : themePreference;
+}
+
+const SUN = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+const MOON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+
+const HORIZONTAL = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 8h13M4.5 5 1.5 8l3 3M11.5 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const VERTICAL = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5v13M5 4.5l3-3 3 3M5 11.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/** The direction button shows the direction the view reads in now. */
+function showOrientation(): void {
+  const current = rendered?.result.scene.orientation;
+  orientationButton.disabled = !current;
+  orientationButton.innerHTML = current === "vertical" ? VERTICAL : HORIZONTAL;
+  const next = current === "vertical" ? "left to right" : "top to bottom";
+  orientationButton.title = current ? `Lay out ${next}` : "Switch layout direction";
+  orientationButton.setAttribute("aria-label", orientationButton.title);
+}
+
+/** Canvas colours and the theme button follow the drawing's theme. */
+function applyChromeTheme(): void {
+  const theme = drawingTheme();
+  document.body.dataset.drawingTheme = theme;
+  canvas.style.backgroundColor = TOKENS.themes[theme].canvas;
+  const next = theme === "dark" ? "light" : "dark";
+  themeButton.innerHTML = theme === "dark" ? MOON : SUN;
+  themeButton.title = `Switch to the ${next} theme`;
+  themeButton.setAttribute("aria-label", themeButton.title);
 }
 
 async function fontBuffer(key: FontKey, extension: "woff" | "woff2"): Promise<ArrayBuffer> {
@@ -85,41 +141,95 @@ function fillViews(views: ForkViewOption[], selected: string): void {
   }
 }
 
+/** Keeps part of the drawing on screen: it cannot be dragged or zoomed out of reach. */
+function clampView(): void {
+  if (!rendered) return;
+  const bounds = canvas.getBoundingClientRect();
+  const width = rendered.result.layout.width * view.scale;
+  const height = rendered.result.layout.height * view.scale;
+  const keepX = Math.min(KEEP_VISIBLE, width, bounds.width / 2);
+  const keepY = Math.min(KEEP_VISIBLE, height, bounds.height / 2);
+  view.x = Math.min(bounds.width - keepX, Math.max(keepX - width, view.x));
+  view.y = Math.min(bounds.height - keepY, Math.max(keepY - height, view.y));
+}
+
 function applyTransform(): void {
+  clampView();
   stage.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
+  // The dot grid moves and scales with the drawing, so a drag reads as moving over the canvas.
+  const step = GRID * view.scale;
+  canvas.style.backgroundSize = `${step}px ${step}px`;
+  canvas.style.backgroundPosition = `${view.x}px ${view.y}px`;
+  canvas.classList.toggle("fv-grid-off", step < 6);
 }
 
 function fit(): void {
   if (!rendered) return;
   const { width, height } = rendered.result.layout;
   const bounds = canvas.getBoundingClientRect();
-  const scale = Math.min(1, (bounds.width - 24) / width, (bounds.height - 24) / height);
-  view.scale = Math.max(0.05, scale);
-  view.x = Math.max(12, (bounds.width - width * view.scale) / 2);
-  view.y = 12;
+  if (bounds.width <= 0 || bounds.height <= 0) return;
+  const scale = Math.min(1, (bounds.width - 2 * FIT_MARGIN) / width, (bounds.height - 2 * FIT_MARGIN) / height);
+  view.scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
+  view.x = (bounds.width - width * view.scale) / 2;
+  view.y = Math.max(FIT_MARGIN, (bounds.height - height * view.scale) / 2);
+  fitted = true;
   applyTransform();
 }
 
+function zoomAt(px: number, py: number, scale: number): void {
+  const next = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
+  view.x = px - ((px - view.x) * next) / view.scale;
+  view.y = py - ((py - view.y) * next) / view.scale;
+  view.scale = next;
+  fitted = false;
+  applyTransform();
+}
+
+/** Wide invisible strokes under every edge line, so a thin line is easy to point at. */
+function addEdgeHitAreas(): void {
+  stage.querySelectorAll<SVGPathElement>(".vr-edge path[fill='none']").forEach((path) => {
+    const hit = path.cloneNode(false) as SVGPathElement;
+    hit.removeAttribute("stroke-dasharray");
+    hit.setAttribute("class", "fv-hit");
+    path.parentNode?.insertBefore(hit, path);
+  });
+}
+
 function paint(): void {
+  applyChromeTheme();
   if (!rendered) return;
   const { result, measure } = rendered;
-  stage.innerHTML = paintScene(result.scene, result.layout, { registry, measure, theme: editorTheme() });
+  stage.innerHTML = paintScene(result.scene, result.layout, { registry, measure, theme: drawingTheme() });
+  addEdgeHitAreas();
+  hovered = undefined;
 }
 
 async function render(message: Extract<ForkViewHostMessage, { type: "render" }>): Promise<void> {
-  const ticket = ++generation;
   fillViews(message.views, message.selectedHandle);
   viewName = message.views.find((option) => option.handle === message.selectedHandle)?.label ?? "view";
+  await draw({ handle: message.selectedHandle, input: message.input, orientation: message.orientation ?? undefined });
+}
+
+/** Lays out and paints one view input. A different view, or another direction, starts fitted;
+ * an edit of the same view keeps where the reader is. */
+async function draw(next: NonNullable<typeof lastRender>, refit = false): Promise<void> {
+  const ticket = ++generation;
   try {
-    const input = parseViewInput(message.input);
+    const input = parseViewInput(next.input);
     const measure = await loadMeasurer();
-    const result = await renderView(input, { registry, measure, theme: editorTheme() });
+    const result = await renderView(input, { registry, measure, theme: drawingTheme(), orientation: next.orientation });
     if (ticket !== generation) return;
-    const first = !rendered;
+    const newView = drawnHandle !== next.handle;
+    drawnHandle = next.handle;
+    lastRender = next;
     rendered = { result, measure };
     stage.innerHTML = result.svg;
+    addEdgeHitAreas();
+    hovered = undefined;
     showStatus("", false);
-    if (first) fit();
+    showOrientation();
+    if (newView || refit || fitted) fit();
+    else applyTransform();
   } catch (error) {
     const text = error instanceof Error ? error.message : String(error);
     showStatus(text, false);
@@ -140,64 +250,163 @@ async function exportSvg(): Promise<void> {
   const svg = paintScene(result.scene, result.layout, {
     registry,
     measure,
-    theme: editorTheme(),
+    theme: drawingTheme(),
     fontFaceCss: fontFaceRules(TOKENS, (key) => urls[key]),
   });
   vscode.postMessage({ type: "export", svg, name: viewName.replace(/[^\w.-]+/g, "_") });
 }
 
-// A click on a drawn element opens its declaration.
-stage.addEventListener("click", (event) => {
-  const node = (event.target as Element).closest("[data-node]");
-  const index = node ? Number(node.getAttribute("data-node")) : NaN;
-  if (Number.isInteger(index)) vscode.postMessage({ type: "navigate", node: index });
-});
+// Hover: the element under the pointer gets an outline (boxes, ports) or a coloured line (edges).
+const HOVERABLE = ".vr-node, .vr-port, .vr-edge, .vr-flow-node";
+let hovered: Element | undefined;
 
-// Wheel zooms around the pointer; dragging the background pans.
+function clearHover(): void {
+  hovered?.classList.remove("fv-hot");
+  stage.querySelector(".fv-outline")?.remove();
+  hovered = undefined;
+}
+
+function setHover(target: Element | undefined): void {
+  if (target === hovered) return;
+  clearHover();
+  if (!target) return;
+  hovered = target;
+  target.classList.add("fv-hot");
+  if (target.classList.contains("vr-edge")) return;
+  const svg = stage.querySelector("svg");
+  if (!svg) return;
+  const box = (target as SVGGraphicsElement).getBBox();
+  const pad = 3;
+  const outline = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  outline.setAttribute("class", "fv-outline");
+  outline.setAttribute("x", String(box.x - pad));
+  outline.setAttribute("y", String(box.y - pad));
+  outline.setAttribute("width", String(box.width + 2 * pad));
+  outline.setAttribute("height", String(box.height + 2 * pad));
+  outline.setAttribute("rx", "7");
+  svg.appendChild(outline);
+}
+
+stage.addEventListener("pointerover", (event) => {
+  if (press?.dragging) return;
+  setHover((event.target as Element).closest(HOVERABLE) ?? undefined);
+});
+canvas.addEventListener("pointerleave", () => clearHover());
+
+// Wheel zooms around the pointer.
 canvas.addEventListener("wheel", (event) => {
   event.preventDefault();
   const bounds = canvas.getBoundingClientRect();
-  const px = event.clientX - bounds.left;
-  const py = event.clientY - bounds.top;
-  const factor = Math.exp(-event.deltaY * 0.0015);
-  const scale = Math.min(8, Math.max(0.05, view.scale * factor));
-  view.x = px - ((px - view.x) * scale) / view.scale;
-  view.y = py - ((py - view.y) * scale) / view.scale;
-  view.scale = scale;
-  applyTransform();
+  zoomAt(event.clientX - bounds.left, event.clientY - bounds.top, view.scale * Math.exp(-event.deltaY * 0.0015));
 }, { passive: false });
 
-let drag: { x: number; y: number } | undefined;
+// Dragging anywhere pans the canvas; a press that does not move is a click, which opens the
+// declaration of the element under it.
+let press: { id: number; x: number; y: number; originX: number; originY: number; dragging: boolean } | undefined;
 canvas.addEventListener("pointerdown", (event) => {
-  if ((event.target as Element).closest("[data-node]")) return;
-  drag = { x: event.clientX - view.x, y: event.clientY - view.y };
-  canvas.setPointerCapture(event.pointerId);
+  if (event.button !== 0) return;
+  press = { id: event.pointerId, x: event.clientX, y: event.clientY, originX: view.x, originY: view.y, dragging: false };
 });
 canvas.addEventListener("pointermove", (event) => {
-  if (!drag) return;
-  view.x = event.clientX - drag.x;
-  view.y = event.clientY - drag.y;
+  if (!press || event.pointerId !== press.id) return;
+  const dx = event.clientX - press.x;
+  const dy = event.clientY - press.y;
+  if (!press.dragging) {
+    if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+    press.dragging = true;
+    canvas.setPointerCapture(event.pointerId);
+    canvas.classList.add("fv-dragging");
+    clearHover();
+  }
+  view.x = press.originX + dx;
+  view.y = press.originY + dy;
+  fitted = false;
   applyTransform();
 });
-canvas.addEventListener("pointerup", () => (drag = undefined));
+function endPress(event: PointerEvent, click: boolean): void {
+  if (!press || event.pointerId !== press.id) return;
+  const wasDrag = press.dragging;
+  press = undefined;
+  canvas.classList.remove("fv-dragging");
+  if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+  if (wasDrag || !click) return;
+  const node = (event.target as Element).closest("[data-node]");
+  const index = node ? Number(node.getAttribute("data-node")) : NaN;
+  if (Number.isInteger(index)) vscode.postMessage({ type: "navigate", node: index });
+}
+canvas.addEventListener("pointerup", (event) => endPress(event, true));
+canvas.addEventListener("pointercancel", (event) => endPress(event, false));
+
+// Keyboard: + and - zoom, 0 fits, arrows pan.
+canvas.addEventListener("keydown", (event) => {
+  const bounds = canvas.getBoundingClientRect();
+  const step = 48;
+  switch (event.key) {
+    case "+":
+    case "=":
+      zoomAt(bounds.width / 2, bounds.height / 2, view.scale * 1.2);
+      break;
+    case "-":
+      zoomAt(bounds.width / 2, bounds.height / 2, view.scale / 1.2);
+      break;
+    case "0":
+      fit();
+      break;
+    case "ArrowLeft":
+    case "ArrowRight":
+    case "ArrowUp":
+    case "ArrowDown":
+      view.x += event.key === "ArrowLeft" ? step : event.key === "ArrowRight" ? -step : 0;
+      view.y += event.key === "ArrowUp" ? step : event.key === "ArrowDown" ? -step : 0;
+      fitted = false;
+      applyTransform();
+      break;
+    default:
+      return;
+  }
+  event.preventDefault();
+});
+
+// The canvas fills the panel; a resize fits again while the reader has not moved the view.
+new ResizeObserver(() => (fitted ? fit() : applyTransform())).observe(canvas);
 
 select.addEventListener("change", () => vscode.postMessage({ type: "select", handle: select.value }));
 document.getElementById("fv-fit")?.addEventListener("click", fit);
 document.getElementById("fv-actual")?.addEventListener("click", () => {
-  view.scale = 1;
-  applyTransform();
+  const bounds = canvas.getBoundingClientRect();
+  zoomAt(bounds.width / 2, bounds.height / 2, 1);
+});
+themeButton.addEventListener("click", () => {
+  themePreference = drawingTheme() === "dark" ? "light" : "dark";
+  paint();
+  vscode.postMessage({ type: "setTheme", theme: themePreference });
 });
 document.getElementById("fv-export")?.addEventListener("click", () => void exportSvg());
+orientationButton.addEventListener("click", () => {
+  const current = rendered?.result.scene.orientation;
+  if (!lastRender || !current) return;
+  const orientation: Orientation = current === "vertical" ? "horizontal" : "vertical";
+  void draw({ ...lastRender, orientation }, true);
+  vscode.postMessage({ type: "setOrientation", handle: lastRender.handle, orientation });
+});
 
-// The editor theme changes the body classes; repaint without a new layout.
-new MutationObserver(paint).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+// The editor theme changes the body classes; repaint without a new layout when it decides.
+new MutationObserver(() => {
+  if (themePreference === "auto") paint();
+}).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
 window.addEventListener("message", (event: MessageEvent<ForkViewHostMessage>) => {
   const message = event.data;
   if (message.type === "render") void render(message);
-  else showStatus(message.text, message.busy);
+  else if (message.type === "theme") {
+    if (message.theme === themePreference) return;
+    themePreference = message.theme;
+    paint();
+  } else showStatus(message.text, message.busy);
 });
 
 installFontFaces();
+applyChromeTheme();
+showOrientation();
 showStatus("Loading view…", true);
 vscode.postMessage({ type: "ready" });

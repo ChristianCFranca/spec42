@@ -180,6 +180,8 @@ export async function run(): Promise<void> {
     report.windowFocused = vscode.window.state.focused;
     report.resourcesBefore = { cpu: process.cpuUsage(), memory: process.memoryUsage() };
 
+    // The benchmark measures upstream's viewer, which the fork hides behind this setting.
+    await vscode.workspace.getConfiguration("spec42.views").update("showOriginal", true, vscode.ConfigurationTarget.Global);
     let editSerial = 0;
     for (const state of ["closed", "visible", "hidden"] as const) {
       if (state === "visible") {

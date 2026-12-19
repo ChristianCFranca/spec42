@@ -9,6 +9,7 @@ import { DiagramRefreshQueue } from "./diagramRefreshQueue";
 import { LSPErrorCodes, ResponseError, State } from "vscode-languageclient/node";
 import type { LspClientHandles } from "../activation/lspClient";
 import { createViewAt, createViewInEditor } from "./createView";
+import { showsOriginalViews } from "../forkView/forkViewPanel";
 import { isPerformanceLoggingEnabled, logPerfEvent } from "../logger";
 import { RenderMeasurementTracker, type RenderMeasurementIdentity } from "./diagramPerformance";
 import {
@@ -1402,15 +1403,21 @@ async function writeLayoutView(file: vscode.Uri, viewKey: string, positions: Rec
   await vscode.workspace.fs.writeFile(file, new TextEncoder().encode(`${JSON.stringify(content, null, 2)}\n`));
 }
 
-export function registerDiagramViewer(context: vscode.ExtensionContext, handles: LspClientHandles): void {
+/** Where Open Views and Show View go instead of this viewer: the fork's side bar view. */
+export interface ViewOpener {
+  open(qualifiedName?: string): Promise<void>;
+}
+
+export function registerDiagramViewer(context: vscode.ExtensionContext, handles: LspClientHandles, forkViews: ViewOpener): void {
   const provider = new DiagramViewProvider(context, handles);
   context.subscriptions.push(
     provider,
     vscode.window.registerWebviewViewProvider(DIAGRAM_VIEW_ID, provider, {
       webviewOptions: { retainContextWhenHidden: true },
     }),
-    vscode.commands.registerCommand("spec42.diagram.open", () => provider.open()),
-    vscode.commands.registerCommand("spec42.diagram.showView", (qualifiedName: unknown) => provider.showView(qualifiedName)),
+    vscode.commands.registerCommand("spec42.diagram.open", () => (showsOriginalViews() ? provider.open() : forkViews.open())),
+    vscode.commands.registerCommand("spec42.diagram.showView", (qualifiedName: unknown) =>
+      showsOriginalViews() || typeof qualifiedName !== "string" ? provider.showView(qualifiedName) : forkViews.open(qualifiedName)),
     vscode.commands.registerCommand("spec42.diagram.createView", (context: unknown) => provider.createViewForNode(context)),
     vscode.commands.registerCommand("spec42.createView", () => createViewInEditor()),
     vscode.commands.registerCommand("spec42.diagram.copyJson", () => provider.copyJson()),

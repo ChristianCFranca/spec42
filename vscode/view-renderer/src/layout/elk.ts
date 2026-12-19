@@ -67,10 +67,61 @@ interface Built {
   labels: Map<string, SceneEdgeLabel>;
 }
 
+/** Where ELK puts a port of `size` whose centre is at `ratio` of a `width` x `height` node: on
+ * the border, outside the node on the west and east sides as ELK places ports itself. */
+function portPosition(ratio: { x: number; y: number }, side: Side | undefined, size: { width: number; height: number }, width: number, height: number): { x: number; y: number } {
+  const x = side === "west" ? -size.width : side === "east" ? width : ratio.x * width - size.width / 2;
+  const y = side === "north" ? -size.height : side === "south" ? height : ratio.y * height - size.height / 2;
+  return { x, y };
+}
+
+/**
+ * The size a node needs so that ports placed at ratios along one side do not overlap each other
+ * or the next port's label: each port takes its own extent and its label's along the side (a
+ * label beside a north or south port runs along it), plus the port gap.
+ */
+function roomForRatioPorts(ports: readonly ScenePort[], sides: readonly (Side | undefined)[], width: number, height: number, registry: Registry, context: MeasureContext): { width: number; height: number } {
+  const gap = context.tokens.space.portPortGap;
+  let needW = width;
+  let needH = height;
+  for (const side of ["north", "south", "west", "east"] as const) {
+    const horizontal = side === "north" || side === "south";
+    const along = ports
+      .map((port, index) => ({ port, side: sides[index] }))
+      .filter((entry) => entry.side === side)
+      .map(({ port }) => {
+        const size = registry.port(port.shape).size(port, context);
+        const label = port.label ? labelSize(port.label, context) : { width: 0, height: 0 };
+        const extent = horizontal ? size.width + label.width : Math.max(size.height, label.height);
+        return { at: horizontal ? port.ratio!.x : port.ratio!.y, extent: extent + gap };
+      })
+      .sort((a, b) => a.at - b.at);
+    for (let index = 0; index + 1 < along.length; index += 1) {
+      const span = along[index + 1].at - along[index].at;
+      if (span <= 0) continue;
+      // ELK may put a north or south port's label on either side of it.
+      const extent = horizontal ? Math.max(along[index].extent, along[index + 1].extent) : along[index].extent;
+      const need = Math.ceil(extent / span);
+      if (horizontal) needW = Math.max(needW, need);
+      else needH = Math.max(needH, need);
+    }
+  }
+  return { width: needW, height: needH };
+}
+
 function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, built: Built): ElkNode {
   const metrics = registry.shape(node.shape).measure(node, context);
   built.metrics.set(node.id, metrics);
   const sides = node.ports.map(defaultSide);
+  const leaf = node.children.length === 0;
+  const inset = metrics.childInset;
+  // The size ELK starts from; it is also the size port ratios are measured against.
+  let width = Math.ceil(Math.max(metrics.width, node.minWidth ?? 0));
+  let height = Math.ceil(Math.max(leaf ? metrics.height : metrics.height + inset.top + inset.bottom, node.minHeight ?? 0));
+  // FIXED_RATIO is honoured on leaf nodes only: elkjs 0.12 fails on a node with children and
+  // FIXED_RATIO ports under INCLUDE_CHILDREN. A node with children ignores the ratios.
+  const ratios = leaf && node.ports.length > 0 && node.ports.every((port) => port.ratio !== undefined);
+  if (ratios) ({ width, height } = roomForRatioPorts(node.ports, sides, width, height, registry, context));
   const ports: ElkPort[] = node.ports.map((port, index) => {
     built.ports.set(port.id, port);
     const size = registry.port(port.shape).size(port, context);
@@ -79,21 +130,33 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
       id: port.id,
       width: size.width,
       height: size.height,
+      ...(ratios ? portPosition(port.ratio!, side, size, width, height) : {}),
       layoutOptions: side ? { "elk.port.side": ELK_SIDE[side] } : ({} as LayoutOptions),
       // ELK ignores a label without text; the text is only a placeholder for its measured size.
       labels: port.label ? [{ id: `${port.id}:label`, text: plain(port.label), ...labelSize(port.label, context) }] : [],
     };
   });
   const options: LayoutOptions = {
-    "elk.portConstraints": sides.every((side) => side !== undefined) ? "FIXED_SIDE" : "FREE",
+    "elk.portConstraints": ratios ? "FIXED_RATIO" : sides.every((side) => side !== undefined) ? "FIXED_SIDE" : "FREE",
     ...(node.layoutOptions ?? {}),
   };
   const base: ElkNode = { id: node.id, ports, layoutOptions: options };
-  if (node.children.length === 0) {
-    const width = Math.ceil(metrics.width);
-    const height = Math.ceil(metrics.height);
+  if (leaf && !ratios) {
+    // Labels beside ports on the top or bottom run along that side: the node is made wide
+    // enough for all of them side by side. In a turned scene ELK puts ports it may place freely
+    // mostly on the top and bottom, so they count on both.
+    for (const side of ["north", "south"] as const) {
+      const along = node.ports.reduce((sum, port, index) => {
+        const counted = sides[index] === side || (sides[index] === undefined && node.turned === true);
+        if (!counted || !port.label) return sum;
+        return sum + registry.port(port.shape).size(port, context).width + labelSize(port.label, context).width + 2 * context.tokens.space.portPortGap;
+      }, 0);
+      width = Math.max(width, Math.ceil(along));
+    }
+  }
+  if (leaf) {
     if (ports.length === 0) return { ...base, width, height };
-    // A node with ports grows to keep its ports apart.
+    // A node with ports grows to keep its ports apart; ports at fixed ratios keep their place.
     return {
       ...base,
       width,
@@ -101,13 +164,12 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
       layoutOptions: {
         "elk.spacing.portPort": String(context.tokens.space.portPortGap),
         "elk.portLabels.placement": "OUTSIDE",
-        "elk.nodeSize.constraints": "PORTS MINIMUM_SIZE",
+        "elk.nodeSize.constraints": ratios ? "MINIMUM_SIZE" : "PORTS MINIMUM_SIZE",
         "elk.nodeSize.minimum": `(${width},${height})`,
         ...options,
       },
     };
   }
-  const inset = metrics.childInset;
   return {
     ...base,
     layoutOptions: {
@@ -115,7 +177,7 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
       ...options,
       "elk.padding": `[top=${Math.ceil(metrics.height + inset.top)},left=${inset.left},bottom=${inset.bottom},right=${inset.right}]`,
       "elk.nodeSize.constraints": "MINIMUM_SIZE",
-      "elk.nodeSize.minimum": `(${Math.ceil(metrics.width)},${Math.ceil(metrics.height + inset.top + inset.bottom)})`,
+      "elk.nodeSize.minimum": `(${width},${height})`,
     },
     children: node.children.map((child) => elkNode(child, registry, context, built)),
   };
