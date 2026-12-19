@@ -1509,6 +1509,9 @@ impl SemanticModelBuilder {
             node.span,
             DeclarationFacts {
                 multiplicity: multiplicity_facts(node.value.multiplicity.as_ref()),
+                // `RefPrefix::direction`: `in x;` in a requirement body is a directed
+                // DefaultReferenceUsage, so it is one of the type's input parameters.
+                direction: direction_node_fact(node.value.prefix.direction.as_ref()),
                 ..DeclarationFacts::none()
             },
         )?;
