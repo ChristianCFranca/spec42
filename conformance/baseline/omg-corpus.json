@@ -2,25 +2,18 @@
  "by_category": {
   "FN": {},
   "FP_ERROR": {
-   "attribute_value_type_mismatch": 1,
-   "recovered_definition_body_element": 1,
-   "redefinition_multiplicity_widened": 1
+   "attribute_value_type_mismatch": 1
   },
   "FP_WARNING": {
    "attribute_value_type_mismatch": 1,
    "connection_context_invalid": 4,
    "connection_endpoint_not_port": 1,
    "incompatible_subset_redefine_kind": 1,
-   "invocation_argument_redefines_no_parameter": 1,
-   "recovery_cascade_suppressed": 1,
    "subsetting_target_not_accessible": 4,
    "succession_endpoint_invalid": 3,
-   "unresolved_reference": 50,
+   "unresolved_reference": 5,
    "unsupported_action_usage_member": 1,
-   "unsupported_connection_definition_member": 1,
    "unsupported_filtered_import": 6,
-   "unsupported_interface_definition_member": 1,
-   "unsupported_occurrence_definition_member": 2,
    "unsupported_part_usage_member": 1,
    "unsupported_view_definition_member": 2
   },
@@ -34,123 +27,11 @@
  },
  "divergences": [
   {
-   "code": "redefinition_multiplicity_widened",
-   "file": "examples/Simple Tests/ViewTest.sysml",
-   "kind": "FP_ERROR",
-   "line": 47,
-   "message": "This redefinition admits values the redefined feature's multiplicity excludes."
-  },
-  {
-   "code": "recovered_definition_body_element",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_ERROR",
-   "line": 350,
-   "message": "unexpected token in definition body"
-  },
-  {
    "code": "attribute_value_type_mismatch",
    "file": "validation/15-Properties-Values-Expressions/15_12-Compound Value Type.sysml",
    "kind": "FP_ERROR",
    "line": 28,
    "message": "The value is a measured quantity, but feature 'hubDiameter' expects '15_12-Compound Value Type'::LengthValue."
-  },
-  {
-   "code": "unsupported_occurrence_definition_member",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 47,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unsupported_occurrence_definition_member",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 53,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 86,
-   "message": "Reference 'apspm.pub' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 86,
-   "message": "Reference 'mqget.APIS_MQTT.pub' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 88,
-   "message": "Reference 'apsc.subscr' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 88,
-   "message": "Reference 'mqgive.APIS_MQTT.subscr' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 90,
-   "message": "Reference 'apsph.cll' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 90,
-   "message": "Reference 'tlu.cll' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 92,
-   "message": "Reference 'apspm.retall' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 92,
-   "message": "Reference 'mqget.APIS_MQTT.retall' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 94,
-   "message": "Reference 'apsc.retall' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 94,
-   "message": "Reference 'mqgive.APIS_MQTT.retall' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 96,
-   "message": "Reference 'apsph.retrn' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Arrowhead Framework Example/AHFSequences.sysml",
-   "kind": "FP_WARNING",
-   "line": 96,
-   "message": "Reference 'tlu.retrn' does not resolve."
   },
   {
    "code": "connection_context_invalid",
@@ -170,36 +51,8 @@
    "code": "unresolved_reference",
    "file": "examples/Interaction Sequencing Examples/ServerSequenceOutsideRealization-2.sysml",
    "kind": "FP_WARNING",
-   "line": 89,
-   "message": "Reference 'producer_2.producerBehavior.publish.sentMessage' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Interaction Sequencing Examples/ServerSequenceOutsideRealization-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 90,
-   "message": "Reference 'consumer_2.consumerBehavior.subscribe.sentMessage' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Interaction Sequencing Examples/ServerSequenceOutsideRealization-2.sysml",
-   "kind": "FP_WARNING",
    "line": 91,
    "message": "Reference 'server_2.serverBehavior.delivering.effect.sentMessage' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Interaction Sequencing Examples/ServerSequenceRealization-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 94,
-   "message": "Reference 'producer_2.producerBehavior.publish.sentMessage' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Interaction Sequencing Examples/ServerSequenceRealization-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 95,
-   "message": "Reference 'consumer_2.consumerBehavior.subscribe.sentMessage' does not resolve."
   },
   {
    "code": "unresolved_reference",
@@ -230,13 +83,6 @@
    "message": "Feature 'payload' does not resolve in 'snd'."
   },
   {
-   "code": "unresolved_reference",
-   "file": "examples/Simple Tests/ActionTest.sysml",
-   "kind": "FP_WARNING",
-   "line": 38,
-   "message": "Reference 'snd2.payload' does not resolve."
-  },
-  {
    "code": "unsupported_action_usage_member",
    "file": "examples/Simple Tests/AssignmentTest.sysml",
    "kind": "FP_WARNING",
@@ -251,13 +97,6 @@
    "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
-   "code": "unresolved_reference",
-   "file": "examples/Simple Tests/ViewTest.sysml",
-   "kind": "FP_WARNING",
-   "line": 16,
-   "message": "Reference 's1' does not resolve."
-  },
-  {
    "code": "unsupported_view_definition_member",
    "file": "examples/Simple Tests/ViewTest.sysml",
    "kind": "FP_WARNING",
@@ -270,13 +109,6 @@
    "kind": "FP_WARNING",
    "line": 42,
    "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "recovery_cascade_suppressed",
-   "file": "examples/State Space Representation Examples/EVSample1.sysml",
-   "kind": "FP_WARNING",
-   "line": 350,
-   "message": "suppressed 1 cascading recovered diagnostic after earlier recovery errors"
   },
   {
    "code": "attribute_value_type_mismatch",
@@ -307,20 +139,6 @@
    "message": "Succession endpoint 'done' does not resolve to an action."
   },
   {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 481,
-   "message": "Reference 'senseTemperature.temp' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 522,
-   "message": "Reference 'trigger1.ignitionCmd' does not resolve."
-  },
-  {
    "code": "subsetting_target_not_accessible",
    "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
    "kind": "FP_WARNING",
@@ -333,83 +151,6 @@
    "kind": "FP_WARNING",
    "line": 647,
    "message": "A subsetted feature must be accessible from the featuring types of the subsetting feature."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 94,
-   "message": "Reference 'senseTemperature.temp' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 657,
-   "message": "Feature 'torqueOutPort' does not resolve in 'drivePowerOuputRequirement'."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 719,
-   "message": "Feature 'massActual' does not resolve in 'vehicleMassRequirement'."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 720,
-   "message": "Feature 'fuelMassActual' does not resolve in 'vehicleMassRequirement'."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 759,
-   "message": "Reference 'trigger1.ignitionCmd' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1001,
-   "message": "Reference 'lugNutCompositePort.lugNutPort1' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1001,
-   "message": "Reference 'shankCompositePort.shankPort1' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1005,
-   "message": "Reference 'lugNutCompositePort.lugNutPort2' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1005,
-   "message": "Reference 'shankCompositePort.shankPort2' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1009,
-   "message": "Reference 'lugNutCompositePort.lugNutPort3' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1009,
-   "message": "Reference 'shankCompositePort.shankPort3' does not resolve."
   },
   {
    "code": "subsetting_target_not_accessible",
@@ -433,55 +174,6 @@
    "message": "Connector end 'road' does not resolve to a port."
   },
   {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/VehicleUsages.sysml",
-   "kind": "FP_WARNING",
-   "line": 93,
-   "message": "Reference 'axleDrive.driveTorque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "examples/Vehicle Example/VehicleUsages.sysml",
-   "kind": "FP_WARNING",
-   "line": 93,
-   "message": "Reference 'transDrive.driveTorque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/16. Conditional Succession/Conditional Succession Example-1.sysml",
-   "kind": "FP_WARNING",
-   "line": 22,
-   "message": "Reference 'focus.image.isWellFocused' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/16. Conditional Succession/Conditional Succession Example-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 21,
-   "message": "Reference 'focus.image.isWellFocused' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/21. Asynchronous Messaging/Messaging Example.sysml",
-   "kind": "FP_WARNING",
-   "line": 20,
-   "message": "Reference 'trigger.scene' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "training/21. Asynchronous Messaging/Messaging with Ports.sysml",
-   "kind": "FP_WARNING",
-   "line": 26,
-   "message": "Reference 'trigger.scene' does not resolve."
-  },
-  {
-   "code": "invocation_argument_redefines_no_parameter",
-   "file": "training/34. Verification/Verification Case Definition Example.sysml",
-   "kind": "FP_WARNING",
-   "line": 41,
-   "message": "An invocation argument must redefine one input parameter of the invoked type."
-  },
-  {
    "code": "unsupported_filtered_import",
    "file": "training/40. Filtering/Filtering Example-2.sysml",
    "kind": "FP_WARNING",
@@ -494,55 +186,6 @@
    "kind": "FP_WARNING",
    "line": 33,
    "message": "Filtered import target 'vehicle::**[@Safetyand(asSafety).isMandatory]' is parsed but not semantically supported."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/02-Parts Interconnection/2a-Parts Interconnection.sysml",
-   "kind": "FP_WARNING",
-   "line": 97,
-   "message": "Reference 'shaftPort_a' does not resolve."
-  },
-  {
-   "code": "unsupported_connection_definition_member",
-   "file": "validation/02-Parts Interconnection/2a-Parts Interconnection.sysml",
-   "kind": "FP_WARNING",
-   "line": 98,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/02-Parts Interconnection/2a-Parts Interconnection.sysml",
-   "kind": "FP_WARNING",
-   "line": 103,
-   "message": "Reference 'shaftPort_d' does not resolve."
-  },
-  {
-   "code": "unsupported_interface_definition_member",
-   "file": "validation/02-Parts Interconnection/2a-Parts Interconnection.sysml",
-   "kind": "FP_WARNING",
-   "line": 135,
-   "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/04-Functional Allocation/4a-Functional Allocation.sysml",
-   "kind": "FP_WARNING",
-   "line": 91,
-   "message": "Reference 'driveshaftTorque' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/05-State-based Behavior/5-State-based Behavior-1a.sysml",
-   "kind": "FP_WARNING",
-   "line": 210,
-   "message": "Reference 'fuelCmd' does not resolve."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/09-Verification/9-Verification-simplified.sysml",
-   "kind": "FP_WARNING",
-   "line": 55,
-   "message": "Feature 'massRequirement' does not resolve in 'vehicleMassVerificationObjective'."
   },
   {
    "code": "unsupported_filtered_import",
@@ -578,27 +221,6 @@
    "kind": "FP_WARNING",
    "line": 163,
    "message": "Connected elements must be ports, or a pair of structural parts."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/14-Language Extensions/14c-Language Extensions.sysml",
-   "kind": "FP_WARNING",
-   "line": 166,
-   "message": "Feature 'occurs' does not resolve in 'battery depleted'."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/14-Language Extensions/14c-Language Extensions.sysml",
-   "kind": "FP_WARNING",
-   "line": 172,
-   "message": "Feature 'detected' does not resolve in 'battery cannot be charged'."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/14-Language Extensions/14c-Language Extensions.sysml",
-   "kind": "FP_WARNING",
-   "line": 182,
-   "message": "Feature 'severity' does not resolve in 'therapy delay'."
   },
   {
    "code": "connection_context_invalid",
@@ -676,14 +298,14 @@
  "suite": "omg-corpus",
  "summary": {
   "FN": 0,
-  "FP_ERROR": 3,
-  "FP_WARNING": 80,
+  "FP_ERROR": 1,
+  "FP_WARNING": 29,
   "OWN": 8,
   "SEV": 0,
   "caught": 0,
   "caught_as_error": 0,
   "files": 255,
-  "fp_error_files": 3,
+  "fp_error_files": 1,
   "pilot_error_files": 0,
   "pilot_errors": 0,
   "silent_files": 0

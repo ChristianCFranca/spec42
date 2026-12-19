@@ -1,33 +1,19 @@
 {
  "by_category": {
   "FN": {
-   "A parallel state cannot have successions or transitions.": 2,
-   "At most one individual definition is allowed.": 1,
-   "Invalid Constraint Usage - invalid type": 1,
-   "Linking": 2,
    "Syntax": 1,
-   "invalidateMetadataFeatureBody": 1,
    "validateCaseDefinitionOnlyOneObjective": 1,
-   "validateCaseUsageOnlyOneObjective": 2,
-   "validateCaseUsageSubjectParameterPosition": 1,
-   "validateConnectorTypeFeaturing": 1,
-   "validateOccurrenceUsageType_": 1,
-   "validateRequirementDefinitionSubjectParameterPosition": 1,
-   "validateRequirementUsageSubjectParameterPosition": 1,
-   "validateTransitionUsageTriggerActions": 1,
+   "validateCaseUsageOnlyOneObjective": 1,
    "validateUseCaseUsageType_": 1
   },
   "FP_ERROR": {
-   "missing_semicolon": 1,
-   "non_converged_resolution": 1,
-   "redefinition_multiplicity_widened": 1,
-   "unexpected_keyword_in_scope": 2
+   "non_converged_resolution": 1
   },
   "FP_WARNING": {
    "attribute_value_type_mismatch": 1,
    "duplicate_namespace_member": 1,
    "transition_guard_non_boolean": 1,
-   "unresolved_reference": 10,
+   "unresolved_reference": 4,
    "unsupported_action_usage_member": 1,
    "unsupported_filtered_import": 2,
    "unsupported_part_usage_member": 1,
@@ -37,65 +23,16 @@
    "package_shadows_library": 1
   },
   "SEV": {
-   "Linking": 22,
-   "Must be owned by an occurrence definition or usage.": 2,
+   "Linking": 24,
    "invalidateMetadataFeatureBody": 2,
-   "validateAssignmentActionUsageReferentIsTimeVarying": 1,
    "validateAttributeUsageType_": 2,
    "validateCalculationUsageType_": 1,
-   "validateCaseDefinitionOnlyOneObjective": 1,
-   "validateCaseDefinitionOnlyOneSubject": 1,
-   "validateCaseDefinitionSubjectParameterPosition": 1,
-   "validateCaseUsageOnlyOneObjective": 1,
-   "validateCaseUsageOnlyOneSubject": 1,
-   "validateCaseUsageSubjectParameterPosition": 1,
-   "validateDefinitionVariationMembership": 1,
-   "validateDefinitionVariationSpecialization": 1,
-   "validateElementFilterMembershipIsBoolean": 1,
-   "validateElementFilterMembershipIsModelLevelEvaluable": 2,
-   "validateEventOccurrenceUsageReferent": 1,
-   "validateExhibitStateUsageReference": 1,
-   "validateExpressionResultParameterMembership": 1,
-   "validateFunctionResultParameterMembership": 1,
-   "validateIncludeUseCaseUsageReference": 1,
-   "validateMetadataFeatureAnnotatedElement": 1,
-   "validateMetadataFeatureMetadataNotAbstract": 3,
-   "validateOccurrenceUsageIndividualUsage": 1,
    "validateOccurrenceUsageType_": 6,
-   "validatePerformActionUsageReference": 1,
-   "validatePortDefinitionOwnedUsagesNotComposite": 1,
-   "validatePortUsageNestedUsagesNotComposite": 1,
-   "validateRedefinitionDirectionConformance": 2,
-   "validateRequirementDefinitionOnlyOneSubject": 1,
-   "validateRequirementUsageOnlyOneSubject": 1,
    "validateRequirementUsageType_": 1,
-   "validateRequirementVerificationMembershipOwningType": 4,
-   "validateStateDefinitionSubactionKind": 3,
-   "validateStateUsageSubactionKind": 6,
-   "validateSubsettingUniquenessConformance": 2,
-   "validateUsageType_": 2,
-   "validateUsageVariationMembership": 1,
-   "validateUsageVariationSpecialization": 1,
-   "validateVariationMembershipOwningNamespace": 3,
-   "validateViewDefinitionOnlyOnvViewRendering": 1,
-   "validateViewUsageOnlyOneRendering": 2
+   "validateUsageType_": 2
   }
  },
  "divergences": [
-  {
-   "code": "Linking",
-   "file": "validation/invalid/AssignmentActionUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 41,
-   "message": "Couldn't resolve reference to Element 'b'."
-  },
-  {
-   "code": "Linking",
-   "file": "validation/invalid/AssignmentActionUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 43,
-   "message": "Couldn't resolve reference to Element 'c'."
-  },
   {
    "code": "validateCaseUsageOnlyOneObjective",
    "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
@@ -111,20 +48,6 @@
    "message": "Only one objective is allowed."
   },
   {
-   "code": "validateCaseUsageOnlyOneObjective",
-   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 85,
-   "message": "Only one objective is allowed."
-  },
-  {
-   "code": "validateCaseUsageSubjectParameterPosition",
-   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 85,
-   "message": "Subject must be first parameter."
-  },
-  {
    "code": "validateUseCaseUsageType_",
    "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
    "kind": "FN",
@@ -132,109 +55,11 @@
    "message": "A use case must be typed by one use case definition."
   },
   {
-   "code": "Invalid Constraint Usage - invalid type",
-   "file": "validation/invalid/ConstraintUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 44,
-   "message": "A constraint must be typed by one constraint definition."
-  },
-  {
-   "code": "validateConnectorTypeFeaturing",
-   "file": "validation/invalid/FeaturePath_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 46,
-   "message": "Must be an accessible feature (use dot notation for nesting)"
-  },
-  {
    "code": "Syntax",
    "file": "validation/invalid/Import_Visibility_Invalid.sysml.xt",
    "kind": "FN",
    "line": 26,
    "message": "extraneous input '}' expecting EOF"
-  },
-  {
-   "code": "At most one individual definition is allowed.",
-   "file": "validation/invalid/IndividualUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 47,
-   "message": "At most one individual definition is allowed."
-  },
-  {
-   "code": "invalidateMetadataFeatureBody",
-   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 90,
-   "message": "Must redefine an owning-type feature"
-  },
-  {
-   "code": "validateOccurrenceUsageType_",
-   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 48,
-   "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
-   "code": "validateRequirementDefinitionSubjectParameterPosition",
-   "file": "validation/invalid/RequirementSubject_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 73,
-   "message": "Subject must be first parameter."
-  },
-  {
-   "code": "validateRequirementUsageSubjectParameterPosition",
-   "file": "validation/invalid/RequirementSubject_Invalid.sysml.xt",
-   "kind": "FN",
-   "line": 80,
-   "message": "Subject must be first parameter."
-  },
-  {
-   "code": "A parallel state cannot have successions or transitions.",
-   "file": "validation/invalid/TransitionUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 46,
-   "message": "A parallel state cannot have successions or transitions."
-  },
-  {
-   "code": "validateTransitionUsageTriggerActions",
-   "file": "validation/invalid/TransitionUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 55,
-   "message": "A transition with an accepter must have a state as its source."
-  },
-  {
-   "code": "A parallel state cannot have successions or transitions.",
-   "file": "validation/invalid/TransitionUsage_invalid.sysml.xt",
-   "kind": "FN",
-   "line": 69,
-   "message": "A parallel state cannot have successions or transitions."
-  },
-  {
-   "code": "redefinition_multiplicity_widened",
-   "file": "simpletests/ViewTest.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 103,
-   "message": "This redefinition admits values the redefined feature's multiplicity excludes."
-  },
-  {
-   "code": "unexpected_keyword_in_scope",
-   "file": "validation/invalid/AllocationUsage_Invalid.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 50,
-   "message": "unexpected keyword `allocation` in part usage body"
-  },
-  {
-   "code": "unexpected_keyword_in_scope",
-   "file": "validation/invalid/AssignmentActionUsage_invalid.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 36,
-   "message": "unexpected keyword `action` in attribute body"
-  },
-  {
-   "code": "missing_semicolon",
-   "file": "validation/invalid/InterfaceUsage_Invalid.sysml.xt",
-   "kind": "FP_ERROR",
-   "line": 67,
-   "message": "missing semicolon before next declaration"
   },
   {
    "code": "non_converged_resolution",
@@ -272,13 +97,6 @@
    "message": "Feature 'payload' does not resolve in 'snd1'."
   },
   {
-   "code": "unresolved_reference",
-   "file": "simpletests/ActionTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 109,
-   "message": "Reference 'snd2.payload' does not resolve."
-  },
-  {
    "code": "unsupported_action_usage_member",
    "file": "simpletests/AssignmentTest.sysml.xt",
    "kind": "FP_WARNING",
@@ -314,13 +132,6 @@
    "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
-   "code": "unresolved_reference",
-   "file": "simpletests/ViewTest.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 71,
-   "message": "Reference 's1' does not resolve."
-  },
-  {
    "code": "unsupported_view_definition_member",
    "file": "simpletests/ViewTest.sysml.xt",
    "kind": "FP_WARNING",
@@ -335,13 +146,6 @@
    "message": "This member is parsed but not modelled by the semantic publication."
   },
   {
-   "code": "unresolved_reference",
-   "file": "validation/invalid/SemanticMetadata_invalid.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 73,
-   "message": "Feature 'x' does not resolve in 'C2'."
-  },
-  {
    "code": "transition_guard_non_boolean",
    "file": "validation/invalid/TransitionUsage_invalid.sysml.xt",
    "kind": "FP_WARNING",
@@ -354,27 +158,6 @@
    "kind": "FP_WARNING",
    "line": 35,
    "message": "'C' has indistinguishable memberships named 'a'."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/valid/SemanticMetadata_valid.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 73,
-   "message": "Feature 'x' does not resolve in 'C1'."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/valid/SemanticMetadata_valid.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 77,
-   "message": "Feature 'x' does not resolve in 'f1'."
-  },
-  {
-   "code": "unresolved_reference",
-   "file": "validation/valid/SemanticMetadata_valid.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 78,
-   "message": "Feature 'y' does not resolve in 'f1'."
   },
   {
    "code": "Linking",
@@ -545,18 +328,18 @@
    "message": "Couldn't resolve reference to Namespace 'Vehicle'."
   },
   {
-   "code": "validatePerformActionUsageReference",
-   "file": "validation/invalid/ActionUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 58,
-   "message": "Must reference an action."
-  },
-  {
-   "code": "validateAssignmentActionUsageReferentIsTimeVarying",
+   "code": "Linking",
    "file": "validation/invalid/AssignmentActionUsage_invalid.sysml.xt",
    "kind": "SEV",
-   "line": 45,
-   "message": "Referent must be time varying."
+   "line": 41,
+   "message": "Couldn't resolve reference to Element 'b'."
+  },
+  {
+   "code": "Linking",
+   "file": "validation/invalid/AssignmentActionUsage_invalid.sysml.xt",
+   "kind": "SEV",
+   "line": 43,
+   "message": "Couldn't resolve reference to Element 'c'."
   },
   {
    "code": "validateAttributeUsageType_",
@@ -580,76 +363,6 @@
    "message": "A calculation must be typed by one calculation definition."
   },
   {
-   "code": "validateFunctionResultParameterMembership",
-   "file": "validation/invalid/CalculationUsage_Invalid2.sysml.xt",
-   "kind": "SEV",
-   "line": 45,
-   "message": "Only one return parameter is allowed"
-  },
-  {
-   "code": "validateExpressionResultParameterMembership",
-   "file": "validation/invalid/CalculationUsage_Invalid2.sysml.xt",
-   "kind": "SEV",
-   "line": 53,
-   "message": "Only one return parameter is allowed"
-  },
-  {
-   "code": "validateCaseDefinitionOnlyOneSubject",
-   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 49,
-   "message": "Only one subject is allowed."
-  },
-  {
-   "code": "validateCaseDefinitionOnlyOneObjective",
-   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 54,
-   "message": "Only one objective is allowed."
-  },
-  {
-   "code": "validateCaseUsageOnlyOneSubject",
-   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 61,
-   "message": "Only one subject is allowed."
-  },
-  {
-   "code": "validateCaseUsageOnlyOneObjective",
-   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 67,
-   "message": "Only one objective is allowed."
-  },
-  {
-   "code": "validateCaseDefinitionSubjectParameterPosition",
-   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 74,
-   "message": "Subject must be first parameter."
-  },
-  {
-   "code": "validateCaseUsageSubjectParameterPosition",
-   "file": "validation/invalid/CaseSubjectObjective_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 91,
-   "message": "Subject must be first parameter."
-  },
-  {
-   "code": "validateIncludeUseCaseUsageReference",
-   "file": "validation/invalid/CaseUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 99,
-   "message": "Must reference a use case."
-  },
-  {
-   "code": "validateOccurrenceUsageIndividualUsage",
-   "file": "validation/invalid/IndividualUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 50,
-   "message": "An individual must be typed by one individual definition."
-  },
-  {
    "code": "validateOccurrenceUsageType_",
    "file": "validation/invalid/ItemUsage_invalid.sysml.xt",
    "kind": "SEV",
@@ -662,27 +375,6 @@
    "kind": "SEV",
    "line": 60,
    "message": "An occurrence, item or part must be typed by occurrence definitions."
-  },
-  {
-   "code": "validateElementFilterMembershipIsModelLevelEvaluable",
-   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 66,
-   "message": "Must be model-level evaluable"
-  },
-  {
-   "code": "validateElementFilterMembershipIsModelLevelEvaluable",
-   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 68,
-   "message": "Must be model-level evaluable"
-  },
-  {
-   "code": "validateElementFilterMembershipIsBoolean",
-   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 72,
-   "message": "Must have a Boolean result"
   },
   {
    "code": "invalidateMetadataFeatureBody",
@@ -699,27 +391,6 @@
    "message": "Must be model-level evaluable"
   },
   {
-   "code": "validateMetadataFeatureAnnotatedElement",
-   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 97,
-   "message": "Cannot annotate ItemUsage"
-  },
-  {
-   "code": "validateMetadataFeatureMetadataNotAbstract",
-   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 99,
-   "message": "Must have a concrete type"
-  },
-  {
-   "code": "validateEventOccurrenceUsageReferent",
-   "file": "validation/invalid/OccurrenceUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 56,
-   "message": "Must reference an occurrence."
-  },
-  {
    "code": "validateOccurrenceUsageType_",
    "file": "validation/invalid/PartUsage_invalid.sysml.xt",
    "kind": "SEV",
@@ -734,74 +405,11 @@
    "message": "An occurrence, item or part must be typed by occurrence definitions."
   },
   {
-   "code": "validatePortDefinitionOwnedUsagesNotComposite",
-   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 36,
-   "message": "Owned usages of a port definition (other than ports) must be referential."
-  },
-  {
-   "code": "validatePortUsageNestedUsagesNotComposite",
-   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 51,
-   "message": "Nested usages in a port usage (other than ports) must be referential."
-  },
-  {
-   "code": "validateRedefinitionDirectionConformance",
-   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 66,
-   "message": "Redefining feature must have a compatible direction"
-  },
-  {
-   "code": "validateRedefinitionDirectionConformance",
-   "file": "validation/invalid/PortUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 68,
-   "message": "Redefining feature must have a compatible direction"
-  },
-  {
-   "code": "Must be owned by an occurrence definition or usage.",
-   "file": "validation/invalid/PortionUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 52,
-   "message": "Must be owned by an occurrence definition or usage."
-  },
-  {
-   "code": "Must be owned by an occurrence definition or usage.",
-   "file": "validation/invalid/PortionUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 54,
-   "message": "Must be owned by an occurrence definition or usage."
-  },
-  {
-   "code": "validateRequirementDefinitionOnlyOneSubject",
-   "file": "validation/invalid/RequirementSubject_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 59,
-   "message": "Only one subject is allowed."
-  },
-  {
-   "code": "validateRequirementUsageOnlyOneSubject",
-   "file": "validation/invalid/RequirementSubject_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 66,
-   "message": "Only one subject is allowed."
-  },
-  {
    "code": "validateRequirementUsageType_",
    "file": "validation/invalid/RequirementUsage_Invalid.sysml.xt",
    "kind": "SEV",
    "line": 81,
    "message": "A requirement must be typed by one requirement definition."
-  },
-  {
-   "code": "validateMetadataFeatureMetadataNotAbstract",
-   "file": "validation/invalid/SemanticMetadata_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 66,
-   "message": "Must have a concrete type"
   },
   {
    "code": "Linking",
@@ -816,195 +424,6 @@
    "kind": "SEV",
    "line": 75,
    "message": "Couldn't resolve reference to Feature 'y'."
-  },
-  {
-   "code": "validateMetadataFeatureMetadataNotAbstract",
-   "file": "validation/invalid/SemanticMetadata_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 80,
-   "message": "Must have a concrete type"
-  },
-  {
-   "code": "validateStateDefinitionSubactionKind",
-   "file": "validation/invalid/StateSubactions_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 49,
-   "message": "A state may have at most one exit action."
-  },
-  {
-   "code": "validateStateDefinitionSubactionKind",
-   "file": "validation/invalid/StateSubactions_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 51,
-   "message": "A state may have at most one entry action."
-  },
-  {
-   "code": "validateStateDefinitionSubactionKind",
-   "file": "validation/invalid/StateSubactions_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 53,
-   "message": "A state may have at most one do action."
-  },
-  {
-   "code": "validateStateUsageSubactionKind",
-   "file": "validation/invalid/StateSubactions_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 62,
-   "message": "A state may have at most one exit action."
-  },
-  {
-   "code": "validateStateUsageSubactionKind",
-   "file": "validation/invalid/StateSubactions_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 64,
-   "message": "A state may have at most one entry action."
-  },
-  {
-   "code": "validateStateUsageSubactionKind",
-   "file": "validation/invalid/StateSubactions_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 66,
-   "message": "A state may have at most one do action."
-  },
-  {
-   "code": "validateStateUsageSubactionKind",
-   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 62,
-   "message": "A state may have at most one entry action."
-  },
-  {
-   "code": "validateStateUsageSubactionKind",
-   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 66,
-   "message": "A state may have at most one do action."
-  },
-  {
-   "code": "validateStateUsageSubactionKind",
-   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 70,
-   "message": "A state may have at most one exit action."
-  },
-  {
-   "code": "validateExhibitStateUsageReference",
-   "file": "validation/invalid/StateUsage_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 84,
-   "message": "Must reference a state."
-  },
-  {
-   "code": "validateDefinitionVariationMembership",
-   "file": "validation/invalid/Variability_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 48,
-   "message": "An owned usage of a variation must be a variant."
-  },
-  {
-   "code": "validateDefinitionVariationSpecialization",
-   "file": "validation/invalid/Variability_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 52,
-   "message": "A variation must not specialize another variation."
-  },
-  {
-   "code": "validateVariationMembershipOwningNamespace",
-   "file": "validation/invalid/Variability_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 56,
-   "message": "A variant must be an owned member of a variation."
-  },
-  {
-   "code": "validateVariationMembershipOwningNamespace",
-   "file": "validation/invalid/Variability_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 58,
-   "message": "A variant must be an owned member of a variation."
-  },
-  {
-   "code": "validateUsageVariationMembership",
-   "file": "validation/invalid/Variability_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 68,
-   "message": "An owned usage of a variation must be a variant."
-  },
-  {
-   "code": "validateVariationMembershipOwningNamespace",
-   "file": "validation/invalid/Variability_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 74,
-   "message": "A variant must be an owned member of a variation."
-  },
-  {
-   "code": "validateUsageVariationSpecialization",
-   "file": "validation/invalid/Variability_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 79,
-   "message": "A variation must not specialize another variation."
-  },
-  {
-   "code": "validateRequirementVerificationMembershipOwningType",
-   "file": "validation/invalid/Verification_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 59,
-   "message": "A requirement verification must be in the objective of a verification case."
-  },
-  {
-   "code": "validateRequirementVerificationMembershipOwningType",
-   "file": "validation/invalid/Verification_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 62,
-   "message": "A requirement verification must be in the objective of a verification case."
-  },
-  {
-   "code": "validateRequirementVerificationMembershipOwningType",
-   "file": "validation/invalid/Verification_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 74,
-   "message": "A requirement verification must be in the objective of a verification case."
-  },
-  {
-   "code": "validateRequirementVerificationMembershipOwningType",
-   "file": "validation/invalid/Verification_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 81,
-   "message": "A requirement verification must be in the objective of a verification case."
-  },
-  {
-   "code": "validateViewDefinitionOnlyOnvViewRendering",
-   "file": "validation/invalid/ViewRendering_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 45,
-   "message": "A view definition may have at most one view rendering."
-  },
-  {
-   "code": "validateViewUsageOnlyOneRendering",
-   "file": "validation/invalid/ViewRendering_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 52,
-   "message": "A view may have at most one view rendering."
-  },
-  {
-   "code": "validateViewUsageOnlyOneRendering",
-   "file": "validation/invalid/ViewRendering_invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 54,
-   "message": "A view may have at most one view rendering."
-  },
-  {
-   "code": "validateSubsettingUniquenessConformance",
-   "file": "validation/valid/Subsetting_UniquenessConformance_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 39,
-   "message": "Subsetting/redefining feature cannot be nonunique if subsetted/redefined feature is unique"
-  },
-  {
-   "code": "validateSubsettingUniquenessConformance",
-   "file": "validation/valid/Subsetting_UniquenessConformance_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 41,
-   "message": "Subsetting/redefining feature cannot be nonunique if subsetted/redefined feature is unique"
   }
  ],
  "own_findings": [
@@ -1018,15 +437,15 @@
  ],
  "suite": "xpect",
  "summary": {
-  "FN": 18,
-  "FP_ERROR": 5,
-  "FP_WARNING": 19,
+  "FN": 4,
+  "FP_ERROR": 1,
+  "FP_WARNING": 13,
   "OWN": 1,
-  "SEV": 90,
-  "caught": 236,
-  "caught_as_error": 146,
+  "SEV": 38,
+  "caught": 250,
+  "caught_as_error": 212,
   "files": 128,
-  "fp_error_files": 3,
+  "fp_error_files": 2,
   "pilot_error_files": 45,
   "pilot_errors": 254,
   "silent_files": 0
