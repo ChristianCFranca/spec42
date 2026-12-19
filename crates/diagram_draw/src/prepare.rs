@@ -2866,13 +2866,18 @@ fn prepare_typed_action_flow(
     };
     // The parameters of an action: the directed features it owns, by the side they are drawn on,
     // with their authored direction for the mark in their box. A port is never a parameter here:
-    // an action flow view shows no ports (SysML v2 9.2.20.2.1).
+    // an action flow view shows no ports (SysML v2 9.2.20.2.1). Nor is the payload of an accept
+    // action, its inout parameter (8.3.17.1): the accept's own shape names what it receives.
     let parameters = |action: usize, directions: &[&str]| -> Vec<Value> {
+        let accepts = raw_nodes
+            .get(action)
+            .is_some_and(|node| field(node, "metaclass").as_str() == Some("AcceptActionUsage"));
         raw_nodes
             .iter()
             .enumerate()
             .filter(|(_, node)| field(node, "owner").as_u64() == Some(action as u64))
             .filter(|(_, node)| field(node, "metaclass").as_str() != Some("PortUsage"))
+            .filter(|(_, node)| !(accepts && field(node, "direction").as_str() == Some("inout")))
             .filter_map(|(index, node)| {
                 let direction = field(node, "direction").as_str()?;
                 directions
