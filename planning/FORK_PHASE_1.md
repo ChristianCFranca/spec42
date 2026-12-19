@@ -80,7 +80,7 @@ Contrato de extensão e regras em [`vscode/view-renderer/README.md`](../vscode/v
 |---|---|---|
 | B1. Costura no upstream | — | Tentar PR no `elan8/spec42` da costura de `main` (`InspectionQueries::view_specification`, `view_selection`, `view_rendering`, `view_exposure_groups`, `(as M).f` no núcleo) |
 | R2. Interconnection (IBD) | `src/kinds/interconnection.ts` | Detalhes do protótipo aprovado: flow sobre connection numa linha com pílula, `~`, famílias de porta, interfaces, binding, portas proxy em fronteiras aninhadas |
-| R3. Action Flow | `src/kinds/action-flow.ts` + produto | Raias de `perform` (o produto não publica alocações); corpo de `if`/`loop`; nome do payload do `accept` e payload do `send` (o produto só traz o tipo e o alvo); `action x send ...` nomeado sai como `ActionUsage` no produto (núcleo) |
+| R3. Action Flow | `src/kinds/action-flow.ts` + produto | Raias de `perform` (o produto não publica alocações); corpo de `if`/`loop`; payload do `send` (o produto só traz o alvo). O nome do payload do `accept` e o `action x send ...` nomeado saíram na rodada 2 |
 | R4. State Transition | `src/kinds/state-transition.ts` | Restante: o rótulo mostra só o tipo aceito; falta `via <porta>` e gatilhos de tempo/mudança (`at`, `after`, `when`), que o produto ainda não publica |
 | R6. Requisitos | `src/notations/requirement.ts` | Falta: valores no compartimento de metadata (`level = essential`, Tabela 26) e de atributo redefinido (`limit = 240 [s]`), que o produto não publica; `#refinement dependency` com o rótulo (o produto não traz a metadata de prefixo de uma dependency); aresta «frame» em vez da tipagem do concern emoldurado; `satisfy R by x` liga ao subject homônimo de `R` em vez da part `x` (traceabilidade do núcleo) |
 
