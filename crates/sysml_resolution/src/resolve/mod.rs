@@ -811,14 +811,11 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
         // Subclassification and Conjugation outcomes above, as its own bounded fixed point:
         // diamond ancestry (Left -> Base and Right -> Base) is visited once per declaration
         // because the closure is a set, and a specialization cycle is detected explicitly rather
-        // than looped forever. Cyclic ancestry stays subclassification-only; conjugation is an
-        // inheritance source, not a specialization cycle.
-        let (_, cyclic_ancestry) = build_ancestor_closures_with_implied(
-            declarations,
-            references,
-            &outcomes,
-            provisional_relationships,
-        )?;
+        // than looped forever. A Type on a specialization cycle still has a well-defined inherited
+        // scope: KerML 8.3.3.1.10 `Type::inheritedMemberships(excluded)` excludes the Type itself
+        // (and every Type already visited), which is how the closure below omits a declaration
+        // from its own ancestors. So the references such a Type owns resolve against that scope
+        // like any other, rather than being published as non-converged.
         let (inheritance_closures, _) = build_member_inheritance_closures(
             declarations,
             references,
@@ -838,10 +835,6 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .checked_add(1)
                 .ok_or(ResolutionError::Capacity)?;
             let reference = &references[index];
-            if owner_chain_is_cyclic(declarations, reference.source(), &cyclic_ancestry)? {
-                outcomes[index] = ResolutionStatus::NonConverged;
-                continue;
-            }
             outcomes[index] = resolve_reference(
                 declarations,
                 paths,
@@ -870,10 +863,6 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 .checked_add(1)
                 .ok_or(ResolutionError::Capacity)?;
             let reference = &references[index];
-            if owner_chain_is_cyclic(declarations, reference.source(), &cyclic_ancestry)? {
-                outcomes[index] = ResolutionStatus::NonConverged;
-                continue;
-            }
             outcomes[index] = resolve_reference(
                 declarations,
                 paths,
@@ -1248,10 +1237,6 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     .checked_add(1)
                     .ok_or(ResolutionError::Capacity)?;
                 let reference = &references[index];
-                if owner_chain_is_cyclic(declarations, reference.source(), &cyclic_ancestry)? {
-                    outcomes[index] = ResolutionStatus::NonConverged;
-                    continue;
-                }
                 let domain = if matches!(
                     reference.kind(),
                     ReferenceKind::FeatureTyping | ReferenceKind::TypeFeaturing
@@ -1287,10 +1272,6 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     .checked_add(1)
                     .ok_or(ResolutionError::Capacity)?;
                 let reference = &references[index];
-                if owner_chain_is_cyclic(declarations, reference.source(), &cyclic_ancestry)? {
-                    outcomes[index] = ResolutionStatus::NonConverged;
-                    continue;
-                }
                 outcomes[index] = resolve_member_access_reference(
                     declarations,
                     paths,
@@ -1399,10 +1380,6 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     .checked_add(1)
                     .ok_or(ResolutionError::Capacity)?;
                 let reference = &references[index];
-                if owner_chain_is_cyclic(declarations, reference.source(), &cyclic_ancestry)? {
-                    outcomes[index] = ResolutionStatus::NonConverged;
-                    continue;
-                }
                 outcomes[index] = resolve_reference(
                     declarations,
                     paths,
@@ -1441,10 +1418,6 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                     .checked_add(1)
                     .ok_or(ResolutionError::Capacity)?;
                 let reference = &references[index];
-                if owner_chain_is_cyclic(declarations, reference.source(), &cyclic_ancestry)? {
-                    outcomes[index] = ResolutionStatus::NonConverged;
-                    continue;
-                }
                 let indexes = ResolutionIndexes {
                     direct_names: &direct_names,
                     exported_names: &exported_names,
@@ -2157,32 +2130,6 @@ fn build_ancestor_closures_for<R: ResolutionReferenceFact>(
         }
     }
     Ok((closures, cyclic))
-}
-
-/// True when `source`'s owning namespace chain passes through a declaration whose Subclassification
-/// ancestry was found to be cyclic. A FeatureTyping reference owned (directly or via an enclosing
-/// scope) by such a declaration cannot have its inherited scope computed and is published as an
-/// explicit `NonConverged` outcome rather than silently falling back to local/import-only lookup or
-/// looping.
-pub(crate) fn owner_chain_is_cyclic(
-    declarations: &[Declaration],
-    source: DeclarationId,
-    cyclic_ancestry: &std::collections::BTreeSet<DeclarationId>,
-) -> Result<bool, ResolutionError> {
-    let mut owner = declarations
-        .get(source.index())
-        .ok_or(ResolutionError::InvalidStorage)?
-        .owner;
-    while let Some(current) = owner {
-        if cyclic_ancestry.contains(&current) {
-            return Ok(true);
-        }
-        owner = declarations
-            .get(current.index())
-            .ok_or(ResolutionError::InvalidStorage)?
-            .owner;
-    }
-    Ok(false)
 }
 
 pub(crate) fn supported_import_domain(
