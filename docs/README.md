@@ -19,7 +19,6 @@ See [publishing and previewing the site](../docs-site/README.md) for the release
 | Examples | [user/EXAMPLES.md](user/EXAMPLES.md) |
 | Calculation expressions and evaluation limits | [user/CALCULATION-EXPRESSIONS.md](user/CALCULATION-EXPRESSIONS.md) |
 | Validation and diagnostics | [user/VALIDATION.md](user/VALIDATION.md) |
-| GitHub Action and CI validation | [user/GITHUB-ACTION.md](user/GITHUB-ACTION.md) |
 | Troubleshooting | [user/TROUBLESHOOTING.md](user/TROUBLESHOOTING.md) |
 | AI assistants, MCP, and VS Code LM Tools | [user/AI-ASSISTANTS.md](user/AI-ASSISTANTS.md) |
 

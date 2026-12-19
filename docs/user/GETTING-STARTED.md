@@ -23,8 +23,7 @@ The extension includes its own copy of the tool. To use `spec42` in a terminal o
 
 The [CLI reference](CLI-REFERENCE.md) describes every command.
 
-For GitHub Actions, use the [Spec42 GitHub Action](GITHUB-ACTION.md) instead; it installs the
-matching release for you.
+In CI, download the same archive in a job step and run `spec42 check` on the model directory.
 
 ## Your first model
 
